@@ -1,0 +1,6 @@
+namespace System.Net.NetworkInformation.MacOsStructs;
+
+internal struct in6_addr
+{
+	public byte[] u6_addr8;
+}

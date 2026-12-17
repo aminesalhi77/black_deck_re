@@ -1,0 +1,71 @@
+using System;
+using UnityEngine;
+
+namespace GooglePlayGames.Android;
+
+internal class AndroidTaskUtils
+{
+	private class TaskOnCompleteProxy<T> : AndroidJavaProxy where T : notnull
+	{
+		private Action<T> mCallback;
+
+		public TaskOnCompleteProxy(Action<T> callback)
+			: base((string)null)
+		{
+		}
+
+		public void onComplete(T result)
+		{
+		}
+	}
+
+	private class TaskOnSuccessProxy<T> : AndroidJavaProxy where T : notnull
+	{
+		private Action<T> mCallback;
+
+		private bool mDisposeResult;
+
+		public TaskOnSuccessProxy(Action<T> callback, bool disposeResult)
+			: base((string)null)
+		{
+		}
+
+		public void onSuccess(T result)
+		{
+		}
+	}
+
+	private class TaskOnFailedProxy : AndroidJavaProxy
+	{
+		private Action<AndroidJavaObject> mCallback;
+
+		public TaskOnFailedProxy(Action<AndroidJavaObject> callback)
+			: base((string)null)
+		{
+		}
+
+		public void onFailure(AndroidJavaObject exception)
+		{
+		}
+	}
+
+	private AndroidTaskUtils()
+	{
+	}
+
+	public static void AddOnSuccessListener<T>(AndroidJavaObject task, Action<T> callback) where T : notnull
+	{
+	}
+
+	public static void AddOnSuccessListener<T>(AndroidJavaObject task, bool disposeResult, Action<T> callback) where T : notnull
+	{
+	}
+
+	public static void AddOnFailureListener(AndroidJavaObject task, Action<AndroidJavaObject> callback)
+	{
+	}
+
+	public static void AddOnCompleteListener<T>(AndroidJavaObject task, Action<T> callback) where T : notnull
+	{
+	}
+}

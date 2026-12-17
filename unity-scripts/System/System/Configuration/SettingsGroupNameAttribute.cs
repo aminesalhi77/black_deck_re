@@ -1,0 +1,11 @@
+namespace System.Configuration;
+
+[AttributeUsage(AttributeTargets.Class)]
+public sealed class SettingsGroupNameAttribute : Attribute
+{
+	public string GroupName => null;
+
+	public SettingsGroupNameAttribute(string groupName)
+	{
+	}
+}

@@ -1,0 +1,35 @@
+namespace BlackDeck;
+
+public enum TutorialPlace
+{
+	Unknown = 0,
+	Menu = 1,
+	Tower = 2,
+	Missions = 3,
+	Arena = 4,
+	Battle = 5,
+	Tutorial = 6,
+	Summon = 7,
+	Map = 8,
+	LevelSelect = 9,
+	StageInfo = 10,
+	DeckBuilder = 11,
+	CardInfo = 12,
+	Artifacts = 13,
+	LevelUp = 14,
+	SetInfo = 15,
+	ArtifactsUpgrade = 16,
+	ArtifactsUpgradeOptions = 17,
+	MissionsClaim = 18,
+	CardUpgrade = 19,
+	WheelOfFortune = 20,
+	GuildLobby = 21,
+	GuildWars = 22,
+	NextWarDefense = 23,
+	DefenseOffense = 24,
+	GodsSummon = 25,
+	Foil = 26,
+	TownHall = 27,
+	Traitify = 28,
+	DungeonHub = 29
+}

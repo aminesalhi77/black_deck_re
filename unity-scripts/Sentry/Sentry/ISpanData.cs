@@ -1,0 +1,16 @@
+using System;
+using System.Collections.Generic;
+using Sentry.Protocol;
+
+namespace Sentry;
+
+public interface ISpanData : ITraceContext, IHasData, IHasTags, IHasExtra
+{
+	DateTimeOffset StartTimestamp { get; }
+
+	DateTimeOffset? EndTimestamp { get; }
+
+	bool IsFinished { get; }
+
+	IReadOnlyDictionary<string, Measurement> Measurements { get; }
+}

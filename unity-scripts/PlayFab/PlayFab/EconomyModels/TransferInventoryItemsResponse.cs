@@ -1,0 +1,15 @@
+using System;
+using System.Collections.Generic;
+using PlayFab.SharedModels;
+
+namespace PlayFab.EconomyModels;
+
+[Serializable]
+public class TransferInventoryItemsResponse : PlayFabResultCommon
+{
+	public List<string> GivingTransactionIds;
+
+	public string IdempotencyId;
+
+	public List<string> ReceivingTransactionIds;
+}

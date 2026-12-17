@@ -1,0 +1,33 @@
+using System.Threading;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace Cysharp.Threading.Tasks.Triggers;
+
+[DisallowMultipleComponent]
+public sealed class AsyncPointerUpTrigger : AsyncTriggerBase<PointerEventData>, IPointerUpHandler, IEventSystemHandler
+{
+	void IPointerUpHandler.OnPointerUp(PointerEventData eventData)
+	{
+	}
+
+	public IAsyncOnPointerUpHandler GetOnPointerUpAsyncHandler()
+	{
+		return null;
+	}
+
+	public IAsyncOnPointerUpHandler GetOnPointerUpAsyncHandler(CancellationToken cancellationToken)
+	{
+		return null;
+	}
+
+	public UniTask<PointerEventData> OnPointerUpAsync()
+	{
+		return default;
+	}
+
+	public UniTask<PointerEventData> OnPointerUpAsync(CancellationToken cancellationToken)
+	{
+		return default;
+	}
+}

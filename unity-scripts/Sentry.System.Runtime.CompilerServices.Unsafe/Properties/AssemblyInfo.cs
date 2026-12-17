@@ -1,0 +1,31 @@
+using System;
+using System.Diagnostics;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+
+[assembly: AssemblyInformationalVersion("6.0.0")]
+[assembly: AssemblyTitle("System.Runtime.CompilerServices.Unsafe")]
+[assembly: AssemblyMetadata("Serviceable", "True")]
+[assembly: AssemblyMetadata("IsTrimmable", "True")]
+[assembly: AssemblyCopyright("© Microsoft Corporation.  All rights reserved.")]
+[assembly: AssemblyCompany("Microsoft Corporation")]
+[assembly: InternalsVisibleTo("Sentry.Unity")]
+[assembly: InternalsVisibleTo("Sentry.Unity.iOS")]
+[assembly: InternalsVisibleTo("Sentry.System.Collections.Immutable")]
+[assembly: InternalsVisibleTo("Sentry.System.Memory")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Native")]
+[assembly: InternalsVisibleTo("Sentry.System.Threading.Tasks.Extensions")]
+[assembly: InternalsVisibleTo("Sentry.Microsoft.Bcl.AsyncInterfaces")]
+[assembly: InternalsVisibleTo("Sentry.System.Text.Encodings.Web")]
+[assembly: InternalsVisibleTo("Sentry.System.Buffers")]
+[assembly: InternalsVisibleTo("Sentry.System.Numerics.Vectors")]
+[assembly: InternalsVisibleTo("Sentry.System.Reflection.Metadata")]
+[assembly: InternalsVisibleTo("Sentry")]
+[assembly: AssemblyFileVersion("6.0.21.52210")]
+[assembly: InternalsVisibleTo("Sentry.System.Text.Json")]
+[assembly: AssemblyDescription("System.Runtime.CompilerServices.Unsafe")]
+[assembly: AssemblyProduct("Microsoft® .NET Framework")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Android")]
+[assembly: AssemblyMetadata(".NETFrameworkAssembly", null)]
+[assembly: CLSCompliant(false)]
+[assembly: AssemblyVersion("6.0.0.0")]

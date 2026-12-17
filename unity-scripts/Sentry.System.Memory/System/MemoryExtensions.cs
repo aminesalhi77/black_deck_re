@@ -1,0 +1,104 @@
+using System.Runtime.CompilerServices;
+
+namespace System;
+
+internal static class MemoryExtensions
+{
+	internal static readonly IntPtr StringAdjustment;
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static int IndexOf<T>(this Span<T> span, T value) where T : IEquatable<T>
+	{
+		return 0;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool SequenceEqual<T>(this Span<T> span, ReadOnlySpan<T> other) where T : IEquatable<T>
+	{
+		return false;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static int IndexOf<T>(this ReadOnlySpan<T> span, T value) where T : IEquatable<T>
+	{
+		return 0;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static int IndexOfAny<T>(this ReadOnlySpan<T> span, T value0, T value1, T value2) where T : IEquatable<T>
+	{
+		return 0;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool SequenceEqual<T>(this ReadOnlySpan<T> span, ReadOnlySpan<T> other) where T : IEquatable<T>
+	{
+		return false;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static bool StartsWith<T>(this ReadOnlySpan<T> span, ReadOnlySpan<T> value) where T : IEquatable<T>
+	{
+		return false;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static Span<T> AsSpan<T>(this T[] array, int start, int length)
+	{
+		return default;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static Span<T> AsSpan<T>(this ArraySegment<T> segment)
+	{
+		return default;
+	}
+
+	public static Memory<T> AsMemory<T>(this T[] array, int start)
+	{
+		return default;
+	}
+
+	public static Memory<T> AsMemory<T>(this T[] array, int start, int length)
+	{
+		return default;
+	}
+
+	public static Memory<T> AsMemory<T>(this ArraySegment<T> segment)
+	{
+		return default;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static void CopyTo<T>(this T[] source, Span<T> destination)
+	{
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	private static bool IsTypeComparableAsBytes<T>(out NUInt size)
+	{
+		size = default;
+		return false;
+	}
+
+	public static Span<T> AsSpan<T>(this T[] array, int start)
+	{
+		return default;
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	public static ReadOnlySpan<char> AsSpan(this string text)
+	{
+		return default;
+	}
+
+	public static ReadOnlyMemory<char> AsMemory(this string text, int start, int length)
+	{
+		return default;
+	}
+
+	private static IntPtr MeasureStringAdjustment()
+	{
+		return (IntPtr)0;
+	}
+}

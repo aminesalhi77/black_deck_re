@@ -1,0 +1,43 @@
+using System.Diagnostics;
+using System.Threading.Tasks;
+
+namespace System.Runtime.CompilerServices;
+
+internal readonly struct ValueTaskAwaiter : ICriticalNotifyCompletion
+{
+	internal static readonly Action<object> s_invokeActionDelegate;
+
+	private readonly ValueTask _value = default;
+
+	public bool IsCompleted
+	{
+		[MethodImpl(MethodImplOptions.AggressiveInlining)]
+		get
+		{
+			return false;
+		}
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	internal ValueTaskAwaiter(ValueTask value)
+	{
+	}
+
+	[MethodImpl(MethodImplOptions.AggressiveInlining)]
+	[System.Diagnostics.StackTraceHidden]
+	public void GetResult()
+	{
+	}
+
+	public void UnsafeOnCompleted(Action continuation)
+	{
+	}
+}
+internal readonly struct ValueTaskAwaiter<TResult> : ICriticalNotifyCompletion
+{
+	private readonly ValueTask<TResult> _value;
+
+	public void UnsafeOnCompleted(Action continuation)
+	{
+	}
+}

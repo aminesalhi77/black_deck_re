@@ -1,0 +1,35 @@
+using System.Diagnostics;
+using System.Reflection;
+using System.Resources;
+using System.Runtime.CompilerServices;
+using System.Runtime.Versioning;
+
+[assembly: InternalsVisibleTo("Sentry.System.Numerics.Vectors")]
+[assembly: InternalsVisibleTo("System.Reflection.Metadata.Tests")]
+[assembly: AssemblyDefaultAlias("System.Reflection.Metadata")]
+[assembly: NeutralResourcesLanguage("en-US")]
+[assembly: AssemblyMetadata(".NETFrameworkAssembly", null)]
+[assembly: AssemblyMetadata("Serviceable", "True")]
+[assembly: AssemblyMetadata("PreferInbox", "True")]
+[assembly: AssemblyCompany("Microsoft Corporation")]
+[assembly: AssemblyCopyright("© Microsoft Corporation. All rights reserved.")]
+[assembly: AssemblyDescription("System.Reflection.Metadata")]
+[assembly: InternalsVisibleTo("Sentry")]
+[assembly: AssemblyFileVersion("5.0.20.51904")]
+[assembly: AssemblyProduct("Microsoft® .NET")]
+[assembly: InternalsVisibleTo("Sentry.System.Buffers")]
+[assembly: InternalsVisibleTo("Sentry.System.Runtime.CompilerServices.Unsafe")]
+[assembly: InternalsVisibleTo("Sentry.System.Text.Encodings.Web")]
+[assembly: InternalsVisibleTo("Sentry.Microsoft.Bcl.AsyncInterfaces")]
+[assembly: InternalsVisibleTo("Sentry.System.Threading.Tasks.Extensions")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Android")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Native")]
+[assembly: InternalsVisibleTo("Sentry.System.Collections.Immutable")]
+[assembly: InternalsVisibleTo("Sentry.Unity.iOS")]
+[assembly: InternalsVisibleTo("Sentry.System.Text.Json")]
+[assembly: InternalsVisibleTo("Sentry.Unity")]
+[assembly: AssemblyMetadata("RepositoryUrl", "git://github.com/dotnet/runtime")]
+[assembly: AssemblyTitle("System.Reflection.Metadata")]
+[assembly: InternalsVisibleTo("Sentry.System.Memory")]
+[assembly: AssemblyInformationalVersion("5.0.0+cf258a14b70ad9069470a108f13765e0e5988f51")]
+[assembly: AssemblyVersion("5.0.0.0")]

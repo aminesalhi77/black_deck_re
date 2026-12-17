@@ -1,0 +1,22 @@
+using System.Diagnostics;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.Versioning;
+
+[assembly: AssemblyInformationalVersion("3.1.0+72edbbd75fa0dbe9a4ca6ba04f8aa93234566455")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Native")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Tests")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Editor")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Editor.Tests")]
+[assembly: AssemblyProduct("Sentry.Unity")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Editor.iOS")]
+[assembly: InternalsVisibleTo("Sentry.Unity.iOS")]
+[assembly: InternalsVisibleTo("Sentry.Unity.iOS.Tests")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Android")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Android.Tests")]
+[assembly: AssemblyCompany("Sentry.Unity")]
+[assembly: AssemblyConfiguration("Release")]
+[assembly: AssemblyFileVersion("3.1.0.0")]
+[assembly: AssemblyTitle("Sentry.Unity")]
+[assembly: InternalsVisibleTo("Sentry.Unity.Editor.iOS.Tests")]
+[assembly: AssemblyVersion("3.1.0.0")]
