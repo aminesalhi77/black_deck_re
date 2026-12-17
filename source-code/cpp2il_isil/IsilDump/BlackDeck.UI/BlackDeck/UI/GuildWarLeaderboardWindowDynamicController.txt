@@ -1,0 +1,86 @@
+Type: BlackDeck.UI.GuildWarLeaderboardWindowDynamicController
+
+Method: BlackDeck.NetworkGuildInfo get_GuildInfo()
+
+Disassembly:
+	0x03050F2C MOV X1, X20
+	0x03050F30 BLR X8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_IsCurrentWeek()
+
+Disassembly:
+	0x03050F34 MOV X20, X0
+	0x03050F38 LDR X0, [X19 + 0x138]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.NetworkGuildWarMetadataLeaderboard get_MetadataLeaderboard()
+
+Disassembly:
+	0x03050F3C CBZ X0, 0x3050F6C
+	0x03050F40 MOV X1, X31
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.NetworkGuildInfo guildInfo, BlackDeck.NetworkGuildWarMetadataLeaderboard metadataLeaderboard, System.Boolean isCurrentWeek)
+
+Disassembly:
+	0x03050F44 BL 0x5A7C75C
+	0x03050F48 MOV X2, X0
+	0x03050F4C MOV X0, X21
+	0x03050F50 MOV X1, X20
+	0x03050F54 LDP X20, X19, [X31 + 0x30]
+	0x03050F58 LDP X22, X21, [X31 + 0x20]
+	0x03050F5C LDP X24, X23, [X31 + 0x10]
+	0x03050F60 MOV X3, X31
+	0x03050F64 LDR X30, [X31], #0x40
+	0x03050F68 B 0x2EFA618
+	0x03050F6C BL 0x259D0A4
+	0x03050F70 SUB X31, X31, 0x50
+	0x03050F74 STR X30, [X31 + 0x20]
+	0x03050F78 STP X22, X21, [X31 + 0x30]
+	0x03050F7C STP X20, X19, [X31 + 0x40]
+	0x03050F80 ADRP X20, 0x33D3000
+	0x03050F84 LDRB W8, [X20 + 0x489]
+	0x03050F88 MOV X19, X0
+	0x03050F8C TBNZ X8, 0x0, 0x3050FB0
+	0x03050F90 ADRP X0, 0x2F69000
+	0x03050F94 LDR X0, [X0 + 0x7D0]
+	0x03050F98 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move X1, X31
+	008 Move X19, X2
+	009 Move X21, X0
+	010 And W22, W3, 1
+	011 Call Object..ctor, X0
+	012 Move X0, X21
+	013 Move [X0+16], X20
+	014 Move X1, X20
+	015 Call 0x25A0DBC
+	016 Move [X21+32], X19
+	017 Move X0, X21
+	018 Move X1, X19
+	019 Call 0x25A0DBC
+	020 NotImplemented "Instruction STURB not yet implemented."
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X30, [X31+48]
+	026 Return 
+

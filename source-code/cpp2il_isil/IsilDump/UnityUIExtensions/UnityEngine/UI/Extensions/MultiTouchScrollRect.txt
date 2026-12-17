@@ -1,0 +1,91 @@
+Type: UnityEngine.UI.Extensions.MultiTouchScrollRect
+
+Method: System.Void OnBeginDrag(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x05C1EBDC MOV X0, X19
+	0x05C1EBE0 B 0x5C1EBF0
+	0x05C1EBE4 LDR X0, [X19 + 0x40]
+	0x05C1EBE8 CBZ X0, 0x5C1EC90
+	0x05C1EBEC ADD X20, X8, 0x20
+	0x05C1EBF0 MOV X1, X31
+	0x05C1EBF4 BL 0x59D4B40
+	0x05C1EBF8 MOV X1, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {10}
+	004 Move W8, [X1+256]
+	005 Move X2, X31
+	006 Move [X0+304], W8
+	007 Move X30, [X31+16]
+	008 Call ScrollRect.OnBeginDrag, X0, X1
+	009 Return 
+	010 Call 0x25A10A4
+
+Method: System.Void OnDrag(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x05C1EBFC STR X0, [X20]
+	0x05C1EC00 MOV X0, X20
+	0x05C1EC04 BL 0x259CDBC
+	0x05C1EC08 LDR X1, [X19 + 0xA0]
+	0x05C1EC0C ADD X8, X31, 0x0
+	0x05C1EC10 ADD X0, X8, 0x10
+	0x05C1EC14 STR X1, [X31 + 0x10]
+	0x05C1EC18 BL 0x259CDBC
+	0x05C1EC1C LDR W8, [X19 + 0x38]
+	0x05C1EC20 ADRP X9, 0x447000
+	0x05C1EC24 LDR X9, [X9 + 0x60]
+	0x05C1EC28 LDP V2, V0, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move W8, [X0+304]
+	005 Move W9, [X1+256]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Move X2, X31
+	008 Move X30, [X31+16]
+	009 Call ScrollRect.OnDrag, X0, X1
+	010 Return 
+	011 Move X30, [X31+16]
+	012 Return 
+	013 Call 0x25A10A4
+
+Method: System.Void OnEndDrag(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x05C1EC2C STR W8, [X31 + 0x8]
+	0x05C1EC30 LDR X10, [X31 + 0x30]
+	0x05C1EC34 LDR V1, [X31]
+	0x05C1EC38 LDR X2, [X9]
+
+ISIL:
+	001 Move TEMP, 99
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move X2, X31
+	005 Move [X0+304], W8
+	006 Call ScrollRect.OnEndDrag, X0, X1
+	007 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05C1EC3C ADD X1, X31, 0x40
+	0x05C1EC40 MOV X0, X21
+	0x05C1EC44 STP V2, V0, [X31 + 0x50]
+	0x05C1EC48 STR V1, [X31 + 0x4]
+
+ISIL:
+	001 Move TEMP, 99
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move X1, X31
+	005 Move [X0+304], W8
+	006 Call ScrollRect..ctor, X0
+	007 Return 
+

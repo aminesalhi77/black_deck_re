@@ -1,0 +1,57 @@
+Type: BlackDeck.Data.DataEventLootOverflow
+
+Method: System.Boolean get_IsCards()
+
+Disassembly:
+	0x029E4498 CMP X8, X9
+	0x029E449C B.NE 0x29E4504
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_IsCards(System.Boolean value)
+
+Disassembly:
+	0x029E44A0 MOV X0, X20
+	0x029E44A4 LDP X20, X19, [X31 + 0x60]
+	0x029E44A8 LDP X22, X21, [X31 + 0x50]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Boolean get_IsEquipments()
+
+Disassembly:
+	0x029E44AC LDP X30, X23, [X31 + 0x40]
+	0x029E44B0 ADD X31, X31, 0x70
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void set_IsEquipments(System.Boolean value)
+
+Disassembly:
+	0x029E44B4 RET
+	0x029E44B8 BL 0x259D0A4
+	0x029E44BC ADRP X0, 0x35E0000
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+17], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029E44C0 LDR X0, [X0 + 0xA30]
+	0x029E44C4 BL 0x259CE24
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

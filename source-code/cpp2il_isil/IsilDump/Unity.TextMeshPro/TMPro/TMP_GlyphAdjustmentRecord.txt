@@ -1,0 +1,117 @@
+Type: TMPro.TMP_GlyphAdjustmentRecord
+
+Method: System.UInt32 get_glyphIndex()
+
+Disassembly:
+	0x0593D4C0 CBZ X8, 0x593D598
+	0x0593D4C4 LDR W8, [X8 + 0x10]
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void set_glyphIndex(System.UInt32 value)
+
+Disassembly:
+	0x0593D4C8 CMP W8, W0
+	0x0593D4CC B.LT 0x593D540
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: TMPro.TMP_GlyphValueRecord get_glyphValueRecord()
+
+Disassembly:
+	0x0593D4D0 B 0x593D588
+	0x0593D4D4 LDR X8, [X19 + 0x220]
+	0x0593D4D8 STR W31, [X19 + 0x234]
+
+ISIL:
+	001 Move S0, [X0+4]
+	002 Move S1, [X0+8]
+	003 Move S2, [X0+12]
+	004 Move S3, [X0+16]
+	005 Return X0
+
+Method: System.Void set_glyphValueRecord(TMPro.TMP_GlyphValueRecord value)
+
+Disassembly:
+	0x0593D4DC CBZ X8, 0x593D598
+	0x0593D4E0 LDR W20, [X8 + 0x10]
+	0x0593D4E4 TBNZ X20, 0x1F, 0x593D548
+
+ISIL:
+	001 Move [X0+4], S0
+	002 Move [X0+12], S1
+	003 Move [X0+12], S2
+	004 Move [X0+20], S3
+	005 Return 
+
+Method: System.Void .ctor(System.UInt32 glyphIndex, TMPro.TMP_GlyphValueRecord glyphValueRecord)
+
+Disassembly:
+	0x0593ABE4 RET
+	0x0593ABE8 STRB W8, [X0 + 0x208]
+	0x0593ABEC B 0x593A8B4
+	0x0593ABF0 LDR S0, [X0 + 0x20C]
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+4], S0
+	003 Move [X0+12], S1
+	004 Move [X0+12], S2
+	005 Move [X0+20], S3
+	006 Return 
+
+Method: System.Void .ctor(UnityEngine.TextCore.LowLevel.GlyphAdjustmentRecord adjustmentRecord)
+
+Disassembly:
+	0x0593D4E8 MOV W20, W31
+	0x0593D4EC B 0x593D54C
+	0x0593D4F0 ADD X1, X19, 0x23C
+	0x0593D4F4 MOV X0, X19
+	0x0593D4F8 STR W31, [X19 + 0x23C]
+	0x0593D4FC BL 0x593B9EC
+	0x0593D500 MOV X0, X19
+	0x0593D504 MOV W1, W31
+	0x0593D508 BL 0x593D400
+	0x0593D50C ADD X8, X19, 0x234
+	0x0593D510 STR W0, [X19 + 0x234]
+	0x0593D514 TBNZ X0, 0x1F, 0x593D584
+	0x0593D518 LDR X9, [X19 + 0x220]
+	0x0593D51C CBZ X9, 0x593D598
+	0x0593D520 LDR W10, [X9 + 0x10]
+	0x0593D524 CMP W10, W0
+	0x0593D528 B.GE 0x593D530
+	0x0593D52C STR W10, [X8]
+	0x0593D530 STR W0, [X19 + 0x238]
+	0x0593D534 LDR W8, [X9 + 0x10]
+	0x0593D538 CMP W8, W0
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+32], X20
+	004 Move [X31+40], X19
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move X0, X1
+	008 Move X1, X31
+	009 Call GlyphAdjustmentRecord.get_glyphIndex, X0
+	010 Move [X20], W0
+	011 Move X0, X19
+	012 Move X1, X31
+	013 Call GlyphAdjustmentRecord.get_glyphValueRecord, X0
+	014 Add X0, X31, 0
+	015 Move [X31], X31
+	016 Move [X31+8], X31
+	017 Call TMP_GlyphValueRecord..ctor, X0, X1
+	018 Move V0, [X31]
+	019 Move X30, [X31+16]
+	020 Move [X20+4], V0
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Add X31, X31, 48
+	024 Return 
+

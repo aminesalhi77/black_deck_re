@@ -1,0 +1,30 @@
+Type: System.Security.Permissions.CodeAccessSecurityAttribute
+
+Method: System.Void .ctor(System.Security.Permissions.SecurityAction action)
+
+Disassembly:
+	0x04C92804 MOV X1, X31
+	0x04C92808 BL 0x259CDBC
+	0x04C9280C LDR X0, [X23]
+	0x04C92810 LDR W8, [X0 + 0xE0]
+	0x04C92814 CBNZ W8, 0x4C9281C
+	0x04C92818 BL 0x259CF84
+	0x04C9281C MOV X0, X20
+	0x04C92820 MOV X1, X31
+	0x04C92824 BL 0x4D1A280
+	0x04C92828 B 0x4C928BC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

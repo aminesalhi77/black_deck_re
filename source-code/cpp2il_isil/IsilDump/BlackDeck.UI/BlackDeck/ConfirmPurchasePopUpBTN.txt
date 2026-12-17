@@ -1,0 +1,119 @@
+Type: BlackDeck.ConfirmPurchasePopUpBTN
+
+Method: ConfirmPurchasePopUp+ButtonColor get_BtnColor()
+
+Disassembly:
+	0x02F02894 BL 0x259CE10
+	0x02F02898 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: ConfirmPurchasePopUp+Сurrency get_Сurrency()
+
+Disassembly:
+	0x02F0289C STRB W8, [X20 + 0xF32]
+	0x02F028A0 LDR X0, [X23]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.String get_BtnText()
+
+Disassembly:
+	0x02F028A4 LDR W8, [X0 + 0xE0]
+	0x02F028A8 CBNZ W8, 0x2F028B4
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: ConfirmPurchasePopUp+Message get_BtnAction()
+
+Disassembly:
+	0x02F028AC BL 0x259CF84
+	0x02F028B0 LDR X0, [X23]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Boolean get_IsLockButton()
+
+Disassembly:
+	0x02F028B4 LDR X8, [X0 + 0xB8]
+	0x02F028B8 LDR X20, [X8 + 0x70]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(ConfirmPurchasePopUp+ButtonColor btnColor, ConfirmPurchasePopUp+Сurrency currency, System.String btnText, ConfirmPurchasePopUp+Message btnAction, System.Boolean isLockButton = False)
+
+Disassembly:
+	0x02F028BC CBZ X20, 0x2F02944
+	0x02F028C0 ADRP X9, 0x30BA000
+	0x02F028C4 ADRP X10, 0x30E4000
+	0x02F028C8 LDR X8, [X20]
+	0x02F028CC LDR X9, [X9 + 0x898]
+	0x02F028D0 LDR X10, [X10 + 0x8]
+	0x02F028D4 LDR X1, [X9]
+	0x02F028D8 LDRH W9, [X8 + 0x12E]
+	0x02F028DC LDR X21, [X10]
+	0x02F028E0 CBZ X9, 0x2F02904
+	0x02F028E4 LDR X10, [X8 + 0xB0]
+	0x02F028E8 ADD X10, X10, 0x8
+	0x02F028EC LDUR X11, [X10 - 0x8]
+	0x02F028F0 CMP X11, X1
+	0x02F028F4 B.EQ 0x2F02914
+	0x02F028F8 SUBS X9, X9, 0x1
+	0x02F028FC ADD X10, X10, 0x10
+	0x02F02900 B.NE 0x2F028EC
+	0x02F02904 MOVZ W2, 0x81
+	0x02F02908 MOV X0, X20
+	0x02F0290C BL 0x25F4600
+	0x02F02910 B 0x2F02924
+	0x02F02914 LDR W9, [X10]
+	0x02F02918 ADD W9, W9, 0x81
+	0x02F0291C ADD X8, X8, W9, 0x4, SXTW
+	0x02F02920 ADD X0, X8, 0x138
+	0x02F02924 LDP X4, X3, [X0]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W22, W1
+	009 Move X1, X31
+	010 Move X19, X4
+	011 Move X20, X3
+	012 Move W21, W2
+	013 Move X23, X0
+	014 And W24, W5, 1
+	015 Call Object..ctor, X0
+	016 Move X0, X23
+	017 Move [X23+16], W22
+	018 Move [X23+20], W21
+	019 Move [X0+24], X20
+	020 Move X1, X20
+	021 Call 0x25A0DBC
+	022 Move [X23+32], X19
+	023 Move X0, X23
+	024 Move X1, X19
+	025 Call 0x25A0DBC
+	026 Move [X23+8], W24
+	027 Move X20, [X31+48]
+	028 Move X19, [X31+56]
+	029 Move X22, [X31+32]
+	030 Move X21, [X31+40]
+	031 Move X24, [X31+16]
+	032 Move X23, [X31+24]
+	033 Move X30, [X31+64]
+	034 Return 
+

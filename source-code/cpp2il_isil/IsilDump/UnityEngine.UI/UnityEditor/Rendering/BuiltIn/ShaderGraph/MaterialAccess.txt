@@ -1,0 +1,20 @@
+Type: UnityEditor.Rendering.BuiltIn.ShaderGraph.MaterialAccess
+
+Method: System.Int32 ReadMaterialRawRenderQueue(UnityEngine.Material mat)
+
+Disassembly:
+	0x05C0D9CC CBZ X0, 0x5C0D9E4
+	0x05C0D9D0 ADRP X8, 0x457000
+	0x05C0D9D4 LDR X8, [X8 + 0xB38]
+	0x05C0D9D8 ADD X0, X31, 0x0
+	0x05C0D9DC LDR X1, [X8]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {6}
+	003 Move X1, X31
+	004 Call Material.get_rawRenderQueue, X0
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0x25A10A4
+

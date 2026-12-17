@@ -1,0 +1,159 @@
+Type: Google.Protobuf.Reflection.FieldAccessorBase
+
+Method: System.Void .ctor(System.Reflection.PropertyInfo property, Google.Protobuf.Reflection.FieldDescriptor descriptor)
+
+Disassembly:
+	0x04BCF904 ADRP X19, 0x140E000
+	0x04BCF908 ADRP X21, 0x140E000
+	0x04BCF90C ADRP X20, 0x1432000
+	0x04BCF910 LDRB W8, [X22 + 0x188]
+	0x04BCF914 LDR X23, [X23 + 0xEF8]
+	0x04BCF918 LDR X19, [X19 + 0x88]
+	0x04BCF91C LDR X21, [X21 + 0x80]
+	0x04BCF920 LDR X20, [X20 + 0x458]
+	0x04BCF924 TBNZ X8, 0x0, 0x4BCF960
+	0x04BCF928 ADRP X0, 0x1432000
+	0x04BCF92C LDR X0, [X0 + 0x458]
+	0x04BCF930 BL 0x259CE10
+	0x04BCF934 ADRP X0, 0x140E000
+	0x04BCF938 LDR X0, [X0 + 0x80]
+	0x04BCF93C BL 0x259CE10
+	0x04BCF940 ADRP X0, 0x140E000
+	0x04BCF944 LDR X0, [X0 + 0x88]
+	0x04BCF948 BL 0x259CE10
+	0x04BCF94C ADRP X0, 0x13E6000
+	0x04BCF950 LDR X0, [X0 + 0xEF8]
+	0x04BCF954 BL 0x259CE10
+	0x04BCF958 MOVZ W8, 0x1
+	0x04BCF95C STRB W8, [X22 + 0x188]
+	0x04BCF960 LDR X0, [X23]
+	0x04BCF964 MOV W1, W31
+	0x04BCF968 BL 0x259CEF4
+	0x04BCF96C LDR X8, [X19]
+	0x04BCF970 MOV X1, X0
+	0x04BCF974 LDR X8, [X8 + 0xB8]
+	0x04BCF978 STR X0, [X8]
+	0x04BCF97C LDR X8, [X19]
+	0x04BCF980 LDR X0, [X8 + 0xB8]
+	0x04BCF984 BL 0x259CDBC
+	0x04BCF988 LDR X0, [X21]
+	0x04BCF98C MOV W1, W31
+	0x04BCF990 BL 0x259CEF4
+	0x04BCF994 LDR X8, [X19]
+	0x04BCF998 MOV X1, X0
+	0x04BCF99C LDR X8, [X8 + 0xB8]
+	0x04BCF9A0 STR X0, [X8 + 0x8]!
+	0x04BCF9A4 MOV X0, X8
+	0x04BCF9A8 BL 0x259CDBC
+	0x04BCF9AC LDR X0, [X20]
+	0x04BCF9B0 MOV W1, W31
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x185F16C]
+	007 Move X21, X2
+	008 Move X20, X1
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x1432598]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+364], W8
+	018 Move X0, X19
+	019 Move X1, X31
+	020 Call Object..ctor, X0
+	021 Move X0, X19
+	022 Move [X0+24], X21
+	023 Move X1, X21
+	024 Call 0x25A0DBC
+	025 Compare X20, 0
+	026 JumpIfEqual {51}
+	027 Move X21, [0x1432598]
+	028 Move X0, X20
+	029 Move X1, X31
+	030 Call PropertyInfo.GetGetMethod, X0
+	031 Move X8, [X21]
+	032 Move X20, X0
+	033 Move W9, [X8+224]
+	034 Compare W9, 0
+	035 JumpIfNotEqual {38}
+	036 Move X0, X8
+	037 Call 0x25A0F84
+	038 Move X0, X20
+	039 Move X1, X31
+	040 Call ReflectionUtil.CreateFuncIMessageObject, X0
+	041 Move [X19+16], X0
+	042 Move X1, X0
+	043 Move X0, X19
+	044 Move X20, [X31+32]
+	045 Move X19, [X31+40]
+	046 Move X22, [X31+16]
+	047 Move X21, [X31+24]
+	048 Move X30, [X31+48]
+	049 Call 0x25A0DBC
+	050 Return 
+	051 Call 0x25A10A4
+
+Method: Google.Protobuf.Reflection.FieldDescriptor get_Descriptor()
+
+Disassembly:
+	0x04BCF9B4 BL 0x259CEF4
+	0x04BCF9B8 LDR X8, [X19]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Object GetValue(Google.Protobuf.IMessage message)
+
+Disassembly:
+	0x04BCF9BC LDP X20, X19, [X31 + 0x20]
+	0x04BCF9C0 LDP X22, X21, [X31 + 0x10]
+	0x04BCF9C4 MOV X1, X0
+	0x04BCF9C8 LDR X8, [X8 + 0xB8]
+	0x04BCF9CC STR X0, [X8 + 0x10]!
+	0x04BCF9D0 MOV X0, X8
+	0x04BCF9D4 LDP X30, X23, [X31], #0x30
+	0x04BCF9D8 B 0x259CDBC
+	0x04BCF9DC MOV X3, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {10}
+	005 Move X3, [X8+24]
+	006 Move X0, [X8+64]
+	007 Move X2, [X8+40]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X3
+	010 Call 0x25A10A4
+
+Method: System.Boolean HasValue(Google.Protobuf.IMessage message)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void Clear(Google.Protobuf.IMessage message)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void SetValue(Google.Protobuf.IMessage message, System.Object value)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated

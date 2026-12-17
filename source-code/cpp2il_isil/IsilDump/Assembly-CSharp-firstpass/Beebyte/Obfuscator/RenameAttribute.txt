@@ -1,0 +1,56 @@
+Type: Beebyte.Obfuscator.RenameAttribute
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026AA83C LDR X1, [X22]
+	0x026AA840 LDR X3, [X21]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Attribute..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String target)
+
+Disassembly:
+	0x026AA844 MOV X0, X20
+	0x026AA848 MOV X2, X31
+	0x026AA84C BL 0x466FB4C
+	0x026AA850 LDR X1, [X23]
+	0x026AA854 LDR X3, [X21]
+	0x026AA858 MOV X0, X20
+	0x026AA85C MOV X2, X31
+	0x026AA860 BL 0x466FB4C
+	0x026AA864 LDR X1, [X24]
+	0x026AA868 LDR X3, [X21]
+	0x026AA86C MOV X0, X20
+	0x026AA870 MOV X2, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.String GetTarget()
+
+Disassembly:
+	0x026AA874 BL 0x466FB4C
+	0x026AA878 LDR X1, [X25]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+

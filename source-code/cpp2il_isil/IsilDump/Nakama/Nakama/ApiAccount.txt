@@ -1,0 +1,226 @@
+Type: Nakama.ApiAccount
+
+Method: System.String get_CustomId()
+
+Disassembly:
+	0x04E9ED5C STR W1, [X0 + 0x10]
+	0x04E9ED60 RET
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_CustomId(System.String value)
+
+Disassembly:
+	0x04E9ED64 LDR X0, [X0 + 0x18]
+	0x04E9ED68 RET
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<Nakama.IApiAccountDevice> get_Devices()
+
+Disassembly:
+	0x04E9ED6C STR X1, [X0 + 0x18]!
+	0x04E9ED70 B 0x259CDBC
+	0x04E9ED74 LDR X0, [X0 + 0x20]
+	0x04E9ED78 RET
+	0x04E9ED7C STR X1, [X0 + 0x20]!
+	0x04E9ED80 B 0x259CDBC
+	0x04E9ED84 LDR W0, [X0 + 0x18]
+	0x04E9ED88 RET
+	0x04E9ED8C STR W1, [X0 + 0x18]
+	0x04E9ED90 RET
+	0x04E9ED94 STR X30, [X31 - 0x30]!
+	0x04E9ED98 STP X22, X21, [X31 + 0x10]
+	0x04E9ED9C STP X20, X19, [X31 + 0x20]
+	0x04E9EDA0 MOV X21, X1
+	0x04E9EDA4 MOV X1, X31
+	0x04E9EDA8 MOV W19, W3
+	0x04E9EDAC MOV X20, X2
+	0x04E9EDB0 MOV X22, X0
+	0x04E9EDB4 BL 0x4E560C0
+	0x04E9EDB8 MOV X0, X22
+	0x04E9EDBC STR X21, [X0 + 0x20]!
+	0x04E9EDC0 MOV X1, X21
+	0x04E9EDC4 BL 0x259CDBC
+	0x04E9EDC8 STR X20, [X22 + 0x10]!
+	0x04E9EDCC MOV X0, X22
+	0x04E9EDD0 MOV X1, X20
+	0x04E9EDD4 BL 0x259CDBC
+	0x04E9EDD8 STR W19, [X22 + 0x8]
+	0x04E9EDDC LDP X20, X19, [X31 + 0x20]
+	0x04E9EDE0 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x1591C28]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x117D8E0]
+	011 Call 0x25A0E10
+	012 Move X0, [0x117D8E8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3112], W8
+	016 Move X19, [X19+24]
+	017 Compare X19, 0
+	018 JumpIfNotEqual {27}
+	019 Move X8, [0x117D8E8]
+	020 Move X0, [X8]
+	021 Call 0x25A1098
+	022 Move X8, [0x117D8E0]
+	023 Move W1, W31
+	024 Move X19, X0
+	025 Move X2, [X8]
+	026 Call List`1<Object>..ctor, X0, X1
+	027 Move X0, X19
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return X0
+
+Method: System.Collections.Generic.List`1<Nakama.ApiAccountDevice> get__devices()
+
+Disassembly:
+	0x04E9EDE4 LDR X30, [X31], #0x30
+	0x04E9EDE8 RET
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set__devices(System.Collections.Generic.List`1<Nakama.ApiAccountDevice> value)
+
+Disassembly:
+	0x04E9EDEC SUB X31, X31, 0xA0
+	0x04E9EDF0 STR X30, [X31 + 0x50]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_DisableTime()
+
+Disassembly:
+	0x04E9EDF4 STP X26, X25, [X31 + 0x60]
+	0x04E9EDF8 STP X24, X23, [X31 + 0x70]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_DisableTime(System.String value)
+
+Disassembly:
+	0x04E9EDFC STP X22, X21, [X31 + 0x80]
+	0x04E9EE00 STP X20, X19, [X31 + 0x90]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Email()
+
+Disassembly:
+	0x04E9EE04 ADRP X24, 0x158D000
+	0x04E9EE08 ADRP X23, 0x1144000
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_Email(System.String value)
+
+Disassembly:
+	0x04E9EE0C LDRB W8, [X24 + 0xC43]
+	0x04E9EE10 LDR X23, [X23 + 0x418]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: Nakama.IApiUser get_User()
+
+Disassembly:
+	0x04E9EE14 MOV X19, X3
+	0x04E9EE18 MOV X20, X2
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: Nakama.ApiUser get__user()
+
+Disassembly:
+	0x04E9EE1C MOV X21, X1
+	0x04E9EE20 MOV X22, X0
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set__user(Nakama.ApiUser value)
+
+Disassembly:
+	0x04E9EE24 TBNZ X8, 0x0, 0x4E9EE60
+	0x04E9EE28 ADRP X0, 0x1144000
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_VerifyTime()
+
+Disassembly:
+	0x04E9EE2C LDR X0, [X0 + 0x420]
+	0x04E9EE30 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_VerifyTime(System.String value)
+
+Disassembly:
+	0x04E9EE34 ADRP X0, 0x1179000
+	0x04E9EE38 LDR X0, [X0 + 0xA10]
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Wallet()
+
+Disassembly:
+	0x04E9EE3C BL 0x259CE10
+	0x04E9EE40 ADRP X0, 0x1144000
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_Wallet(System.String value)
+
+Disassembly:
+	0x04E9EE44 LDR X0, [X0 + 0x430]
+	0x04E9EE48 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

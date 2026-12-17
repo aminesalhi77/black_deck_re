@@ -1,0 +1,91 @@
+Type: System.Collections.Immutable.ImmutableArray`1+Enumerator
+
+Method: System.Void .ctor(T[] array)
+
+Disassembly:
+	0x047B1F5C MOV X19, X0
+	0x047B1F60 STR X1, [X0]
+	0x047B1F64 BL 0x259CDBC
+	0x047B1F68 STR W31, [X19 + 0x8]
+	0x047B1F6C CBZ X20, 0x47B1F94
+	0x047B1F70 LDR W8, [X20 + 0x1C]
+	0x047B1F74 MOVI V0.2D, 0x0
+	0x047B1F78 STP V0, V0, [X19 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move [X0], X1
+	005 Call 0x25A0DBC
+	006 Move TEMP, 0
+	007 Not TEMP
+	008 Move W8, TEMP
+	009 Move [X19+8], W8
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return 
+
+Method: T get_Current()
+
+Disassembly:
+	0x047B1F7C STP V0, V0, [X19 + 0x30]
+	0x047B1F80 STR W8, [X19 + 0xC]
+	0x047B1F84 STR X31, [X19 + 0x50]
+	0x047B1F88 LDP X20, X19, [X31 + 0x10]
+	0x047B1F8C LDR X30, [X31], #0x20
+	0x047B1F90 RET
+	0x047B1F94 BL 0x259D0A4
+	0x047B1F98 RET
+	0x047B1F9C STR X30, [X31 - 0x20]!
+	0x047B1FA0 STP X20, X19, [X31 + 0x10]
+	0x047B1FA4 LDR X9, [X0]
+	0x047B1FA8 CBZ X9, 0x47B2048
+	0x047B1FAC LDR W8, [X0 + 0xC]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Compare X8, 0
+	004 JumpIfEqual {12}
+	005 NotImplemented "Instruction LDRSW not yet implemented."
+	006 Move W10, [X8+24]
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Add X8, X8, X9
+	009 Move W0, [X8+32]
+	010 Move X30, [X31+16]
+	011 Return X0
+	012 Call 0x25A10A4
+	013 Call 0x25A10AC
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x047B1FB0 LDR W10, [X9 + 0x1C]
+	0x047B1FB4 MOV X19, X0
+	0x047B1FB8 CMP W8, W10
+	0x047B1FBC B.NE 0x47B2020
+	0x047B1FC0 LDRSW X8, [X19 + 0x8]
+	0x047B1FC4 LDR W10, [X9 + 0x18]
+	0x047B1FC8 CMP W8, W10
+	0x047B1FCC B.CS 0x47B2020
+	0x047B1FD0 LDR X9, [X9 + 0x10]
+	0x047B1FD4 CBZ X9, 0x47B2048
+	0x047B1FD8 LDR W10, [X9 + 0x18]
+	0x047B1FDC CMP W8, W10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0+8]
+	003 Move X9, [X0]
+	004 Add W8, W8, 1
+	005 Move [X0+8], W8
+	006 Compare X9, 0
+	007 JumpIfEqual {13}
+	008 Move W9, [X9+24]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+

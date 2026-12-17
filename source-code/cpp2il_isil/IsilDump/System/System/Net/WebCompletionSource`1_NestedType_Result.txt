@@ -1,0 +1,131 @@
+Type: System.Net.WebCompletionSource`1+Result
+
+Method: System.Net.WebCompletionSource`1+Status<T> get_Status()
+
+Disassembly:
+	0x03DACBC8 RET
+	0x03DACBCC STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_Success()
+
+Disassembly:
+	0x03DACBD0 STP X22, X21, [X31 + 0x10]
+	0x03DACBD4 STP X20, X19, [X31 + 0x20]
+	0x03DACBD8 LDR X8, [X0 + 0x10]
+	0x03DACBDC CBZ X8, 0x3DACC54
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Runtime.ExceptionServices.ExceptionDispatchInfo get_Error()
+
+Disassembly:
+	0x03DACBE0 LDR W8, [X0 + 0x18]
+	0x03DACBE4 MOV X21, X0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: T get_Argument()
+
+Disassembly:
+	0x03DACBE8 CMP W8, 0x1
+	0x03DACBEC B.LT 0x3DACC54
+	0x03DACBF0 MOV X20, X2
+
+ISIL:
+	001 Move X8, [X0+32]
+	002 Move X1, [X0+40]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void .ctor(T argument)
+
+Disassembly:
+	0x03DACBF4 MOV W22, W1
+	0x03DACBF8 MOV X19, X31
+	0x03DACBFC LDR X8, [X20 + 0x20]
+	0x03DACC00 MOV X0, X21
+	0x03DACC04 LDR X8, [X8 + 0xC0]
+	0x03DACC08 LDR X1, [X8 + 0x90]
+	0x03DACC0C BL 0x3DAC918
+	0x03DACC10 LDR X8, [X21 + 0x10]
+	0x03DACC14 CBZ X8, 0x3DACC6C
+	0x03DACC18 LDR W9, [X8 + 0x18]
+	0x03DACC1C CMP X19, X9
+	0x03DACC20 B.CS 0x3DACC70
+	0x03DACC24 CBZ X0, 0x3DACC6C
+	0x03DACC28 LDR X9, [X0]
+	0x03DACC2C ADD X8, X8, X19, 0x2, LSL
+	0x03DACC30 LDR W1, [X8 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+40], X19
+	011 Move [X21-8], X20
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move W8, 1
+	015 Move [X21-24], W8
+	016 Move X0, X21
+	017 Move X1, X31
+	018 Move X30, [X31+32]
+	019 Move X21, [X31+40]
+	020 Call 0x25A0DBC
+	021 Return 
+
+Method: System.Void .ctor(System.Net.WebCompletionSource`1+Status<T> state, System.Runtime.ExceptionServices.ExceptionDispatchInfo error)
+
+Disassembly:
+	0x03DACC34 MOV W2, W22
+	0x03DACC38 LDP X8, X3, [X9 + 0x1B8]
+	0x03DACC3C BLR X8
+	0x03DACC40 TBNZ X0, 0x0, 0x3DACC58
+	0x03DACC44 LDRSW X8, [X21 + 0x18]
+	0x03DACC48 ADD X19, X19, 0x1
+	0x03DACC4C CMP X19, X8
+	0x03DACC50 B.LT 0x3DACBFC
+	0x03DACC54 MOVN W19, 0x0
+	0x03DACC58 MOV W0, W19
+	0x03DACC5C LDP X20, X19, [X31 + 0x20]
+	0x03DACC60 LDP X22, X21, [X31 + 0x10]
+	0x03DACC64 LDR X30, [X31], #0x30
+	0x03DACC68 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+24], X19
+	011 Move [X21-8], W20
+	012 Move X1, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X0, X21
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Call 0x25A0DBC
+	019 Return 
+

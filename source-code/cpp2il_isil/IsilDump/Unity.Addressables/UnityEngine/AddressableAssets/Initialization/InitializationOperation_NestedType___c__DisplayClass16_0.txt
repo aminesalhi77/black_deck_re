@@ -1,0 +1,64 @@
+Type: UnityEngine.AddressableAssets.Initialization.InitializationOperation+<>c__DisplayClass16_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0581B6D4 MOV X1, X20
+	0x0581B6D8 BL 0x3A1082C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.AddressableAssets.ResourceLocators.IResourceLocator> <LoadContentCatalog>b__0(UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<UnityEngine.AddressableAssets.ResourceLocators.ContentCatalogData> res)
+
+Disassembly:
+	0x0581B6DC CBZ X20, 0x581B770
+	0x0581B6E0 LDR X8, [X20]
+	0x0581B6E4 LDR X21, [X19 + 0xA0]
+	0x0581B6E8 LDR X1, [X25]
+	0x0581B6EC LDRH W9, [X8 + 0x12E]
+	0x0581B6F0 CBZ X9, 0x581B714
+	0x0581B6F4 LDR X10, [X8 + 0xB0]
+	0x0581B6F8 ADD X10, X10, 0x8
+	0x0581B6FC LDUR X11, [X10 - 0x8]
+	0x0581B700 CMP X11, X1
+	0x0581B704 B.EQ 0x581B724
+	0x0581B708 SUBS X9, X9, 0x1
+	0x0581B70C ADD X10, X10, 0x10
+	0x0581B710 B.NE 0x581B6FC
+	0x0581B714 MOV X0, X20
+	0x0581B718 MOV W2, W31
+	0x0581B71C BL 0x25F4600
+	0x0581B720 B 0x581B730
+	0x0581B724 LDRSW X9, [X10]
+	0x0581B728 ADD X8, X8, X9, 0x4, LSL
+	0x0581B72C ADD X0, X8, 0x138
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Move X10, [X1+16]
+	005 Move V0, [X1]
+	006 Move X9, [X0+16]
+	007 Move X2, [X0+24]
+	008 Move X19, X8
+	009 Move [X31+16], X10
+	010 Move [X31], V0
+	011 Move X3, [X0+32]
+	012 Add X8, X31, 24
+	013 Add X1, X31, 0
+	014 Move X0, X9
+	015 Move X4, X31
+	016 Call InitializationOperation.OnCatalogDataLoaded, X0, X1, X2, X3
+	017 Move X8, [X31+40]
+	018 NotImplemented "Instruction LDUR not yet implemented."
+	019 Move [X19+16], X8
+	020 Move [X19], V0
+	021 Move X30, [X31+48]
+	022 Move X19, [X31+56]
+	023 Add X31, X31, 64
+	024 Return X0
+

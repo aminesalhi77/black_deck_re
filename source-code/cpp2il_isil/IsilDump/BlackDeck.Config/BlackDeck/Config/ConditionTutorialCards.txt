@@ -1,0 +1,43 @@
+Type: BlackDeck.Config.ConditionTutorialCards
+
+Method: BlackDeck.ConfigEnums+RarityType BlackDeck.IConditionTutorialCards.get_RarityAny()
+
+Disassembly:
+	0x0289A474 MOV X0, X21
+	0x0289A478 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IConditionTutorialCards.get_AscendAll()
+
+Disassembly:
+	0x0289A47C STRB W24, [X23 + 0x4AC]
+	0x0289A480 LDR X8, [X21]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IConditionTutorialCards.get_HeroCount()
+
+Disassembly:
+	0x0289A484 FABS S1, S11
+	0x0289A488 FMAXNM S1, S1, S9
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0289A48C FMUL S1, S1, S8
+	0x0289A490 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

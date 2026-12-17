@@ -1,0 +1,275 @@
+Type: System.Reflection.ConstructorInfo
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04D2DFFC MOV X1, X0
+	0x04D2E000 MOV X0, X20
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Reflection.MemberTypes get_MemberType()
+
+Disassembly:
+	0x04D2E00C LDR W8, [X22 + 0x18]
+	0x04D2E010 ADD X23, X23, 0x1
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Object Invoke(System.Object[] parameters)
+
+Disassembly:
+	0x04D2E014 CMP X23, W8, SXTW
+	0x04D2E018 B.LT 0x4D2DFC0
+	0x04D2E01C CBZ X20, 0x4D2E05C
+	0x04D2E020 LDR X8, [X20]
+	0x04D2E024 MOV X0, X20
+	0x04D2E028 LDP X20, X19, [X31 + 0x30]
+	0x04D2E02C LDP X22, X21, [X31 + 0x20]
+	0x04D2E030 LDP X2, X1, [X8 + 0x168]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X3, X1
+	003 Move W1, 512
+	004 Move X2, X31
+	005 Move X6, [X8+984]
+	006 Move X5, [X8+992]
+	007 Move X4, X31
+	008 CallNoReturn X6
+
+Method: System.Object Invoke(System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x04D2E034 LDP X24, X23, [X31 + 0x10]
+	0x04D2E038 LDR X30, [X31], #0x40
+
+ISIL:
+	001 Move X2, X31
+	002 Call Object.Equals, X0, X1
+	003 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x04D2E044 LDP X20, X19, [X31 + 0x30]
+	0x04D2E048 LDP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object.GetHashCode, X0
+	003 Return X0
+
+Method: System.Boolean op_Equality(System.Reflection.ConstructorInfo left, System.Reflection.ConstructorInfo right)
+
+Disassembly:
+	0x04D2E054 RET
+	0x04D2E058 BL 0x259D0AC
+	0x04D2E05C BL 0x259D0A4
+	0x04D2E060 MOV W1, W31
+	0x04D2E064 B 0x4D2DF24
+	0x04D2E068 STR X30, [X31 - 0x30]!
+	0x04D2E06C STP X22, X21, [X31 + 0x10]
+	0x04D2E070 STP X20, X19, [X31 + 0x20]
+	0x04D2E074 MOV W19, W2
+	0x04D2E078 MOV X20, X1
+	0x04D2E07C MOV X21, X0
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Move W8, W31
+	003 Compare X0, 0
+	004 JumpIfEqual {12}
+	005 Compare X1, 0
+	006 JumpIfEqual {12}
+	007 Move X8, [X0]
+	008 Move X3, [X8+312]
+	009 Move X2, [X8+320]
+	010 CallNoReturn X3
+	011 Move W8, 1
+	012 Move W0, W8
+	013 Return X0
+
+Method: System.Boolean op_Inequality(System.Reflection.ConstructorInfo left, System.Reflection.ConstructorInfo right)
+
+Disassembly:
+	0x04D2E080 AND W22, W3, 0x1
+	0x04D2E084 BL 0x4D2E470
+	0x04D2E088 STR X20, [X21 + 0x18]!
+	0x04D2E08C MOV X0, X21
+	0x04D2E090 MOV X1, X20
+	0x04D2E094 BL 0x259CDBC
+	0x04D2E098 STR W19, [X21 + 0x8]
+	0x04D2E09C STRB W22, [X21 + 0xC]
+	0x04D2E0A0 LDP X20, X19, [X31 + 0x20]
+	0x04D2E0A4 LDP X22, X21, [X31 + 0x10]
+	0x04D2E0A8 LDR X30, [X31], #0x30
+	0x04D2E0AC RET
+	0x04D2E0B0 STR X30, [X31 - 0x20]!
+	0x04D2E0B4 STP X20, X19, [X31 + 0x10]
+	0x04D2E0B8 MOV X19, X1
+	0x04D2E0BC MOV X20, X0
+	0x04D2E0C0 BL 0x4D2E470
+	0x04D2E0C4 STR X19, [X20 + 0x18]!
+	0x04D2E0C8 MOV X0, X20
+	0x04D2E0CC MOV X1, X19
+	0x04D2E0D0 LDP X20, X19, [X31 + 0x10]
+	0x04D2E0D4 LDR X30, [X31], #0x20
+	0x04D2E0D8 B 0x259CDBC
+	0x04D2E0DC MOVZ W0, 0x1
+	0x04D2E0E0 RET
+	0x04D2E0E4 MOV W0, W31
+	0x04D2E0E8 RET
+	0x04D2E0EC MOV W0, W31
+	0x04D2E0F0 RET
+	0x04D2E0F4 LDRB W8, [X0 + 0x24]
+	0x04D2E0F8 CMP W8, 0x0
+	0x04D2E0FC CSET W0, EQ
+	0x04D2E100 RET
+	0x04D2E104 LDRB W0, [X0 + 0x24]
+	0x04D2E108 RET
+	0x04D2E10C LDR W0, [X0 + 0x20]
+	0x04D2E110 RET
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x1700DED]
+	007 Move X22, [0x1295030]
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x1295030]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+3565], W8
+	018 Move X0, [X22]
+	019 Move W8, [X0+224]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0x25A0F84
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move W8, 1
+	025 Compare X20, 0
+	026 JumpIfEqual {37}
+	027 Compare X19, 0
+	028 JumpIfEqual {37}
+	029 Move X8, [X20]
+	030 Move X0, X20
+	031 Move X1, X19
+	032 Move X9, [X8+312]
+	033 Move X2, [X8+320]
+	034 NotImplemented "Instruction BLR not yet implemented."
+	035 Xor W8, W0, 1
+	036 Move W8, W31
+	037 Move X20, [X31+32]
+	038 Move X19, [X31+40]
+	039 Move X22, [X31+16]
+	040 Move X21, [X31+24]
+	041 And W0, W8, 1
+	042 Move X30, [X31+48]
+	043 Return X0
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x04D2E114 STR X30, [X31 - 0x20]!
+	0x04D2E118 STP X20, X19, [X31 + 0x10]
+	0x04D2E11C ADRP X20, 0x16FC000
+	0x04D2E120 LDRB W8, [X20 + 0xE0F]
+	0x04D2E124 MOV X19, X0
+	0x04D2E128 TBNZ X8, 0x0, 0x4D2E164
+	0x04D2E12C ADRP X0, 0x12E0000
+	0x04D2E130 LDR X0, [X0 + 0x890]
+	0x04D2E134 BL 0x259CE10
+	0x04D2E138 ADRP X0, 0x12DF000
+	0x04D2E13C LDR X0, [X0 + 0x350]
+	0x04D2E140 BL 0x259CE10
+	0x04D2E144 ADRP X0, 0x1294000
+	0x04D2E148 LDR X0, [X0 + 0x6E8]
+	0x04D2E14C BL 0x259CE10
+	0x04D2E150 ADRP X0, 0x1297000
+	0x04D2E154 LDR X0, [X0 + 0x498]
+	0x04D2E158 BL 0x259CE10
+	0x04D2E15C MOVZ W8, 0x1
+	0x04D2E160 STRB W8, [X20 + 0xE0F]
+	0x04D2E164 LDRB W8, [X19 + 0x24]
+	0x04D2E168 CBZ W8, 0x4D2E184
+	0x04D2E16C LDR W8, [X19 + 0x20]
+	0x04D2E170 SUBS W2, W8, 0x1
+	0x04D2E174 B.NE 0x4D2E19C
+	0x04D2E178 ADRP X8, 0x12E0000
+	0x04D2E17C LDR X8, [X8 + 0x890]
+	0x04D2E180 B 0x4D2E18C
+	0x04D2E184 ADRP X8, 0x12DF000
+	0x04D2E188 LDR X8, [X8 + 0x350]
+	0x04D2E18C LDR X0, [X8]
+	0x04D2E190 LDP X20, X19, [X31 + 0x10]
+	0x04D2E194 LDR X30, [X31], #0x20
+	0x04D2E198 RET
+	0x04D2E19C MOVZ W1, 0x2C
+	0x04D2E1A0 MOV X0, X31
+	0x04D2E1A4 MOV X3, X31
+	0x04D2E1A8 BL 0x4C6A27C
+	0x04D2E1AC ADRP X8, 0x1294000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x1700DEE]
+	007 Move X21, [0x12E45C0]
+	008 Move X19, [0x1295030]
+	009 Move X20, [0x12E45C8]
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {22}
+	014 Move X0, [0x1295030]
+	015 Call 0x25A0E10
+	016 Move X0, [0x12E45C0]
+	017 Call 0x25A0E10
+	018 Move X0, [0x12E45C8]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X22+3566], W8
+	022 Move X8, [X19]
+	023 Move X9, [X21]
+	024 Move X8, [X8+184]
+	025 Move [X8], X9
+	026 Move X8, [X19]
+	027 Move X1, [X21]
+	028 Move X0, [X8+184]
+	029 Call 0x25A0DBC
+	030 Move X8, [X19]
+	031 Move X1, [X20]
+	032 Move X20, [X31+32]
+	033 Move X19, [X31+40]
+	034 Move X22, [X31+16]
+	035 Move X21, [X31+24]
+	036 Move X0, [X8+184]
+	037 Move [X0+8], X1
+	038 Move X30, [X31+48]
+	039 Call 0x25A0DBC
+	040 Return 
+

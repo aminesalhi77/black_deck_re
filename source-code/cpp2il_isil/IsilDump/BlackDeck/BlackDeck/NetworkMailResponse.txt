@@ -1,0 +1,35 @@
+Type: BlackDeck.NetworkMailResponse
+
+Method: System.Boolean get_IsOk()
+
+Disassembly:
+	0x033775A4 STR X21, [X0 + 0x10]!
+	0x033775A8 BL 0x259CDBC
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_IsOk(System.Boolean value)
+
+Disassembly:
+	0x033775AC CBZ X20, 0x3377614
+	0x033775B0 ADRP X8, 0x2C80000
+	0x033775B4 LDR X8, [X8 + 0xE10]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033775B8 MOV X0, X20
+	0x033775BC MOV X1, X21
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

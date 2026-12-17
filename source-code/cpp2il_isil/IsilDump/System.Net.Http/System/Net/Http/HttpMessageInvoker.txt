@@ -1,0 +1,172 @@
+Type: System.Net.Http.HttpMessageInvoker
+
+Method: System.Void .ctor(System.Net.Http.HttpMessageHandler handler, System.Boolean disposeHandler)
+
+Disassembly:
+	0x053F75F0 B 0x259CDBC
+	0x053F75F4 LDR W0, [X0 + 0x28]
+	0x053F75F8 RET
+	0x053F75FC STR X30, [X31 - 0x20]!
+	0x053F7600 STP X20, X19, [X31 + 0x10]
+	0x053F7604 ADRP X20, 0x1038000
+	0x053F7608 LDRB W8, [X20 + 0xB5]
+	0x053F760C MOV X19, X0
+	0x053F7610 TBNZ X8, 0x0, 0x53F7628
+	0x053F7614 ADRP X0, 0xC02000
+	0x053F7618 LDR X0, [X0 + 0x2F0]
+	0x053F761C BL 0x259CE10
+	0x053F7620 MOVZ W8, 0x1
+	0x053F7624 STRB W8, [X20 + 0xB5]
+	0x053F7628 LDR X0, [X19 + 0x30]
+	0x053F762C CBNZ X0, 0x53F7654
+	0x053F7630 ADRP X19, 0xC02000
+	0x053F7634 LDR X19, [X19 + 0x2F0]
+	0x053F7638 LDR X0, [X19]
+	0x053F763C LDR W8, [X0 + 0xE0]
+	0x053F7640 CBNZ W8, 0x53F764C
+	0x053F7644 BL 0x259CF84
+	0x053F7648 LDR X0, [X19]
+	0x053F764C LDR X8, [X0 + 0xB8]
+	0x053F7650 LDR X0, [X8 + 0x10]
+	0x053F7654 LDP X20, X19, [X31 + 0x10]
+	0x053F7658 LDR X30, [X31], #0x20
+	0x053F765C RET
+	0x053F7660 STR X30, [X31 - 0x20]!
+	0x053F7664 STP X20, X19, [X31 + 0x10]
+	0x053F7668 MOV X19, X1
+	0x053F766C MOV X20, X0
+	0x053F7670 MOV X0, X1
+	0x053F7674 MOV X1, X31
+	0x053F7678 MOV X2, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W21, W2
+	008 Move X19, X0
+	009 Call Object..ctor, X0
+	010 Compare X20, 0
+	011 Invalid "Jump target not found in method."
+	012 Move [X19+16], X20
+	013 Move X0, X19
+	014 Move X1, X20
+	015 And W21, W21, 1
+	016 Call 0x25A0DBC
+	017 Move [X19+8], W21
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Return 
+	023 Move X0, [0xBC2A80]
+	024 Call 0x25A0E24
+	025 Call 0x25A1098
+	026 Move X19, X0
+	027 Move X0, [0xC0BEB8]
+	028 Call 0x25A0E24
+	029 Move X1, X0
+	030 Move X0, X19
+	031 Move X2, X31
+	032 Call ArgumentNullException..ctor, X0, X1
+	033 Move X0, [0xC46038]
+	034 Call 0x25A0E24
+	035 Move X1, X0
+	036 Move X0, X19
+	037 Call 0x25A0F74
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x053FA708 MOV X1, X31
+	0x053FA70C BL 0x4E28E08
+	0x053FA710 LDR X0, [X22]
+	0x053FA714 STR D0, [X31 + 0x8]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move W1, 1
+	003 Move X3, [X8+392]
+	004 Move X2, [X8+400]
+	005 CallNoReturn X3
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	0x053F78F8 BL 0x53F00CC
+	0x053F78FC CBZ X21, 0x53F7960
+	0x053F7900 ADRP X22, 0xBC1000
+	0x053F7904 LDR X22, [X22 + 0xC58]
+	0x053F7908 MOV X1, X0
+	0x053F790C MOV X0, X21
+	0x053F7910 MOV X2, X31
+	0x053F7914 BL 0x4C73608
+	0x053F7918 LDR X0, [X19 + 0x40]
+	0x053F791C CBZ X0, 0x53F7934
+	0x053F7920 BL 0x53F0058
+	0x053F7924 MOV X1, X0
+	0x053F7928 MOV X0, X20
+	0x053F792C MOV X2, X31
+	0x053F7930 BL 0x4C73608
+	0x053F7934 LDR X1, [X22]
+	0x053F7938 MOV X0, X20
+	0x053F793C MOV X2, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move TEMP, X1
+	004 And TEMP, TEMP, 1
+	005 Compare TEMP, 1
+	006 JumpIfNotEqual {27}
+	007 Move W8, [X0+24]
+	008 Move X19, X0
+	009 Compare W8, 0
+	010 JumpIfEqual {27}
+	011 Add X19, X19, 16
+	012 Move X0, [X19]
+	013 Compare X0, 0
+	014 JumpIfEqual {27}
+	015 Move X8, [X0]
+	016 Move W1, 1
+	017 Move X9, [X8+392]
+	018 Move X2, [X8+400]
+	019 NotImplemented "Instruction BLR not yet implemented."
+	020 Move [X19], X31
+	021 Move X0, X19
+	022 Move X1, X31
+	023 Move X30, [X31+16]
+	024 Move X19, [X31+24]
+	025 Call 0x25A0DBC
+	026 Return 
+	027 Move X30, [X31+16]
+	028 Move X19, [X31+24]
+	029 Return 
+
+Method: System.Threading.Tasks.Task`1<System.Net.Http.HttpResponseMessage> SendAsync(System.Net.Http.HttpRequestMessage request, System.Threading.CancellationToken cancellationToken)
+
+Disassembly:
+	0x053F832C STP X22, X21, [X31 + 0x20]
+	0x053F8330 STP X20, X19, [X31 + 0x30]
+	0x053F8334 ADRP X24, 0x1037000
+	0x053F8338 ADRP X25, 0xC41000
+	0x053F833C ADRP X22, 0xC41000
+	0x053F8340 ADRP X23, 0xC41000
+	0x053F8344 LDRB W8, [X24 + 0xBC]
+	0x053F8348 LDR X25, [X25 + 0x1E0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X4, [X8+408]
+	007 Move X3, [X8+416]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X4
+	010 Call 0x25A10A4
+

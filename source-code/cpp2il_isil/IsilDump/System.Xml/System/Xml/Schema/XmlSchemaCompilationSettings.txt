@@ -1,0 +1,36 @@
+Type: System.Xml.Schema.XmlSchemaCompilationSettings
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0549F9C8 CBZ X8, 0x549F9EC
+	0x0549F9CC LDR X0, [X8 + 0x68]
+	0x0549F9D0 CBZ X0, 0x549F9F0
+	0x0549F9D4 LDR X8, [X0]
+	0x0549F9D8 LDP X9, X1, [X8 + 0x1A8]
+	0x0549F9DC BLR X9
+	0x0549F9E0 CMP W0, 0x2
+	0x0549F9E4 CSET W0, EQ
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Object..ctor, X0
+	006 Move W8, 1
+	007 Move [X19+16], W8
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Boolean get_EnableUpaCheck()
+
+Disassembly:
+	0x0549F9E8 B 0x549F9F0
+	0x0549F9EC MOV W0, W31
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+

@@ -1,0 +1,63 @@
+Type: BlackDeck.TweeningExtensions+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028B0B30 MOV V10.16B, V0.16B
+	0x028B0B34 MOV V11.16B, V1.16B
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Color <Fade>b__0()
+
+Disassembly:
+	0x028B387C LDP W2, W10, [X9 + 0x18]
+	0x028B3880 ADD W10, W10, 0x1
+	0x028B3884 CMP W2, 0x1
+	0x028B3888 STP W31, W10, [X9 + 0x18]
+	0x028B388C B.LT 0x28B38A8
+	0x028B3890 LDR X0, [X9 + 0x10]
+	0x028B3894 MOV W1, W31
+	0x028B3898 MOV X3, X31
+	0x028B389C BL 0x4E35418
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X2, [X8+664]
+	007 Move X1, [X8+672]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X2
+	010 Call 0x25A10A4
+
+Method: System.Void <Fade>b__1(UnityEngine.Color x)
+
+Disassembly:
+	0x028B38A0 LDR X8, [X19]
+	0x028B38A4 LDR X8, [X8 + 0xB8]
+	0x028B38A8 LDR X8, [X8 + 0x38]
+	0x028B38AC CBZ X8, 0x28B38E8
+	0x028B38B0 LDP W2, W9, [X8 + 0x18]
+	0x028B38B4 ADD W9, W9, 0x1
+	0x028B38B8 CMP W2, 0x1
+	0x028B38BC STP W31, W9, [X8 + 0x18]
+	0x028B38C0 B.LT 0x28B38DC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X2, [X8+680]
+	007 Move X1, [X8+688]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X2
+	010 Call 0x25A10A4
+

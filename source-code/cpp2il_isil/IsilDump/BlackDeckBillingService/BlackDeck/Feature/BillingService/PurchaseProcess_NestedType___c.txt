@@ -1,0 +1,84 @@
+Type: BlackDeck.Feature.BillingService.PurchaseProcess+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x03353530 MOV X0, X21
+	0x03353534 MOV W2, W31
+	0x03353538 BL 0x25F4600
+	0x0335353C B 0x335354C
+	0x03353540 LDRSW X9, [X10]
+	0x03353544 ADD X8, X8, X9, 0x4, LSL
+	0x03353548 ADD X0, X8, 0x138
+	0x0335354C LDP X8, X1, [X0]
+	0x03353550 MOV X0, X21
+	0x03353554 BLR X8
+	0x03353558 LDR X8, [X20 + 0x38]
+	0x0335355C MOV X1, X0
+	0x03353560 MOV X0, X19
+	0x03353564 LDP X20, X19, [X31 + 0x20]
+	0x03353568 LDR X2, [X8 + 0x28]
+	0x0335356C LDP X22, X21, [X31 + 0x10]
+	0x03353570 LDP X30, X23, [X31], #0x30
+	0x03353574 B 0x269DD8C
+	0x03353578 BL 0x259D0A4
+	0x0335357C STP X30, X23, [X31 - 0x30]!
+	0x03353580 STP X22, X21, [X31 + 0x10]
+	0x03353584 STP X20, X19, [X31 + 0x20]
+	0x03353588 LDR X8, [X3 + 0x38]
+	0x0335358C MOV X20, X3
+	0x03353590 MOV X23, X2
+	0x03353594 MOV X19, X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x30D5604]
+	005 Move X20, [0x2CA7850]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x2CA7850]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1540], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03353598 MOV X22, X0
+	0x0335359C CBNZ X8, 0x33535BC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: BlackDeck.NetworkEventType <ProcessPurchaseValidate>b__44_0()
+
+Disassembly:
+	0x033535A0 ADRP X0, 0x2C69000
+	0x033535A4 LDR X0, [X0 + 0x5F8]
+
+ISIL:
+	001 Move W0, 4
+	002 Return X0
+

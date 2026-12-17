@@ -1,0 +1,234 @@
+Type: Nakama.Ninja.WebSockets.WebSocketClientOptions
+
+Method: System.TimeSpan get_KeepAliveInterval()
+
+Disassembly:
+	0x04ED4444 ADRP X0, 0x1144000
+	0x04ED4448 LDR X0, [X0 + 0xD20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_KeepAliveInterval(System.TimeSpan value)
+
+Disassembly:
+	0x04ED444C BL 0x259CE10
+	0x04ED4450 ADRP X0, 0x10EA000
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Boolean get_NoDelay()
+
+Disassembly:
+	0x04ED4454 LDR X0, [X0 + 0xEA8]
+	0x04ED4458 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_NoDelay(System.Boolean value)
+
+Disassembly:
+	0x04ED445C MOVZ W8, 0x1
+	0x04ED4460 STRB W8, [X24 + 0xDB0]
+	0x04ED4464 LDR X0, [X23]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Collections.Generic.Dictionary`2<System.String, System.String> get_AdditionalHttpHeaders()
+
+Disassembly:
+	0x04ED4468 MOVI V0.2D, 0x0
+	0x04ED446C STR X31, [X31 + 0x60]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_AdditionalHttpHeaders(System.Collections.Generic.Dictionary`2<System.String, System.String> value)
+
+Disassembly:
+	0x04ED4470 STP V0, V0, [X31 + 0x40]
+	0x04ED4474 STP V0, V0, [X31 + 0x20]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_IncludeExceptionInCloseResponse()
+
+Disassembly:
+	0x04ED4478 ADRP X24, 0x1144000
+	0x04ED447C LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_IncludeExceptionInCloseResponse(System.Boolean value)
+
+Disassembly:
+	0x04ED4480 LDR X24, [X24 + 0xD20]
+	0x04ED4484 CBNZ W8, 0x4ED448C
+	0x04ED4488 BL 0x259CF84
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+40], W8
+	003 Return 
+
+Method: System.String get_SecWebSocketExtensions()
+
+Disassembly:
+	0x04ED448C ADD X8, X31, 0x8
+	0x04ED4490 MOV X0, X31
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.String get_SecWebSocketProtocol()
+
+Disassembly:
+	0x04ED4494 BL 0x4D1BF64
+	0x04ED4498 LDUR V0, [X31 + 0x8]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_SecWebSocketProtocol(System.String value)
+
+Disassembly:
+	0x04ED449C LDR X8, [X31 + 0x18]
+	0x04ED44A0 ADD X25, X31, 0x20
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04ED44A4 ORR X23, X25, 0xF
+	0x04ED44A8 MOV X0, X23
+	0x04ED44AC MOV X1, X31
+	0x04ED44B0 STUR V0, [X31 + 0x28]
+	0x04ED44B4 STR X8, [X31 + 0x38]
+	0x04ED44B8 BL 0x259CDBC
+	0x04ED44BC ADD X0, X25, 0x20
+	0x04ED44C0 MOV X1, X22
+	0x04ED44C4 STR X22, [X31 + 0x40]
+	0x04ED44C8 BL 0x259CDBC
+	0x04ED44CC ADD X0, X25, 0x28
+	0x04ED44D0 MOV X1, X20
+	0x04ED44D4 STR W21, [X31 + 0x58]
+	0x04ED44D8 STR X20, [X31 + 0x48]
+	0x04ED44DC BL 0x259CDBC
+	0x04ED44E0 ADD X0, X25, 0x30
+	0x04ED44E4 MOV X1, X19
+	0x04ED44E8 STR X19, [X31 + 0x50]
+	0x04ED44EC BL 0x259CDBC
+	0x04ED44F0 LDR X2, [X24]
+	0x04ED44F4 MOVN W8, 0x0
+	0x04ED44F8 ADD X1, X31, 0x20
+	0x04ED44FC MOV X0, X23
+	0x04ED4500 STR W8, [X31 + 0x20]
+	0x04ED4504 BL 0x35FDDA8
+	0x04ED4508 MOV X0, X23
+	0x04ED450C MOV X1, X31
+	0x04ED4510 BL 0x4D1A6D0
+	0x04ED4514 LDP X20, X19, [X31 + 0xA0]
+	0x04ED4518 LDP X22, X21, [X31 + 0x90]
+	0x04ED451C LDP X24, X23, [X31 + 0x80]
+	0x04ED4520 LDP X30, X25, [X31 + 0x70]
+	0x04ED4524 ADD X31, X31, 0xB0
+	0x04ED4528 RET
+	0x04ED452C STR X30, [X31 - 0x50]!
+	0x04ED4530 STP X26, X25, [X31 + 0x10]
+	0x04ED4534 STP X24, X23, [X31 + 0x20]
+	0x04ED4538 STP X22, X21, [X31 + 0x30]
+	0x04ED453C STP X20, X19, [X31 + 0x40]
+	0x04ED4540 ADRP X20, 0x1557000
+	0x04ED4544 LDRB W8, [X20 + 0xDB1]
+	0x04ED4548 MOV X19, X0
+	0x04ED454C TBNZ X8, 0x0, 0x4ED4588
+	0x04ED4550 ADRP X0, 0x1144000
+	0x04ED4554 LDR X0, [X0 + 0xD28]
+	0x04ED4558 BL 0x259CE10
+	0x04ED455C ADRP X0, 0x10EA000
+	0x04ED4560 LDR X0, [X0 + 0xEA8]
+	0x04ED4564 BL 0x259CE10
+	0x04ED4568 ADRP X0, 0x10E2000
+	0x04ED456C LDR X0, [X0 + 0x88]
+	0x04ED4570 BL 0x259CE10
+	0x04ED4574 ADRP X0, 0x1144000
+	0x04ED4578 LDR X0, [X0 + 0xCA0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x155BD8A]
+	007 Move X21, [0x10EA1E8]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 Invalid "Jump target not found in method."
+	013 Move X0, [0x10E6E00]
+	014 Call 0x25A0E10
+	015 Move X0, [0x10E6DF8]
+	016 Call 0x25A0E10
+	017 Move X0, [0x10EA1E8]
+	018 Call 0x25A0E10
+	019 Move W8, 1
+	020 Move [X20+3466], W8
+	021 Move X22, [0x10E6DF8]
+	022 Move X20, [0x10E6E00]
+	023 Move X0, X19
+	024 Move X1, X31
+	025 Call Object..ctor, X0
+	026 Move X0, [X21]
+	027 Move W8, [X0+224]
+	028 Compare W8, 0
+	029 JumpIfNotEqual {31}
+	030 Call 0x25A0F84
+	031 Move D0, 16.000000000931323
+	032 Move X0, X31
+	033 Call TimeSpan.FromSeconds, V0
+	034 Move W8, 1
+	035 Move [X19+16], X0
+	036 Move [X19+24], W8
+	037 Move X0, [X22]
+	038 Call 0x25A1098
+	039 Move X1, [X20]
+	040 Move X20, X0
+	041 Call Dictionary`2<Object, Object>..ctor, X0
+	042 Move X0, X19
+	043 Move [X0+32], X20
+	044 Move X1, X20
+	045 Call 0x25A0DBC
+	046 Move [X19+56], X31
+	047 NotImplemented "Instruction STURB not yet implemented."
+	048 Move X0, X19
+	049 Move X20, [X31+32]
+	050 Move X19, [X31+40]
+	051 Move X22, [X31+16]
+	052 Move X21, [X31+24]
+	053 Move X1, X31
+	054 Move X30, [X31+48]
+	055 Call 0x25A0DBC
+	056 Return 
+

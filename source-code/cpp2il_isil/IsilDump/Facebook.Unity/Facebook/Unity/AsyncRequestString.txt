@@ -1,0 +1,387 @@
+Type: Facebook.Unity.AsyncRequestString
+
+Method: System.Void Post(System.Uri url, System.Collections.Generic.Dictionary`2<System.String, System.String> formData = null, Facebook.Unity.FacebookDelegate`1<Facebook.Unity.IGraphResult> callback = null)
+
+Disassembly:
+	0x03402D18 LDR X1, [X8 + 0x40]
+	0x03402D1C BL 0x259CF88
+	0x03402D20 CBZ X0, 0x3402DFC
+	0x03402D24 LDR W8, [X25 + 0x18]
+
+ISIL:
+	001 Move X3, X2
+	002 Move X2, X1
+	003 Move W1, 1
+
+Method: System.Void Get(System.Uri url, System.Collections.Generic.Dictionary`2<System.String, System.String> formData = null, Facebook.Unity.FacebookDelegate`1<Facebook.Unity.IGraphResult> callback = null)
+
+Disassembly:
+	0x03402DC4 LDP X22, X21, [X31 + 0x30]
+	0x03402DC8 LDP X24, X23, [X31 + 0x20]
+	0x03402DCC LDP X26, X25, [X31 + 0x10]
+	0x03402DD0 MOV X3, X31
+
+ISIL:
+	001 Move X3, X2
+	002 Move X2, X1
+	003 Move W1, W31
+	004 Call AsyncRequestString.Request, X0, X1, X2, X3
+	005 Return 
+
+Method: System.Void Request(System.Uri url, Facebook.Unity.HttpMethod method, UnityEngine.WWWForm query = null, Facebook.Unity.FacebookDelegate`1<Facebook.Unity.IGraphResult> callback = null)
+
+Disassembly:
+	0x03402DD4 LDP X30, X27, [X31], #0x50
+	0x03402DD8 B 0x4D2C284
+	0x03402DDC LDP X20, X19, [X31 + 0x40]
+	0x03402DE0 LDP X22, X21, [X31 + 0x30]
+	0x03402DE4 LDP X24, X23, [X31 + 0x20]
+	0x03402DE8 LDP X26, X25, [X31 + 0x10]
+	0x03402DEC LDP X30, X27, [X31], #0x50
+	0x03402DF0 RET
+	0x03402DF4 BL 0x259D0A4
+	0x03402DF8 BL 0x259D0AC
+	0x03402DFC BL 0x259D0C8
+	0x03402E00 MOV X1, X31
+	0x03402E04 BL 0x259CF74
+	0x03402E08 MOV X0, X20
+	0x03402E0C BL 0x259D440
+	0x03402E10 STP X30, X25, [X31 - 0x40]!
+	0x03402E14 STP X24, X23, [X31 + 0x10]
+	0x03402E18 STP X22, X21, [X31 + 0x20]
+	0x03402E1C STP X20, X19, [X31 + 0x30]
+	0x03402E20 MOV X20, X0
+	0x03402E24 MOV X0, X31
+	0x03402E28 MOV X19, X1
+	0x03402E2C BL 0x4E586B0
+	0x03402E30 CBZ X0, 0x3402F48
+	0x03402E34 MOV X1, X31
+	0x03402E38 BL 0x4E586BC
+	0x03402E3C CBZ X0, 0x3402F48
+	0x03402E40 LDR W8, [X0 + 0x18]
+	0x03402E44 MOV X21, X0
+	0x03402E48 CMP W8, 0x1
+	0x03402E4C B.LT 0x3402F1C
+	0x03402E50 MOV W23, W31
+	0x03402E54 CMP W23, W8
+	0x03402E58 B.CS 0x3402F4C
+	0x03402E5C ADD X8, X21, W23, 0x3, SXTW
+	0x03402E60 LDR X0, [X8 + 0x20]
+	0x03402E64 CBZ X0, 0x3402F48
+	0x03402E68 LDR X8, [X0]
+	0x03402E6C LDR X9, [X8 + 0x268]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0x3026F0E]
+	009 Move X24, [0x2BFD7F0]
+	010 Move X19, X3
+	011 Move X20, X2
+	012 Move W21, W1
+	013 Move X22, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0x2BFD7F0]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X23+3854], W8
+	022 Move X0, [X24]
+	023 Call 0x364C744
+	024 Compare X0, 0
+	025 JumpIfEqual {47}
+	026 Move X23, X0
+	027 Move [X0+32], X22
+	028 Move X1, X22
+	029 Call 0x25A0DBC
+	030 Move X0, X23
+	031 Move [X23+40], W21
+	032 Move [X0+56], X20
+	033 Move X1, X20
+	034 Call 0x25A0DBC
+	035 Move [X23+64], X19
+	036 Move X0, X23
+	037 Move X1, X19
+	038 Move X20, [X31+48]
+	039 Move X19, [X31+56]
+	040 Move X22, [X31+32]
+	041 Move X21, [X31+40]
+	042 Move X24, [X31+16]
+	043 Move X23, [X31+24]
+	044 Move X30, [X31+64]
+	045 Call 0x25A0DBC
+	046 Return 
+	047 Call 0x25A10A4
+
+Method: System.Void Request(System.Uri url, Facebook.Unity.HttpMethod method, System.Collections.Generic.IDictionary`2<System.String, System.String> formData = null, Facebook.Unity.FacebookDelegate`1<Facebook.Unity.IGraphResult> callback = null)
+
+Disassembly:
+	0x03402D28 CBZ W8, 0x3402DF8
+	0x03402D2C MOV X0, X25
+	0x03402D30 STR X26, [X0 + 0x20]!
+	0x03402D34 MOV X1, X26
+	0x03402D38 BL 0x259CDBC
+	0x03402D3C CBZ X23, 0x3402DF4
+	0x03402D40 MOV X0, X23
+	0x03402D44 MOV X1, X20
+	0x03402D48 MOV X2, X25
+	0x03402D4C MOV X3, X31
+	0x03402D50 BL 0x4D2C284
+	0x03402D54 LDR X0, [X27]
+	0x03402D58 MOVZ W1, 0x1
+	0x03402D5C BL 0x259CEF4
+	0x03402D60 MOV X23, X0
+	0x03402D64 MOV X0, X21
+	0x03402D68 MOV X1, X19
+	0x03402D6C MOV X2, X24
+	0x03402D70 MOV X3, X31
+	0x03402D74 BL 0x4E5DB4C
+	0x03402D78 CBZ X23, 0x3402DF4
+	0x03402D7C MOV X19, X0
+	0x03402D80 CBZ X0, 0x3402D98
+	0x03402D84 LDR X8, [X23]
+	0x03402D88 MOV X0, X19
+	0x03402D8C LDR X1, [X8 + 0x40]
+	0x03402D90 BL 0x259CF88
+	0x03402D94 CBZ X0, 0x3402DFC
+	0x03402D98 LDR W8, [X23 + 0x18]
+	0x03402D9C CBZ W8, 0x3402DF8
+	0x03402DA0 MOV X0, X23
+	0x03402DA4 STR X19, [X0 + 0x20]!
+	0x03402DA8 MOV X1, X19
+	0x03402DAC BL 0x259CDBC
+	0x03402DB0 CBZ X22, 0x3402DF4
+	0x03402DB4 MOV X0, X22
+	0x03402DB8 MOV X1, X20
+	0x03402DBC MOV X2, X23
+	0x03402DC0 LDP X20, X19, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0x3026F0F]
+	009 Move X24, [0x2BFD7F0]
+	010 Move X19, X3
+	011 Move X20, X2
+	012 Move W21, W1
+	013 Move X22, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0x2BFD7F0]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X23+3855], W8
+	022 Move X0, [X24]
+	023 Call 0x364C744
+	024 Compare X0, 0
+	025 JumpIfEqual {47}
+	026 Move X23, X0
+	027 Move [X0+32], X22
+	028 Move X1, X22
+	029 Call 0x25A0DBC
+	030 Move X0, X23
+	031 Move [X23+40], W21
+	032 Move [X0+48], X20
+	033 Move X1, X20
+	034 Call 0x25A0DBC
+	035 Move [X23+64], X19
+	036 Move X0, X23
+	037 Move X1, X19
+	038 Move X20, [X31+48]
+	039 Move X19, [X31+56]
+	040 Move X22, [X31+32]
+	041 Move X21, [X31+40]
+	042 Move X24, [X31+16]
+	043 Move X23, [X31+24]
+	044 Move X30, [X31+64]
+	045 Call 0x25A0DBC
+	046 Return 
+	047 Call 0x25A10A4
+
+Method: System.Collections.IEnumerator Start()
+
+Disassembly:
+	0x03402EE8 MOV X1, X0
+	0x03402EEC MOV X0, X19
+	0x03402EF0 MOV X2, X31
+	0x03402EF4 BL 0x4C557BC
+	0x03402EF8 TBNZ X0, 0x0, 0x3402F24
+	0x03402EFC LDR W8, [X22 + 0x18]
+	0x03402F00 ADD W24, W24, 0x1
+	0x03402F04 CMP W24, W8
+	0x03402F08 B.LT 0x3402E90
+	0x03402F0C LDR W8, [X21 + 0x18]
+	0x03402F10 ADD W23, W23, 0x1
+	0x03402F14 CMP W23, W8
+	0x03402F18 B.LT 0x3402E54
+	0x03402F1C MOV X0, X31
+	0x03402F20 B 0x3402F34
+	0x03402F24 LDR W8, [X22 + 0x18]
+	0x03402F28 CMP W24, W8
+	0x03402F2C B.CS 0x3402F4C
+	0x03402F30 LDR X0, [X25]
+	0x03402F34 LDP X20, X19, [X31 + 0x30]
+	0x03402F38 LDP X22, X21, [X31 + 0x20]
+	0x03402F3C LDP X24, X23, [X31 + 0x10]
+	0x03402F40 LDP X30, X25, [X31], #0x40
+	0x03402F44 RET
+	0x03402F48 BL 0x259D0A4
+	0x03402F4C BL 0x259D0AC
+	0x03402F50 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3026F10]
+	006 Move X21, [0x2BFD7F8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2BFD7F8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3856], W8
+	016 Move X0, [X21]
+	017 Call 0x25A1098
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call Object..ctor, X0
+	021 Move X0, X20
+	022 Move [X20+16], W31
+	023 Move [X0+32], X19
+	024 Move X1, X19
+	025 Call 0x25A0DBC
+	026 Move X0, X20
+	027 Move X20, [X31+16]
+	028 Move X19, [X31+24]
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 Return X0
+
+Method: Facebook.Unity.AsyncRequestString SetUrl(System.Uri url)
+
+Disassembly:
+	0x03402E70 LDR X1, [X8 + 0x270]
+	0x03402E74 BLR X9
+	0x03402E78 CBZ X0, 0x3402F48
+	0x03402E7C LDR W8, [X0 + 0x18]
+	0x03402E80 MOV X22, X0
+	0x03402E84 CMP W8, 0x1
+	0x03402E88 B.LT 0x3402F0C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move [X0+32], X1
+	005 Call 0x25A0DBC
+	006 Move X0, X19
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return X0
+
+Method: Facebook.Unity.AsyncRequestString SetMethod(Facebook.Unity.HttpMethod method)
+
+Disassembly:
+	0x03402E8C MOV W24, W31
+	0x03402E90 CMP W24, W8
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return X0
+
+Method: Facebook.Unity.AsyncRequestString SetFormData(System.Collections.Generic.IDictionary`2<System.String, System.String> formData)
+
+Disassembly:
+	0x03402ECC B.CS 0x3402F4C
+	0x03402ED0 LDR X0, [X25]
+	0x03402ED4 CBZ X0, 0x3402F48
+	0x03402ED8 LDR X8, [X0]
+	0x03402EDC LDR X9, [X8 + 0x2C8]
+	0x03402EE0 LDR X1, [X8 + 0x2D0]
+	0x03402EE4 BLR X9
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move [X0+48], X1
+	005 Call 0x25A0DBC
+	006 Move X0, X19
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return X0
+
+Method: Facebook.Unity.AsyncRequestString SetQuery(UnityEngine.WWWForm query)
+
+Disassembly:
+	0x03402E94 B.CS 0x3402F4C
+	0x03402E98 ADD X25, X22, W24, 0x3, SXTW
+	0x03402E9C LDR X0, [X25 + 0x20]!
+	0x03402EA0 CBZ X0, 0x3402F48
+	0x03402EA4 LDR X8, [X0]
+	0x03402EA8 LDP X9, X1, [X8 + 0x1B8]
+	0x03402EAC BLR X9
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move [X0+56], X1
+	005 Call 0x25A0DBC
+	006 Move X0, X19
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return X0
+
+Method: Facebook.Unity.AsyncRequestString SetCallback(Facebook.Unity.FacebookDelegate`1<Facebook.Unity.IGraphResult> callback)
+
+Disassembly:
+	0x03402EB0 MOV X1, X0
+	0x03402EB4 MOV X0, X20
+	0x03402EB8 MOV X2, X31
+	0x03402EBC BL 0x4C557BC
+	0x03402EC0 TBZ X0, 0x0, 0x3402EFC
+	0x03402EC4 LDR W8, [X22 + 0x18]
+	0x03402EC8 CMP W24, W8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move [X0+64], X1
+	005 Call 0x25A0DBC
+	006 Move X0, X19
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03402F7C CBZ X0, 0x3402F9C
+	0x03402F80 LDR X8, [X0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

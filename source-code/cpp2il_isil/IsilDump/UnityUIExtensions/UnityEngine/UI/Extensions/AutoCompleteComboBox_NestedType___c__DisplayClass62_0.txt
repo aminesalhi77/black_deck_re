@@ -1,0 +1,37 @@
+Type: UnityEngine.UI.Extensions.AutoCompleteComboBox+<>c__DisplayClass62_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05C1A6A4 STP X30, X19, [X31 + 0x10]
+	0x05C1A6A8 LDRB W8, [X0 + 0x28]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <RebuildPanel>b__0()
+
+Disassembly:
+	0x05C1AFBC MOV X0, X20
+	0x05C1AFC0 MOV X2, X31
+	0x05C1AFC4 BL 0x5992E8C
+	0x05C1AFC8 LDR V0, [X31]
+	0x05C1AFCC LDUR V1, [X31 + 0xC]
+	0x05C1AFD0 ADD X0, X31, 0x20
+	0x05C1AFD4 MOV X1, X31
+	0x05C1AFD8 STR V0, [X31 + 0x2]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+24]
+	003 Compare X8, 0
+	004 JumpIfEqual {10}
+	005 Move X1, [X0+16]
+	006 Move X0, X8
+	007 Move X30, [X31+16]
+	008 Call AutoCompleteComboBox.OnItemClicked, X0, X1
+	009 Return 
+	010 Call 0x25A10A4
+

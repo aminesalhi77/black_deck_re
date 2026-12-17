@@ -1,0 +1,413 @@
+Type: Nakama.ApiTournament
+
+Method: System.Boolean get_Authoritative()
+
+Disassembly:
+	0x04EA2054 MOV X19, X1
+	0x04EA2058 MOV X20, X0
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Authoritative(System.Boolean value)
+
+Disassembly:
+	0x04EA205C TBNZ X8, 0x0, 0x4EA2080
+	0x04EA2060 ADRP X0, 0x1175000
+	0x04EA2064 LDR X0, [X0 + 0xB50]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Boolean get_CanEnter()
+
+Disassembly:
+	0x04EA2068 BL 0x259CE10
+	0x04EA206C ADRP X0, 0x1175000
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void set_CanEnter(System.Boolean value)
+
+Disassembly:
+	0x04EA2070 LDR X0, [X0 + 0xA20]
+	0x04EA2074 BL 0x259CE10
+	0x04EA2078 MOVZ W8, 0x1
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+17], W8
+	003 Return 
+
+Method: System.Int32 get_Category()
+
+Disassembly:
+	0x04EA207C STRB W8, [X22 + 0xC60]
+	0x04EA2080 LDR X0, [X21]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_Category(System.Int32 value)
+
+Disassembly:
+	0x04EA2084 ADRP X21, 0x1175000
+	0x04EA2088 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.String get_CreateTime()
+
+Disassembly:
+	0x04EA208C LDR X21, [X21 + 0xB50]
+	0x04EA2090 CBNZ W8, 0x4EA2098
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_CreateTime(System.String value)
+
+Disassembly:
+	0x04EA2094 BL 0x259CF84
+	0x04EA2098 LDR X2, [X21]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Description()
+
+Disassembly:
+	0x04EA209C ADD X0, X20, 0x8
+	0x04EA20A0 MOV X1, X19
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_Description(System.String value)
+
+Disassembly:
+	0x04EA20A4 LDP X20, X19, [X31 + 0x20]
+	0x04EA20A8 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_Duration()
+
+Disassembly:
+	0x04EA20AC LDR X30, [X31], #0x30
+	0x04EA20B0 B 0x40DB398
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_Duration(System.Int32 value)
+
+Disassembly:
+	0x04EA20B4 SUB X31, X31, 0x70
+	0x04EA20B8 STR X30, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.Int32 get_EndActive()
+
+Disassembly:
+	0x04EA20BC STP X28, X27, [X31 + 0x20]
+	0x04EA20C0 STP X26, X25, [X31 + 0x30]
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Void set_EndActive(System.Int32 value)
+
+Disassembly:
+	0x04EA20C4 STP X24, X23, [X31 + 0x40]
+	0x04EA20C8 STP X22, X21, [X31 + 0x50]
+
+ISIL:
+	001 Move [X0+44], W1
+	002 Return 
+
+Method: System.String get_EndTime()
+
+Disassembly:
+	0x04EA20CC STP X20, X19, [X31 + 0x60]
+	0x04EA20D0 ADRP X20, 0x1589000
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_EndTime(System.String value)
+
+Disassembly:
+	0x04EA20D4 LDRB W8, [X20 + 0xC61]
+	0x04EA20D8 MOV X19, X0
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x04EA20DC TBNZ X8, 0x0, 0x4EA2220
+	0x04EA20E0 ADRP X0, 0x1175000
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_Id(System.String value)
+
+Disassembly:
+	0x04EA20E4 LDR X0, [X0 + 0xB70]
+	0x04EA20E8 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_MaxNumScore()
+
+Disassembly:
+	0x04EA20EC ADRP X0, 0x1175000
+	0x04EA20F0 LDR X0, [X0 + 0xB00]
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_MaxNumScore(System.Int32 value)
+
+Disassembly:
+	0x04EA20F4 BL 0x259CE10
+	0x04EA20F8 ADRP X0, 0x1175000
+
+ISIL:
+	001 Move [X0+64], W1
+	002 Return 
+
+Method: System.Int32 get_MaxSize()
+
+Disassembly:
+	0x04EA20FC LDR X0, [X0 + 0xA20]
+	0x04EA2100 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+68]
+	002 Return X0
+
+Method: System.Void set_MaxSize(System.Int32 value)
+
+Disassembly:
+	0x04EA2104 ADRP X0, 0x1113000
+	0x04EA2108 LDR X0, [X0 + 0x8C0]
+
+ISIL:
+	001 Move [X0+68], W1
+	002 Return 
+
+Method: System.String get_Metadata()
+
+Disassembly:
+	0x04EA210C BL 0x259CE10
+	0x04EA2110 ADRP X0, 0x1113000
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_Metadata(System.String value)
+
+Disassembly:
+	0x04EA2114 LDR X0, [X0 + 0x8B0]
+	0x04EA2118 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_NextReset()
+
+Disassembly:
+	0x04EA211C ADRP X0, 0x1114000
+	0x04EA2120 LDR X0, [X0 + 0xE08]
+
+ISIL:
+	001 Move W0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_NextReset(System.Int32 value)
+
+Disassembly:
+	0x04EA2124 BL 0x259CE10
+	0x04EA2128 ADRP X0, 0x1114000
+
+ISIL:
+	001 Move [X0+80], W1
+	002 Return 
+
+Method: Nakama.ApiOperator get__operator()
+
+Disassembly:
+	0x04EA212C LDR X0, [X0 + 0xE00]
+	0x04EA2130 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+84]
+	002 Return X0
+
+Method: System.Void set__operator(Nakama.ApiOperator value)
+
+Disassembly:
+	0x04EA2134 ADRP X0, 0x1114000
+	0x04EA2138 LDR X0, [X0 + 0xDF8]
+
+ISIL:
+	001 Move [X0+84], W1
+	002 Return 
+
+Method: System.Int32 get_PrevReset()
+
+Disassembly:
+	0x04EA213C BL 0x259CE10
+	0x04EA2140 ADRP X0, 0x1175000
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_PrevReset(System.Int32 value)
+
+Disassembly:
+	0x04EA2144 LDR X0, [X0 + 0xB08]
+	0x04EA2148 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+88], W1
+	002 Return 
+
+Method: System.Int32 get_Size()
+
+Disassembly:
+	0x04EA214C ADRP X0, 0x1175000
+	0x04EA2150 LDR X0, [X0 + 0xB10]
+
+ISIL:
+	001 Move W0, [X0+92]
+	002 Return X0
+
+Method: System.Void set_Size(System.Int32 value)
+
+Disassembly:
+	0x04EA2154 BL 0x259CE10
+	0x04EA2158 ADRP X0, 0x1175000
+
+ISIL:
+	001 Move [X0+92], W1
+	002 Return 
+
+Method: System.Int32 get_SortOrder()
+
+Disassembly:
+	0x04EA215C LDR X0, [X0 + 0xB18]
+	0x04EA2160 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_SortOrder(System.Int32 value)
+
+Disassembly:
+	0x04EA2164 ADRP X0, 0x111F000
+	0x04EA2168 LDR X0, [X0 + 0xE90]
+
+ISIL:
+	001 Move [X0+96], W1
+	002 Return 
+
+Method: System.Int32 get_StartActive()
+
+Disassembly:
+	0x04EA216C BL 0x259CE10
+	0x04EA2170 ADRP X0, 0x1127000
+
+ISIL:
+	001 Move W0, [X0+100]
+	002 Return X0
+
+Method: System.Void set_StartActive(System.Int32 value)
+
+Disassembly:
+	0x04EA2174 LDR X0, [X0 + 0xE98]
+	0x04EA2178 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+100], W1
+	002 Return 
+
+Method: System.String get_StartTime()
+
+Disassembly:
+	0x04EA217C ADRP X0, 0x1127000
+	0x04EA2180 LDR X0, [X0 + 0xEA0]
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_StartTime(System.String value)
+
+Disassembly:
+	0x04EA2184 BL 0x259CE10
+	0x04EA2188 ADRP X0, 0x1127000
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Title()
+
+Disassembly:
+	0x04EA218C LDR X0, [X0 + 0xEA8]
+	0x04EA2190 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+112]
+	002 Return X0
+
+Method: System.Void set_Title(System.String value)
+
+Disassembly:
+	0x04EA2194 ADRP X0, 0x1157000
+	0x04EA2198 LDR X0, [X0 + 0x288]
+
+ISIL:
+	001 Move [X0+112], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

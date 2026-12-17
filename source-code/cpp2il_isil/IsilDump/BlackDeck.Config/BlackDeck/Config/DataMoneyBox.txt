@@ -1,0 +1,83 @@
+Type: BlackDeck.Config.DataMoneyBox
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x0289D518 BL 0x259CE10
+	0x0289D51C ADRP X0, 0x3724000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_StartValue()
+
+Disassembly:
+	0x0289D520 LDR X0, [X0 + 0xFD0]
+	0x0289D524 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_Capacity()
+
+Disassembly:
+	0x0289D528 ADRP X0, 0x3724000
+	0x0289D52C LDR X0, [X0 + 0xFD8]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Single get_CampaignReward()
+
+Disassembly:
+	0x0289D530 BL 0x259CE10
+	0x0289D534 ADRP X0, 0x3724000
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Return V0
+
+Method: System.Single get_TowerReward()
+
+Disassembly:
+	0x0289D538 LDR X0, [X0 + 0xFE0]
+	0x0289D53C BL 0x259CE10
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Return V0
+
+Method: System.Single get_DungeonReward()
+
+Disassembly:
+	0x0289D540 ADRP X0, 0x3724000
+	0x0289D544 LDR X0, [X0 + 0xFE8]
+
+ISIL:
+	001 Move S0, [X0+40]
+	002 Return V0
+
+Method: System.Single get_ArenaReward()
+
+Disassembly:
+	0x0289D548 BL 0x259CE10
+	0x0289D54C ADRP X0, 0x3724000
+
+ISIL:
+	001 Move S0, [X0+44]
+	002 Return V0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0289D550 LDR X0, [X0 + 0xFF0]
+	0x0289D554 BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

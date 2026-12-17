@@ -1,0 +1,37 @@
+Type: System.Reflection.Metadata.Ecma335.AssemblyProcessorTableReader
+
+Method: System.Void .ctor(System.Int32 numberOfRows, System.Reflection.Internal.MemoryBlock containingBlock, System.Int32 containingBlockOffset)
+
+Disassembly:
+	0x050D16B8 LDRB W8, [X22 + 0x266]
+	0x050D16BC MOV X19, X2
+	0x050D16C0 MOV X21, X1
+	0x050D16C4 MOV X20, X0
+	0x050D16C8 TBNZ X8, 0x0, 0x50D16E0
+	0x050D16CC ADRP X0, 0xF56000
+	0x050D16D0 LDR X0, [X0 + 0x740]
+	0x050D16D4 BL 0x259CE10
+	0x050D16D8 MOVZ W8, 0x1
+	0x050D16DC STRB W8, [X22 + 0x266]
+	0x050D16E0 CBZ X20, 0x50D1740
+	0x050D16E4 ADRP X8, 0xF56000
+	0x050D16E8 LDR X8, [X8 + 0x740]
+	0x050D16EC LDR X1, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move D0, [68178128]
+	003 Move W8, W1
+	004 ShiftRight W8, 30
+	005 And W8, W8, 0x1FFFFFFF
+	006 Add X9, X8, W4
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move [X0], W1
+	009 Move [X0+4], D0
+	010 Add X9, X2, W4
+	011 Move [X0+16], X9
+	012 Move [X0+24], X8
+	013 Move X30, [X31+16]
+	014 Return 
+	015 Call Throw.OutOfBounds
+

@@ -1,0 +1,34 @@
+Type: BlackDeck.Features.FeatureOffers+<>c__DisplayClass28_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02BE24C4 LDR W9, [X10]
+	0x02BE24C8 ADD W9, W9, 0xA
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <DisableAlert>b__0(BlackDeck.OfferDisableAlertRequest x)
+
+Disassembly:
+	0x02BEC698 ADD W9, W9, 0x1
+	0x02BEC69C ADD X8, X8, W9, 0x4, SXTW
+	0x02BEC6A0 ADD X0, X8, 0x138
+	0x02BEC6A4 LDP X8, X1, [X0]
+	0x02BEC6A8 MOV X0, X20
+	0x02BEC6AC BLR X8
+	0x02BEC6B0 CBZ X0, 0x2BEC79C
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Move X2, [X8+24]
+	005 Move X0, [X8+64]
+	006 Move X1, [X8+40]
+	007 CallNoReturn X2
+	008 Return 
+

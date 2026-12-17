@@ -1,0 +1,140 @@
+Type: BlackDeck.Config.DataAI
+
+Method: BlackDeck.ConfigEnums+AIMode get_Mode()
+
+Disassembly:
+	0x0289B3BC MOV X1, X31
+	0x0289B3C0 MOV X20, X0
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Single get_Level()
+
+Disassembly:
+	0x0289B3C4 BL 0x3362240
+	0x0289B3C8 MOV X0, X19
+
+ISIL:
+	001 Move S0, [X0+20]
+	002 Return V0
+
+Method: System.Single get_PerfectChance()
+
+Disassembly:
+	0x0289B3CC STR X20, [X0 + 0x10]!
+	0x0289B3D0 MOV X1, X20
+
+ISIL:
+	001 Move S0, [X0+24]
+	002 Return V0
+
+Method: System.Single get_ErrorChance()
+
+Disassembly:
+	0x0289B3D4 BL 0x259CDBC
+	0x0289B3D8 MOV X0, X19
+
+ISIL:
+	001 Move S0, [X0+28]
+	002 Return V0
+
+Method: System.Single get_RangedMultiplier()
+
+Disassembly:
+	0x0289B3DC LDP X20, X19, [X31 + 0x10]
+	0x0289B3E0 MOV X1, X31
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Return V0
+
+Method: System.Single get_Aggressiveness()
+
+Disassembly:
+	0x0289B3E4 LDP X30, X21, [X31], #0x20
+	0x0289B3E8 B 0x4E560C0
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Return V0
+
+Method: System.Void .ctor(BlackDeck.ConfigEnums+AIMode mode, System.Single level, System.Single perfectChance, System.Single errorChance)
+
+Disassembly:
+	0x0289B3EC LDR W0, [X0 + 0x10]
+	0x0289B3F0 RET
+	0x0289B3F4 LDR W0, [X0 + 0x14]
+	0x0289B3F8 RET
+	0x0289B3FC MOV X1, X31
+	0x0289B400 B 0x4E560C0
+	0x0289B404 LDR W0, [X0 + 0x10]
+	0x0289B408 RET
+	0x0289B40C LDR X0, [X0 + 0x18]
+	0x0289B410 RET
+	0x0289B414 LDR X0, [X0 + 0x20]
+	0x0289B418 RET
+	0x0289B41C MOV X1, X31
+	0x0289B420 B 0x4E560C0
+	0x0289B424 LDR W0, [X0 + 0x10]
+	0x0289B428 RET
+	0x0289B42C LDR W0, [X0 + 0x14]
+	0x0289B430 RET
+	0x0289B434 LDR W0, [X0 + 0x18]
+	0x0289B438 RET
+	0x0289B43C MOV X1, X31
+	0x0289B440 B 0x4E560C0
+	0x0289B444 LDR W0, [X0 + 0x24]
+	0x0289B448 RET
+	0x0289B44C STR D8, [X31 - 0x40]!
+	0x0289B450 STP X30, X23, [X31 + 0x10]
+	0x0289B454 STP X22, X21, [X31 + 0x20]
+	0x0289B458 STP X20, X19, [X31 + 0x30]
+	0x0289B45C MOV W22, W1
+	0x0289B460 MOV X1, X31
+	0x0289B464 MOV V8.16B, V0.16B
+	0x0289B468 MOV W19, W4
+	0x0289B46C MOV W20, W3
+	0x0289B470 MOV W21, W2
+
+ISIL:
+	001 Move [X31-48], D10
+	002 Move [X31+8], D9
+	003 Move [X31+16], D8
+	004 Move [X31+24], X30
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move V10, V0
+	008 Move D0, [26015456]
+	009 Move W19, W1
+	010 Move X1, X31
+	011 Move V8, V2
+	012 Move V9, V1
+	013 Move X20, X0
+	014 Move [X0+32], D0
+	015 Call Object..ctor, X0
+	016 Move W8, 0x42C80000
+	017 Move S1, W8
+	018 Move S0, W31
+	019 NotImplemented "Instruction FCMP not yet implemented."
+	020 NotImplemented "Instruction FCCMP not yet implemented."
+	021 NotImplemented "Instruction FCSEL not yet implemented."
+	022 NotImplemented "Instruction FCMP not yet implemented."
+	023 NotImplemented "Instruction FCCMP not yet implemented."
+	024 NotImplemented "Instruction FCSEL not yet implemented."
+	025 NotImplemented "Instruction FCMP not yet implemented."
+	026 NotImplemented "Instruction FCCMP not yet implemented."
+	027 NotImplemented "Instruction FCSEL not yet implemented."
+	028 Move [X20+16], W19
+	029 Move [X20+20], S2
+	030 Move [X20+28], S3
+	031 Move [X20+28], S0
+	032 Move X20, [X31+32]
+	033 Move X19, [X31+40]
+	034 Move X30, [X31+24]
+	035 Move D9, [X31+8]
+	036 Move D8, [X31+16]
+	037 Move V10, [X31+48]
+	038 Return 
+

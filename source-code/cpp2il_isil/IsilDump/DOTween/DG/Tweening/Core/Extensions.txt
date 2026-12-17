@@ -1,0 +1,61 @@
+Type: DG.Tweening.Core.Extensions
+
+Method: T SetSpecialStartupMode(T t, DG.Tweening.Core.Enums.SpecialStartupMode mode)
+
+Disassembly:
+	0x036C4390 LDP X20, X19, [X31 + 0x50]
+	0x036C4394 LDP X22, X21, [X31 + 0x40]
+	0x036C4398 LDP X24, X23, [X31 + 0x30]
+	0x036C439C LDP X26, X25, [X31 + 0x20]
+	0x036C43A0 LDP X28, X27, [X31 + 0x10]
+	0x036C43A4 LDR X30, [X31], #0x60
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move [X0+252], W1
+	005 Move X30, [X31+16]
+	006 Return X0
+	007 Call 0x25A10A4
+
+Method: DG.Tweening.Core.TweenerCore`3<T1, T2, TPlugOptions> Blendable(DG.Tweening.Core.TweenerCore`3<T1, T2, TPlugOptions> t)
+
+Disassembly:
+	0x036C42BC CBZ X21, 0x36C43AC
+	0x036C42C0 LDR X9, [X25]
+	0x036C42C4 LDR X8, [X21]
+	0x036C42C8 LDR X19, [X19]
+	0x036C42CC LDR X20, [X20]
+	0x036C42D0 LDR X22, [X9 + 0x28]
+	0x036C42D4 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {8}
+	004 Move W8, 1
+	005 Move [X0+153], W8
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: DG.Tweening.Core.TweenerCore`3<T1, T2, TPlugOptions> NoFrom(DG.Tweening.Core.TweenerCore`3<T1, T2, TPlugOptions> t)
+
+Disassembly:
+	0x036C4348 LDP X24, X23, [X31 + 0x30]
+	0x036C434C LDP X26, X25, [X31 + 0x20]
+	0x036C4350 LDP X28, X27, [X31 + 0x10]
+	0x036C4354 MOVZ W3, 0x63
+	0x036C4358 MOV W4, W31
+	0x036C435C MOV W5, W31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move [X0+289], W31
+	005 Move X30, [X31+16]
+	006 Return X0
+	007 Call 0x25A10A4
+

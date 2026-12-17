@@ -1,0 +1,113 @@
+Type: BlackDeck.Feature.BillingService.SayKitBillingService
+
+Method: System.Boolean get_IsDebug()
+
+Disassembly:
+	0x03340CDC BL 0x259CE10
+	0x03340CE0 ADRP X0, 0x2CB6000
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void GetAvailableProducts(SayKitInternal.SKProductInfo[] productInfos, System.Action`2<SayKitInternal.SKProduct[], SayKitInternal.SKBillingError> onAvailableProductsFetched)
+
+Disassembly:
+	0x03340CE4 LDR X0, [X0 + 0x3C0]
+	0x03340CE8 BL 0x259CE10
+	0x03340CEC ADRP X0, 0x2CB6000
+	0x03340CF0 LDR X0, [X0 + 0x3C8]
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X2
+	003 Move X2, X31
+	004 Call SayKit.GetAvailableProducts, X0, X1
+	005 Return 
+
+Method: System.Void PurchaseProduct(SayKitInternal.SKProductInfo productInfo, System.Action`3<System.Boolean, SayKitInternal.SKPurchasedProduct, SayKitInternal.SKBillingError> onPurchaseProductCompleted, SayKitInternal.SKPurchaseOptions options = null, System.String offer = null, System.String placement = null)
+
+Disassembly:
+	0x03340CF4 BL 0x259CE10
+	0x03340CF8 ADRP X0, 0x2CB6000
+	0x03340CFC LDR X0, [X0 + 0x3D0]
+	0x03340D00 BL 0x259CE10
+	0x03340D04 MOVZ W8, 0x1
+	0x03340D08 STRB W8, [X23 + 0x5CF]
+	0x03340D0C LDR X0, [X24]
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X2
+	003 Move X2, X3
+	004 Move X3, X4
+	005 Move X4, X5
+	006 Move X5, X31
+	007 Call SayKit.PurchaseProduct, X0, X1, X2, X3, X4
+	008 Return 
+
+Method: System.Void ConfirmPurchase(SayKitInternal.SKPurchasedProduct purchasedProduct, System.Action`2<System.Boolean, SayKitInternal.SKBillingError> onConfirmProductCompleted)
+
+Disassembly:
+	0x03340D10 BL 0x259D098
+	0x03340D14 LDR X1, [X21]
+	0x03340D18 MOV X21, X0
+	0x03340D1C BL 0x46723CC
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X2
+	003 Move X2, X31
+	004 Call SayKit.ConfirmPurchase, X0, X1
+	005 Return 
+
+Method: System.Void GetPurchasedProducts(System.Action`3<System.String[], SayKitInternal.SKInAppSubscription[], SayKitInternal.SKBillingError> onPurchasedProductsFetched)
+
+Disassembly:
+	0x03340D20 LDR X0, [X22]
+	0x03340D24 LDR W8, [X0 + 0xE0]
+	0x03340D28 CBNZ W8, 0x3340D30
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call SayKit.GetPurchasedProducts, X0
+	004 Return 
+
+Method: System.Void GetNonConfirmedProducts(System.Action`2<SayKitInternal.SKPurchasedProduct[], SayKitInternal.SKBillingError> onNonConfirmedProductsFetched)
+
+Disassembly:
+	0x03340D2C BL 0x259CF84
+	0x03340D30 MOV X0, X31
+	0x03340D34 BL 0x599374C
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call SayKit.GetNonConfirmedProducts, X0
+	004 Return 
+
+Method: System.Void RestorePurchases(System.Action`3<System.String[], SayKitInternal.SKInAppSubscription[], SayKitInternal.SKBillingError> onRestorePurchasesCompleted)
+
+Disassembly:
+	0x03340D38 CBZ X21, 0x334105C
+	0x03340D3C ADRP X8, 0x2CB6000
+	0x03340D40 ADRP X22, 0x2C76000
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call SayKit.RestorePurchases, X0
+	004 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03340D44 LDR X8, [X8 + 0x3D0]
+	0x03340D48 LDR X22, [X22 + 0xB00]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

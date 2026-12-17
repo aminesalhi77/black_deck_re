@@ -1,0 +1,77 @@
+Type: UnityEngine.LayerMask
+
+Method: System.Int32 op_Implicit(UnityEngine.LayerMask mask)
+
+Disassembly:
+	0x059DD174 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Return X0
+
+Method: UnityEngine.LayerMask op_Implicit(System.Int32 intVal)
+
+Disassembly:
+	0x059DD178 STP X22, X21, [X31 + 0x10]
+	0x059DD17C STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move W0, W0
+	002 Return X0
+
+Method: System.Int32 get_value()
+
+Disassembly:
+	0x059DD180 ADRP X21, 0xA58000
+	0x059DD184 ADRP X22, 0x5D8000
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void set_value(System.Int32 value)
+
+Disassembly:
+	0x059DD188 LDRB W8, [X21 + 0x735]
+	0x059DD18C LDR X22, [X22 + 0x970]
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.String LayerToName(System.Int32 layer)
+
+Disassembly:
+	0x059DD190 MOV X19, X1
+	0x059DD194 MOV X20, X0
+	0x059DD198 TBNZ X8, 0x0, 0x59DD1B0
+	0x059DD19C ADRP X0, 0x5D8000
+	0x059DD1A0 LDR X0, [X0 + 0x970]
+	0x059DD1A4 BL 0x259CE10
+	0x059DD1A8 MOVZ W8, 0x1
+	0x059DD1AC STRB W8, [X21 + 0x735]
+	0x059DD1B0 LDR X0, [X22]
+	0x059DD1B4 LDR W8, [X0 + 0xE0]
+	0x059DD1B8 CBNZ W8, 0x59DD1C0
+	0x059DD1BC BL 0x259CF84
+	0x059DD1C0 MOV X0, X20
+	0x059DD1C4 MOV X1, X19
+	0x059DD1C8 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X1, [0xA5C610]
+	005 Move W19, W0
+	006 Compare X1, 0
+	007 JumpIfNotEqual {12}
+	008 Add X0, X0, 1733
+	009 Call 0x25A0DD4
+	010 Move X1, X0
+	011 Move [X20+1552], X0
+	012 Move W0, W19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 CallNoReturn X1
+

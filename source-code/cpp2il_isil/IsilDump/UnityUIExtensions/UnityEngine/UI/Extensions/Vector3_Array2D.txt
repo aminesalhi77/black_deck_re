@@ -1,0 +1,76 @@
+Type: UnityEngine.UI.Extensions.Vector3_Array2D
+
+Method: UnityEngine.Vector3 get_Item(System.Int32 _idx)
+
+Disassembly:
+	0x05C32764 LDR X2, [X22]
+	0x05C32768 BL 0x3A95AD8
+	0x05C3276C LDR W8, [X20 + 0x18]
+	0x05C32770 CMP W8, 0x2
+	0x05C32774 B.LS 0x5C32798
+	0x05C32778 LDR S0, [X31]
+	0x05C3277C STR S0, [X20 + 0x28]
+	0x05C32780 MOV X0, X20
+	0x05C32784 LDP X20, X19, [X31 + 0x90]
+	0x05C32788 LDP X22, X21, [X31 + 0x80]
+	0x05C3278C LDP X30, X23, [X31 + 0x70]
+	0x05C32790 ADD X31, X31, 0xA0
+	0x05C32794 RET
+	0x05C32798 BL 0x259D0AC
+	0x05C3279C BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Compare X8, 0
+	004 JumpIfEqual {15}
+	005 Move W9, [X8+24]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Move X9, W1
+	008 Move W10, 12
+	009 NotImplemented "Instruction MADD not yet implemented."
+	010 Move S0, [X8+32]
+	011 Move S1, [X8+36]
+	012 Move S2, [X8+40]
+	013 Move X30, [X31+16]
+	014 Return X0
+	015 Call 0x25A10A4
+	016 Call 0x25A10AC
+
+Method: System.Void set_Item(System.Int32 _idx, UnityEngine.Vector3 value)
+
+Disassembly:
+	0x05C314B4 ADRP X9, 0x419000
+	0x05C314B8 MOVZ W8, 0xAAAB
+	0x05C314BC LDR X9, [X9 + 0x178]
+	0x05C314C0 MOVK W8, 0xAAAA0000
+	0x05C314C4 UMADDL X8, X24, X8, X31
+	0x05C314C8 UBFM X8, X8, 0x21, 0x3F
+	0x05C314CC LDR X2, [X9]
+	0x05C314D0 ADD W8, W8, W8, 0x1, LSL
+	0x05C314D4 MOVZ W9, 0x1
+	0x05C314D8 SUB W8, W9, W8
+	0x05C314DC ADD W19, W21, W8
+	0x05C314E0 LDR X8, [X31 + 0x958]
+	0x05C314E4 LDR X0, [X31 + 0x38]
+	0x05C314E8 ADD W1, W8, W21
+	0x05C314EC ADD X8, X31, 0x590
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Compare X8, 0
+	004 JumpIfEqual {15}
+	005 Move W9, [X8+24]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Move X9, W1
+	008 Move W10, 12
+	009 NotImplemented "Instruction MADD not yet implemented."
+	010 Move [X8+32], S0
+	011 Move [X8+40], S1
+	012 Move [X8+40], S2
+	013 Move X30, [X31+16]
+	014 Return 
+	015 Call 0x25A10A4
+	016 Call 0x25A10AC
+

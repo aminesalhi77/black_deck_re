@@ -1,0 +1,75 @@
+Type: Unity.Properties.DictionaryPropertyBag`2
+
+Method: Unity.Properties.InstantiationKind get_InstantiationKind()
+
+Disassembly:
+	0x04515900 ADD W9, W9, 0x3
+	0x04515904 B 0x4515960
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Collections.Generic.Dictionary`2<TKey, TValue> Instantiate()
+
+Disassembly:
+	0x04515908 LDR X19, [X21 + 0x10]
+	0x0451590C CBZ X19, 0x45159AC
+	0x04515910 ADRP X10, 0x1AA6000
+	0x04515914 LDR X8, [X19]
+	0x04515918 LDR X10, [X10 + 0x948]
+	0x0451591C LDRH W9, [X8 + 0x12E]
+	0x04515920 LDR X1, [X10]
+	0x04515924 CBZ X9, 0x4515948
+	0x04515928 LDR X10, [X8 + 0xB0]
+	0x0451592C ADD X10, X10, 0x8
+	0x04515930 LDUR X11, [X10 - 0x8]
+	0x04515934 CMP X11, X1
+	0x04515938 B.EQ 0x4515990
+	0x0451593C SUBS X9, X9, 0x1
+	0x04515940 ADD X10, X10, 0x10
+	0x04515944 B.NE 0x4515930
+	0x04515948 MOVZ W2, 0x3
+	0x0451594C MOV X0, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X1+32]
+	004 Move X19, X1
+	005 Move X8, [X8+192]
+	006 Move X0, [X8]
+	007 Move W8, [X0+309]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {13}
+	012 Call 0x25F84FC
+	013 Call 0x25A1098
+	014 Move X8, [X19+32]
+	015 Move X19, X0
+	016 Move X8, [X8+192]
+	017 Move X1, [X8+8]
+	018 Move X8, [X1]
+	019 NotImplemented "Instruction BLR not yet implemented."
+	020 Move X0, X19
+	021 Move X30, [X31+16]
+	022 Move X19, [X31+24]
+	023 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04515950 BL 0x25F4600
+	0x04515954 B 0x45159A0
+	0x04515958 LDR W9, [X10]
+	0x0451595C ADD W9, W9, 0x4
+	0x04515960 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move X8, [X8+192]
+	003 Move X1, [X8+16]
+	004 Move X2, [X1]
+	005 CallNoReturn X2
+

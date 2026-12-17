@@ -1,0 +1,138 @@
+Type: BlackDeck.Data.MissionClaimRequestHandler+<>c__DisplayClass6_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AAF608 ADRP X0, 0x350C000
+	0x02AAF60C LDR X0, [X0 + 0x440]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <CheckMissions>b__0(BlackDeck.Data.DataModelMission dataMission)
+
+Disassembly:
+	0x02AB211C B 0x2AB2120
+	0x02AB2120 MOV X21, X0
+	0x02AB2124 CMP W1, 0x1
+	0x02AB2128 B.NE 0x2AB2160
+	0x02AB212C MOV X0, X21
+	0x02AB2130 BL 0x5C702E0
+	0x02AB2134 LDR X22, [X0]
+	0x02AB2138 BL 0x5C702F0
+	0x02AB213C ADRP X8, 0x351C000
+	0x02AB2140 LDR X8, [X8 + 0x2E8]
+	0x02AB2144 ADD X0, X31, 0x50
+	0x02AB2148 LDR X1, [X8]
+	0x02AB214C BL 0x481D170
+	0x02AB2150 LDP X24, X19, [X31 + 0x18]
+	0x02AB2154 CBZ X22, 0x2AB2070
+	0x02AB2158 MOV X0, X22
+	0x02AB215C BL 0x259D09C
+	0x02AB2160 MOV X22, X31
+	0x02AB2164 B 0x2AB216C
+	0x02AB2168 MOV X21, X0
+	0x02AB216C ADRP X8, 0x351C000
+	0x02AB2170 LDR X8, [X8 + 0x2E8]
+	0x02AB2174 LDR X1, [X8]
+	0x02AB2178 ADD X0, X31, 0x50
+	0x02AB217C BL 0x481D170
+	0x02AB2180 CBNZ X22, 0x2AB218C
+	0x02AB2184 MOV X0, X21
+	0x02AB2188 BL 0x2682F48
+	0x02AB218C MOV X0, X22
+	0x02AB2190 BL 0x259D09C
+	0x02AB2194 BL 0x22DA5F4
+	0x02AB2198 SUB X31, X31, 0x50
+	0x02AB219C STP X30, X25, [X31 + 0x10]
+	0x02AB21A0 STP X24, X23, [X31 + 0x20]
+	0x02AB21A4 STP X22, X21, [X31 + 0x30]
+	0x02AB21A8 STP X20, X19, [X31 + 0x40]
+	0x02AB21AC ADRP X22, 0x396E000
+	0x02AB21B0 LDRB W8, [X22 + 0xFAF]
+	0x02AB21B4 MOV W20, W2
+	0x02AB21B8 MOV X19, X1
+	0x02AB21BC MOV X21, X0
+	0x02AB21C0 TBNZ X8, 0x0, 0x2AB2214
+	0x02AB21C4 ADRP X0, 0x3504000
+	0x02AB21C8 LDR X0, [X0 + 0x688]
+	0x02AB21CC BL 0x259CE10
+	0x02AB21D0 ADRP X0, 0x350C000
+	0x02AB21D4 LDR X0, [X0 + 0x618]
+	0x02AB21D8 BL 0x259CE10
+	0x02AB21DC ADRP X0, 0x3509000
+	0x02AB21E0 LDR X0, [X0 + 0x438]
+	0x02AB21E4 BL 0x259CE10
+	0x02AB21E8 ADRP X0, 0x3509000
+	0x02AB21EC LDR X0, [X0 + 0x440]
+	0x02AB21F0 BL 0x259CE10
+	0x02AB21F4 ADRP X0, 0x351C000
+	0x02AB21F8 LDR X0, [X0 + 0xAA8]
+	0x02AB21FC BL 0x259CE10
+	0x02AB2200 ADRP X0, 0x351C000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3972F97]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x350C4C8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+3991], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {61}
+	018 Move X0, X20
+	019 Move X1, X31
+	020 Call DataModelMission.get_Type, X0
+	021 Move W8, [X19+16]
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move X0, X20
+	024 Move X1, X31
+	025 Call DataModelMission.get_Config, X0
+	026 Compare X0, 0
+	027 JumpIfEqual {61}
+	028 Move X8, [X0]
+	029 Move X10, [0x350C4C8]
+	030 Move X20, X0
+	031 NotImplemented "Instruction LDRH not yet implemented."
+	032 Move X1, [X10]
+	033 Compare X9, 0
+	034 JumpIfEqual {41}
+	035 Move X10, [X8+176]
+	036 Add X10, X10, 8
+	037 NotImplemented "Instruction LDUR not yet implemented."
+	038 NotImplemented "Instruction CMP not yet implemented."
+	039 Subtract X9, X9, 1
+	040 Add X10, X10, 16
+	041 Move W2, 4
+	042 Move X0, X20
+	043 Call 0x25F8600
+	044 Move W0, W31
+	045 Move W9, [X10]
+	046 Add W9, W9, 4
+	047 Add X8, X8, W9
+	048 Add X0, X8, 312
+	049 Move X8, [X0]
+	050 Move X1, [X0+8]
+	051 Move X0, X20
+	052 NotImplemented "Instruction BLR not yet implemented."
+	053 Move W8, [X19+20]
+	054 NotImplemented "Instruction CMP not yet implemented."
+	055 NotImplemented "Instruction CSET not yet implemented."
+	056 Move X20, [X31+16]
+	057 Move X19, [X31+24]
+	058 Move X30, [X31+32]
+	059 Move X21, [X31+40]
+	060 Return X0
+	061 Call 0x25A10A4
+

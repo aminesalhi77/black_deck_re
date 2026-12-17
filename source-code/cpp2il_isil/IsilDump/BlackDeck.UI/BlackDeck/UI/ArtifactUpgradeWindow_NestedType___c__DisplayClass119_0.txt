@@ -1,0 +1,60 @@
+Type: BlackDeck.UI.ArtifactUpgradeWindow+<>c__DisplayClass119_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03270F80 B.EQ 0x3270FA0
+	0x03270F84 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <SetTimer>b__0()
+
+Disassembly:
+	0x03270F88 ADD X10, X10, 0x10
+	0x03270F8C B.NE 0x3270F78
+	0x03270F90 MOVZ W2, 0x22
+	0x03270F94 MOV X0, X27
+	0x03270F98 BL 0x25F4600
+	0x03270F9C B 0x3270FB0
+	0x03270FA0 LDR W9, [X10]
+	0x03270FA4 ADD W9, W9, 0x22
+	0x03270FA8 ADD X8, X8, W9, 0x4, SXTW
+	0x03270FAC ADD X0, X8, 0x138
+	0x03270FB0 LDP X8, X2, [X0]
+	0x03270FB4 MOV X0, X27
+	0x03270FB8 MOV X1, X21
+	0x03270FBC BLR X8
+	0x03270FC0 CBZ X26, 0x3271C44
+	0x03270FC4 MOV X1, X0
+	0x03270FC8 MOV X0, X26
+	0x03270FCC MOV X2, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0+16]
+	004 Compare X8, 0
+	005 JumpIfEqual {23}
+	006 Move X19, X0
+	007 Add X0, X8, 768
+	008 Move X1, X31
+	009 Move [X8+768], X31
+	010 Call 0x25A0DBC
+	011 Move X8, [X19+24]
+	012 Compare X8, 0
+	013 JumpIfEqual {20}
+	014 Move X2, [X8+24]
+	015 Move X0, [X8+64]
+	016 Move X1, [X8+40]
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 CallNoReturn X2
+	020 Move X30, [X31+16]
+	021 Move X19, [X31+24]
+	022 Return 
+	023 Call 0x25A10A4
+

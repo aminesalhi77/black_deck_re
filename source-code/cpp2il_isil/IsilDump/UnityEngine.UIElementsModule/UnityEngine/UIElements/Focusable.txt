@@ -1,0 +1,784 @@
+Type: UnityEngine.UIElements.Focusable
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05B71BFC BL 0x259D0A4
+	0x05B71C00 STR X30, [X31 - 0x10]!
+	0x05B71C04 LDR X0, [X0 + 0x68]
+	0x05B71C08 CBZ X0, 0x5B71C14
+	0x05B71C0C LDR X30, [X31], #0x10
+	0x05B71C10 B 0x5B71C18
+	0x05B71C14 BL 0x259D0A4
+	0x05B71C18 STR X30, [X31 - 0x20]!
+	0x05B71C1C STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call CallbackEventHandler..ctor, X0
+	006 Move W8, 1
+	007 Move [X19+32], W8
+	008 Move [X19+36], W31
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: UnityEngine.UIElements.FocusController get_focusController()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Boolean get_focusable()
+
+Disassembly:
+	0x05B71C20 MOV X20, X0
+	0x05B71C24 LDR X8, [X20 + 0x18]!
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_focusable(System.Boolean value)
+
+Disassembly:
+	0x05B71C28 CBZ X8, 0x5B71C4C
+	0x05B71C2C MOV X19, X0
+	0x05B71C30 BL 0x5B72C20
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+32], W8
+	003 Return 
+
+Method: System.Int32 get_tabIndex()
+
+Disassembly:
+	0x05B71C34 STR X31, [X19 + 0x18]
+	0x05B71C38 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Void set_tabIndex(System.Int32 value)
+
+Disassembly:
+	0x05B71C3C LDP X20, X19, [X31 + 0x10]
+	0x05B71C40 MOV X1, X31
+
+ISIL:
+	001 Move [X0+36], W1
+	002 Return 
+
+Method: System.Boolean get_delegatesFocus()
+
+Disassembly:
+	0x05B71C44 LDR X30, [X31], #0x20
+	0x05B71C48 B 0x259CDBC
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_delegatesFocus(System.Boolean value)
+
+Disassembly:
+	0x05B71C4C LDP X20, X19, [X31 + 0x10]
+	0x05B71C50 LDR X30, [X31], #0x20
+	0x05B71C54 RET
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+40], W8
+	003 Return 
+
+Method: System.Boolean get_excludeFromFocusRing()
+
+Disassembly:
+	0x05B71C58 STR X30, [X31 - 0x10]!
+	0x05B71C5C LDR X0, [X0 + 0x68]
+
+ISIL:
+	001 Move W0, [X0+41]
+	002 Return X0
+
+Method: System.Void set_excludeFromFocusRing(System.Boolean value)
+
+Disassembly:
+	0x05B71C60 CBZ X0, 0x5B71C6C
+	0x05B71C64 LDR X30, [X31], #0x10
+	0x05B71C68 B 0x5B71C18
+	0x05B71C6C BL 0x259D0A4
+	0x05B71C70 LDR S0, [X0 + 0xC0]
+	0x05B71C74 RET
+	0x05B71C78 STR S0, [X0 + 0xC0]
+	0x05B71C7C RET
+	0x05B71C80 SUB X31, X31, 0xA0
+	0x05B71C84 STR D10, [X31 + 0x50]
+	0x05B71C88 STP D9, D8, [X31 + 0x58]
+	0x05B71C8C STR X30, [X31 + 0x68]
+	0x05B71C90 STP X24, X23, [X31 + 0x70]
+	0x05B71C94 STP X22, X21, [X31 + 0x80]
+	0x05B71C98 STP X20, X19, [X31 + 0x90]
+	0x05B71C9C MRS X23, 0xC000
+	0x05B71CA0 LDR X8, [X23 + 0x28]
+	0x05B71CA4 ADRP X20, 0x8C7000
+	0x05B71CA8 MOV X19, X0
+	0x05B71CAC STR X8, [X31 + 0x48]
+	0x05B71CB0 LDRB W8, [X20 + 0x4F7]
+	0x05B71CB4 TBNZ X8, 0x0, 0x5B71CD8
+	0x05B71CB8 ADRP X0, 0x4F1000
+	0x05B71CBC LDR X0, [X0 + 0x260]
+	0x05B71CC0 BL 0x259CE10
+	0x05B71CC4 ADRP X0, 0x48C000
+	0x05B71CC8 LDR X0, [X0 + 0xA30]
+	0x05B71CCC BL 0x259CE10
+	0x05B71CD0 MOVZ W8, 0x1
+	0x05B71CD4 STRB W8, [X20 + 0x4F7]
+	0x05B71CD8 STR W31, [X31 + 0x8]
+	0x05B71CDC STR X31, [X31]
+	0x05B71CE0 STP X31, X31, [X31 + 0x30]
+	0x05B71CE4 STRH W31, [X31 + 0x40]
+	0x05B71CE8 LDP S9, S8, [X19 + 0xA8]
+	0x05B71CEC LDR S10, [X19 + 0xB0]
+	0x05B71CF0 MOV X0, X31
+	0x05B71CF4 BL 0x59A2CB4
+	0x05B71CF8 MOV X0, X19
+	0x05B71CFC STR S0, [X19 + 0xC0]
+	0x05B71D00 BL 0x5B72258
+	0x05B71D04 LDR S4, [X19 + 0xC0]
+	0x05B71D08 MOV X0, X19
+	0x05B71D0C STP S0, S1, [X19 + 0xA0]
+	0x05B71D10 STP S2, S3, [X19 + 0xA8]
+	0x05B71D14 BL 0x5B72350
+	0x05B71D18 MOV X0, X19
+	0x05B71D1C STR S0, [X19 + 0xB0]
+	0x05B71D20 BL 0x5B71814
+	0x05B71D24 CBZ X0, 0x5B72250
+	0x05B71D28 MOV X1, X31
+	0x05B71D2C BL 0x5BABE38
+	0x05B71D30 CBZ X0, 0x5B72250
+	0x05B71D34 ADRP X24, 0x48C000
+	0x05B71D38 LDR X8, [X0]
+	0x05B71D3C LDR X24, [X24 + 0xA30]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x8CB4CA]
+	006 Move W19, W1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x48FF98]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1226], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {44}
+	018 Move X9, [0x48FF98]
+	019 Move X8, [X20]
+	020 Move X1, [X9]
+	021 Move W10, [X8+304]
+	022 Move W9, [X1+304]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X8, [X8+200]
+	025 Add X8, X8, X9
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move X0, X20
+	029 Move X1, X31
+	030 Call VisualElement.get_isCompositeRoot, X0
+	031 Move TEMP, X0
+	032 And TEMP, TEMP, 1
+	033 Compare TEMP, 1
+	034 Invalid "Jump target not found in method."
+	035 And W8, W19, 1
+	036 Move [X20+41], W8
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X30, [X31+32]
+	040 Move X21, [X31+40]
+	041 Return 
+	042 Move X0, X20
+	043 Call 0x25A1440
+	044 Call 0x25A10A4
+	045 Move X0, [0x449F70]
+	046 Call 0x25A0E24
+	047 Call 0x25A1098
+	048 Move X19, X0
+	049 Move X0, [0x4F51B0]
+	050 Call 0x25A0E24
+	051 Move X1, X0
+	052 Move X0, X19
+	053 Move X2, X31
+	054 Call InvalidOperationException..ctor, X0, X1
+	055 Move X0, [0x4F51B8]
+	056 Call 0x25A0E24
+	057 Move X1, X0
+	058 Move X0, X19
+	059 Call 0x25A0F74
+
+Method: System.Boolean get_canGrabFocus()
+
+Disassembly:
+	0x05B71D40 MOV X20, X0
+	0x05B71D44 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void Focus()
+
+Disassembly:
+	0x05B71D48 LDR X1, [X24]
+	0x05B71D4C CBZ X9, 0x5B71D70
+	0x05B71D50 LDR X10, [X8 + 0xB0]
+	0x05B71D54 ADD X10, X10, 0x8
+	0x05B71D58 LDUR X11, [X10 - 0x8]
+	0x05B71D5C CMP X11, X1
+	0x05B71D60 B.EQ 0x5B71D80
+	0x05B71D64 SUBS X9, X9, 0x1
+	0x05B71D68 ADD X10, X10, 0x10
+	0x05B71D6C B.NE 0x5B71D58
+	0x05B71D70 MOVZ W2, 0x35
+	0x05B71D74 MOV X0, X20
+	0x05B71D78 BL 0x25F4600
+	0x05B71D7C B 0x5B71D90
+	0x05B71D80 LDR W9, [X10]
+	0x05B71D84 ADD W9, W9, 0x35
+	0x05B71D88 ADD X8, X8, W9, 0x4, SXTW
+	0x05B71D8C ADD X0, X8, 0x138
+	0x05B71D90 LDP X8, X1, [X0]
+	0x05B71D94 MOV X0, X20
+	0x05B71D98 BLR X8
+	0x05B71D9C STR X0, [X31]
+	0x05B71DA0 STR W1, [X31 + 0x8]
+	0x05B71DA4 ADD X0, X31, 0x0
+	0x05B71DA8 MOV X1, X31
+	0x05B71DAC BL 0x5BBEA68
+	0x05B71DB0 MOV X20, X0
+	0x05B71DB4 FMOV S0, W31
+	0x05B71DB8 MOV X0, X31
+	0x05B71DBC BL 0x5BBD1EC
+	0x05B71DC0 MOV X1, X0
+	0x05B71DC4 MOV X0, X20
+	0x05B71DC8 MOV X2, X31
+	0x05B71DCC BL 0x5BBB0C0
+	0x05B71DD0 TBNZ X0, 0x0, 0x5B71DF8
+	0x05B71DD4 LDR S0, [X19 + 0xB0]
+	0x05B71DD8 FCMP S0, S10
+	0x05B71DDC B.NE 0x5B71DF8
+	0x05B71DE0 LDR S0, [X19 + 0xA8]
+	0x05B71DE4 FCMP S0, S9
+	0x05B71DE8 B.NE 0x5B71DF8
+	0x05B71DEC LDR S0, [X19 + 0xAC]
+	0x05B71DF0 FCMP S0, S8
+	0x05B71DF4 B.EQ 0x5B72090
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X0]
+	005 Move X19, X0
+	006 Move X9, [X8+552]
+	007 Move X1, [X8+560]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Compare X0, 0
+	010 JumpIfEqual {34}
+	011 Move X8, [X19]
+	012 Move X0, X19
+	013 Move X9, [X8+568]
+	014 Move X1, [X8+576]
+	015 NotImplemented "Instruction BLR not yet implemented."
+	016 Move TEMP, X0
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfNotEqual {38}
+	020 Move X0, X19
+	021 Call Focusable.GetFocusDelegate, X0
+	022 Move X8, [X19]
+	023 Move X20, X0
+	024 Move X0, X19
+	025 Move X9, [X8+552]
+	026 Move X1, [X8+560]
+	027 NotImplemented "Instruction BLR not yet implemented."
+	028 Compare X0, 0
+	029 JumpIfEqual {53}
+	030 NotImplemented "Instruction CMP not yet implemented."
+	031 NotImplemented "Instruction CSET not yet implemented."
+	032 Move W3, 1
+	033 Move X1, X20
+	034 Move X20, [X31+16]
+	035 Move X19, [X31+24]
+	036 Move X30, [X31+32]
+	037 Return 
+	038 Move X8, [X19]
+	039 Move X0, X19
+	040 Move X9, [X8+552]
+	041 Move X1, [X8+560]
+	042 NotImplemented "Instruction BLR not yet implemented."
+	043 Compare X0, 0
+	044 JumpIfEqual {53}
+	045 Move W3, 1
+	046 Move X1, X31
+	047 Move W2, W31
+	048 Move X20, [X31+16]
+	049 Move X19, [X31+24]
+	050 Move X30, [X31+32]
+	051 Call FocusController.SwitchFocus, X0, X1, X2, X3
+	052 Return 
+	053 Call 0x25A10A4
+
+Method: System.Void Blur()
+
+Disassembly:
+	0x05B71F40 LDP X8, X3, [X0]
+	0x05B71F44 MOV X0, X20
+	0x05B71F48 MOV X1, X21
+	0x05B71F4C MOV X2, X22
+	0x05B71F50 BLR X8
+	0x05B71F54 MOV X0, X19
+	0x05B71F58 BL 0x5B71814
+	0x05B71F5C CBZ X0, 0x5B72250
+	0x05B71F60 MOV X1, X31
+	0x05B71F64 BL 0x5BABE38
+	0x05B71F68 LDR S0, [X19 + 0xA8]
+	0x05B71F6C LDR S1, [X19 + 0xB0]
+	0x05B71F70 MOV X20, X0
+	0x05B71F74 MOV X0, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0]
+	004 Move X19, X0
+	005 Move X9, [X8+552]
+	006 Move X1, [X8+560]
+	007 NotImplemented "Instruction BLR not yet implemented."
+	008 Compare X0, 0
+	009 JumpIfEqual {15}
+	010 Move W3, 1
+	011 Move X1, X19
+	012 Move W2, W31
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Return 
+
+Method: System.Void BlurImmediately()
+
+Disassembly:
+	0x05B71FD0 LDR W8, [X8]
+	0x05B71FD4 ADD W8, W8, 0x36
+	0x05B71FD8 ADD X8, X9, W8, 0x4, SXTW
+	0x05B71FDC ADD X0, X8, 0x138
+	0x05B71FE0 LDP X8, X3, [X0]
+	0x05B71FE4 MOV X0, X20
+	0x05B71FE8 MOV X1, X21
+	0x05B71FEC MOV X2, X22
+	0x05B71FF0 BLR X8
+	0x05B71FF4 MOV X0, X19
+	0x05B71FF8 BL 0x5B71814
+	0x05B71FFC CBZ X0, 0x5B72250
+	0x05B72000 MOV X1, X31
+	0x05B72004 BL 0x5BABE38
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0]
+	004 Move X19, X0
+	005 Move X9, [X8+552]
+	006 Move X1, [X8+560]
+	007 NotImplemented "Instruction BLR not yet implemented."
+	008 Compare X0, 0
+	009 JumpIfEqual {17}
+	010 Move W3, 2
+	011 Move X1, X19
+	012 Move W2, W31
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Call FocusController.Blur, X0, X1, X2, X3
+	016 Return 
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Return 
+
+Method: UnityEngine.UIElements.Focusable GetFocusDelegate()
+
+Disassembly:
+	0x05B71DF8 LDR X0, [X19 + 0x68]
+	0x05B71DFC CBZ X0, 0x5B72250
+	0x05B71E00 BL 0x5B71694
+	0x05B71E04 CBZ X0, 0x5B72250
+	0x05B71E08 LDR S0, [X19 + 0xB0]
+	0x05B71E0C FMOV S1, 1
+	0x05B71E10 FDIV S1, S1, S0
+	0x05B71E14 FCMP S0, 0x0
+	0x05B71E18 FMOV S0, W31
+	0x05B71E1C FCSEL S0, S0, S1, EQ
+	0x05B71E20 BL 0x5B72420
+	0x05B71E24 MOV X0, X19
+	0x05B71E28 BL 0x5B71814
+	0x05B71E2C CBZ X0, 0x5B72250
+	0x05B71E30 MOV X1, X31
+	0x05B71E34 BL 0x5BABE38
+	0x05B71E38 MOV X20, X0
+	0x05B71E3C FMOV S0, W31
+	0x05B71E40 MOV X0, X31
+	0x05B71E44 BL 0x5BBEB24
+	0x05B71E48 CBZ X20, 0x5B72250
+	0x05B71E4C LDR X9, [X20]
+	0x05B71E50 MOV X8, X1
+	0x05B71E54 LDR X1, [X24]
+	0x05B71E58 MOV X21, X0
+	0x05B71E5C LDRH W10, [X9 + 0x12E]
+	0x05B71E60 AND X22, X8, 0x0
+	0x05B71E64 CBZ X10, 0x5B71E88
+	0x05B71E68 LDR X8, [X9 + 0xB0]
+	0x05B71E6C ADD X8, X8, 0x8
+	0x05B71E70 LDUR X11, [X8 - 0x8]
+	0x05B71E74 CMP X11, X1
+	0x05B71E78 B.EQ 0x5B71E98
+	0x05B71E7C SUBS X10, X10, 0x1
+	0x05B71E80 ADD X8, X8, 0x10
+	0x05B71E84 B.NE 0x5B71E70
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x8CB4CB]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x48FF98]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+1227], W8
+	014 Compare X19, 0
+	015 JumpIfEqual {35}
+	016 Move X20, [0x48FF98]
+	017 Move W8, [X19+40]
+	018 Compare W8, 0
+	019 JumpIfEqual {35}
+	020 Move X9, [X19]
+	021 Move X8, [X20]
+	022 Move W11, [X9+304]
+	023 Move W10, [X8+304]
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Move X0, X31
+	026 Move X9, [X9+200]
+	027 Add X9, X9, X10
+	028 NotImplemented "Instruction LDUR not yet implemented."
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 NotImplemented "Instruction CSEL not yet implemented."
+	031 Call Focusable.GetFirstFocusableChild, X0
+	032 Move X19, X0
+	033 Compare X0, 0
+	034 JumpIfNotEqual {17}
+	035 Move X0, X19
+	036 Move X20, [X31+16]
+	037 Move X19, [X31+24]
+	038 Move X30, [X31+32]
+	039 Return X0
+
+Method: UnityEngine.UIElements.Focusable GetFirstFocusableChild(UnityEngine.UIElements.VisualElement ve)
+
+Disassembly:
+	0x05B72008 LDP S0, S1, [X19 + 0xAC]
+	0x05B7200C MOV X20, X0
+	0x05B72010 MOV X0, X31
+	0x05B72014 FMUL S0, S0, S1
+	0x05B72018 BL 0x5BBEB24
+	0x05B7201C CBZ X20, 0x5B72250
+	0x05B72020 LDR X9, [X20]
+	0x05B72024 MOV X8, X1
+	0x05B72028 LDR X1, [X24]
+	0x05B7202C MOV X21, X0
+	0x05B72030 LDRH W10, [X9 + 0x12E]
+	0x05B72034 AND X22, X8, 0x0
+	0x05B72038 CBZ X10, 0x5B7205C
+	0x05B7203C LDR X8, [X9 + 0xB0]
+	0x05B72040 ADD X8, X8, 0x8
+	0x05B72044 LDUR X11, [X8 - 0x8]
+	0x05B72048 CMP X11, X1
+	0x05B7204C B.EQ 0x5B7206C
+	0x05B72050 SUBS X10, X10, 0x1
+	0x05B72054 ADD X8, X8, 0x10
+	0x05B72058 B.NE 0x5B72044
+	0x05B7205C MOVZ W2, 0x18
+	0x05B72060 MOV X0, X20
+	0x05B72064 BL 0x25F4600
+	0x05B72068 B 0x5B7207C
+	0x05B7206C LDR W8, [X8]
+	0x05B72070 ADD W8, W8, 0x18
+	0x05B72074 ADD X8, X9, W8, 0x4, SXTW
+	0x05B72078 ADD X0, X8, 0x138
+	0x05B7207C LDP X8, X3, [X0]
+	0x05B72080 MOV X0, X20
+	0x05B72084 MOV X1, X21
+	0x05B72088 MOV X2, X22
+	0x05B7208C BLR X8
+	0x05B72090 LDR X0, [X19 + 0x68]
+	0x05B72094 CBZ X0, 0x5B72250
+	0x05B72098 BL 0x5B71694
+	0x05B7209C CBZ X0, 0x5B72250
+	0x05B720A0 LDR X1, [X19 + 0x20]
+	0x05B720A4 ADD X8, X0, 0x190
+	0x05B720A8 STR X1, [X0 + 0x190]
+	0x05B720AC MOV X0, X8
+	0x05B720B0 BL 0x259CDBC
+	0x05B720B4 LDR X0, [X19 + 0x68]
+	0x05B720B8 CBZ X0, 0x5B72250
+	0x05B720BC BL 0x5B71694
+	0x05B720C0 CBZ X0, 0x5B72250
+	0x05B720C4 LDR W8, [X19 + 0x50]
+	0x05B720C8 STR W8, [X0 + 0x1D8]
+	0x05B720CC LDR X0, [X19 + 0x68]
+	0x05B720D0 CBZ X0, 0x5B72250
+	0x05B720D4 BL 0x5B71694
+	0x05B720D8 CBZ X0, 0x5B72250
+	0x05B720DC MOV W1, W31
+	0x05B720E0 MOV X2, X31
+	0x05B720E4 BL 0x5B96E40
+	0x05B720E8 LDR X0, [X19 + 0x68]
+	0x05B720EC CBZ X0, 0x5B72250
+	0x05B720F0 BL 0x5B71694
+	0x05B720F4 STRH W31, [X31 + 0x30]
+	0x05B720F8 LDUR V0, [X19 + 0x58]
+	0x05B720FC LDRB W8, [X19 + 0x55]
+	0x05B72100 LDRB W9, [X19 + 0x54]
+	0x05B72104 STUR V0, [X31 + 0x32]
+	0x05B72108 LDR V0, [X31 + 0x3]
+	0x05B7210C LDRH W10, [X31 + 0x40]
+	0x05B72110 STR V0, [X31 + 0x1]
+	0x05B72114 STRH W10, [X31 + 0x20]
+	0x05B72118 CBZ X0, 0x5B72250
+	0x05B7211C STRB W9, [X0 + 0x38]
+	0x05B72120 STRB W8, [X0 + 0x39]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Compare X0, 0
+	009 JumpIfEqual {88}
+	010 Move X8, [X0+888]
+	011 Move X19, X0
+	012 Add X0, X31, 8
+	013 Move X1, X31
+	014 Move [X31+8], X8
+	015 Call Hierarchy.get_childCount, X0
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Move W20, W0
+	018 Move W21, W31
+	019 Move X8, [X19+888]
+	020 Add X0, X31, 8
+	021 Move W1, W21
+	022 Move X2, X31
+	023 Move [X31+8], X8
+	024 Call Hierarchy.get_Item, X0, X1
+	025 Compare X0, 0
+	026 JumpIfEqual {88}
+	027 Move X8, [X0]
+	028 Move X22, X0
+	029 Move X9, [X8+568]
+	030 Move X1, [X8+576]
+	031 NotImplemented "Instruction BLR not yet implemented."
+	032 Move TEMP, X0
+	033 And TEMP, TEMP, 1
+	034 Compare TEMP, 1
+	035 JumpIfNotEqual {41}
+	036 Move W8, [X22+36]
+	037 Move TEMP, X8
+	038 And TEMP, TEMP, -2147483648
+	039 Compare TEMP, -2147483648
+	040 JumpIfNotEqual {78}
+	041 Move X8, [X22+888]
+	042 Add X0, X31, 8
+	043 Move X1, X31
+	044 Move [X31+8], X8
+	045 Call Hierarchy.get_parent, X0
+	046 Compare X0, 0
+	047 JumpIfEqual {61}
+	048 Move X8, [X22+888]
+	049 Add X0, X31, 8
+	050 Move X1, X31
+	051 Move [X31+8], X8
+	052 Call Hierarchy.get_parent, X0
+	053 Compare X0, 0
+	054 JumpIfEqual {88}
+	055 Move X8, [X0]
+	056 Move X9, [X8+1896]
+	057 Move X1, [X8+1904]
+	058 NotImplemented "Instruction BLR not yet implemented."
+	059 NotImplemented "Instruction CMP not yet implemented."
+	060 NotImplemented "Instruction CSET not yet implemented."
+	061 Move W23, W31
+	062 Move X0, X22
+	063 Move X1, X31
+	064 Call VisualElement.get_isCompositeRoot, X0
+	065 Move TEMP, X0
+	066 And TEMP, TEMP, 1
+	067 Compare TEMP, 1
+	068 JumpIfEqual {75}
+	069 Compare W23, 0
+	070 JumpIfNotEqual {75}
+	071 Move X0, X22
+	072 Call Focusable.GetFirstFocusableChild, X0
+	073 Compare X0, 0
+	074 JumpIfNotEqual {87}
+	075 Add W21, W21, 1
+	076 NotImplemented "Instruction CMP not yet implemented."
+	077 Move X22, X31
+	078 Move X0, X22
+	079 Move X20, [X31+48]
+	080 Move X19, [X31+56]
+	081 Move X22, [X31+32]
+	082 Move X21, [X31+40]
+	083 Move X30, [X31+16]
+	084 Move X23, [X31+24]
+	085 Add X31, X31, 64
+	086 Return X0
+	087 Move X22, X0
+	088 Call 0x25A10A4
+
+Method: System.Void ExecuteDefaultAction(UnityEngine.UIElements.EventBase evt)
+
+Disassembly:
+	0x05B72124 LDRH W8, [X31 + 0x20]
+	0x05B72128 LDR V0, [X31 + 0x1]
+	0x05B7212C STRH W8, [X0 + 0x4A]
+	0x05B72130 STUR V0, [X0 + 0x3A]
+	0x05B72134 LDR X0, [X19 + 0x68]
+	0x05B72138 CBZ X0, 0x5B72250
+	0x05B7213C BL 0x5B71694
+	0x05B72140 CBZ X0, 0x5B72250
+	0x05B72144 LDR S0, [X19 + 0x2C]
+	0x05B72148 STR S0, [X0 + 0x34]
+	0x05B7214C LDR X0, [X19 + 0x68]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X2, X31
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Call CallbackEventHandler.ExecuteDefaultAction, X0, X1
+	008 Move X0, X20
+	009 Move X1, X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+
+Method: System.Void ExecuteDefaultActionDisabled(UnityEngine.UIElements.EventBase evt)
+
+Disassembly:
+	0x05B721B0 LDR W1, [X8 + 0x10]
+	0x05B721B4 MOV X0, X20
+	0x05B721B8 MOV X2, X31
+	0x05B721BC BL 0x5A8A598
+	0x05B721C0 LDR X8, [X19 + 0x78]
+	0x05B721C4 CBZ X8, 0x5B72250
+	0x05B721C8 LDR W1, [X8 + 0x14]
+	0x05B721CC MOV X0, X20
+	0x05B721D0 MOV X2, X31
+	0x05B721D4 BL 0x5A8A5B8
+	0x05B721D8 LDR X8, [X19 + 0x78]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X2, X31
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Call CallbackEventHandler.ExecuteDefaultActionDisabled, X0, X1
+	008 Move X0, X20
+	009 Move X1, X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Call Focusable.ProcessEvent, X0, X1
+	014 Return 
+
+Method: System.Void ProcessEvent(UnityEngine.UIElements.EventBase evt)
+
+Disassembly:
+	0x05B72150 CBZ X0, 0x5B72250
+	0x05B72154 BL 0x5B71694
+	0x05B72158 CBZ X0, 0x5B72250
+	0x05B7215C LDR X8, [X0]
+	0x05B72160 LDR X9, [X8 + 0x468]
+	0x05B72164 LDR X1, [X8 + 0x470]
+	0x05B72168 BLR X9
+	0x05B7216C CBZ X0, 0x5B72220
+	0x05B72170 ADRP X8, 0x4F0000
+	0x05B72174 LDR X8, [X8 + 0x260]
+	0x05B72178 LDR X9, [X0]
+	0x05B7217C MOV X20, X0
+	0x05B72180 LDR X8, [X8]
+	0x05B72184 LDRB W11, [X9 + 0x130]
+	0x05B72188 LDRB W10, [X8 + 0x130]
+	0x05B7218C CMP W11, W10
+	0x05B72190 B.CC 0x5B72220
+	0x05B72194 LDR X9, [X9 + 0xC8]
+	0x05B72198 ADD X9, X9, X10, 0x3, LSL
+	0x05B7219C LDUR X9, [X9 - 0x8]
+	0x05B721A0 CMP X9, X8
+	0x05B721A4 B.NE 0x5B72220
+	0x05B721A8 LDR X8, [X19 + 0x78]
+	0x05B721AC CBZ X8, 0x5B72250
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {13}
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move X0, X1
+	009 Move X1, X31
+	010 Call EventBase.get_target, X0
+	011 Move X8, [X19+72]
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 Return 
+	017 Move X8, [X20]
+	018 Move X0, X20
+	019 Move X9, [X8+552]
+	020 Move X1, [X8+560]
+	021 NotImplemented "Instruction BLR not yet implemented."
+	022 Compare X0, 0
+	023 JumpIfEqual {13}
+	024 Move X1, X19
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X30, [X31+32]
+	028 Call FocusController.SwitchFocusOnEvent, X0, X1
+	029 Return 
+

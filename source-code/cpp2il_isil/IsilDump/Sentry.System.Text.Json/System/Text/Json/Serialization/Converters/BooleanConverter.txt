@@ -1,0 +1,97 @@
+Type: System.Text.Json.Serialization.Converters.BooleanConverter
+
+Method: System.Void Write(System.Text.Json.Utf8JsonWriter writer, System.Boolean value, System.Text.Json.JsonSerializerOptions options)
+
+Disassembly:
+	0x0512E47C STRB W8, [X19 + 0x605]
+	0x0512E480 LDR X8, [X21 + 0x10]
+	0x0512E484 CBZ X8, 0x512E5B4
+	0x0512E488 ADRP X19, 0xE88000
+	0x0512E48C ADRP X23, 0xE88000
+	0x0512E490 LDR X19, [X19 + 0x50]
+	0x0512E494 LDR X23, [X23 + 0x88]
+	0x0512E498 BL 0x512CEF0
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 And W8, W2, 1
+	004 Move X0, X1
+	005 Move W1, W8
+	006 Move X2, X31
+	007 Call Utf8JsonWriter.WriteBooleanValue, X0, X1
+	008 Return 
+	009 Move [X31-16], X30
+	010 Call 0x25A10A4
+
+Method: System.Void WriteAsPropertyNameCore(System.Text.Json.Utf8JsonWriter writer, System.Boolean value, System.Text.Json.JsonSerializerOptions options, System.Boolean isWritingExtensionDataProperty)
+
+Disassembly:
+	0x0512E49C LDR X8, [X19]
+	0x0512E4A0 MOV X19, X0
+	0x0512E4A4 MOVZ W1, 0x2
+	0x0512E4A8 MOV X0, X8
+	0x0512E4AC BL 0x259CEF4
+	0x0512E4B0 MOV X20, X0
+	0x0512E4B4 CBZ X0, 0x512E5C0
+	0x0512E4B8 LDR X22, [X21 + 0x18]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 And W8, W2, 1
+	004 Move X0, X1
+	005 Move W1, W8
+	006 Move X2, X31
+	007 Call Utf8JsonWriter.WritePropertyName, X0, X1
+	008 Return 
+	009 Move [X31-16], X30
+	010 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x051271A8 LDRB W22, [X8 + 0x79]
+	0x051271AC LDR X0, [X9]
+	0x051271B0 LDR X19, [X19 + 0xD50]
+	0x051271B4 BL 0x259D098
+	0x051271B8 LDR W2, [X21 + 0x18]
+	0x051271BC LDR X3, [X19]
+	0x051271C0 MOV W1, W22
+	0x051271C4 STP X21, X0, [X31 + 0x8]
+	0x051271C8 BL 0x4A98C1C
+	0x051271CC LDR X0, [X20 + 0x20]
+	0x051271D0 CBZ X0, 0x5127524
+	0x051271D4 ADRP X8, 0xF01000
+	0x051271D8 LDR X8, [X8 + 0xD58]
+	0x051271DC ADRP X19, 0xF01000
+	0x051271E0 ADRP X21, 0xF01000
+	0x051271E4 LDR X1, [X8]
+	0x051271E8 LDR X19, [X19 + 0xD20]
+	0x051271EC LDR X21, [X21 + 0xD10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x130A5B6]
+	006 Move X21, [0xF05A90]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xF05A90]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1462], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call JsonConverter`1<Boolean>..ctor, X0
+	023 Return 
+

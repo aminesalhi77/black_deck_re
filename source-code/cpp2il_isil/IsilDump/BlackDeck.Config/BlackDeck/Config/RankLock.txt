@@ -1,0 +1,153 @@
+Type: BlackDeck.Config.RankLock
+
+Method: BlackDeck.ConfigEnums+LockFeature get_LockFeature()
+
+Disassembly:
+	0x0287979C ADRP X9, 0x3747000
+	0x028797A0 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.LockMode get_Mode()
+
+Disassembly:
+	0x028797A4 LDR X9, [X9 + 0x700]
+	0x028797A8 LDR X24, [X8]
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_Mode(BlackDeck.LockMode value)
+
+Disassembly:
+	0x028797AC LDR X0, [X9]
+	0x028797B0 BL 0x259D098
+
+ISIL:
+	001 Move [X0+72], W1
+	002 Return 
+
+Method: System.Int32 get_Rank()
+
+Disassembly:
+	0x028797B4 ADRP X8, 0x3747000
+	0x028797B8 LDR X8, [X8 + 0x730]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 get_Stage()
+
+Disassembly:
+	0x028797BC MOV X1, X24
+	0x028797C0 MOV X3, X31
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_VisibleRank()
+
+Disassembly:
+	0x028797C4 MOV X23, X0
+	0x028797C8 LDR X2, [X8]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Int32 get_VisibleStage()
+
+Disassembly:
+	0x028797CC BL 0x4972B10
+	0x028797D0 LDR X8, [X25]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Boolean get_IsShowWindow()
+
+Disassembly:
+	0x028797D4 MOV X1, X23
+	0x028797D8 LDR X0, [X8 + 0xB8]
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Boolean get_IsShowAtRankUpWindow()
+
+Disassembly:
+	0x028797DC STR X23, [X0 + 0x10]!
+	0x028797E0 BL 0x259CDBC
+
+ISIL:
+	001 Move W0, [X0+37]
+	002 Return X0
+
+Method: System.Boolean get_IsCheckBanned()
+
+Disassembly:
+	0x028797E4 ADRP X26, 0x3747000
+	0x028797E8 LDR X26, [X26 + 0x6D8]
+
+ISIL:
+	001 Move W0, [X0+38]
+	002 Return X0
+
+Method: System.String get_Image()
+
+Disassembly:
+	0x028797EC MOV X0, X22
+	0x028797F0 MOV X1, X23
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.String get_Label()
+
+Disassembly:
+	0x028797F4 LDR X2, [X26]
+	0x028797F8 BL 0x368E814
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.String get_Description()
+
+Disassembly:
+	0x028797FC LDR X8, [X25]
+	0x02879800 LDR X22, [X20 + 0x28]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.String get_PopUpTag()
+
+Disassembly:
+	0x02879804 MOV W24, W0
+	0x02879808 LDR W9, [X8 + 0xE0]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0287980C CBNZ W9, 0x287981C
+	0x02879810 MOV X0, X8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

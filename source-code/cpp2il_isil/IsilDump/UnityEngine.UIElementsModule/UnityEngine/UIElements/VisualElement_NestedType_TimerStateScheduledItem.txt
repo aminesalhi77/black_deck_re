@@ -1,0 +1,97 @@
+Type: UnityEngine.UIElements.VisualElement+TimerStateScheduledItem
+
+Method: System.Void .ctor(UnityEngine.UIElements.VisualElement handler, System.Action`1<UnityEngine.UIElements.TimerState> updateEvent)
+
+Disassembly:
+	0x05BBBE7C ADD X0, X19, 0x10
+	0x05BBBE80 MOV X1, X31
+	0x05BBBE84 EOR W20, W9, W8, 0x0
+	0x05BBBE88 BL 0x4E24538
+	0x05BBBE8C MOVZ W9, 0x317
+	0x05BBBE90 MOVZ W8, 0x319
+	0x05BBBE94 MUL W9, W20, W9
+	0x05BBBE98 LDP X20, X19, [X31 + 0x10]
+	0x05BBBE9C MOVZ W10, 0x23B
+	0x05BBBEA0 MUL W8, W21, W8
+	0x05BBBEA4 MUL W10, W0, W10
+	0x05BBBEA8 EOR W8, W9, W8, 0x0
+	0x05BBBEAC EOR W0, W8, W10, 0x0
+	0x05BBBEB0 LDP X30, X21, [X31], #0x20
+	0x05BBBEB4 RET
+	0x05BBBEB8 STP X30, X21, [X31 - 0x20]!
+	0x05BBBEBC STP X20, X19, [X31 + 0x10]
+	0x05BBBEC0 MOV X1, X31
+	0x05BBBEC4 MOV X19, X0
+	0x05BBBEC8 BL 0x4E24538
+	0x05BBBECC LDR W8, [X19 + 0x4]
+	0x05BBBED0 MOVZ W20, 0x18D
+	0x05BBBED4 MUL W9, W0, W20
+	0x05BBBED8 ADD X0, X19, 0x8
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x88177E]
+	008 Move X23, [0x4AC170]
+	009 Move X19, X2
+	010 Move X20, X1
+	011 Move X21, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x4AC170]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X22+1918], W8
+	020 Move X3, [X23]
+	021 Move X0, X21
+	022 Move X1, X20
+	023 Move X2, X19
+	024 Move X20, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move X22, [X31+16]
+	027 Move X21, [X31+24]
+	028 Move X30, [X31+48]
+	029 Move X23, [X31+56]
+	030 Call 0x40EDD54, X0, X1, X2
+	031 Return 
+
+Method: System.Void PerformTimerUpdate(UnityEngine.UIElements.TimerState state)
+
+Disassembly:
+	0x05BBDCA8 ADD X1, X31, 0x0
+	0x05BBDCAC MOV X0, X19
+	0x05BBDCB0 STR V0, [X31]
+	0x05BBDCB4 STR X8, [X31 + 0x10]
+	0x05BBDCB8 BL 0x5BBDBC4
+	0x05BBDCBC LDP X20, X19, [X31 + 0x30]
+	0x05BBDCC0 LDP X30, X21, [X31 + 0x20]
+	0x05BBDCC4 AND W0, W0, 0x1
+	0x05BBDCC8 ADD X31, X31, 0x40
+	0x05BBDCCC RET
+	0x05BBDCD0 STP X30, X19, [X31 - 0x10]!
+	0x05BBDCD4 MOV X1, X31
+	0x05BBDCD8 MOV X19, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0+64]
+	003 Compare W8, 0
+	004 JumpIfEqual {13}
+	005 Move X8, [X0+80]
+	006 Compare X8, 0
+	007 JumpIfEqual {15}
+	008 Move X4, [X8+24]
+	009 Move X0, [X8+64]
+	010 Move X3, [X8+40]
+	011 Move X30, [X31+16]
+	012 CallNoReturn X4
+	013 Move X30, [X31+16]
+	014 Return 
+	015 Call 0x25A10A4
+

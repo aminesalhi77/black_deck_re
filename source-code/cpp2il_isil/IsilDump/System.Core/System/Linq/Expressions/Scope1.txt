@@ -1,0 +1,265 @@
+Type: System.Linq.Expressions.Scope1
+
+Method: System.Void .ctor(System.Collections.Generic.IReadOnlyList`1<System.Linq.Expressions.ParameterExpression> variables, System.Linq.Expressions.Expression body)
+
+Disassembly:
+	0x0526AF60 B 0x5244640
+
+ISIL:
+No ISIL was generated
+Method: System.Void .ctor(System.Collections.Generic.IReadOnlyList`1<System.Linq.Expressions.ParameterExpression> variables, System.Object body)
+
+Disassembly:
+	0x0526AF64 STR X30, [X31 - 0x30]!
+	0x0526AF68 STP X22, X21, [X31 + 0x10]
+	0x0526AF6C STP X20, X19, [X31 + 0x20]
+	0x0526AF70 ADRP X22, 0x11C4000
+	0x0526AF74 ADRP X21, 0xD4C000
+	0x0526AF78 LDRB W8, [X22 + 0x1BB]
+	0x0526AF7C LDR X21, [X21 + 0xF70]
+	0x0526AF80 MOV X19, X1
+	0x0526AF84 MOV X20, X0
+	0x0526AF88 TBNZ X8, 0x0, 0x526AFA0
+	0x0526AF8C ADRP X0, 0xD4C000
+	0x0526AF90 LDR X0, [X0 + 0xF70]
+	0x0526AF94 BL 0x259CE10
+	0x0526AF98 MOVZ W8, 0x1
+	0x0526AF9C STRB W8, [X22 + 0x1BB]
+	0x0526AFA0 MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X2
+	006 Move X20, X1
+	007 Move X21, X0
+	008 Call BlockExpression..ctor, X0
+	009 Move X0, X21
+	010 Move [X0+16], X20
+	011 Move X1, X20
+	012 Call 0x25A0DBC
+	013 Move [X21+24], X19
+	014 Move X1, X19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X0, X21
+	018 Move X30, [X31+32]
+	019 Move X21, [X31+40]
+	020 Call 0x25A0DBC
+	021 Return 
+
+Method: System.Linq.Expressions.Expression GetExpression(System.Int32 index)
+
+Disassembly:
+	0x0526AFA4 MOV X1, X19
+	0x0526AFA8 BL 0x526AFE0
+	0x0526AFAC LDR X8, [X21]
+	0x0526AFB0 MOV X19, X0
+	0x0526AFB4 MOV X0, X8
+	0x0526AFB8 BL 0x259D098
+	0x0526AFBC MOV X1, X19
+	0x0526AFC0 MOV X2, X31
+	0x0526AFC4 MOV X20, X0
+	0x0526AFC8 BL 0x4E118D8
+	0x0526AFCC MOV X0, X20
+	0x0526AFD0 LDP X20, X19, [X31 + 0x20]
+	0x0526AFD4 LDP X22, X21, [X31 + 0x10]
+	0x0526AFD8 LDR X30, [X31], #0x30
+	0x0526AFDC RET
+	0x0526AFE0 STR X30, [X31 - 0x30]!
+	0x0526AFE4 STP X22, X21, [X31 + 0x10]
+	0x0526AFE8 STP X20, X19, [X31 + 0x20]
+	0x0526AFEC ADRP X21, 0x11C4000
+	0x0526AFF0 ADRP X22, 0xDC7000
+	0x0526AFF4 LDRB W8, [X21 + 0x298]
+	0x0526AFF8 LDR X22, [X22 + 0x190]
+	0x0526AFFC MOV X19, X1
+	0x0526B000 MOV X20, X0
+	0x0526B004 TBNZ X8, 0x0, 0x526B01C
+	0x0526B008 ADRP X0, 0xDC6000
+	0x0526B00C LDR X0, [X0 + 0x190]
+	0x0526B010 BL 0x259CE10
+	0x0526B014 MOVZ W8, 0x1
+	0x0526B018 STRB W8, [X21 + 0x298]
+	0x0526B01C LDR X0, [X22]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x11C8176]
+	006 Move W20, W1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xDCAF50]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+374], W8
+	016 Compare W20, 0
+	017 Invalid "Jump target not found in method."
+	018 Move X8, [0xDCAF50]
+	019 Move X0, [X19+24]
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X1, [X8]
+	023 Move X30, [X31+32]
+	024 Move X21, [X31+40]
+	025 Call 0x36BD9D0, X0
+	026 Return X0
+	027 Move X0, [0xD58810]
+	028 Call 0x25A0E24
+	029 Call Error.ArgumentOutOfRange, X0
+	030 Move X19, X0
+	031 Move X0, [0xDC9F88]
+	032 Call 0x25A0E24
+	033 Move X1, X0
+	034 Move X0, X19
+	035 Call 0x25A0F74
+
+Method: System.Int32 get_ExpressionCount()
+
+Disassembly:
+	0x0526B020 MOV X1, X20
+	0x0526B024 MOV X2, X19
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Collections.ObjectModel.ReadOnlyCollection`1<System.Linq.Expressions.Expression> GetOrMakeExpressions()
+
+Disassembly:
+	0x0526B028 LDP X20, X19, [X31 + 0x20]
+	0x0526B02C LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Add X1, X0, 24
+	002 Call BlockExpression.ReturnReadOnlyExpressions, X0, X1
+	003 Return X0
+
+Method: System.Linq.Expressions.BlockExpression Rewrite(System.Collections.ObjectModel.ReadOnlyCollection`1<System.Linq.Expressions.ParameterExpression> variables, System.Linq.Expressions.Expression[] args)
+
+Disassembly:
+	0x0526B030 MOV X3, X31
+	0x0526B034 LDR X30, [X31], #0x30
+	0x0526B038 B 0x52446B0
+	0x0526B03C STR X30, [X31 - 0x30]!
+	0x0526B040 STP X22, X21, [X31 + 0x10]
+	0x0526B044 STP X20, X19, [X31 + 0x20]
+	0x0526B048 ADRP X22, 0x11C3000
+	0x0526B04C ADRP X21, 0xD4B000
+	0x0526B050 LDRB W8, [X22 + 0x1BC]
+	0x0526B054 LDR X21, [X21 + 0xF70]
+	0x0526B058 MOV X19, X1
+	0x0526B05C MOV X20, X0
+	0x0526B060 TBNZ X8, 0x0, 0x526B078
+	0x0526B064 ADRP X0, 0xD4B000
+	0x0526B068 LDR X0, [X0 + 0xF70]
+	0x0526B06C BL 0x259CE10
+	0x0526B070 MOVZ W8, 0x1
+	0x0526B074 STRB W8, [X22 + 0x1BC]
+	0x0526B078 MOV X0, X20
+	0x0526B07C MOV X1, X19
+	0x0526B080 BL 0x526B0B8
+	0x0526B084 LDR X8, [X21]
+	0x0526B088 MOV X19, X0
+	0x0526B08C MOV X0, X8
+	0x0526B090 BL 0x259D098
+	0x0526B094 MOV X1, X19
+	0x0526B098 MOV X2, X31
+	0x0526B09C MOV X20, X0
+	0x0526B0A0 BL 0x4E118D8
+	0x0526B0A4 MOV X0, X20
+	0x0526B0A8 LDP X20, X19, [X31 + 0x20]
+	0x0526B0AC LDP X22, X21, [X31 + 0x10]
+	0x0526B0B0 LDR X30, [X31], #0x30
+	0x0526B0B4 RET
+	0x0526B0B8 STR X30, [X31 - 0x30]!
+	0x0526B0BC STP X22, X21, [X31 + 0x10]
+	0x0526B0C0 STP X20, X19, [X31 + 0x20]
+	0x0526B0C4 ADRP X21, 0x11C3000
+	0x0526B0C8 ADRP X22, 0xDC6000
+	0x0526B0CC LDRB W8, [X21 + 0x299]
+	0x0526B0D0 LDR X22, [X22 + 0x198]
+	0x0526B0D4 MOV X19, X1
+	0x0526B0D8 MOV X20, X0
+	0x0526B0DC TBNZ X8, 0x0, 0x526B0F4
+	0x0526B0E0 ADRP X0, 0xDC6000
+	0x0526B0E4 LDR X0, [X0 + 0x198]
+	0x0526B0E8 BL 0x259CE10
+	0x0526B0EC MOVZ W8, 0x1
+	0x0526B0F0 STRB W8, [X21 + 0x299]
+	0x0526B0F4 LDR X0, [X22]
+	0x0526B0F8 MOV X1, X20
+	0x0526B0FC MOV X2, X19
+	0x0526B100 LDP X20, X19, [X31 + 0x20]
+	0x0526B104 LDP X22, X21, [X31 + 0x10]
+	0x0526B108 MOV X3, X31
+	0x0526B10C LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x11C7177]
+	007 Move X21, X2
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 Invalid "Jump target not found in method."
+	014 Move X0, [0xD95F60]
+	015 Call 0x25A0E10
+	016 Move X0, [0xDC9BA0]
+	017 Call 0x25A0E10
+	018 Move X0, [0xDC9BB8]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X22+375], W8
+	022 Move X22, [0xDC9BA0]
+	023 Compare X21, 0
+	024 Invalid "Jump target not found in method."
+	025 Move X0, X20
+	026 Move X1, X19
+	027 Call ScopeExpression.ReuseOrValidateVariables, X0, X1
+	028 Move W8, [X21+24]
+	029 Compare W8, 0
+	030 JumpIfEqual {58}
+	031 Move X21, [X21+32]
+	032 Move X19, X0
+	033 Move X8, [0xD95F60]
+	034 Move X0, [X8]
+	035 Move W8, [X0+224]
+	036 Compare W8, 0
+	037 Invalid "Jump target not found in method."
+	038 Call 0x25A0F84
+	039 Move X8, [0xDC9BB8]
+	040 Move X0, X19
+	041 Move X2, X31
+	042 Move X1, [X8]
+	043 Call Expression.ValidateVariables, X0, X1
+	044 Move X21, [X20+24]
+	045 Move X0, [X22]
+	046 Call 0x25A1098
+	047 Move X1, X19
+	048 Move X2, X21
+	049 Move X20, X0
+	050 Call Scope1..ctor, X0, X1, X2
+	051 Move X0, X20
+	052 Move X20, [X31+32]
+	053 Move X19, [X31+40]
+	054 Move X22, [X31+16]
+	055 Move X21, [X31+24]
+	056 Move X30, [X31+48]
+	057 Return X0
+	058 Call 0x25A10AC
+

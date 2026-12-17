@@ -1,0 +1,68 @@
+Type: Spine.Unity.SpineEvent
+
+Method: System.Void .ctor(System.String startsWith = , System.String dataField = , System.Boolean includeNone = True, System.Boolean fallbackToTextField = False, System.Boolean audioOnly = False)
+
+Disassembly:
+	0x0520D33C LDR X9, [X19]
+	0x0520D340 MOV X0, X19
+	0x0520D344 LDR X1, [X8]
+	0x0520D348 LDR X8, [X9 + 0x40]
+	0x0520D34C LDR X9, [X1 + 0x40]
+	0x0520D350 CMP X8, X9
+	0x0520D354 B.NE 0x520D38C
+	0x0520D358 BL 0x259CF90
+	0x0520D35C ADRP X8, 0xE21000
+	0x0520D360 LDR W1, [X0]
+	0x0520D364 LDR X8, [X8 + 0xC50]
+	0x0520D368 ADD X0, X31, 0x8
+	0x0520D36C LDR X2, [X8]
+	0x0520D370 BL 0x3BE5E78
+	0x0520D374 LDR X0, [X31 + 0x8]
+	0x0520D378 LDP X20, X19, [X31 + 0x20]
+	0x0520D37C LDP X30, X21, [X31 + 0x10]
+	0x0520D380 ADD X31, X31, 0x30
+	0x0520D384 RET
+	0x0520D388 BL 0x259D0A4
+	0x0520D38C BL 0x259D440
+	0x0520D390 SUB X31, X31, 0x70
+	0x0520D394 STP X29, X30, [X31 + 0x10]
+	0x0520D398 STP X28, X27, [X31 + 0x20]
+	0x0520D39C STP X26, X25, [X31 + 0x30]
+	0x0520D3A0 STP X24, X23, [X31 + 0x40]
+	0x0520D3A4 STP X22, X21, [X31 + 0x50]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X19, X2
+	009 Move X20, X1
+	010 Move X21, X0
+	011 And W22, W3, 1
+	012 And W23, W4, 1
+	013 And W24, W5, 1
+	014 Call SpineAttributeBase..ctor, X0
+	015 Move X0, X21
+	016 Move [X0+24], X20
+	017 Move X1, X20
+	018 Call 0x25A0DBC
+	019 Move [X21+16], X19
+	020 Move X0, X21
+	021 Move X1, X19
+	022 Call 0x25A0DBC
+	023 Move [X21+16], W22
+	024 Move [X21+17], W23
+	025 Move [X21+18], W24
+	026 Move X20, [X31+48]
+	027 Move X19, [X31+56]
+	028 Move X22, [X31+32]
+	029 Move X21, [X31+40]
+	030 Move X24, [X31+16]
+	031 Move X23, [X31+24]
+	032 Move X30, [X31+64]
+	033 Return 
+

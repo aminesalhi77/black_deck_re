@@ -1,0 +1,52 @@
+Type: BlackDeck.Data.CreateDynamicLetterHandler+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AA69B4 ADD X0, X8, 0x138
+	0x02AA69B8 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__0(BlackDeck.Data.DataModelLetter modelLetter)
+
+Disassembly:
+	0x02AA6A04 B 0x2AA6A18
+	0x02AA6A08 LDR W9, [X10]
+	0x02AA6A0C ADD W9, W9, 0x2
+	0x02AA6A10 ADD X8, X8, W9, 0x4, SXTW
+	0x02AA6A14 ADD X0, X8, 0x138
+	0x02AA6A18 LDP X8, X1, [X0]
+	0x02AA6A1C MOV X0, X20
+	0x02AA6A20 BLR X8
+	0x02AA6A24 CBZ X0, 0x2AA7E1C
+	0x02AA6A28 MOV X1, X31
+	0x02AA6A2C BL 0x29D1F28
+	0x02AA6A30 CBZ X0, 0x2AA7E20
+	0x02AA6A34 CBZ X24, 0x2AA7E14
+	0x02AA6A38 LDR X8, [X24]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {19}
+	005 Move X8, [X0+16]
+	006 Compare X8, 0
+	007 JumpIfEqual {19}
+	008 Move X0, [X8+88]
+	009 Move X19, [X1+24]
+	010 Move X1, X31
+	011 Call ObscuredString.op_Implicit, X0
+	012 Move X1, X0
+	013 Move X0, X19
+	014 Move X2, X31
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Call ObscuredString.op_Equality, X0, X1
+	018 Return X0
+	019 Call 0x25A10A4
+

@@ -1,0 +1,89 @@
+Type: System.Reflection.ObfuscationAttribute
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04D31308 MOVZ W0, 0x1
+	0x04D3130C STUR W0, [X19 - 0x8]
+	0x04D31310 LDP X20, X19, [X31 + 0x10]
+	0x04D31314 LDR X30, [X31], #0x20
+	0x04D31318 RET
+	0x04D3131C BL 0x259D0A4
+	0x04D31320 BL 0x259D0AC
+	0x04D31324 LDR X0, [X0 + 0x18]
+	0x04D31328 RET
+	0x04D3132C STP X30, X19, [X31 - 0x10]!
+	0x04D31330 ADRP X0, 0x1285000
+	0x04D31334 LDR X0, [X0 + 0x400]
+	0x04D31338 BL 0x259CE24
+	0x04D3133C BL 0x259D098
+	0x04D31340 MOV X1, X31
+	0x04D31344 MOV X19, X0
+	0x04D31348 BL 0x4E1435C
+	0x04D3134C ADRP X0, 0x12DD000
+	0x04D31350 LDR X0, [X0 + 0xAD0]
+	0x04D31354 BL 0x259CE24
+	0x04D31358 MOV X1, X0
+	0x04D3135C MOV X0, X19
+	0x04D31360 BL 0x259CF74
+	0x04D31364 LDR X0, [X0 + 0x18]
+	0x04D31368 RET
+	0x04D3136C STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x16FDE02]
+	006 Move X20, [0x129F818]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x129F818]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+3586], W8
+	016 Move W8, 257
+	017 Move W9, 1
+	018 NotImplemented "Instruction STRH not yet implemented."
+	019 Move [X19+18], W9
+	020 Move X1, [X20]
+	021 Move X0, X19
+	022 Move [X0+24], X1
+	023 Call 0x25A0DBC
+	024 Move X0, X19
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X1, X31
+	028 Move X30, [X31+32]
+	029 Move X21, [X31+40]
+	030 Call Attribute..ctor, X0
+	031 Return 
+
+Method: System.Void set_Exclude(System.Boolean value)
+
+Disassembly:
+	0x04D31370 STP X20, X19, [X31 + 0x10]
+	0x04D31374 ADRP X20, 0x16F9000
+	0x04D31378 LDRB W8, [X20 + 0xE25]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+17], W8
+	003 Return 
+
+Method: System.Void set_ApplyToMembers(System.Boolean value)
+
+Disassembly:
+	0x04D3137C MOV X19, X0
+	0x04D31380 TBNZ X8, 0x0, 0x4D31398
+	0x04D31384 ADRP X0, 0x12DD000
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+18], W8
+	003 Return 
+

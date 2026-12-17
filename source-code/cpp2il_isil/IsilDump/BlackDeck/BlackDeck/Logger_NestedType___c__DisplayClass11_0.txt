@@ -1,0 +1,35 @@
+Type: BlackDeck.Logger+<>c__DisplayClass11_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028B6FFC BLR X8
+	0x028B7000 MOV X20, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <WriteInformation>b__0()
+
+Disassembly:
+	0x028B7578 CBZ X20, 0x28B764C
+	0x028B757C LDR X8, [X20]
+	0x028B7580 LDR X1, [X23]
+	0x028B7584 LDRH W9, [X8 + 0x12E]
+	0x028B7588 CBZ X9, 0x28B75AC
+	0x028B758C LDR X10, [X8 + 0xB0]
+	0x028B7590 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move X2, [X0+32]
+	006 Move X30, [X31+16]
+	007 Call Logger.TrySendLog, X0, X1, X2
+	008 Return 
+	009 Call 0x25A10A4
+

@@ -1,0 +1,20 @@
+//Type is in global namespace
+
+[CompilerGenerated]
+internal sealed class <PrivateImplementationDetails>
+{
+	private struct __StaticArrayInitTypeSize=113
+	{
+
+	}
+
+	private struct __StaticArrayInitTypeSize=180
+	{
+
+	}
+
+	internal static readonly __StaticArrayInitTypeSize=180 042628B7BCF3CB8DE6EDE0A550094F9E5FB3E49B62E36532FB177EB1E7014A62; //Field offset: 0x0 || Has Field RVA (address hidden for diffability) || Field RVA Decoded (hex blob): [00 00 00 01 00 00 00 22 5C 41 73 73 65 74 73 5C 4E 61 74 69 76 65 53 68 61 72 65 5C 4E 61 74 69 76 65 53 68 61 72 65 2E 63 73 00 00 00 01 00 00 00 37 5C 41 73 73 65 74 73 5C 4E 61 74 69 76 65 53 68 61 72 65 5C 50 6C 75 67 69 6E 73 5C 41 6E 64 72 6F 69 64 5C 4E 53 43 61 6C 6C 62 61 63 6B 48 65 6C 70 65 72 2E 63 73 00 00 00 01 00 00 00 43 5C 41 73 73 65 74 73 5C 4E 61 74 69 76 65 53 68 61 72 65 5C 50 6C 75 67 69 6E 73 5C 41 6E 64 72 6F 69 64 5C 4E 53 53 68 61 72 65 52 65 73 75 6C 74 43 61 6C 6C 62 61 63 6B 41 6E 64 72 6F 69 64 2E 63 73]
+	internal static readonly __StaticArrayInitTypeSize=113 E2AA3A610C0131521DE7D19898D2753D9489B35F2B067945CAB22CF33C444578; //Field offset: 0xB4 || Has Field RVA (address hidden for diffability) || Field RVA Decoded (hex blob): [00 00 00 00 0C 7C 4E 61 74 69 76 65 53 68 61 72 65 00 00 00 00 25 4E 61 74 69 76 65 53 68 61 72 65 4E 61 6D 65 73 70 61 63 65 7C 4E 53 43 61 6C 6C 62 61 63 6B 48 65 6C 70 65 72 00 00 00 00 31 4E 61 74 69 76 65 53 68 61 72 65 4E 61 6D 65 73 70 61 63 65 7C 4E 53 53 68 61 72 65 52 65 73 75 6C 74 43 61 6C 6C 62 61 63 6B 41 6E 64 72 6F 69 64]
+
+}
+

@@ -1,0 +1,84 @@
+Type: System.Net.WebSockets.ManagedWebSocket+WebSocketReceiveResultGetter
+
+Method: System.Net.WebSockets.WebSocketReceiveResult GetResult(System.Int32 count, System.Net.WebSockets.WebSocketMessageType messageType, System.Boolean endOfMessage, System.Nullable`1<System.Net.WebSockets.WebSocketCloseStatus> closeStatus, System.String closeDescription)
+
+Disassembly:
+	0x05656BD0 B.GT 0x5656BDC
+	0x05656BD4 MOVZ W8, 0x3
+	0x05656BD8 STR W8, [X19 + 0x58]
+	0x05656BDC MOVZ W21, 0xB
+	0x05656BE0 LDR W8, [X31 + 0x6C]
+	0x05656BE4 TBZ X8, 0x1F, 0x5656BFC
+	0x05656BE8 LDRB W8, [X31 + 0x4C]
+	0x05656BEC CBZ W8, 0x5656BFC
+	0x05656BF0 MOV X0, X22
+	0x05656BF4 MOV X1, X31
+	0x05656BF8 BL 0x4E80F94
+	0x05656BFC CBNZ X20, 0x5656D80
+	0x05656C00 CMP W21, 0xB
+	0x05656C04 B.EQ 0x5656C0C
+	0x05656C08 CBNZ W21, 0x5656C50
+	0x05656C0C LDRB W8, [X19 + 0x18]
+	0x05656C10 CBZ W8, 0x5656C68
+	0x05656C14 LDR X0, [X31 + 0x98]
+	0x05656C18 MOVN W8, 0x1
+	0x05656C1C MOV X1, X31
+	0x05656C20 STR W8, [X0]
+	0x05656C24 STR X31, [X0 + 0x40]!
+	0x05656C28 BL 0x259CDBC
+	0x05656C2C LDR X0, [X23]
+	0x05656C30 LDR X8, [X31 + 0x98]
+	0x05656C34 LDR W9, [X0 + 0xE0]
+	0x05656C38 ADD X19, X8, 0x8
+	0x05656C3C CBNZ W9, 0x5656C44
+	0x05656C40 BL 0x259CF84
+	0x05656C44 MOV X0, X19
+	0x05656C48 MOV X1, X31
+	0x05656C4C BL 0x4D1A280
+	0x05656C50 LDP X20, X19, [X31 + 0xC0]
+	0x05656C54 LDP X22, X21, [X31 + 0xB0]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W8, [0xDDE321]
+	010 Move X25, [0x9C6D98]
+	011 Move X19, X5
+	012 Move X20, X4
+	013 Move W23, W3
+	014 Move W21, W2
+	015 Move W22, W1
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {24}
+	020 Move X0, [0x9C6D98]
+	021 Call 0x25A0E10
+	022 Move W8, 1
+	023 Move [X24+801], W8
+	024 Move X0, [X25]
+	025 Call 0x25A1098
+	026 And W3, W23, 1
+	027 Move W1, W22
+	028 Move W2, W21
+	029 Move X4, X20
+	030 Move X5, X19
+	031 Move X24, X0
+	032 Call WebSocketReceiveResult..ctor, X0, X1, X2, X3, X4, X5
+	033 Move X0, X24
+	034 Move X20, [X31+48]
+	035 Move X19, [X31+56]
+	036 Move X22, [X31+32]
+	037 Move X21, [X31+40]
+	038 Move X24, [X31+16]
+	039 Move X23, [X31+24]
+	040 Move X30, [X31+64]
+	041 Move X25, [X31+72]
+	042 Return X0
+

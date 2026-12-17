@@ -1,0 +1,157 @@
+Type: BlackDeck.NetworkGuildMetadataBosses
+
+Method: System.Int32 get_TimeShift()
+
+Disassembly:
+	0x0337D080 MOV W0, W31
+	0x0337D084 B 0x337D094
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x0337D088 LDR X8, [X0 + 0x60]
+	0x0337D08C CMP X8, 0x0
+	0x0337D090 CSET W0, EQ
+	0x0337D094 LDR X30, [X31], #0x10
+	0x0337D098 RET
+	0x0337D09C MOVZ W0, 0x1
+	0x0337D0A0 B 0x337D094
+	0x0337D0A4 BL 0x259D0AC
+	0x0337D0A8 LDR X8, [X0 + 0x60]
+	0x0337D0AC CBZ X8, 0x337D0C0
+	0x0337D0B0 LDR W8, [X8 + 0x18]
+	0x0337D0B4 CMP W8, 0x0
+	0x0337D0B8 CSET W0, EQ
+	0x0337D0BC RET
+	0x0337D0C0 MOVZ W0, 0x1
+	0x0337D0C4 RET
+	0x0337D0C8 STR X30, [X31 - 0x20]!
+	0x0337D0CC STP X20, X19, [X31 + 0x10]
+	0x0337D0D0 ADRP X20, 0x30A7000
+	0x0337D0D4 LDRB W8, [X20 + 0x83B]
+	0x0337D0D8 MOV X19, X0
+	0x0337D0DC TBNZ X8, 0x0, 0x337D0F4
+	0x0337D0E0 ADRP X0, 0x2C41000
+	0x0337D0E4 LDR X0, [X0 + 0xA68]
+	0x0337D0E8 BL 0x259CE10
+	0x0337D0EC MOVZ W8, 0x1
+	0x0337D0F0 STRB W8, [X20 + 0x83B]
+	0x0337D0F4 LDR X0, [X19 + 0x70]
+	0x0337D0F8 MOV X1, X31
+	0x0337D0FC BL 0x4C628A0
+	0x0337D100 TBZ X0, 0x0, 0x337D114
+	0x0337D104 LDP X20, X19, [X31 + 0x10]
+	0x0337D108 MOVZ W0, 0x1
+	0x0337D10C LDR X30, [X31], #0x20
+	0x0337D110 RET
+	0x0337D114 ADRP X8, 0x2C41000
+	0x0337D118 LDR X8, [X8 + 0xA68]
+	0x0337D11C LDR X0, [X19 + 0x70]
+	0x0337D120 LDP X20, X19, [X31 + 0x10]
+	0x0337D124 MOV X2, X31
+	0x0337D128 LDR X1, [X8]
+	0x0337D12C LDR X30, [X31], #0x20
+	0x0337D130 B 0x4C557BC
+	0x0337D134 STR X30, [X31 - 0x20]!
+	0x0337D138 STP X20, X19, [X31 + 0x10]
+	0x0337D13C ADRP X20, 0x30A7000
+	0x0337D140 LDRB W8, [X20 + 0x83C]
+	0x0337D144 MOV X19, X0
+	0x0337D148 TBNZ X8, 0x0, 0x337D160
+	0x0337D14C ADRP X0, 0x2C41000
+	0x0337D150 LDR X0, [X0 + 0xA68]
+	0x0337D154 BL 0x259CE10
+	0x0337D158 MOVZ W8, 0x1
+	0x0337D15C STRB W8, [X20 + 0x83C]
+	0x0337D160 LDR X0, [X19 + 0x78]
+	0x0337D164 MOV X1, X31
+	0x0337D168 BL 0x4C628A0
+	0x0337D16C TBZ X0, 0x0, 0x337D180
+	0x0337D170 LDP X20, X19, [X31 + 0x10]
+	0x0337D174 MOVZ W0, 0x1
+	0x0337D178 LDR X30, [X31], #0x20
+	0x0337D17C RET
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x30AB811]
+	007 Move X19, X1
+	008 Move X20, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {19}
+	013 Move X0, [0x2C7EEC0]
+	014 Call 0x25A0E10
+	015 Move X0, [0x2C3CB28]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X21+2065], W8
+	019 Compare X19, 0
+	020 JumpIfEqual {44}
+	021 Move X22, [0x2C3CB28]
+	022 Move X0, X19
+	023 Move X1, X31
+	024 Call "il2cpp_vm_object_is_inst", X0
+	025 Move X21, X0
+	026 Move X0, X20
+	027 Move X1, X31
+	028 Call "il2cpp_vm_object_is_inst", X0
+	029 Move X8, [X22]
+	030 Move X22, X0
+	031 Move W9, [X8+224]
+	032 Compare W9, 0
+	033 JumpIfNotEqual {36}
+	034 Move X0, X8
+	035 Call 0x25A0F84
+	036 Move X0, X21
+	037 Move X1, X22
+	038 Move X2, X31
+	039 Call Type.op_Inequality, X0, X1
+	040 Move TEMP, X0
+	041 And TEMP, TEMP, 1
+	042 Compare TEMP, 1
+	043 Invalid "Jump target not found in method."
+	044 Move W0, W31
+	045 Move X9, [0x2C7EEC0]
+	046 Move X8, [X19]
+	047 Move X1, [X9]
+	048 Move W10, [X8+304]
+	049 Move W9, [X1+304]
+	050 NotImplemented "Instruction CMP not yet implemented."
+	051 Move X8, [X8+200]
+	052 Add X8, X8, X9
+	053 NotImplemented "Instruction LDUR not yet implemented."
+	054 NotImplemented "Instruction CMP not yet implemented."
+	055 Move W8, [X20+16]
+	056 Move W9, [X19+16]
+	057 NotImplemented "Instruction CMP not yet implemented."
+	058 NotImplemented "Instruction CSET not yet implemented."
+	059 Move X20, [X31+32]
+	060 Move X19, [X31+40]
+	061 Move X22, [X31+16]
+	062 Move X21, [X31+24]
+	063 Move X30, [X31+48]
+	064 Return X0
+	065 Move X0, X19
+	066 Call 0x25A1440
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0337D180 ADRP X8, 0x2C41000
+	0x0337D184 LDR X8, [X8 + 0xA68]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

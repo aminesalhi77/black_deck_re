@@ -1,0 +1,47 @@
+Type: System.Net.NetworkInformation.IPGlobalPropertiesFactoryPal
+
+Method: System.Net.NetworkInformation.IPGlobalProperties Create()
+
+Disassembly:
+	0x056367A0 BL 0x5C70300
+	0x056367A4 LDR X8, [X19]
+	0x056367A8 STR X8, [X0]
+	0x056367AC ADRP X1, 0x640000
+	0x056367B0 ADD X1, X1, 0x6E8
+	0x056367B4 MOV X2, X31
+	0x056367B8 BL 0x5C70310
+	0x056367BC MOV X19, X0
+	0x056367C0 BL 0x5C702F0
+	0x056367C4 MOV X0, X19
+	0x056367C8 BL 0x2682F48
+	0x056367CC BL 0x22DA5F4
+	0x056367D0 STP X30, X21, [X31 - 0x20]!
+	0x056367D4 STP X20, X19, [X31 + 0x10]
+	0x056367D8 ADRP X21, 0xDFA000
+	0x056367DC ADRP X20, 0xA0C000
+	0x056367E0 LDRB W8, [X21 + 0x1EC]
+	0x056367E4 LDR X20, [X20 + 0x2A8]
+	0x056367E8 MOV X19, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, X31
+	004 Call UnixIPGlobalPropertiesFactoryPal.Create
+	005 Compare X0, 0
+	006 Invalid "Jump target not found in method."
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return X0
+	010 Move X0, [0x984720]
+	011 Call 0x25A0E24
+	012 Call 0x25A1098
+	013 Move X1, X31
+	014 Move X19, X0
+	015 Call NotImplementedException..ctor, X0
+	016 Move X0, [0xA0FFB8]
+	017 Call 0x25A0E24
+	018 Move X1, X0
+	019 Move X0, X19
+	020 Call 0x25A0F74
+

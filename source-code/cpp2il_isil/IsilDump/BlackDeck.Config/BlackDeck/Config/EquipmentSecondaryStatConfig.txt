@@ -1,0 +1,81 @@
+Type: BlackDeck.Config.EquipmentSecondaryStatConfig
+
+Method: System.Int32 get_Rank()
+
+Disassembly:
+	0x0289F514 MOV X2, X31
+	0x0289F518 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.EquipmentAttributeType get_AttributeType()
+
+Disassembly:
+	0x0289F51C ADD X1, X8, 0x278
+	0x0289F520 BL 0x4E0F850
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Single get_Value()
+
+Disassembly:
+	0x0289F524 LDR X0, [X19]
+	0x0289F528 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Return V0
+
+Method: System.Void .ctor(System.Int32 rank, BlackDeck.EquipmentSlot slot, BlackDeck.EquipmentAttributeType attributeType, System.Single value)
+
+Disassembly:
+	0x0289F4A0 LDP X20, X19, [X31 + 0x10]
+	0x0289F4A4 LDR X30, [X31], #0x20
+	0x0289F4A8 RET
+	0x0289F4AC BL 0x259D0A4
+	0x0289F4B0 STR X30, [X31 - 0x20]!
+	0x0289F4B4 STP X20, X19, [X31 + 0x10]
+	0x0289F4B8 ADRP X20, 0x3B81000
+	0x0289F4BC ADRP X19, 0x371A000
+	0x0289F4C0 LDRB W8, [X20 + 0x4B9]
+	0x0289F4C4 LDR X19, [X19 + 0x2D0]
+	0x0289F4C8 TBNZ X8, 0x0, 0x289F4E0
+	0x0289F4CC ADRP X0, 0x371A000
+	0x0289F4D0 LDR X0, [X0 + 0x2D0]
+	0x0289F4D4 BL 0x259CE10
+	0x0289F4D8 MOVZ W8, 0x1
+	0x0289F4DC STRB W8, [X20 + 0x4B9]
+	0x0289F4E0 LDR X0, [X19]
+	0x0289F4E4 LDR W8, [X0 + 0xE0]
+	0x0289F4E8 CBNZ W8, 0x289F4F4
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W21, W1
+	008 Move X1, X31
+	009 Move V8, V0
+	010 Move W19, W3
+	011 Move W20, W2
+	012 Move X22, X0
+	013 Call Object..ctor, X0
+	014 Move [X22+16], W20
+	015 Move [X22+24], W21
+	016 Move [X22+28], W19
+	017 Move [X22+32], S8
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+8]
+	023 Move V8, [X31+48]
+	024 Return 
+

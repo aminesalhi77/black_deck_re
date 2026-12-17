@@ -1,0 +1,37 @@
+Type: BlackDeck.Features.FeatureSeason+<>c__DisplayClass40_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02BF8BAC LDRB W8, [X21 + 0xEA7]
+	0x02BF8BB0 CBNZ W8, 0x2BF8BC8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <GetSeasonWindowData>b__0()
+
+Disassembly:
+	0x02BF9484 BLR X8
+	0x02BF9488 CBZ X0, 0x2BF94FC
+	0x02BF948C ADRP X10, 0x33DC000
+	0x02BF9490 LDR X8, [X0]
+	0x02BF9494 LDR X10, [X10 + 0x128]
+	0x02BF9498 MOV X19, X0
+	0x02BF949C LDRH W9, [X8 + 0x12E]
+	0x02BF94A0 LDR X1, [X10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {10}
+	005 Move X1, [X0+24]
+	006 Move X0, X8
+	007 Move X30, [X31+16]
+	008 Call FeatureSeason.OpenSeasonTrophyRoadWindow, X0, X1
+	009 Return 
+	010 Call 0x25A10A4
+

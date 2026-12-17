@@ -1,0 +1,505 @@
+Type: UnityEngine.ResourceManagement.ResourceProviders.AssetBundleRequestOptions
+
+Method: System.String get_Hash()
+
+Disassembly:
+	0x058FA478 LDUR X9, [X9 - 0x8]
+	0x058FA47C CMP X9, X8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Hash(System.String value)
+
+Disassembly:
+	0x058FA480 B.EQ 0x58FA5EC
+	0x058FA484 CBZ X21, 0x58FA67C
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.UInt32 get_Crc()
+
+Disassembly:
+	0x058FA488 LDRB W9, [X21 + 0x1C]
+	0x058FA48C MOV W8, W31
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Crc(System.UInt32 value)
+
+Disassembly:
+	0x058FA490 STRB W9, [X19 + 0x40]
+	0x058FA494 LDR X21, [X19 + 0x38]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Int32 get_Timeout()
+
+Disassembly:
+	0x058FA498 MOV X0, X20
+	0x058FA49C STR W8, [X19 + 0x44]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_Timeout(System.Int32 value)
+
+Disassembly:
+	0x058FA4A0 BL 0x58F6794
+	0x058FA4A4 CBZ X21, 0x58FA67C
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: System.Boolean get_ChunkedTransfer()
+
+Disassembly:
+	0x058FA4A8 MOV X1, X0
+	0x058FA4AC MOV X0, X21
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_ChunkedTransfer(System.Boolean value)
+
+Disassembly:
+	0x058FA4B0 BL 0x58E8A78
+	0x058FA4B4 MOV X21, X0
+	0x058FA4B8 BL 0x58F57E4
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+32], W8
+	003 Return 
+
+Method: System.Int32 get_RedirectLimit()
+
+Disassembly:
+	0x058FA4BC TBZ X0, 0x0, 0x58FA4E8
+	0x058FA4C0 LDR X8, [X19]
+	0x058FA4C4 MOV X0, X19
+	0x058FA4C8 MOV X1, X21
+	0x058FA4CC LDP X20, X19, [X31 + 0x40]
+
+ISIL:
+	001 Move W8, [X0+36]
+	002 Move W9, 128
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 Return X0
+
+Method: System.Void set_RedirectLimit(System.Int32 value)
+
+Disassembly:
+	0x058FA4D0 LDP X3, X2, [X8 + 0x178]
+	0x058FA4D4 LDP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move [X0+36], W1
+	002 Return 
+
+Method: System.Int32 get_RetryCount()
+
+Disassembly:
+	0x058FA4D8 LDP X24, X23, [X31 + 0x20]
+	0x058FA4DC LDP X26, X25, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_RetryCount(System.Int32 value)
+
+Disassembly:
+	0x058FA4E0 LDR X30, [X31], #0x50
+	0x058FA4E4 BR X3
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.String get_BundleName()
+
+Disassembly:
+	0x058FA4E8 MOV X0, X21
+	0x058FA4EC MOV X1, X31
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_BundleName(System.String value)
+
+Disassembly:
+	0x058FA4F0 BL 0x4D78E04
+	0x058FA4F4 TBZ X0, 0x0, 0x58FA5B8
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: UnityEngine.ResourceManagement.ResourceProviders.AssetLoadMode get_AssetLoadMode()
+
+Disassembly:
+	0x058FA4F8 CBZ X21, 0x58FA67C
+	0x058FA4FC ADRP X8, 0x6C4000
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_AssetLoadMode(UnityEngine.ResourceManagement.ResourceProviders.AssetLoadMode value)
+
+Disassembly:
+	0x058FA500 LDR X8, [X8 + 0x668]
+	0x058FA504 MOV X0, X21
+
+ISIL:
+	001 Move [X0+56], W1
+	002 Return 
+
+Method: System.Int64 get_BundleSize()
+
+Disassembly:
+	0x058FA508 MOV X2, X31
+	0x058FA50C LDR X1, [X8]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_BundleSize(System.Int64 value)
+
+Disassembly:
+	0x058FA510 BL 0x4C6164C
+	0x058FA514 TBNZ X0, 0x0, 0x58FA680
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Return 
+
+Method: System.Boolean get_UseCrcForCachedBundle()
+
+Disassembly:
+	0x058FA518 MOV X0, X21
+	0x058FA51C MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_UseCrcForCachedBundle(System.Boolean value)
+
+Disassembly:
+	0x058FA520 BL 0x4D79808
+	0x058FA524 MOV X1, X0
+	0x058FA528 MOV X0, X19
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+72], W8
+	003 Return 
+
+Method: System.Boolean get_UseUnityWebRequestForLocalBundles()
+
+Disassembly:
+	0x058FA52C BL 0x58FA70C
+	0x058FA530 MOV X21, X0
+
+ISIL:
+	001 Move W0, [X0+73]
+	002 Return X0
+
+Method: System.Void set_UseUnityWebRequestForLocalBundles(System.Boolean value)
+
+Disassembly:
+	0x058FA534 MOV X22, X31
+	0x058FA538 CBNZ X0, 0x58FA598
+	0x058FA53C MOV X0, X20
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+73], W8
+	003 Return 
+
+Method: System.Boolean get_ClearOtherCachedVersionsWhenLoaded()
+
+Disassembly:
+	0x058FA540 BL 0x58FA804
+	0x058FA544 MOV X22, X0
+
+ISIL:
+	001 Move W0, [X0+74]
+	002 Return X0
+
+Method: System.Void set_ClearOtherCachedVersionsWhenLoaded(System.Boolean value)
+
+Disassembly:
+	0x058FA548 MOV X0, X20
+	0x058FA54C BL 0x58F6794
+	0x058FA550 ADRP X8, 0x75A000
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+74], W8
+	003 Return 
+
+Method: System.Int64 ComputeSize(UnityEngine.ResourceManagement.ResourceLocations.IResourceLocation location, UnityEngine.ResourceManagement.ResourceManager resourceManager)
+
+Disassembly:
+	0x058FA554 LDR X8, [X8 + 0x3A8]
+	0x058FA558 MOV X2, X0
+	0x058FA55C MOV X1, X22
+	0x058FA560 MOV X3, X31
+	0x058FA564 LDR X8, [X8]
+	0x058FA568 MOV X0, X8
+	0x058FA56C BL 0x4C62CCC
+	0x058FA570 ADRP X8, 0x6BB000
+	0x058FA574 LDR X8, [X8 + 0x918]
+	0x058FA578 MOV X23, X0
+	0x058FA57C LDR X8, [X8]
+	0x058FA580 MOV X0, X8
+	0x058FA584 BL 0x259D098
+	0x058FA588 MOV X1, X23
+	0x058FA58C MOV X2, X31
+	0x058FA590 MOV X22, X0
+	0x058FA594 BL 0x4E4A994
+	0x058FA598 ADRP X8, 0x75A000
+	0x058FA59C LDR X8, [X8 + 0x3A0]
+	0x058FA5A0 CMP X21, 0x0
+	0x058FA5A4 CSET W2, NE
+	0x058FA5A8 MOV X0, X20
+	0x058FA5AC LDR X4, [X8]
+	0x058FA5B0 MOV X1, X21
+	0x058FA5B4 B 0x58FA654
+	0x058FA5B8 LDRB W8, [X19 + 0x40]
+	0x058FA5BC CBZ W8, 0x58FA5FC
+	0x058FA5C0 ADRP X8, 0x75A000
+	0x058FA5C4 LDR X8, [X8 + 0x3A0]
+	0x058FA5C8 MOVZ W2, 0x1
+	0x058FA5CC MOV X0, X20
+	0x058FA5D0 MOV X1, X31
+	0x058FA5D4 LDR X4, [X8]
+	0x058FA5D8 MOV X3, X31
+	0x058FA5DC MOVZ W21, 0x1
+	0x058FA5E0 BL 0x3754E18
+	0x058FA5E4 STRB W21, [X19 + 0x41]
+	0x058FA5E8 B 0x58FA664
+	0x058FA5EC LDRB W8, [X0 + 0x10]
+	0x058FA5F0 STRB W8, [X19 + 0x40]
+	0x058FA5F4 LDR W8, [X0 + 0x14]
+	0x058FA5F8 B 0x58FA494
+	0x058FA5FC ADRP X8, 0x75A000
+	0x058FA600 LDR X8, [X8 + 0x3B0]
+	0x058FA604 MOV X1, X21
+	0x058FA608 MOV X2, X31
+	0x058FA60C LDR X0, [X8]
+	0x058FA610 BL 0x4C5960C
+	0x058FA614 ADRP X8, 0x6BB000
+	0x058FA618 LDR X8, [X8 + 0x918]
+	0x058FA61C MOV X21, X0
+	0x058FA620 LDR X8, [X8]
+	0x058FA624 MOV X0, X8
+	0x058FA628 BL 0x259D098
+	0x058FA62C MOV X1, X21
+	0x058FA630 MOV X2, X31
+	0x058FA634 MOV X22, X0
+	0x058FA638 BL 0x4E4A994
+	0x058FA63C ADRP X8, 0x75A000
+	0x058FA640 LDR X8, [X8 + 0x3A0]
+	0x058FA644 MOV X0, X20
+	0x058FA648 MOV X1, X31
+	0x058FA64C MOV W2, W31
+	0x058FA650 LDR X4, [X8]
+	0x058FA654 MOV X3, X22
+	0x058FA658 BL 0x3754E18
+	0x058FA65C MOVZ W8, 0x1
+	0x058FA660 STRB W8, [X19 + 0x41]
+	0x058FA664 LDP X20, X19, [X31 + 0x40]
+	0x058FA668 LDP X22, X21, [X31 + 0x30]
+	0x058FA66C LDP X24, X23, [X31 + 0x20]
+	0x058FA670 LDP X26, X25, [X31 + 0x10]
+	0x058FA674 LDR X30, [X31], #0x50
+	0x058FA678 RET
+	0x058FA67C BL 0x259D0A4
+	0x058FA680 ADRP X0, 0x75A000
+	0x058FA684 LDR X0, [X0 + 0x3B8]
+	0x058FA688 BL 0x259CE24
+	0x058FA68C MOV X19, X0
+	0x058FA690 ADRP X0, 0x703000
+	0x058FA694 LDR X0, [X0 + 0x480]
+	0x058FA698 BL 0x259CE24
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+64], X30
+	003 Move [X31+80], X22
+	004 Move [X31+88], X21
+	005 Move [X31+96], X20
+	006 Move [X31+104], X19
+	007 Move W8, [0xB3BDEB]
+	008 Move X21, X2
+	009 Move X20, X1
+	010 Move X19, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {19}
+	015 Move X0, [0x6DB8C0]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X22+3563], W8
+	019 Move [X31+48], X31
+	020 Move [X31+56], X31
+	021 Compare X21, 0
+	022 JumpIfEqual {26}
+	023 Move X0, X21
+	024 Move X1, X20
+	025 Call ResourceManager.TransformInternalId, X0, X1
+	026 Compare X20, 0
+	027 JumpIfEqual {98}
+	028 Move X8, [X20]
+	029 Move X10, [0x6DB8C0]
+	030 NotImplemented "Instruction LDRH not yet implemented."
+	031 Move X1, [X10]
+	032 Compare X9, 0
+	033 JumpIfEqual {40}
+	034 Move X10, [X8+176]
+	035 Add X10, X10, 8
+	036 NotImplemented "Instruction LDUR not yet implemented."
+	037 NotImplemented "Instruction CMP not yet implemented."
+	038 Subtract X9, X9, 1
+	039 Add X10, X10, 16
+	040 Move X0, X20
+	041 Move W2, W31
+	042 Call 0x25F8600
+	043 NotImplemented "Instruction LDRSW not yet implemented."
+	044 Add X8, X8, X9
+	045 Add X0, X8, 312
+	046 Move X8, [X0]
+	047 Move X1, [X0+8]
+	048 Move X0, X20
+	049 NotImplemented "Instruction BLR not yet implemented."
+	050 Call ResourceManagerConfig.IsPathRemote, X0
+	051 Move TEMP, X0
+	052 And TEMP, TEMP, 1
+	053 Compare TEMP, 1
+	054 JumpIfNotEqual {90}
+	055 Move X0, [X19+16]
+	056 Move X1, X31
+	057 Call Hash128.Parse, X0
+	058 Move [X31+48], X0
+	059 Move [X31+56], X1
+	060 Add X0, X31, 48
+	061 Move X1, X31
+	062 Call Hash128.get_isValid, X0
+	063 Move TEMP, X0
+	064 And TEMP, TEMP, 1
+	065 Compare TEMP, 1
+	066 JumpIfNotEqual {89}
+	067 Move X1, [X19+48]
+	068 Move X2, [X31+48]
+	069 Move X3, [X31+56]
+	070 Add X0, X31, 24
+	071 Move X4, X31
+	072 Move [X31+24], X31
+	073 Move [X31+32], X31
+	074 Move [X31+40], X31
+	075 Call CachedAssetBundle..ctor, X0, X1, X2
+	076 NotImplemented "Instruction LDUR not yet implemented."
+	077 Move X8, [X31+40]
+	078 Add X0, X31, 0
+	079 Move X1, X31
+	080 Move [X31], V0
+	081 Move [X31+16], X8
+	082 Call Caching.IsVersionCached, X0
+	083 Move W8, W0
+	084 Move X0, X31
+	085 Move TEMP, X8
+	086 And TEMP, TEMP, 1
+	087 Compare TEMP, 1
+	088 JumpIfEqual {91}
+	089 Move X0, [X19+64]
+	090 Move X0, X31
+	091 Move X20, [X31+96]
+	092 Move X19, [X31+104]
+	093 Move X22, [X31+80]
+	094 Move X21, [X31+88]
+	095 Move X30, [X31+64]
+	096 Add X31, X31, 112
+	097 Return X0
+	098 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x058FA69C MOV X2, X0
+	0x058FA6A0 MOV X0, X19
+	0x058FA6A4 MOV X1, X21
+	0x058FA6A8 MOV X3, X31
+	0x058FA6AC BL 0x4C6259C
+	0x058FA6B0 MOV X19, X0
+	0x058FA6B4 ADRP X0, 0x6BB000
+	0x058FA6B8 LDR X0, [X0 + 0x918]
+	0x058FA6BC BL 0x259CE24
+	0x058FA6C0 BL 0x259D098
+	0x058FA6C4 MOV X1, X19
+	0x058FA6C8 MOV X2, X31
+	0x058FA6CC MOV X20, X0
+	0x058FA6D0 BL 0x4E4A994
+	0x058FA6D4 ADRP X0, 0x75A000
+	0x058FA6D8 LDR X0, [X0 + 0x3C0]
+	0x058FA6DC BL 0x259CE24
+	0x058FA6E0 MOV X1, X0
+	0x058FA6E4 MOV X0, X20
+	0x058FA6E8 BL 0x259CF74
+	0x058FA6EC MOV X1, X31
+	0x058FA6F0 B 0x4E560C0
+	0x058FA6F4 LDR X0, [X0 + 0x18]
+	0x058FA6F8 CBZ X0, 0x58FA704
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xB3BDEC]
+	006 Move X21, [0x6BF9B8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x6BF9B8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3564], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move [X0+16], X1
+	019 Call 0x25A0DBC
+	020 Move TEMP, 0
+	021 Not TEMP
+	022 Move W8, TEMP
+	023 Move [X19+36], W8
+	024 Move X0, X19
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X1, X31
+	028 Move X30, [X31+32]
+	029 Move X21, [X31+40]
+	030 Call Object..ctor, X0
+	031 Return 
+

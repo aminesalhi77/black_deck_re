@@ -1,0 +1,73 @@
+Type: System.Xml.Schema.LocatedActiveAxis
+
+Method: System.Int32 get_Column()
+
+Disassembly:
+	0x0558AED8 LDP X20, X19, [X31 + 0x40]
+	0x0558AEDC LDP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(System.Xml.Schema.Asttree astfield, System.Xml.Schema.KeySequence ks, System.Int32 column)
+
+Disassembly:
+	0x0558AEE0 LDP X24, X23, [X31 + 0x20]
+	0x0558AEE4 LDP X26, X25, [X31 + 0x10]
+	0x0558AEE8 LDR X30, [X31], #0x50
+	0x0558AEEC B 0x55860B4
+	0x0558AEF0 STR X30, [X31 - 0x20]!
+	0x0558AEF4 STP X20, X19, [X31 + 0x10]
+	0x0558AEF8 ADRP X20, 0xEA5000
+	0x0558AEFC LDRB W8, [X20 + 0xC26]
+	0x0558AF00 MOV X19, X0
+	0x0558AF04 TBNZ X8, 0x0, 0x558AF1C
+	0x0558AF08 ADRP X0, 0xAB4000
+	0x0558AF0C LDR X0, [X0 + 0xB40]
+	0x0558AF10 BL 0x259CE10
+	0x0558AF14 MOVZ W8, 0x1
+	0x0558AF18 STRB W8, [X20 + 0xC26]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W19, W3
+	006 Move X20, X2
+	007 Move X21, X0
+	008 Call ActiveAxis..ctor, X0, X1
+	009 Move [X21+48], X20
+	010 Move X0, X21
+	011 Move X1, X20
+	012 Call 0x25A0DBC
+	013 Move [X21-8], W19
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 NotImplemented "Instruction STURB not yet implemented."
+	017 Move X30, [X31+32]
+	018 Move X21, [X31+40]
+	019 Return 
+
+Method: System.Void Reactivate(System.Xml.Schema.KeySequence ks)
+
+Disassembly:
+	0x0558AF1C CBZ X19, 0x558AF60
+	0x0558AF20 LDR X0, [X19 + 0x18]
+	0x0558AF24 CBZ X0, 0x558AF60
+	0x0558AF28 ADRP X20, 0xAB4000
+	0x0558AF2C LDR X20, [X20 + 0xB40]
+	0x0558AF30 LDR X8, [X0]
+
+ISIL:
+	001 Move W8, 1
+	002 Move TEMP, 0
+	003 Not TEMP
+	004 Move W9, TEMP
+	005 Move [X0+48], X1
+	006 NotImplemented "Instruction STURB not yet implemented."
+	007 Move [X0-32], W9
+	008 Call 0x25A0DBC
+	009 Return 
+

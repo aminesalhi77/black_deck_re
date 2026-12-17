@@ -1,0 +1,30 @@
+Type: System.Runtime.InteropServices.FieldOffsetAttribute
+
+Method: System.Void .ctor(System.Int32 offset)
+
+Disassembly:
+	0x04D1B044 LDP X20, X19, [X31 + 0x10]
+	0x04D1B048 LDR X30, [X31], #0x20
+	0x04D1B04C B 0x259CDBC
+	0x04D1B050 ADRP X0, 0x129A000
+	0x04D1B054 LDR X0, [X0 + 0xA80]
+	0x04D1B058 BL 0x259CE24
+	0x04D1B05C BL 0x259D098
+	0x04D1B060 MOV X19, X0
+	0x04D1B064 ADRP X0, 0x12F3000
+	0x04D1B068 LDR X0, [X0 + 0x18]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

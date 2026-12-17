@@ -1,0 +1,118 @@
+Type: Sentry.Internal.ReadOnlyFileSystem
+
+Method: System.Boolean CreateDirectory(System.String path)
+
+Disassembly:
+	0x051894AC MOV X1, X22
+	0x051894B0 BL 0x259CDBC
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean CreateFileForWriting(System.String path, out System.IO.Stream fileStream)
+
+Disassembly:
+	0x051894B4 LDR X0, [X26]
+	0x051894B8 BL 0x259D098
+	0x051894BC MOV X22, X0
+	0x051894C0 BL 0x5185F24
+	0x051894C4 MOV X0, X19
+	0x051894C8 STR X22, [X0 + 0x50]!
+	0x051894CC MOV X1, X22
+	0x051894D0 BL 0x259CDBC
+	0x051894D4 LDR X0, [X25]
+	0x051894D8 BL 0x259D098
+	0x051894DC MOV X1, X31
+	0x051894E0 MOV X22, X0
+	0x051894E4 BL 0x4E7A0F4
+	0x051894E8 MOV X0, X19
+	0x051894EC STR X22, [X0 + 0x58]!
+	0x051894F0 MOV X1, X22
+	0x051894F4 BL 0x259CDBC
+	0x051894F8 LDR X0, [X24]
+	0x051894FC BL 0x259D098
+	0x05189500 MOV X1, X31
+	0x05189504 MOV X22, X0
+	0x05189508 BL 0x4E787D8
+	0x0518950C MOV X0, X19
+	0x05189510 STR X22, [X0 + 0x68]!
+	0x05189514 MOV X1, X22
+	0x05189518 BL 0x259CDBC
+	0x0518951C LDR X0, [X24]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x12A8A52]
+	006 Move X20, [0xE34080]
+	007 Move X19, X2
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xE34080]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2642], W8
+	016 Move X0, [X20]
+	017 Move W8, [X0+224]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {22}
+	020 Call 0x25A0F84
+	021 Move X0, [X20]
+	022 Move X8, [X0+184]
+	023 Move X0, X19
+	024 Move X1, [X8]
+	025 Move [X19], X1
+	026 Call 0x25A0DBC
+	027 Move X20, [X31+16]
+	028 Move X19, [X31+24]
+	029 Move W0, W31
+	030 Move X30, [X31+32]
+	031 Move X21, [X31+40]
+	032 Return X0
+
+Method: System.Boolean WriteAllTextToFile(System.String path, System.String contents)
+
+Disassembly:
+	0x05189520 BL 0x259D098
+	0x05189524 MOV X1, X31
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean MoveFile(System.String sourceFileName, System.String destFileName, System.Boolean overwrite = False)
+
+Disassembly:
+	0x05189528 MOV X22, X0
+	0x0518952C BL 0x4E787D8
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean DeleteFile(System.String path)
+
+Disassembly:
+	0x05189530 MOV X0, X19
+	0x05189534 STR X22, [X0 + 0x70]!
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05189538 MOV X1, X22
+	0x0518953C BL 0x259CDBC
+
+ISIL:
+	001 Move X1, X31
+	002 Call FileSystemBase..ctor, X0
+	003 Return 
+

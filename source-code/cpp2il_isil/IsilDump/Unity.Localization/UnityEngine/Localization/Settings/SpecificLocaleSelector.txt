@@ -1,0 +1,176 @@
+Type: UnityEngine.Localization.Settings.SpecificLocaleSelector
+
+Method: UnityEngine.Localization.LocaleIdentifier get_LocaleId()
+
+Disassembly:
+	0x05853858 LDR X8, [X8 + 0xC0]
+	0x0585385C MOVK W2, 0x3F4C0000
+	0x05853860 MOV X0, X22
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Move X1, [X0+24]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_LocaleId(UnityEngine.Localization.LocaleIdentifier value)
+
+Disassembly:
+	0x05853864 LDR X3, [X8 + 0x70]
+	0x05853868 BL 0x3AD00E0
+	0x0585386C LDR W9, [X22 + 0x1C]
+	0x05853870 LDR X8, [X22 + 0x10]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Move X1, X31
+	003 Move [X0+8], X2
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: UnityEngine.Localization.Locale GetStartupLocale(UnityEngine.Localization.Settings.ILocalesProvider availableLocales)
+
+Disassembly:
+	0x05853874 LDR X10, [X23]
+	0x05853878 ADD W9, W9, 0x1
+	0x0585387C STR W9, [X22 + 0x1C]
+	0x05853880 CBZ X8, 0x5853A50
+	0x05853884 LDRSW X9, [X22 + 0x18]
+	0x05853888 LDR W11, [X8 + 0x18]
+	0x0585388C CMP W9, W11
+	0x05853890 B.CS 0x58538C4
+	0x05853894 MOVZ W13, 0x999A
+	0x05853898 MOVZ W11, 0xC
+	0x0585389C MOVZ X12, 0x1E
+	0x058538A0 MOVK W13, 0x3E990000
+	0x058538A4 ADD W10, W9, 0x1
+	0x058538A8 MOVK X12, 0x32
+	0x058538AC MADD X8, X9, X11, X8
+	0x058538B0 ADD W9, W13, 0x800000
+	0x058538B4 STR W10, [X22 + 0x18]
+	0x058538B8 STR X12, [X8 + 0x20]
+	0x058538BC STR W9, [X8 + 0x28]
+	0x058538C0 B 0x58538E8
+	0x058538C4 LDR X8, [X10 + 0x20]
+	0x058538C8 MOVZ X1, 0x1E
+	0x058538CC MOVZ W2, 0x999A
+	0x058538D0 MOVK X1, 0x32
+	0x058538D4 LDR X8, [X8 + 0xC0]
+	0x058538D8 MOVK W2, 0x3F190000
+	0x058538DC MOV X0, X22
+	0x058538E0 LDR X3, [X8 + 0x70]
+	0x058538E4 BL 0x3AD00E0
+	0x058538E8 LDR W9, [X22 + 0x1C]
+	0x058538EC LDR X8, [X22 + 0x10]
+	0x058538F0 LDR X10, [X23]
+	0x058538F4 ADD W9, W9, 0x1
+	0x058538F8 STR W9, [X22 + 0x1C]
+	0x058538FC CBZ X8, 0x5853A50
+	0x05853900 LDRSW X9, [X22 + 0x18]
+	0x05853904 LDR W11, [X8 + 0x18]
+	0x05853908 CMP W9, W11
+	0x0585390C B.CS 0x585393C
+	0x05853910 MOVZ W11, 0xC
+	0x05853914 MOVZ X12, 0x32
+	0x05853918 MOVZ W13, 0x3333
+	0x0585391C ADD W10, W9, 0x1
+	0x05853920 MOVK X12, 0x46
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xBE2705]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x7A8148]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1797], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {49}
+	018 Move X8, [X19]
+	019 Move X10, [0x7A8148]
+	020 Move X21, [X20+16]
+	021 Move X20, [X20+24]
+	022 NotImplemented "Instruction LDRH not yet implemented."
+	023 Move X1, [X10]
+	024 Compare X9, 0
+	025 JumpIfEqual {32}
+	026 Move X10, [X8+176]
+	027 Add X10, X10, 8
+	028 NotImplemented "Instruction LDUR not yet implemented."
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 Subtract X9, X9, 1
+	031 Add X10, X10, 16
+	032 Move W2, 1
+	033 Move X0, X19
+	034 Call 0x25F8600
+	035 Move W9, [X10]
+	036 Add W9, W9, 1
+	037 Add X8, X8, W9
+	038 Add X0, X8, 312
+	039 Move X4, [X0]
+	040 Move X3, [X0+8]
+	041 Move X0, X19
+	042 Move X2, X20
+	043 Move X20, [X31+16]
+	044 Move X19, [X31+24]
+	045 Move X1, X21
+	046 Move X30, [X31+32]
+	047 Move X21, [X31+40]
+	048 CallNoReturn X4
+	049 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05853144 LDP X20, X19, [X31 + 0x20]
+	0x05853148 LDP X22, X21, [X31 + 0x10]
+	0x0585314C MOVZ W1, 0x21
+	0x05853150 MOVZ W2, 0x7E
+	0x05853154 LDR X30, [X31], #0x30
+	0x05853158 B 0x5853184
+	0x0585315C BL 0x259D0A4
+	0x05853160 FMOV S1, W1
+	0x05853164 MOVI V2.2D, 0x0
+	0x05853168 FMOV S3, W31
+	0x0585316C UNIMPLEMENTED
+	0x05853170 FMAX S0, S0, S3
+	0x05853174 SMAX S1.2S, S1.2S, S2.2S
+	0x05853178 STR D1, [X0]
+	0x0585317C STR S0, [X0 + 0x8]
+	0x05853180 RET
+	0x05853184 STR X30, [X31 - 0x30]!
+	0x05853188 STP X22, X21, [X31 + 0x10]
+	0x0585318C STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Add X0, X31, 0
+	006 Move W1, 10
+	007 Move X2, X31
+	008 Move [X31], X31
+	009 Move [X31+8], X31
+	010 Call LocaleIdentifier..ctor, X0, X1
+	011 Move V0, [X31]
+	012 Add X0, X19, 16
+	013 Move X1, X31
+	014 Move [X19+1], V0
+	015 Call 0x25A0DBC
+	016 Move X0, X19
+	017 Move X1, X31
+	018 Call Object..ctor, X0
+	019 Move X30, [X31+16]
+	020 Move X19, [X31+24]
+	021 Add X31, X31, 32
+	022 Return 
+

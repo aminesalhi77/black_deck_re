@@ -1,0 +1,66 @@
+Type: JetBrains.Annotations.MeansImplicitUseAttribute
+
+Method: System.Void .ctor(JetBrains.Annotations.ImplicitUseTargetFlags targetFlags)
+
+Disassembly:
+	0x059967BC BR X1
+	0x059967C0 STP X30, X21, [X31 - 0x20]!
+	0x059967C4 STP X20, X19, [X31 + 0x10]
+	0x059967C8 ADRP X21, 0xA9D000
+	0x059967CC LDR X2, [X21 + 0x758]
+	0x059967D0 MOV X19, X1
+	0x059967D4 MOV X20, X0
+	0x059967D8 CBNZ X2, 0x59967F0
+	0x059967DC ADRP X0, 0xFFFFFFFFFB635000
+	0x059967E0 ADD X0, X0, 0x5AA
+	0x059967E4 BL 0x259CDD4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move W8, 7
+	009 Move [X20+16], W8
+	010 Move [X20+20], W19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Return 
+
+Method: System.Void .ctor(JetBrains.Annotations.ImplicitUseKindFlags useKindFlags, JetBrains.Annotations.ImplicitUseTargetFlags targetFlags)
+
+Disassembly:
+	0x059967E8 MOV X2, X0
+	0x059967EC STR X0, [X21 + 0x758]
+	0x059967F0 MOV X0, X20
+	0x059967F4 MOV X1, X19
+	0x059967F8 LDP X20, X19, [X31 + 0x10]
+	0x059967FC LDP X30, X21, [X31], #0x20
+	0x05996800 BR X2
+	0x05996804 STR X30, [X31 - 0x20]!
+	0x05996808 STP X20, X19, [X31 + 0x10]
+	0x0599680C ADRP X20, 0xA9D000
+	0x05996810 LDR X1, [X20 + 0x750]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Attribute..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+20], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

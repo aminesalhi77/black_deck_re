@@ -1,0 +1,44 @@
+Type: Nakama.PartyCreate
+
+Method: System.Boolean get_Open()
+
+Disassembly:
+	0x04EC2754 BL 0x5C702E0
+	0x04EC2758 LDR X21, [X0]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Open(System.Boolean value)
+
+Disassembly:
+	0x04EC275C BL 0x5C702F0
+	0x04EC2760 MOV W22, W31
+	0x04EC2764 B 0x4EC267C
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Int32 get_MaxSize()
+
+Disassembly:
+	0x04EC2768 MOV X21, X31
+	0x04EC276C B 0x4EC2788
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_MaxSize(System.Int32 value)
+
+Disassembly:
+	0x04EC2770 MOV X0, X22
+	0x04EC2774 BL 0x259D09C
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+

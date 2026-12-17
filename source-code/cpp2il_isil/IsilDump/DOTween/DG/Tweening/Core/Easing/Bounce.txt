@@ -1,0 +1,155 @@
+Type: DG.Tweening.Core.Easing.Bounce
+
+Method: System.Single EaseIn(System.Single time, System.Single duration, System.Single unusedOvershootOrAmplitude, System.Single unusedPeriod)
+
+Disassembly:
+	0x033EABC8 ADRP X0, 0x2C10000
+	0x033EABCC LDR X0, [X0 + 0xF00]
+	0x033EABD0 BL 0x259CE10
+	0x033EABD4 MOVZ W8, 0x1
+	0x033EABD8 STRB W8, [X20 + 0xE3F]
+	0x033EABDC MOV X0, X19
+	0x033EABE0 BL 0x33EA26C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Subtract S0, S1, S0
+	003 Call Bounce.EaseOut, V0, V1, V2, V3
+	004 Move S1, 1
+	005 Subtract S0, S1, S0
+	006 Move X30, [X31+16]
+	007 Return V0
+
+Method: System.Single EaseOut(System.Single time, System.Single duration, System.Single unusedOvershootOrAmplitude, System.Single unusedPeriod)
+
+Disassembly:
+	0x033EABE4 CBZ X0, 0x33EAC88
+	0x033EABE8 ADRP X21, 0x2C10000
+	0x033EABEC LDR X21, [X21 + 0xF00]
+	0x033EABF0 MOVZ W1, 0x2E
+	0x033EABF4 MOV X2, X31
+	0x033EABF8 MOV X19, X0
+	0x033EABFC BL 0x4C67128
+	0x033EAC00 LDR X8, [X21]
+	0x033EAC04 MOV W20, W0
+	0x033EAC08 LDR W9, [X8 + 0xE0]
+	0x033EAC0C CBNZ W9, 0x33EAC1C
+	0x033EAC10 MOV X0, X8
+	0x033EAC14 BL 0x259CF84
+	0x033EAC18 LDR X8, [X21]
+	0x033EAC1C LDR X8, [X8 + 0xB8]
+	0x033EAC20 ADDS W31, W20, 0x1
+	0x033EAC24 LDR X1, [X8]
+	0x033EAC28 B.EQ 0x33EAC50
+	0x033EAC2C ADRP X20, 0x2BCF000
+	0x033EAC30 LDR X20, [X20 + 0xAC8]
+	0x033EAC34 MOV X0, X19
+	0x033EAC38 MOV X2, X31
+	0x033EAC3C BL 0x4DF9530
+	0x033EAC40 LDR X0, [X20]
+	0x033EAC44 ADD X1, X31, 0x8
+	0x033EAC48 STR D0, [X31 + 0x8]
+	0x033EAC4C B 0x33EAC74
+	0x033EAC50 MOV X0, X19
+	0x033EAC54 MOV X2, X31
+	0x033EAC58 BL 0x4E10D70
+	0x033EAC5C ADRP X8, 0x2BCD000
+	0x033EAC60 LDR X8, [X8 + 0x200]
+	0x033EAC64 STR X0, [X31 + 0x8]
+	0x033EAC68 ADD X1, X31, 0x8
+	0x033EAC6C LDR X8, [X8]
+	0x033EAC70 MOV X0, X8
+	0x033EAC74 BL 0x259CF8C
+	0x033EAC78 LDP X20, X19, [X31 + 0x20]
+	0x033EAC7C LDP X30, X21, [X31 + 0x10]
+	0x033EAC80 ADD X31, X31, 0x30
+	0x033EAC84 RET
+	0x033EAC88 BL 0x259D0A4
+	0x033EAC8C STP X30, X21, [X31 - 0x20]!
+	0x033EAC90 STP X20, X19, [X31 + 0x10]
+	0x033EAC94 ADRP X21, 0x303A000
+	0x033EAC98 ADRP X20, 0x2BCD000
+	0x033EAC9C LDRB W8, [X21 + 0xE41]
+
+ISIL:
+	001 Move S2, [37870240]
+	002 NotImplemented "Instruction FDIV not yet implemented."
+	003 NotImplemented "Instruction FCMP not yet implemented."
+	004 Move W8, 0x40F20000
+	005 Move S1, W8
+	006 Multiply S1, S0, S1
+	007 Multiply S0, S0, S1
+	008 Return V0
+	009 Move S1, [37869892]
+	010 NotImplemented "Instruction FCMP not yet implemented."
+	011 Move S1, [37870100]
+	012 Move W8, 0x40F20000
+	013 Move S2, W8
+	014 Add S0, S0, S1
+	015 Multiply S1, S0, S2
+	016 Multiply S0, S0, S1
+	017 Move S1, 0.75
+	018 Move S1, [37869556]
+	019 NotImplemented "Instruction FCMP not yet implemented."
+	020 Move S1, [37869440]
+	021 Move W8, 0x40F20000
+	022 Move S2, W8
+	023 Add S0, S0, S1
+	024 Multiply S1, S0, S2
+	025 Multiply S0, S0, S1
+	026 Move S1, 0.9375
+	027 Move S1, [37870120]
+	028 Move W8, 0x40F20000
+	029 Move S2, W8
+	030 Move W8, 0x3F7C0000
+	031 Add S0, S0, S1
+	032 Multiply S1, S0, S2
+	033 Multiply S0, S0, S1
+	034 Move S1, W8
+	035 Add S0, S0, S1
+	036 Return V0
+
+Method: System.Single EaseInOut(System.Single time, System.Single duration, System.Single unusedOvershootOrAmplitude, System.Single unusedPeriod)
+
+Disassembly:
+	0x033EACA0 LDR X20, [X20 + 0xB00]
+	0x033EACA4 MOV X19, X0
+	0x033EACA8 TBNZ X8, 0x0, 0x33EACC0
+	0x033EACAC ADRP X0, 0x2BCD000
+	0x033EACB0 LDR X0, [X0 + 0xB00]
+	0x033EACB4 BL 0x259CE10
+	0x033EACB8 MOVZ W8, 0x1
+	0x033EACBC STRB W8, [X21 + 0xE41]
+	0x033EACC0 MOV X0, X19
+	0x033EACC4 MOV X1, X31
+	0x033EACC8 BL 0x4E560C0
+	0x033EACCC LDR X0, [X20]
+	0x033EACD0 BL 0x259D098
+	0x033EACD4 MOV X1, X31
+	0x033EACD8 MOV X20, X0
+	0x033EACDC BL 0x4C711D0
+	0x033EACE0 STR X20, [X19 + 0x10]!
+	0x033EACE4 MOV X0, X19
+	0x033EACE8 MOV X1, X20
+	0x033EACEC LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], D8
+	002 Move [X31+8], X30
+	003 Move S8, 0.5
+	004 Multiply S2, S1, S8
+	005 NotImplemented "Instruction FCMP not yet implemented."
+	006 Add S0, S0, S0
+	007 Subtract S0, S1, S0
+	008 Call Bounce.EaseOut, V0, V1, V2, V3
+	009 Move S1, 1
+	010 Subtract S0, S1, S0
+	011 Multiply S0, S0, S8
+	012 Subtract S0, S0, S1
+	013 Call Bounce.EaseOut, V0, V1, V2, V3
+	014 Multiply S0, S0, S8
+	015 Add S0, S0, S8
+	016 Move X30, [X31+8]
+	017 Move V8, [X31+16]
+	018 Return V0
+

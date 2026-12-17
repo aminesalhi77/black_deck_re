@@ -1,0 +1,128 @@
+Type: UnityEngine.RaycastHit2D
+
+Method: UnityEngine.Vector2 get_point()
+
+Disassembly:
+	0x05A33770 STR D8, [X31 + 0x10]
+	0x05A33774 STR X30, [X31 + 0x18]
+
+ISIL:
+	001 Move S0, [X0+8]
+	002 Move S1, [X0+12]
+	003 Return X0
+
+Method: UnityEngine.Vector2 get_normal()
+
+Disassembly:
+	0x05A33778 STP X22, X21, [X31 + 0x20]
+	0x05A3377C STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Move S1, [X0+20]
+	003 Return X0
+
+Method: System.Single get_distance()
+
+Disassembly:
+	0x05A33780 ADRP X22, 0xA04000
+	0x05A33784 LDR X8, [X22 + 0x428]
+
+ISIL:
+	001 Move S0, [X0+24]
+	002 Return V0
+
+Method: UnityEngine.Collider2D get_collider()
+
+Disassembly:
+	0x05A33788 MOV W19, W3
+	0x05A3378C MOV W20, W2
+	0x05A33790 MOV V8.16B, V0.16B
+	0x05A33794 MOV X21, X1
+	0x05A33798 STR W0, [X31 + 0x8]
+	0x05A3379C CBNZ X8, 0x5A337B4
+	0x05A337A0 ADRP X0, 0xFFFFFFFFFB5BC000
+	0x05A337A4 ADD X0, X0, 0xC91
+	0x05A337A8 BL 0x259CDD4
+	0x05A337AC MOV X8, X0
+	0x05A337B0 STR X0, [X22 + 0x428]
+	0x05A337B4 ADD X0, X31, 0x8
+	0x05A337B8 MOV X1, X21
+	0x05A337BC MOV V0.16B, V8.16B
+	0x05A337C0 MOV W2, W20
+	0x05A337C4 MOV W3, W19
+	0x05A337C8 BLR X8
+	0x05A337CC LDP X20, X19, [X31 + 0x30]
+	0x05A337D0 LDP X22, X21, [X31 + 0x20]
+	0x05A337D4 LDR X30, [X31 + 0x18]
+	0x05A337D8 LDR D8, [X31 + 0x10]
+	0x05A337DC AND W0, W0, 0x1
+	0x05A337E0 ADD X31, X31, 0x40
+	0x05A337E4 RET
+	0x05A337E8 STR D8, [X31 - 0x40]!
+	0x05A337EC STP X30, X23, [X31 + 0x10]
+	0x05A337F0 STP X22, X21, [X31 + 0x20]
+	0x05A337F4 STP X20, X19, [X31 + 0x30]
+	0x05A337F8 ADRP X23, 0xA04000
+	0x05A337FC LDR X4, [X23 + 0x428]
+	0x05A33800 MOV W19, W3
+	0x05A33804 MOV W20, W2
+	0x05A33808 MOV V8.16B, V0.16B
+	0x05A3380C MOV X21, X1
+	0x05A33810 MOV X22, X0
+	0x05A33814 CBNZ X4, 0x5A3382C
+	0x05A33818 ADRP X0, 0xFFFFFFFFFB5BC000
+	0x05A3381C ADD X0, X0, 0xC91
+	0x05A33820 BL 0x259CDD4
+	0x05A33824 MOV X4, X0
+	0x05A33828 STR X0, [X23 + 0x428]
+	0x05A3382C MOV X0, X22
+	0x05A33830 MOV X1, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xA08299]
+	006 Move X20, [0x586970]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x62A3A0]
+	013 Call 0x25A0E10
+	014 Move X0, [0x586970]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+665], W8
+	018 Move X0, [X20]
+	019 Move W19, [X19+32]
+	020 Move W8, [X0+224]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0x25A0F84
+	024 Move W0, W19
+	025 Move X1, X31
+	026 Call Object.FindObjectFromInstanceID, X0
+	027 Compare X0, 0
+	028 JumpIfEqual {41}
+	029 Move X8, [0x62A3A0]
+	030 Move X9, [X0]
+	031 Move X8, [X8]
+	032 Move W11, [X9+304]
+	033 Move W10, [X8+304]
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 Move X0, X31
+	036 Move X9, [X9+200]
+	037 Add X9, X9, X10
+	038 NotImplemented "Instruction LDUR not yet implemented."
+	039 NotImplemented "Instruction CMP not yet implemented."
+	040 NotImplemented "Instruction CSEL not yet implemented."
+	041 Move X20, [X31+16]
+	042 Move X19, [X31+24]
+	043 Move X30, [X31+32]
+	044 Move X21, [X31+40]
+	045 Return X0
+

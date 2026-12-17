@@ -1,0 +1,86 @@
+Type: BlackDeck.InfoWindowData
+
+Method: System.String get_Label()
+
+Disassembly:
+	0x02F02928 MOV X0, X20
+	0x02F0292C MOV X1, X19
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_Info()
+
+Disassembly:
+	0x02F02930 MOV X2, X21
+	0x02F02934 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_Localize()
+
+Disassembly:
+	0x02F02938 LDP X22, X21, [X31 + 0x10]
+	0x02F0293C LDP X30, X23, [X31], #0x30
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(System.String label, System.String info, System.Boolean localize)
+
+Disassembly:
+	0x02F02940 BR X4
+	0x02F02944 BL 0x259D0A4
+	0x02F02948 STR X30, [X31 - 0x20]!
+	0x02F0294C STP X20, X19, [X31 + 0x10]
+	0x02F02950 ADRP X20, 0x3520000
+	0x02F02954 ADRP X19, 0x30B4000
+	0x02F02958 LDRB W8, [X20 + 0xC9B]
+	0x02F0295C LDR X19, [X19 + 0xB60]
+	0x02F02960 TBNZ X8, 0x0, 0x2F02990
+	0x02F02964 ADRP X0, 0x30D4000
+	0x02F02968 LDR X0, [X0 + 0xFC8]
+	0x02F0296C BL 0x259CE10
+	0x02F02970 ADRP X0, 0x30D4000
+	0x02F02974 LDR X0, [X0 + 0xFD0]
+	0x02F02978 BL 0x259CE10
+	0x02F0297C ADRP X0, 0x30B4000
+	0x02F02980 LDR X0, [X0 + 0xB60]
+	0x02F02984 BL 0x259CE10
+	0x02F02988 MOVZ W8, 0x1
+	0x02F0298C STRB W8, [X20 + 0xC9B]
+	0x02F02990 LDR X0, [X19]
+	0x02F02994 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move X1, X31
+	008 Move X19, X2
+	009 Move X21, X0
+	010 And W22, W3, 1
+	011 Call WindowData..ctor, X0
+	012 Move X0, X21
+	013 Move [X0+16], X20
+	014 Move X1, X20
+	015 Call 0x25A0DBC
+	016 Move [X21+24], X19
+	017 Move X0, X21
+	018 Move X1, X19
+	019 Call 0x25A0DBC
+	020 Move [X21+8], W22
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X30, [X31+48]
+	026 Return 
+

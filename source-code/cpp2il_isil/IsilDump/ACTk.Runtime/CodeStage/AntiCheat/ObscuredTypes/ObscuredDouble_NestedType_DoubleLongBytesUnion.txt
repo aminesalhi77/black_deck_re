@@ -1,0 +1,172 @@
+Type: CodeStage.AntiCheat.ObscuredTypes.ObscuredDouble+DoubleLongBytesUnion
+
+Method: System.Int64 Migrate(System.Int64 value, System.Byte fromVersion, System.Byte toVersion)
+
+Disassembly:
+	0x02694C14 RET
+	0x02694C18 BL 0x259D0A4
+	0x02694C1C STP X30, X19, [X31 - 0x10]!
+	0x02694C20 TBNZ X1, 0x1F, 0x2694C60
+	0x02694C24 LDR X8, [X0 + 0x28]
+	0x02694C28 CBZ X8, 0x2694C94
+	0x02694C2C LDR W8, [X8 + 0x18]
+	0x02694C30 MOV W19, W1
+	0x02694C34 CMP W8, W1
+	0x02694C38 B.LE 0x2694C60
+	0x02694C3C BL 0x26948A4
+	0x02694C40 CBZ X0, 0x2694C94
+	0x02694C44 LDR W8, [X0 + 0x18]
+	0x02694C48 CMP W8, W19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 And W8, W1, 255
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Move [X31+8], X0
+	005 And W8, W2, 255
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Add X0, X31, 8
+	008 Move X1, X31
+	009 Call ACTkByte8.Shuffle, X0
+	010 Move X0, [X31+8]
+	011 Move X30, [X31+16]
+	012 Return X0
+
+Method: System.Int64 XorDoubleToLong(System.Double value, System.Int64 key)
+
+Disassembly:
+	0x02694B4C B 0x2694B5C
+	0x02694B50 MOV W0, W31
+	0x02694B54 B 0x2694B5C
+	0x02694B58 MOVZ W0, 0x1
+	0x02694B5C LDP X20, X19, [X31 + 0x20]
+	0x02694B60 LDP X22, X21, [X31 + 0x10]
+	0x02694B64 LDP X30, X23, [X31], #0x30
+	0x02694B68 RET
+	0x02694B6C BL 0x259D0AC
+	0x02694B70 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, D0
+	003 Xor X8, X8, X0
+	004 Add X0, X31, 8
+	005 Move X1, X31
+	006 Move [X31+8], X8
+	007 Call ACTkByte8.Shuffle, X0
+	008 Move X0, [X31+8]
+	009 Move X30, [X31+16]
+	010 Return X0
+
+Method: System.Double XorLongToDouble(System.Int64 value, System.Int64 key)
+
+Disassembly:
+	0x02694BA8 LDR W8, [X19 + 0x18]
+	0x02694BAC LDR X9, [X9 + 0x8C0]
+	0x02694BB0 CMP W8, 0x0
+	0x02694BB4 LDR X0, [X9]
+	0x02694BB8 CINC W8, W8, LT
+	0x02694BBC SBFM W1, W8, 0x1, 0x1F
+	0x02694BC0 BL 0x259CEF4
+	0x02694BC4 LDR W4, [X19 + 0x18]
+	0x02694BC8 MOV X20, X0
+	0x02694BCC MOV X0, X19
+	0x02694BD0 MOV W1, W31
+	0x02694BD4 MOV X2, X20
+	0x02694BD8 MOV W3, W31
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move [X31+8], X0
+	006 Add X0, X31, 8
+	007 Move X1, X31
+	008 Call ACTkByte8.UnShuffle, X0
+	009 Move X8, [X31+8]
+	010 Xor X8, X8, X19
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move D0, X8
+	014 Add X31, X31, 32
+	015 Return V0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredDouble+DoubleLongBytesUnion FromDouble(System.Double value)
+
+Disassembly:
+	0x02695370 RET
+	0x02695374 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move X0, D0
+	002 Return X0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredDouble+DoubleLongBytesUnion FromLong(System.Int64 value)
+
+Disassembly:
+	0x0269536C LDR W0, [X0 + 0x4]
+
+ISIL:
+	001 Return X0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredDouble+DoubleLongBytesUnion Shuffle(System.Int64 key)
+
+Disassembly:
+	0x02695378 STP X20, X19, [X31 + 0x10]
+	0x0269537C ADRP X19, 0x3D8A000
+	0x02695380 LDRB W8, [X19 + 0x9B3]
+	0x02695384 MOV X20, X0
+	0x02695388 TBNZ X8, 0x0, 0x26953A0
+	0x0269538C ADRP X0, 0x3920000
+	0x02695390 LDR X0, [X0 + 0xB70]
+	0x02695394 BL 0x259CE10
+	0x02695398 MOVZ W8, 0x1
+	0x0269539C STRB W8, [X19 + 0x9B3]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0]
+	004 Move X19, X0
+	005 Xor X8, X8, X1
+	006 Move X1, X31
+	007 Move [X0], X8
+	008 Call ACTkByte8.Shuffle, X0
+	009 Move X0, [X19]
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredDouble+DoubleLongBytesUnion UnShuffle(System.Int64 key)
+
+Disassembly:
+	0x026953A0 LDRB W8, [X20 + 0x8]
+	0x026953A4 CBZ W8, 0x269541C
+	0x026953A8 LDP W9, W8, [X20]
+	0x026953AC MOV X0, X31
+	0x026953B0 EOR W19, W9, W8, 0x0
+	0x026953B4 BL 0x26A02B0
+	0x026953B8 TBZ X0, 0x0, 0x2695438
+	0x026953BC LDRB W8, [X20 + 0x10]
+	0x026953C0 CBZ W8, 0x2695438
+	0x026953C4 LDR W8, [X20 + 0xC]
+	0x026953C8 CMP W19, W8
+	0x026953CC B.EQ 0x2695438
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call ACTkByte8.UnShuffle, X0
+	008 Move X8, [X20]
+	009 Xor X0, X8, X19
+	010 Move [X20], X0
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Return X0
+

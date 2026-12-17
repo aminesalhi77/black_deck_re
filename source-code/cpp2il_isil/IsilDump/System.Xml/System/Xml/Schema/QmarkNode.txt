@@ -1,0 +1,47 @@
+Type: System.Xml.Schema.QmarkNode
+
+Method: System.Void ConstructPos(System.Xml.Schema.BitSet firstpos, System.Xml.Schema.BitSet lastpos, System.Xml.Schema.BitSet[] followpos)
+
+Disassembly:
+	0x0558F050 STP X24, X23, [X31 + 0x20]
+	0x0558F054 STP X22, X21, [X31 + 0x30]
+	0x0558F058 STP X20, X19, [X31 + 0x40]
+	0x0558F05C ADRP X21, 0xEA0000
+	0x0558F060 ADRP X22, 0xA79000
+	0x0558F064 LDRB W8, [X21 + 0xC4A]
+	0x0558F068 LDR X22, [X22 + 0x5A0]
+	0x0558F06C MOV X19, X3
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X5, [X8+392]
+	007 Move X4, [X8+400]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X5
+	010 Call 0x25A10A4
+
+Method: System.Boolean get_IsNullable()
+
+Disassembly:
+	0x0558F070 MOV X23, X1
+	0x0558F074 MOV X20, X0
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0558F078 TBNZ X8, 0x0, 0x558F0C0
+	0x0558F07C ADRP X0, 0xA79000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

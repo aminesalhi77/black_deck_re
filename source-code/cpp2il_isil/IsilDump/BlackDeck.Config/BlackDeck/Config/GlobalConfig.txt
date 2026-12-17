@@ -1,0 +1,828 @@
+Type: BlackDeck.Config.GlobalConfig
+
+Method: System.Boolean get_Complete()
+
+Disassembly:
+	0x02881D10 ADRP X8, 0x373F000
+	0x02881D14 LDR X8, [X8 + 0xE40]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.IConfigMain get_Main()
+
+Disassembly:
+	0x02881D18 ADRP X9, 0x373F000
+	0x02881D1C LDR X9, [X9 + 0xE18]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: BlackDeck.IConfigData get_Data()
+
+Disassembly:
+	0x02881D20 LDR X8, [X8]
+	0x02881D24 MOV X3, X0
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: BlackDeck.IConfigAI get_AI()
+
+Disassembly:
+	0x02881D28 MOV X2, X20
+	0x02881D2C LDR X1, [X9]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: BlackDeck.IConfigDailyRewards get_DailyRewards()
+
+Disassembly:
+	0x02881D30 MOV X0, X8
+	0x02881D34 MOV X4, X31
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: BlackDeck.IConfigActivityRewards get_ActivityRewards()
+
+Disassembly:
+	0x02881D38 BL 0x4C62D10
+	0x02881D3C LDR X8, [X21]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: BlackDeck.IConfigDailyEvents get_DailyEvents()
+
+Disassembly:
+	0x02881D40 MOV X19, X0
+	0x02881D44 LDR W9, [X8 + 0xE0]
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: BlackDeck.IConfigLoot get_Loot()
+
+Disassembly:
+	0x02881D48 CBNZ W9, 0x2881D54
+	0x02881D4C MOV X0, X8
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: BlackDeck.IConfigOffersData get_OffersData()
+
+Disassembly:
+	0x02881D50 BL 0x259CF84
+	0x02881D54 MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+88]
+	002 Return X0
+
+Method: BlackDeck.IConfigPVP get_PVP()
+
+Disassembly:
+	0x02881D58 B 0x2881CB0
+	0x02881D5C SUB X31, X31, 0x90
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: BlackDeck.IConfigShopPacks get_ShopPacks()
+
+Disassembly:
+	0x02881D60 STP X30, X19, [X31 + 0x80]
+	0x02881D64 MOV X19, X0
+	0x02881D68 LDR W0, [X0 + 0x1C]
+	0x02881D6C ADD X8, X31, 0x40
+	0x02881D70 MOV X1, X31
+	0x02881D74 BL 0x2691E6C
+	0x02881D78 LDR W8, [X31 + 0x50]
+	0x02881D7C LDR V0, [X31 + 0x4]
+	0x02881D80 MOV X1, X31
+	0x02881D84 STR W8, [X31 + 0x70]
+	0x02881D88 STR V0, [X31 + 0x6]
+	0x02881D8C LDR W0, [X19 + 0x20]
+	0x02881D90 STR W8, [X19 + 0x60]
+	0x02881D94 ADD X8, X31, 0x20
+	0x02881D98 STR V0, [X19 + 0x5]
+	0x02881D9C BL 0x2691E6C
+	0x02881DA0 LDR W8, [X31 + 0x30]
+	0x02881DA4 LDR V0, [X31 + 0x2]
+	0x02881DA8 MOV X1, X31
+	0x02881DAC STR W8, [X31 + 0x50]
+	0x02881DB0 STR V0, [X31 + 0x4]
+	0x02881DB4 LDR W0, [X19 + 0x24]
+	0x02881DB8 STR W8, [X19 + 0x74]
+	0x02881DBC ADD X8, X31, 0x8
+	0x02881DC0 STUR V0, [X19 + 0x64]
+	0x02881DC4 BL 0x2691E6C
+	0x02881DC8 LDR W8, [X31 + 0x18]
+	0x02881DCC LDUR V0, [X31 + 0x8]
+	0x02881DD0 STR W8, [X31 + 0x30]
+	0x02881DD4 STR V0, [X31 + 0x2]
+	0x02881DD8 STR W8, [X19 + 0x88]
+	0x02881DDC STUR V0, [X19 + 0x78]
+	0x02881DE0 LDP X30, X19, [X31 + 0x80]
+	0x02881DE4 ADD X31, X31, 0x90
+	0x02881DE8 RET
+	0x02881DEC SUB X31, X31, 0x90
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3BA3395]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3743B18]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+917], W8
+	016 Move X20, [X19+336]
+	017 Compare X20, 0
+	018 JumpIfNotEqual {35}
+	019 Move X0, X19
+	020 Add X21, X19, 336
+	021 Call GlobalConfig.GetAllShopConfigs, X0
+	022 Move X8, [0x3743B18]
+	023 Move X22, X0
+	024 Move X8, [X8]
+	025 Move X0, X8
+	026 Call 0x25A1098
+	027 Move X1, X22
+	028 Move X2, X31
+	029 Move X20, X0
+	030 Call ConfigShopPacks..ctor, X0, X1
+	031 Move X0, X21
+	032 Move X1, X20
+	033 Move [X19+336], X20
+	034 Call 0x25A0DBC
+	035 Move X0, X20
+	036 Move X20, [X31+32]
+	037 Move X19, [X31+40]
+	038 Move X22, [X31+16]
+	039 Move X21, [X31+24]
+	040 Move X30, [X31+48]
+	041 Return X0
+
+Method: BlackDeck.IConfigSummon get_Summon()
+
+Disassembly:
+	0x02881E6C STUR V0, [X19 + 0x78]
+	0x02881E70 LDP X30, X19, [X31 + 0x80]
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: BlackDeck.IConfigCardUpgrade get_CardUpgrade()
+
+Disassembly:
+	0x02881E74 ADD X31, X31, 0x90
+	0x02881E78 RET
+
+ISIL:
+	001 Move X0, [X0+112]
+	002 Return X0
+
+Method: BlackDeck.IConfigDataSegments get_SegmentsConfig()
+
+Disassembly:
+	0x02881E7C STP X30, X21, [X31 - 0x20]!
+	0x02881E80 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+128]
+	002 Return X0
+
+Method: BlackDeck.IConfigEquipment get_ConfigEquipment()
+
+Disassembly:
+	0x02881E84 ADRP X21, 0x3B9F000
+	0x02881E88 ADRP X20, 0x373F000
+
+ISIL:
+	001 Move X0, [X0+136]
+	002 Return X0
+
+Method: BlackDeck.ILootPackages get_LootPackages()
+
+Disassembly:
+	0x02881E8C LDRB W8, [X21 + 0x3B8]
+	0x02881E90 LDR X20, [X20 + 0xE50]
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Return X0
+
+Method: BlackDeck.IConfigRankLocks get_RankLocks()
+
+Disassembly:
+	0x02881E94 MOV X19, X0
+	0x02881E98 TBNZ X8, 0x0, 0x2881EB0
+
+ISIL:
+	001 Move X0, [X0+152]
+	002 Return X0
+
+Method: BlackDeck.IConfigLoreViewRewards get_LoreViewRewards()
+
+Disassembly:
+	0x02881E9C ADRP X0, 0x373F000
+	0x02881EA0 LDR X0, [X0 + 0xE50]
+
+ISIL:
+	001 Move X0, [X0+160]
+	002 Return X0
+
+Method: BlackDeck.IConfigMiniGames get_MiniGames()
+
+Disassembly:
+	0x02881EA4 BL 0x259CE10
+	0x02881EA8 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+168]
+	002 Return X0
+
+Method: BlackDeck.IConfigGodsSummon get_GodsSummon()
+
+Disassembly:
+	0x02881EAC STRB W8, [X21 + 0x3B8]
+	0x02881EB0 LDR X0, [X19 + 0x38]
+
+ISIL:
+	001 Move X0, [X0+176]
+	002 Return X0
+
+Method: BlackDeck.IConfigWheelOfFortune get_WheelOfFortune()
+
+Disassembly:
+	0x02881EB4 LDR X1, [X20]
+	0x02881EB8 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+232]
+	002 Return X0
+
+Method: BlackDeck.IConfigRemoteAssets get_RemoteAssets()
+
+Disassembly:
+	0x02881EBC LDP X30, X21, [X31], #0x20
+	0x02881EC0 B 0x3686204
+
+ISIL:
+	001 Move X0, [X0+240]
+	002 Return X0
+
+Method: BlackDeck.IConfigConverter get_Converter()
+
+Disassembly:
+	0x02881EC4 LDR W0, [X0 + 0x18]
+	0x02881EC8 RET
+
+ISIL:
+	001 Move X0, [X0+312]
+	002 Return X0
+
+Method: BlackDeck.IConfigTags get_ConfigTags()
+
+Disassembly:
+	0x02881ECC LDR X0, [X0 + 0x20]
+	0x02881ED0 RET
+
+ISIL:
+	001 Move X0, [X0+512]
+	002 Return X0
+
+Method: BlackDeck.IConfigTribes get_ConfigTribes()
+
+Disassembly:
+	0x02881ED4 LDR X0, [X0 + 0x28]
+	0x02881ED8 RET
+
+ISIL:
+	001 Move X0, [X0+520]
+	002 Return X0
+
+Method: BlackDeck.IConfigCards get_Bosses()
+
+Disassembly:
+	0x02881EDC LDR X0, [X0 + 0x30]
+	0x02881EE0 RET
+
+ISIL:
+	001 Move X0, [X0+344]
+	002 Return X0
+
+Method: BlackDeck.IConfigCards get_Heroes()
+
+Disassembly:
+	0x02881EE4 LDR X0, [X0 + 0x38]
+	0x02881EE8 RET
+
+ISIL:
+	001 Move X0, [X0+352]
+	002 Return X0
+
+Method: BlackDeck.IConfigCards get_Units()
+
+Disassembly:
+	0x02881EEC STR X30, [X31 - 0x10]!
+	0x02881EF0 LDR X8, [X0 + 0x40]
+
+ISIL:
+	001 Move X0, [X0+360]
+	002 Return X0
+
+Method: BlackDeck.IConfigCards get_Transformations()
+
+Disassembly:
+	0x02881EF4 CBZ X8, 0x2881F04
+	0x02881EF8 LDR X0, [X8 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+368]
+	002 Return X0
+
+Method: BlackDeck.IConfigCards get_CampaignSpecialUnits()
+
+Disassembly:
+	0x02881EFC LDR X30, [X31], #0x10
+	0x02881F00 RET
+
+ISIL:
+	001 Move X0, [X0+376]
+	002 Return X0
+
+Method: BlackDeck.IConfigCards get_TowerSpecialUnits()
+
+Disassembly:
+	0x02881F04 BL 0x259D0A4
+	0x02881F08 LDR W0, [X0 + 0x48]
+
+ISIL:
+	001 Move X0, [X0+384]
+	002 Return X0
+
+Method: BlackDeck.IConfigCards get_GodCards()
+
+Disassembly:
+	0x02881F0C RET
+	0x02881F10 LDR W0, [X0 + 0x4C]
+
+ISIL:
+	001 Move X0, [X0+392]
+	002 Return X0
+
+Method: BlackDeck.IConfigCards get_AltarCards()
+
+Disassembly:
+	0x02881F14 RET
+	0x02881F18 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move X0, [X0+400]
+	002 Return X0
+
+Method: BlackDeck.IConfigAbilities get_Abilities()
+
+Disassembly:
+	0x02881F1C STP X22, X21, [X31 + 0x10]
+	0x02881F20 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+408]
+	002 Return X0
+
+Method: BlackDeck.IConfigCampaign get_Campaign()
+
+Disassembly:
+	0x02881F24 ADRP X22, 0x3B9F000
+	0x02881F28 ADRP X21, 0x373F000
+
+ISIL:
+	001 Move X0, [X0+416]
+	002 Return X0
+
+Method: BlackDeck.IConfigDungeons get_Dungeons()
+
+Disassembly:
+	0x02881F2C ADRP X20, 0x373F000
+	0x02881F30 LDRB W8, [X22 + 0x3B9]
+
+ISIL:
+	001 Move X0, [X0+424]
+	002 Return X0
+
+Method: BlackDeck.IConfigMissions get_MissionsConfigs()
+
+Disassembly:
+	0x02881F34 LDR X21, [X21 + 0xE58]
+	0x02881F38 LDR X20, [X20 + 0xE60]
+
+ISIL:
+	001 Move X0, [X0+432]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigTutorialStage> get_TutorialStages()
+
+Disassembly:
+	0x02881F3C MOV X19, X0
+	0x02881F40 TBNZ X8, 0x0, 0x2881F64
+
+ISIL:
+	001 Move X0, [X0+184]
+	002 Return X0
+
+Method: BlackDeck.IConfigGameData get_GameData()
+
+Disassembly:
+	0x02881F44 ADRP X0, 0x373F000
+	0x02881F48 LDR X0, [X0 + 0xE58]
+
+ISIL:
+	001 Move X0, [X0+552]
+	002 Return X0
+
+Method: BlackDeck.IConfigTownHall get_TownHall()
+
+Disassembly:
+	0x02881F4C BL 0x259CE10
+	0x02881F50 ADRP X0, 0x373F000
+
+ISIL:
+	001 Move X0, [X0+440]
+	002 Return X0
+
+Method: BlackDeck.IPassiveIncomeBuildingsConfig get_PassiveIncomeBuildings()
+
+Disassembly:
+	0x02881F54 LDR X0, [X0 + 0xE60]
+	0x02881F58 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+448]
+	002 Return X0
+
+Method: BlackDeck.IConfigMarket get_Market()
+
+Disassembly:
+	0x02881F5C MOVZ W8, 0x1
+	0x02881F60 STRB W8, [X22 + 0x3B9]
+
+ISIL:
+	001 Move X0, [X0+456]
+	002 Return X0
+
+Method: BlackDeck.IConfigNotifications get_ConfigNotifications()
+
+Disassembly:
+	0x02881F64 LDR W8, [X19 + 0x18]
+	0x02881F68 LDR X0, [X21]
+
+ISIL:
+	001 Move X0, [X0+464]
+	002 Return X0
+
+Method: BlackDeck.IFragmentSummonConfig get_FragmentSummon()
+
+Disassembly:
+	0x02881F6C ADD X1, X31, 0xC
+	0x02881F70 STR W8, [X31 + 0xC]
+
+ISIL:
+	001 Move X0, [X0+472]
+	002 Return X0
+
+Method: BlackDeck.IConfigFusion get_Fuse()
+
+Disassembly:
+	0x02881F74 BL 0x259CF8C
+	0x02881F78 LDR X8, [X20]
+
+ISIL:
+	001 Move X0, [X0+120]
+	002 Return X0
+
+Method: BlackDeck.IConfigLiveOps get_LiveOpsConfig()
+
+Disassembly:
+	0x02881F7C MOV X1, X0
+	0x02881F80 MOV X2, X31
+
+ISIL:
+	001 Move X0, [X0+192]
+	002 Return X0
+
+Method: BlackDeck.IConfigAdRewards get_AdRewards()
+
+Disassembly:
+	0x02881F84 MOV X0, X8
+	0x02881F88 BL 0x4C5960C
+
+ISIL:
+	001 Move X0, [X0+200]
+	002 Return X0
+
+Method: BlackDeck.IConfigAdInterstitial get_AdInterstitial()
+
+Disassembly:
+	0x02881F8C LDP X20, X19, [X31 + 0x20]
+	0x02881F90 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+208]
+	002 Return X0
+
+Method: BlackDeck.IAntiCheatConfig get_AntiCheatConfig()
+
+Disassembly:
+	0x02881F94 LDR X30, [X31], #0x30
+	0x02881F98 RET
+
+ISIL:
+	001 Move X0, [X0+480]
+	002 Return X0
+
+Method: BlackDeck.IAntiCheatIntervalConfig get_AntiCheatIntervalConfig()
+
+Disassembly:
+	0x02881F9C STR X30, [X31 - 0x30]!
+	0x02881FA0 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+488]
+	002 Return X0
+
+Method: BlackDeck.IConfigFoil get_ConfigFoil()
+
+Disassembly:
+	0x02881FA4 STP X20, X19, [X31 + 0x20]
+	0x02881FA8 ADRP X22, 0x3B9F000
+
+ISIL:
+	001 Move X0, [X0+216]
+	002 Return X0
+
+Method: BlackDeck.IConfigGuilds get_ConfigGuilds()
+
+Disassembly:
+	0x02881FAC ADRP X21, 0x373F000
+	0x02881FB0 ADRP X20, 0x373F000
+
+ISIL:
+	001 Move X0, [X0+224]
+	002 Return X0
+
+Method: BlackDeck.IConfigDecks get_ConfigDecks()
+
+Disassembly:
+	0x02881FB4 LDRB W8, [X22 + 0x3BA]
+	0x02881FB8 LDR X21, [X21 + 0xE58]
+
+ISIL:
+	001 Move X0, [X0+272]
+	002 Return X0
+
+Method: BlackDeck.IConfigBeta get_ConfigBeta()
+
+Disassembly:
+	0x02881FBC LDR X20, [X20 + 0xE68]
+	0x02881FC0 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+280]
+	002 Return X0
+
+Method: BlackDeck.Config.IConfigTextInputValidator get_ConfigTextInputValidator()
+
+Disassembly:
+	0x02881FC4 TBNZ X8, 0x0, 0x2881FE8
+	0x02881FC8 ADRP X0, 0x373F000
+
+ISIL:
+	001 Move X0, [X0+528]
+	002 Return X0
+
+Method: BlackDeck.IConfigSubscribe get_Subscriptions()
+
+Disassembly:
+	0x02881FCC LDR X0, [X0 + 0xE58]
+	0x02881FD0 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+248]
+	002 Return X0
+
+Method: BlackDeck.IConfigLuckyBoard get_LuckyBoard()
+
+Disassembly:
+	0x02881FD4 ADRP X0, 0x373F000
+	0x02881FD8 LDR X0, [X0 + 0xE68]
+
+ISIL:
+	001 Move X0, [X0+256]
+	002 Return X0
+
+Method: BlackDeck.IConfigAvatars get_Avatars()
+
+Disassembly:
+	0x02881FDC BL 0x259CE10
+	0x02881FE0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+264]
+	002 Return X0
+
+Method: BlackDeck.IConfigGods get_Gods()
+
+Disassembly:
+	0x02881FE4 STRB W8, [X22 + 0x3BA]
+	0x02881FE8 LDR W8, [X19 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+296]
+	002 Return X0
+
+Method: BlackDeck.IConfigGodsUpgrade get_GodsUpgrade()
+
+Disassembly:
+	0x02881FEC LDR X0, [X21]
+	0x02881FF0 ADD X1, X31, 0xC
+
+ISIL:
+	001 Move X0, [X0+496]
+	002 Return X0
+
+Method: BlackDeck.IConfigGodsUpgrade get_AltarsUpgrade()
+
+Disassembly:
+	0x02881FF4 STR W8, [X31 + 0xC]
+	0x02881FF8 BL 0x259CF8C
+
+ISIL:
+	001 Move X0, [X0+504]
+	002 Return X0
+
+Method: BlackDeck.IConfigCompensations get_Compensations()
+
+Disassembly:
+	0x02881FFC LDR X8, [X20]
+	0x02882000 MOV X1, X0
+
+ISIL:
+	001 Move X0, [X0+288]
+	002 Return X0
+
+Method: BlackDeck.IConfigTraits get_Traits()
+
+Disassembly:
+	0x02882004 MOV X2, X31
+	0x02882008 MOV X0, X8
+
+ISIL:
+	001 Move X0, [X0+304]
+	002 Return X0
+
+Method: BlackDeck.IConfigSoftCurrency get_SoftCurrency()
+
+Disassembly:
+	0x0288200C BL 0x4C5960C
+	0x02882010 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+536]
+	002 Return X0
+
+Method: BlackDeck.ICodeContainerJint get_CodeContainerJint()
+
+Disassembly:
+	0x02882014 LDP X22, X21, [X31 + 0x10]
+	0x02882018 LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move X0, [X0+544]
+	002 Return X0
+
+Method: BlackDeck.IConfigCardSkins get_CardSkins()
+
+Disassembly:
+	0x0288201C RET
+	0x02882020 SUB X31, X31, 0x50
+
+ISIL:
+	001 Move X0, [X0+328]
+	002 Return X0
+
+Method: System.Collections.Generic.IEnumerable`1<BlackDeck.IConfigShop> GetAllShopConfigs()
+
+Disassembly:
+	0x02881DF0 STP X30, X19, [X31 + 0x80]
+	0x02881DF4 MOV X19, X0
+	0x02881DF8 LDR W0, [X0 + 0x1C]
+	0x02881DFC ADD X8, X31, 0x40
+	0x02881E00 MOV X1, X31
+	0x02881E04 BL 0x2691E6C
+	0x02881E08 LDR W8, [X31 + 0x50]
+	0x02881E0C LDR V0, [X31 + 0x4]
+	0x02881E10 MOV X1, X31
+	0x02881E14 STR W8, [X31 + 0x70]
+	0x02881E18 STR V0, [X31 + 0x6]
+	0x02881E1C LDR W0, [X19 + 0x20]
+	0x02881E20 STR W8, [X19 + 0x60]
+	0x02881E24 ADD X8, X31, 0x20
+	0x02881E28 STR V0, [X19 + 0x5]
+	0x02881E2C BL 0x2691E6C
+	0x02881E30 LDR W8, [X31 + 0x30]
+	0x02881E34 LDR V0, [X31 + 0x2]
+	0x02881E38 MOV X1, X31
+	0x02881E3C STR W8, [X31 + 0x50]
+	0x02881E40 STR V0, [X31 + 0x4]
+	0x02881E44 LDR W0, [X19 + 0x24]
+	0x02881E48 STR W8, [X19 + 0x74]
+	0x02881E4C ADD X8, X31, 0x8
+	0x02881E50 STUR V0, [X19 + 0x64]
+	0x02881E54 BL 0x2691E6C
+	0x02881E58 LDR W8, [X31 + 0x18]
+	0x02881E5C LDUR V0, [X31 + 0x8]
+	0x02881E60 STR W8, [X31 + 0x30]
+	0x02881E64 STR V0, [X31 + 0x2]
+	0x02881E68 STR W8, [X19 + 0x88]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3BA3396]
+	006 Move X21, [0x3743B20]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3743B20]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+918], W8
+	016 Move X0, [X21]
+	017 Call 0x25A1098
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call Object..ctor, X0
+	021 Move TEMP, 1
+	022 Not TEMP
+	023 Move W8, TEMP
+	024 Move X0, X31
+	025 Move [X20+16], W8
+	026 Call Environment.get_CurrentManagedThreadId
+	027 Move [X20+32], W0
+	028 Move X0, X20
+	029 Move [X0+40], X19
+	030 Move X1, X19
+	031 Call 0x25A0DBC
+	032 Move X0, X20
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Return X0
+
+Method: System.Void UpdateConfig(System.Boolean strict)
+
+Disassembly:
+	0x02882058 LDR X0, [X0 + 0xE78]
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0288205C BL 0x259CE10
+	0x02882060 ADRP X0, 0x373E000
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseConfig..ctor, X0
+	003 Return 
+

@@ -1,0 +1,43 @@
+Type: BlackDeck.Config.SummonConfigRaw+<>c__DisplayClass15_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0287B0CC BL 0x259CE10
+	0x0287B0D0 ADRP X0, 0x3745000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <CreteSummonPanels>b__1(BlackDeck.Config.SummonCardsRaw x)
+
+Disassembly:
+	0x0287B40C ADRP X8, 0x3745000
+	0x0287B410 LDR X8, [X8 + 0x850]
+	0x0287B414 MOV X0, X19
+	0x0287B418 MOV X1, X20
+	0x0287B41C LDR X2, [X8]
+	0x0287B420 BL 0x3A10E94
+	0x0287B424 CBZ X0, 0x287B458
+	0x0287B428 LDR W8, [X0 + 0x3C]
+	0x0287B42C LDUR V0, [X0 + 0x2C]
+	0x0287B430 ADD X0, X31, 0x0
+	0x0287B434 MOV X1, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move X8, [X0+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {13}
+	007 Move W9, [X1+16]
+	008 Move W8, [X8+16]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+

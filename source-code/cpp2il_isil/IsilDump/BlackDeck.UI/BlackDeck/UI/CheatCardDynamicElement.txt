@@ -1,0 +1,129 @@
+Type: BlackDeck.UI.CheatCardDynamicElement
+
+Method: System.Void .ctor(System.Boolean isUnitTypeState, BlackDeck.IDeckCard upgradeDeckCard)
+
+Disassembly:
+	0x03324648 LDR X10, [X8 + 0xB0]
+	0x0332464C ADD X10, X10, 0x8
+	0x03324650 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 And W1, W1, 1
+	002 Move X3, X31
+	003 Call CardDynamicElement..ctor, X0, X1, X2
+	004 Return 
+
+Method: System.Void OnSetupView(BlackDeck.UI.CardUI cardUi)
+
+Disassembly:
+	0x03324654 CMP X11, X1
+	0x03324658 B.EQ 0x3324674
+	0x0332465C SUBS X9, X9, 0x1
+	0x03324660 ADD X10, X10, 0x10
+	0x03324664 B.NE 0x3324650
+	0x03324668 MOV X0, X20
+	0x0332466C BL 0x25F4600
+	0x03324670 B 0x3324684
+	0x03324674 LDR W9, [X10]
+	0x03324678 ADD W9, W9, W2
+	0x0332467C ADD X8, X8, W9, 0x4, SXTW
+	0x03324680 ADD X0, X8, 0x138
+	0x03324684 LDR X0, [X0 + 0x8]
+	0x03324688 MOV X1, X22
+	0x0332468C BL 0x259CF80
+	0x03324690 LDR X8, [X0 + 0x8]
+	0x03324694 MOV X3, X0
+	0x03324698 MOVZ W2, 0x1
+	0x0332469C MOV X0, X20
+	0x033246A0 MOV X1, X21
+	0x033246A4 MOVZ W22, 0x1
+	0x033246A8 BLR X8
+	0x033246AC LDRB W8, [X24 + 0x62A]
+	0x033246B0 CBNZ W8, 0x33246C4
+	0x033246B4 ADRP X0, 0x2C92000
+	0x033246B8 LDR X0, [X0 + 0xB60]
+	0x033246BC BL 0x259CE10
+	0x033246C0 STRB W22, [X24 + 0x62A]
+	0x033246C4 LDR X0, [X23]
+	0x033246C8 LDR W8, [X0 + 0xE0]
+	0x033246CC CBNZ W8, 0x33246D8
+	0x033246D0 BL 0x259CF84
+	0x033246D4 LDR X0, [X23]
+	0x033246D8 LDR X8, [X0 + 0xB8]
+	0x033246DC LDR X20, [X8 + 0x50]
+	0x033246E0 CBZ X20, 0x3324A44
+	0x033246E4 ADRP X9, 0x2CD1000
+	0x033246E8 LDR X9, [X9 + 0xBB8]
+	0x033246EC LDR X8, [X20]
+	0x033246F0 LDR X21, [X19 + 0x188]
+	0x033246F4 LDR X22, [X9]
+	0x033246F8 LDRH W9, [X8 + 0x12E]
+	0x033246FC LDR X1, [X22 + 0x20]
+	0x03324700 LDRH W2, [X22 + 0x50]
+	0x03324704 CBZ X9, 0x3324728
+	0x03324708 LDR X10, [X8 + 0xB0]
+	0x0332470C ADD X10, X10, 0x8
+	0x03324710 LDUR X11, [X10 - 0x8]
+	0x03324714 CMP X11, X1
+	0x03324718 B.EQ 0x3324734
+	0x0332471C SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x31044F0]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2C996F8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1264], W8
+	016 Move X0, X20
+	017 Move X1, X19
+	018 Move X2, X31
+	019 Call CardDynamicElement.OnSetupView, X0, X1
+	020 Compare X19, 0
+	021 JumpIfEqual {57}
+	022 Move X20, [X19+584]
+	023 Compare X20, 0
+	024 JumpIfEqual {57}
+	025 Move X8, [X20]
+	026 Move X10, [0x2C996F8]
+	027 NotImplemented "Instruction LDRH not yet implemented."
+	028 Move X1, [X10]
+	029 Compare X9, 0
+	030 JumpIfEqual {37}
+	031 Move X10, [X8+176]
+	032 Add X10, X10, 8
+	033 NotImplemented "Instruction LDUR not yet implemented."
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 Subtract X9, X9, 1
+	036 Add X10, X10, 16
+	037 Move W2, 2
+	038 Move X0, X20
+	039 Call 0x25F8600
+	040 Move W9, [X10]
+	041 Add W9, W9, 2
+	042 Add X8, X8, W9
+	043 Add X0, X8, 312
+	044 Move X8, [X0]
+	045 Move X1, [X0+8]
+	046 Move X0, X20
+	047 NotImplemented "Instruction BLR not yet implemented."
+	048 Move X1, X0
+	049 Move X0, X19
+	050 Move X20, [X31+16]
+	051 Move X19, [X31+24]
+	052 Move X2, X31
+	053 Move X30, [X31+32]
+	054 Move X21, [X31+40]
+	055 Call CardUI.SetLevelText, X0, X1
+	056 Return 
+	057 Call 0x25A10A4
+

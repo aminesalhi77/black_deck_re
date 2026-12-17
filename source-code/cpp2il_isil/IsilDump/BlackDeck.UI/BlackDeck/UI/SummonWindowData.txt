@@ -1,0 +1,85 @@
+Type: BlackDeck.UI.SummonWindowData
+
+Method: BlackDeck.UI.SummonChip3dWindow get_SummonChip3dWindow()
+
+Disassembly:
+	0x031E7030 LDR X9, [X8 + 0x10]
+	0x031E7034 LDR W10, [X9]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_TabIndex()
+
+Disassembly:
+	0x031E7038 CMP W0, W10
+	0x031E703C B.CS 0x31E7120
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.String get_Tab()
+
+Disassembly:
+	0x031E7040 LDR X9, [X9 + 0x10]
+	0x031E7044 UBFM X10, X0, 0x20, 0x3F
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.UI.SummonChip3dWindow summonChip3dWindow, System.Int32 tabIndex, System.String tab = )
+
+Disassembly:
+	0x031E7048 CMP W10, W9
+	0x031E704C B.CS 0x31E7128
+	0x031E7050 SXTW X10, W0
+	0x031E7054 SBFM X11, X0, 0x20, 0x3F
+	0x031E7058 MADD X9, X9, X10, X11
+	0x031E705C ADD X8, X8, X9
+	0x031E7060 LDRB W8, [X8 + 0x20]
+	0x031E7064 CMP W8, 0x0
+	0x031E7068 CSET W8, NE
+	0x031E706C CSET W9, EQ
+	0x031E7070 ORR W22, W22, W9, 0x0
+	0x031E7074 ORR W21, W21, W8, 0x0
+	0x031E7078 B 0x31E6F74
+	0x031E707C MOV X20, X31
+	0x031E7080 MOVZ W24, 0x5
+	0x031E7084 CBZ X19, 0x31E70E0
+	0x031E7088 LDR X8, [X19]
+	0x031E708C LDR X1, [X23]
+	0x031E7090 LDRH W9, [X8 + 0x12E]
+	0x031E7094 CBZ X9, 0x31E70B8
+	0x031E7098 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call WindowData..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+16], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+32], X19
+	017 Move [X22-8], W20
+	018 Move X0, X22
+	019 Move X1, X19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X22, [X31+16]
+	023 Move X21, [X31+24]
+	024 Move X30, [X31+48]
+	025 Call 0x25A0DBC
+	026 Return 
+

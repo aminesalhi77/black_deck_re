@@ -1,0 +1,107 @@
+Type: System.Net.Security.SafeDeleteContext
+
+Method: System.Void .ctor(System.Net.Security.SafeFreeCredentials credential)
+
+Disassembly:
+	0x05662BAC STRB W8, [X19 + 0x423]
+	0x05662BB0 LDR X0, [X20]
+	0x05662BB4 BL 0x259CF24
+	0x05662BB8 STR X30, [X31 - 0x20]!
+	0x05662BBC STP X20, X19, [X31 + 0x10]
+	0x05662BC0 ADRP X19, 0xDCE000
+	0x05662BC4 ADRP X20, 0x9E1000
+	0x05662BC8 LDRB W8, [X19 + 0x424]
+	0x05662BCC LDR X20, [X20 + 0x888]
+	0x05662BD0 TBNZ X8, 0x0, 0x5662BE8
+	0x05662BD4 ADRP X0, 0x9E1000
+	0x05662BD8 LDR X0, [X0 + 0x888]
+	0x05662BDC BL 0x259CE10
+	0x05662BE0 MOVZ W8, 0x1
+	0x05662BE4 STRB W8, [X19 + 0x424]
+	0x05662BE8 LDR X0, [X20]
+	0x05662BEC BL 0x259CF24
+	0x05662BF0 STR X30, [X31 - 0x20]!
+	0x05662BF4 STP X20, X19, [X31 + 0x10]
+	0x05662BF8 ADRP X19, 0xDCE000
+	0x05662BFC ADRP X20, 0x9E1000
+	0x05662C00 LDRB W8, [X19 + 0x425]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move W2, 1
+	006 Move X1, X31
+	007 Move X3, X31
+	008 Move X20, X0
+	009 Call SafeHandle..ctor, X0, X1, X2
+	010 Move [X31+12], W31
+	011 Move [X20+32], X19
+	012 Move X0, X20
+	013 Move X1, X19
+	014 Call 0x25A0DBC
+	015 Move X0, [X20]
+	016 Compare X0, 0
+	017 JumpIfEqual {25}
+	018 Add X1, X31, 12
+	019 Move X2, X31
+	020 Call SafeHandle.DangerousAddRef, X0, X1
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Return 
+	025 Call 0x25A10A4
+
+Method: System.Boolean get_IsInvalid()
+
+Disassembly:
+	0x05662C04 LDR X20, [X20 + 0x890]
+	0x05662C08 TBNZ X8, 0x0, 0x5662C20
+	0x05662C0C ADRP X0, 0x9E1000
+	0x05662C10 LDR X0, [X0 + 0x890]
+
+ISIL:
+	001 Move X8, [X0+32]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Boolean ReleaseHandle()
+
+Disassembly:
+	0x05662C14 BL 0x259CE10
+	0x05662C18 MOVZ W8, 0x1
+	0x05662C1C STRB W8, [X19 + 0x425]
+	0x05662C20 LDR X0, [X20]
+	0x05662C24 BL 0x259CF24
+	0x05662C28 STR X30, [X31 - 0x20]!
+	0x05662C2C STP X20, X19, [X31 + 0x10]
+	0x05662C30 ADRP X19, 0xDCE000
+	0x05662C34 ADRP X20, 0x9E1000
+	0x05662C38 LDRB W8, [X19 + 0x426]
+	0x05662C3C LDR X20, [X20 + 0x898]
+	0x05662C40 TBNZ X8, 0x0, 0x5662C58
+	0x05662C44 ADRP X0, 0x9E1000
+	0x05662C48 LDR X0, [X0 + 0x898]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Add X19, X19, 32
+	005 Move X0, [X19]
+	006 Compare X0, 0
+	007 JumpIfEqual {18}
+	008 Move X1, X31
+	009 Call SafeHandle.DangerousRelease, X0
+	010 Move X0, X19
+	011 Move X1, X31
+	012 Move [X19], X31
+	013 Call 0x25A0DBC
+	014 Move W0, 1
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Return X0
+	018 Call 0x25A10A4
+

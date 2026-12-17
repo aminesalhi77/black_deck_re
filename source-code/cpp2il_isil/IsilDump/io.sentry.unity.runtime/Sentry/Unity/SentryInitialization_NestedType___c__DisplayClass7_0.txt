@@ -1,0 +1,39 @@
+Type: Sentry.Unity.SentryInitialization+<>c__DisplayClass7_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04BF7D58 LDP X26, X25, [X31 + 0x10]
+	0x04BF7D5C LDR X30, [X31], #0x50
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <SetupStartupTracing>b__0(Sentry.Scope scope)
+
+Disassembly:
+	0x04BF7D60 RET
+	0x04BF7D64 BL 0x259D0AC
+	0x04BF7D68 BL 0x259D0A4
+	0x04BF7D6C STP X29, X30, [X31 - 0x60]!
+	0x04BF7D70 STP X28, X27, [X31 + 0x10]
+	0x04BF7D74 STP X26, X25, [X31 + 0x20]
+	0x04BF7D78 STP X24, X23, [X31 + 0x30]
+	0x04BF7D7C STP X22, X21, [X31 + 0x40]
+	0x04BF7D80 STP X20, X19, [X31 + 0x50]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X0+16]
+	005 Move X0, X1
+	006 Move X2, X31
+	007 Move X1, X8
+	008 Move X30, [X31+16]
+	009 Call Scope.set_Transaction, X0, X1
+	010 Return 
+	011 Call 0x25A10A4
+

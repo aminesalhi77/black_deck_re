@@ -1,0 +1,81 @@
+Type: BlackDeck.UI.GuildWarChampionsPopUp+<>c__DisplayClass41_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03032188 LDR X20, [X19 + 0x178]
+	0x0303218C CBZ X20, 0x3032544
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <RefreshGrid>b__0(BlackDeck.UI.DynamicElement`2<BlackDeck.UI.GuildWarChampionUserPanel, BlackDeck.UI.GuildWarChampionsPopUpDynamicController> c)
+
+Disassembly:
+	0x03032190 ADRP X22, 0x2F89000
+	0x03032194 LDR X8, [X20]
+	0x03032198 LDR X22, [X22 + 0xB08]
+	0x0303219C LDRH W9, [X8 + 0x12E]
+	0x030321A0 LDR X1, [X22]
+	0x030321A4 CBZ X9, 0x30321C8
+	0x030321A8 LDR X10, [X8 + 0xB0]
+	0x030321AC ADD X10, X10, 0x8
+	0x030321B0 LDUR X11, [X10 - 0x8]
+	0x030321B4 CMP X11, X1
+	0x030321B8 B.EQ 0x30321D8
+	0x030321BC SUBS X9, X9, 0x1
+	0x030321C0 ADD X10, X10, 0x10
+	0x030321C4 B.NE 0x30321B0
+	0x030321C8 MOVZ W2, 0x4C
+	0x030321CC MOV X0, X20
+	0x030321D0 BL 0x25F4600
+	0x030321D4 B 0x30321E8
+	0x030321D8 LDR W9, [X10]
+	0x030321DC ADD W9, W9, 0x4C
+	0x030321E0 ADD X8, X8, W9, 0x4, SXTW
+	0x030321E4 ADD X0, X8, 0x138
+	0x030321E8 LDP X8, X1, [X0]
+	0x030321EC MOV X0, X20
+	0x030321F0 BLR X8
+	0x030321F4 LDR X8, [X19 + 0x168]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x33F53BE]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2FBC3D8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+958], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {36}
+	018 Move X8, [X20+16]
+	019 Compare X8, 0
+	020 JumpIfEqual {36}
+	021 Move X8, [X8+16]
+	022 Compare X8, 0
+	023 JumpIfEqual {36}
+	024 Move X9, [X19+16]
+	025 Compare X9, 0
+	026 JumpIfEqual {36}
+	027 Move X0, [X8+24]
+	028 Move X1, [X9+24]
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X2, X31
+	032 Move X30, [X31+32]
+	033 Move X21, [X31+40]
+	034 Call String.op_Equality, X0, X1
+	035 Return X0
+	036 Call 0x25A10A4
+

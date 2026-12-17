@@ -1,0 +1,107 @@
+Type: BlackDeck.UI.StaticButton
+
+Method: UnityEngine.Color get_color()
+
+Disassembly:
+	0x0328E4B4 MOV X23, X21
+	0x0328E4B8 STR X22, [X23 + 0x18]!
+	0x0328E4BC MOV X0, X23
+
+ISIL:
+	001 Move S0, [X0+240]
+	002 Move S1, [X0+244]
+	003 Move S2, [X0+248]
+	004 Move S3, [X0+252]
+	005 Return X0
+
+Method: System.Void set_color(UnityEngine.Color value)
+
+Disassembly:
+	0x0328E4C0 MOV X1, X22
+	0x0328E4C4 BL 0x259CDBC
+	0x0328E4C8 LDRH W8, [X19 + 0xD0]
+	0x0328E4CC CMP W8, 0x100
+	0x0328E4D0 AND W9, W8, 0xFF
+	0x0328E4D4 CSET W8, CC
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move [X0+240], S0
+	003 Move [X0+248], S1
+	004 Move [X0+248], S2
+	005 Move [X0+256], S3
+	006 Move X2, [X8+760]
+	007 Move X1, [X8+768]
+	008 CallNoReturn X2
+
+Method: System.Void OnPopulateMesh(UnityEngine.UI.VertexHelper vh)
+
+Disassembly:
+	0x0328E4D8 CBZ W9, 0x328E4E4
+	0x0328E4DC EOR W8, W8, W20, 0x0
+	0x0328E4E0 TBNZ X8, 0x0, 0x328E5C0
+	0x0328E4E4 ADRP X8, 0x2D33000
+	0x0328E4E8 LDR X8, [X8 + 0xE88]
+	0x0328E4EC AND W1, W20, 0x1
+	0x0328E4F0 ADD X0, X31, 0xC
+	0x0328E4F4 STRH W31, [X31 + 0xC]
+	0x0328E4F8 LDR X2, [X8]
+	0x0328E4FC BL 0x3BE0740
+	0x0328E500 LDRH W8, [X31 + 0xC]
+	0x0328E504 MOV X0, X19
+	0x0328E508 STRH W8, [X19 + 0xD0]
+	0x0328E50C BL 0x328E114
+	0x0328E510 ADRP X8, 0x2D27000
+	0x0328E514 LDR X8, [X8 + 0x970]
+	0x0328E518 LDR X22, [X23]
+	0x0328E51C LDR X0, [X8]
+	0x0328E520 LDR W8, [X0 + 0xE0]
+	0x0328E524 CBNZ W8, 0x328E52C
+	0x0328E528 BL 0x259CF84
+	0x0328E52C MOV X0, X22
+	0x0328E530 MOV X1, X31
+	0x0328E534 MOV X2, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X0]
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move X9, [X8+664]
+	008 Move X8, [X8+672]
+	009 Move X1, X8
+	010 NotImplemented "Instruction BLR not yet implemented."
+	011 NotImplemented "Instruction FCMP not yet implemented."
+	012 Move X0, X20
+	013 Move X1, X19
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X2, X31
+	017 Move X30, [X31+32]
+	018 Call Graphic.OnPopulateMesh, X0, X1
+	019 Return 
+	020 Compare X19, 0
+	021 JumpIfEqual {29}
+	022 Move X0, X19
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X1, X31
+	026 Move X30, [X31+32]
+	027 Call VertexHelper.Clear, X0
+	028 Return 
+	029 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0328E538 BL 0x59D9670
+	0x0328E53C TBNZ X0, 0x0, 0x328E5C0
+
+ISIL:
+	001 Move [X0+240], X31
+	002 Move [X0+248], X31
+	003 Call ButtonController..ctor, X0
+	004 Return 
+

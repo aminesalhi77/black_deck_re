@@ -1,0 +1,78 @@
+Type: BlackDeck.Data.DataEventCardSkinAdded
+
+Method: System.String get_SkinId()
+
+Disassembly:
+	0x029E2E2C RET
+	0x029E2E30 MOVZ W0, 0x1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.SourceData get_Source()
+
+Disassembly:
+	0x029E2E34 RET
+	0x029E2E38 SUB X31, X31, 0xC0
+	0x029E2E3C STP X30, X21, [X31 + 0xA0]
+
+ISIL:
+	001 Move X8, [X0+24]
+	002 Move X1, [X0+32]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void .ctor(System.String skinId, BlackDeck.SourceData source)
+
+Disassembly:
+	0x029E2E40 STP X20, X19, [X31 + 0xB0]
+	0x029E2E44 ADRP X21, 0x3A3E000
+	0x029E2E48 LDRB W8, [X21 + 0xBFD]
+	0x029E2E4C MOV X20, X2
+	0x029E2E50 MOV X19, X1
+	0x029E2E54 TBNZ X8, 0x0, 0x29E2E6C
+	0x029E2E58 ADRP X0, 0x35D3000
+	0x029E2E5C LDR X0, [X0 + 0x9E8]
+	0x029E2E60 BL 0x259CE10
+	0x029E2E64 MOVZ W8, 0x1
+	0x029E2E68 STRB W8, [X21 + 0xBFD]
+	0x029E2E6C CBZ X19, 0x29E30A4
+	0x029E2E70 LDR X8, [X19]
+	0x029E2E74 MOV X0, X19
+	0x029E2E78 LDP X9, X1, [X8 + 0x1D8]
+	0x029E2E7C BLR X9
+	0x029E2E80 CBZ X20, 0x29E30A4
+	0x029E2E84 LDR X8, [X19]
+	0x029E2E88 LDR X1, [X20 + 0x10]
+	0x029E2E8C ADRP X21, 0x35D3000
+	0x029E2E90 MOV X0, X19
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+16], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+24], X20
+	017 Move [X22+8], X19
+	018 Move X0, X22
+	019 Move X20, [X31+32]
+	020 Move X19, [X31+40]
+	021 Move X22, [X31+16]
+	022 Move X21, [X31+24]
+	023 Move X1, X31
+	024 Move X30, [X31+48]
+	025 Call 0x25A0DBC
+	026 Return 
+

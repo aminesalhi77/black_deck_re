@@ -1,0 +1,180 @@
+Type: BlackDeck.Config.EquipmentSlotConfig
+
+Method: System.Boolean get_IsEquipment()
+
+Disassembly:
+	0x0289F5C4 ADRP X9, 0x371C000
+	0x0289F5C8 LDR X9, [X9 + 0xA10]
+	0x0289F5CC ADRP X23, 0x3723000
+	0x0289F5D0 ADRP X22, 0x3723000
+	0x0289F5D4 LDP W21, W19, [X8 + 0x10]
+	0x0289F5D8 LDR X0, [X9]
+	0x0289F5DC LDR W20, [X8 + 0x18]
+	0x0289F5E0 LDR W9, [X0 + 0xE0]
+	0x0289F5E4 LDR X23, [X23 + 0xE8]
+	0x0289F5E8 LDR X22, [X22 + 0xE0]
+	0x0289F5EC CBNZ W9, 0x289F5F4
+	0x0289F5F0 BL 0x259CF84
+	0x0289F5F4 LDR X0, [X23]
+	0x0289F5F8 LDR X4, [X22]
+	0x0289F5FC MOV W1, W21
+	0x0289F600 MOV W2, W19
+	0x0289F604 MOV W3, W20
+	0x0289F608 LDP X20, X19, [X31 + 0x20]
+	0x0289F60C LDP X22, X21, [X31 + 0x10]
+	0x0289F610 LDP X30, X23, [X31], #0x30
+	0x0289F614 B 0x28A3018
+	0x0289F618 BL 0x259D0A4
+	0x0289F61C STP X30, X19, [X31 - 0x10]!
+	0x0289F620 MOV X0, X31
+	0x0289F624 BL 0x4C0BBA0
+	0x0289F628 LDP X30, X19, [X31], #0x10
+	0x0289F62C RET
+	0x0289F630 CMP W1, 0x1
+	0x0289F634 MOV X19, X0
+	0x0289F638 B.NE 0x289F698
+	0x0289F63C MOV X0, X19
+	0x0289F640 BL 0x5C702E0
+	0x0289F644 MOV X19, X0
+	0x0289F648 ADRP X0, 0x3716000
+	0x0289F64C LDR X0, [X0 + 0x918]
+	0x0289F650 BL 0x259CE24
+	0x0289F654 LDR X8, [X19]
+	0x0289F658 LDR X1, [X8]
+	0x0289F65C BL 0x259D4D0
+	0x0289F660 TBZ X0, 0x0, 0x289F670
+	0x0289F664 BL 0x5C702F0
+	0x0289F668 MOV W0, W31
+	0x0289F66C B 0x289F628
+	0x0289F670 MOVZ W0, 0x8
+	0x0289F674 BL 0x5C70300
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3B85496]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {22}
+	012 Move X0, [0x3726E80]
+	013 Call 0x25A0E10
+	014 Move X0, [0x3726E88]
+	015 Call 0x25A0E10
+	016 Move X0, [0x3726E90]
+	017 Call 0x25A0E10
+	018 Move X0, [0x3726E98]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X20+1174], W8
+	022 Move X20, X19
+	023 Add X20, X20, 20
+	024 Move W8, [X20]
+	025 Move X21, [0x3726E98]
+	026 Compare W8, 0
+	027 JumpIfNotEqual {38}
+	028 Move W8, [X19+16]
+	029 Move X9, [0x3726E88]
+	030 Add X0, X31, 12
+	031 NotImplemented "Instruction STRH not yet implemented."
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Move X2, [X9]
+	034 NotImplemented "Instruction CSET not yet implemented."
+	035 Call Nullable`1<Boolean>..ctor, X0, X1
+	036 NotImplemented "Instruction LDRH not yet implemented."
+	037 NotImplemented "Instruction STRH not yet implemented."
+	038 Move X1, [X21]
+	039 Move X0, X20
+	040 Call Nullable`1<Boolean>.get_Value, X0
+	041 Move X20, [X31+32]
+	042 Move X19, [X31+40]
+	043 Move X30, [X31+16]
+	044 Move X21, [X31+24]
+	045 And W0, W0, 1
+	046 Add X31, X31, 48
+	047 Return X0
+
+Method: BlackDeck.EquipmentSlot get_Slot()
+
+Disassembly:
+	0x0289F678 LDR X8, [X19]
+	0x0289F67C STR X8, [X0]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.EquipmentSlot slot)
+
+Disassembly:
+	0x0289F52C CBNZ W8, 0x289F538
+	0x0289F530 BL 0x259CF84
+	0x0289F534 LDR X0, [X19]
+	0x0289F538 LDR X8, [X0 + 0xB8]
+	0x0289F53C LDP X20, X19, [X31 + 0x10]
+	0x0289F540 LDR W0, [X8 + 0x278]
+	0x0289F544 LDR X30, [X31], #0x20
+	0x0289F548 RET
+	0x0289F54C STP X30, X23, [X31 - 0x30]!
+	0x0289F550 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Boolean IsCheckSlot(BlackDeck.EquipmentSlot checkSlot)
+
+Disassembly:
+	0x0289F680 ADRP X1, 0x33D7000
+	0x0289F684 ADD X1, X1, 0x6E8
+	0x0289F688 MOV X2, X31
+	0x0289F68C BL 0x5C70310
+	0x0289F690 MOV X19, X0
+	0x0289F694 BL 0x5C702F0
+	0x0289F698 MOV X0, X19
+	0x0289F69C BL 0x2682F48
+	0x0289F6A0 BL 0x22DA5F4
+	0x0289F6A4 STR X30, [X31 - 0x20]!
+	0x0289F6A8 STP X20, X19, [X31 + 0x10]
+	0x0289F6AC ADRP X19, 0x3B81000
+	0x0289F6B0 LDRB W8, [X19 + 0x4BB]
+	0x0289F6B4 MOV X20, X0
+	0x0289F6B8 TBNZ X8, 0x0, 0x289F6DC
+	0x0289F6BC ADRP X0, 0x3723000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X20, X0
+	006 Call EquipmentSlotConfig.get_IsEquipment, X0
+	007 Move TEMP, X0
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfNotEqual {14}
+	011 Subtract W8, W19, 1
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 NotImplemented "Instruction CSET not yet implemented."
+	014 Move W8, [X20+16]
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 NotImplemented "Instruction CSET not yet implemented."
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X30, [X31+32]
+	020 Return X0
+

@@ -1,0 +1,144 @@
+Type: System.ComponentModel.Design.DesignerOptionService+DesignerOptionConverter+OptionPropertyDescriptor
+
+Method: System.Void .ctor(System.ComponentModel.Design.DesignerOptionService+DesignerOptionCollection option)
+
+Disassembly:
+	0x05707C5C BL 0x259CE24
+	0x05707C60 BL 0x259D098
+	0x05707C64 MOV X19, X0
+	0x05707C68 ADRP X0, 0x941000
+	0x05707C6C LDR X0, [X0 + 0x4E0]
+	0x05707C70 BL 0x259CE24
+	0x05707C74 MOV X1, X0
+	0x05707C78 MOV X0, X19
+	0x05707C7C MOV X2, X31
+	0x05707C80 BL 0x4E0D144
+	0x05707C84 B 0x5707CB8
+	0x05707C88 ADRP X0, 0x8AE000
+	0x05707C8C LDR X0, [X0 + 0xA80]
+	0x05707C90 BL 0x259CE24
+	0x05707C94 BL 0x259D098
+	0x05707C98 MOV X19, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {20}
+	006 Move X19, X1
+	007 Move X1, [X1+24]
+	008 Move X2, X31
+	009 Move X3, X31
+	010 Move X20, X0
+	011 Call PropertyDescriptor..ctor, X0, X1, X2
+	012 Move [X20+136], X19
+	013 Move X0, X20
+	014 Move X1, X19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Call 0x25A0DBC
+	019 Return 
+	020 Call 0x25A10A4
+
+Method: System.Type get_ComponentType()
+
+Disassembly:
+	0x05707DA0 ADRP X20, 0x941000
+	0x05707DA4 LDRB W8, [X21 + 0xB39]
+	0x05707DA8 LDR X20, [X20 + 0x508]
+	0x05707DAC MOV X19, X0
+	0x05707DB0 TBNZ X8, 0x0, 0x5707DC8
+	0x05707DB4 ADRP X0, 0x941000
+	0x05707DB8 LDR X0, [X0 + 0x508]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+136]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call "il2cpp_vm_object_is_inst", X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean get_IsReadOnly()
+
+Disassembly:
+	0x05707DBC BL 0x259CE10
+	0x05707DC0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Type get_PropertyType()
+
+Disassembly:
+	0x05707DC4 STRB W8, [X21 + 0xB39]
+	0x05707DC8 MOV X0, X19
+	0x05707DCC BL 0x57073B4
+	0x05707DD0 LDR X8, [X20]
+	0x05707DD4 MOV X19, X0
+	0x05707DD8 MOV X0, X8
+	0x05707DDC BL 0x259D098
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+136]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call "il2cpp_vm_object_is_inst", X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean CanResetValue(System.Object component)
+
+Disassembly:
+	0x05707DE0 MOVZ W2, 0x3
+	0x05707DE4 MOV X1, X19
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Object GetValue(System.Object component)
+
+Disassembly:
+	0x05707DE8 MOV X20, X0
+	0x05707DEC BL 0x5707D3C
+
+ISIL:
+	001 Move X0, [X0+136]
+	002 Return X0
+
+Method: System.Void ResetValue(System.Object component)
+
+Disassembly:
+	0x05707DF0 MOV X0, X20
+
+ISIL:
+	001 Return 
+
+Method: System.Void SetValue(System.Object component, System.Object value)
+
+Disassembly:
+	0x05707DF4 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean ShouldSerializeValue(System.Object component)
+
+Disassembly:
+	0x05707DF8 LDP X30, X21, [X31], #0x20
+	0x05707DFC RET
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+

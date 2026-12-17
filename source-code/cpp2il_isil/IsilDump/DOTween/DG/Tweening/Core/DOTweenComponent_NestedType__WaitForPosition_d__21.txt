@@ -1,0 +1,160 @@
+Type: DG.Tweening.Core.DOTweenComponent+<WaitForPosition>d__21
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x033E5BD4 STR X30, [X31 - 0x20]!
+	0x033E5BD8 STP X20, X19, [X31 + 0x10]
+	0x033E5BDC ADRP X20, 0x303F000
+	0x033E5BE0 LDRB W8, [X20 + 0xE10]
+	0x033E5BE4 MOV X19, X0
+	0x033E5BE8 TBNZ X8, 0x0, 0x33E5C00
+	0x033E5BEC ADRP X0, 0x2C14000
+	0x033E5BF0 LDR X0, [X0 + 0xF58]
+	0x033E5BF4 BL 0x259CE10
+	0x033E5BF8 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x033E61B4 LDR X9, [X9]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x033E61B8 CMP X8, X9
+	0x033E61BC B.EQ 0x33E61E8
+	0x033E61C0 MOV W25, W31
+	0x033E61C4 MOV W27, W31
+	0x033E61C8 MOV X22, X31
+	0x033E61CC MOV W26, W31
+	0x033E61D0 B 0x33E6200
+	0x033E61D4 MOV W25, W31
+	0x033E61D8 MOV W27, W31
+	0x033E61DC MOVZ W26, 0x1
+	0x033E61E0 MOV X22, X20
+	0x033E61E4 B 0x33E6200
+	0x033E61E8 MOV X0, X20
+	0x033E61EC BL 0x259CF90
+	0x033E61F0 LDR W25, [X0]
+	0x033E61F4 MOV X22, X31
+	0x033E61F8 MOV W26, W31
+	0x033E61FC MOVZ W27, 0x1
+	0x033E6200 CMP W23, 0x1
+	0x033E6204 B.LT 0x33E6314
+	0x033E6208 MOV X28, X31
+	0x033E620C MOV W29, W23
+	0x033E6210 LDR X0, [X24]
+	0x033E6214 LDR W8, [X0 + 0xE0]
+	0x033E6218 CBNZ W8, 0x33E6224
+	0x033E621C BL 0x259CF84
+	0x033E6220 LDR X0, [X24]
+	0x033E6224 LDR X8, [X0 + 0xB8]
+	0x033E6228 LDR X8, [X8 + 0x48]
+	0x033E622C CBZ X8, 0x33E6340
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+16]
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Move X8, [X0+32]
+	006 Move X19, X0
+	007 Move TEMP, 0
+	008 Not TEMP
+	009 Move W9, TEMP
+	010 Move [X0+16], W9
+	011 Compare X8, 0
+	012 JumpIfEqual {33}
+	013 Move W9, [X8+232]
+	014 Compare W9, 0
+	015 JumpIfEqual {29}
+	016 Move W9, [X8+268]
+	017 Move S0, [X8+260]
+	018 Move S1, [X19+40]
+	019 Add W8, W9, 1
+	020 NotImplemented "Instruction SCVTF not yet implemented."
+	021 Multiply S0, S0, S2
+	022 NotImplemented "Instruction FCMP not yet implemented."
+	023 Move [X19+24], X31
+	024 Move X0, X19
+	025 Move X1, X31
+	026 Call 0x25A0DBC
+	027 Move W0, 1
+	028 Move [X19-8], W0
+	029 Move W0, W31
+	030 Move X30, [X31+16]
+	031 Move X19, [X31+24]
+	032 Return X0
+	033 Call 0x25A10A4
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x033E6230 LDR W9, [X8 + 0x18]
+	0x033E6234 CMP X28, X9
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x033E6238 B.CS 0x33E6344
+	0x033E623C ADD X8, X8, X28, 0x3, LSL
+	0x033E6240 LDR X23, [X8 + 0x20]
+	0x033E6244 CBZ X23, 0x33E6308
+	0x033E6248 CBZ W26, 0x33E6268
+	0x033E624C LDR X0, [X23 + 0x38]
+	0x033E6250 CBZ X0, 0x33E6308
+	0x033E6254 MOV X1, X22
+	0x033E6258 MOV X2, X31
+	0x033E625C BL 0x4C61FD4
+	0x033E6260 TBZ X0, 0x0, 0x33E6294
+	0x033E6264 B 0x33E6308
+	0x033E6268 CBZ W27, 0x33E627C
+	0x033E626C LDR W8, [X23 + 0x40]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x2BD4400]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0x2C18C98]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x033E6270 CMP W8, W25
+	0x033E6274 B.EQ 0x33E6294
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

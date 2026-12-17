@@ -1,0 +1,218 @@
+Type: BlackDeck.Data.DataModelGuildBossDifficulty
+
+Method: System.Int64 BlackDeck.IDataModelGuildBossDifficulty.get_Damage()
+
+Disassembly:
+	0x02930C44 CMP W0, W8
+	0x02930C48 B.EQ 0x29316BC
+	0x02930C4C MOVZ W8, 0x7928
+	0x02930C50 MOVK W8, 0x51700000
+	0x02930C54 CMP W0, W8
+	0x02930C58 B.NE 0x2932048
+	0x02930C5C ADRP X8, 0x3695000
+	0x02930C60 LDR X8, [X8 + 0x558]
+	0x02930C64 MOV X0, X19
+	0x02930C68 MOV X2, X31
+	0x02930C6C LDR X1, [X8]
+	0x02930C70 BL 0x4C557BC
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move X8, [X0+48]
+	004 Move V1, [X0+16]
+	005 Move V0, [X0+32]
+	006 Add X0, X31, 0
+	007 Move X1, X31
+	008 Move [X31+32], X8
+	009 Move [X31], V1
+	010 Move [X31+8], V0
+	011 Call ObscuredLong.op_Implicit, X0
+	012 Move X30, [X31+48]
+	013 Add X31, X31, 64
+	014 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelGuildBossChest> BlackDeck.IDataModelGuildBossDifficulty.get_Chests()
+
+Disassembly:
+	0x02930C74 TBZ X0, 0x0, 0x2932048
+	0x02930C78 ADRP X8, 0x3696000
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Int64 get_damageProto()
+
+Disassembly:
+	0x02930C7C LDR X8, [X8 + 0x770]
+	0x02930C80 LDR X0, [X8]
+	0x02930C84 BL 0x259D098
+	0x02930C88 MOV X1, X31
+	0x02930C8C MOV X19, X0
+	0x02930C90 BL 0x299304C
+	0x02930C94 B 0x2931D50
+	0x02930C98 MOVZ W8, 0x6AE7
+	0x02930C9C MOVK W8, 0xF7DA0000
+	0x02930CA0 CMP W0, W8
+	0x02930CA4 B.EQ 0x2931710
+	0x02930CA8 MOVZ W8, 0x6C7A
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move X8, [X0+48]
+	004 Move V1, [X0+16]
+	005 Move V0, [X0+32]
+	006 Add X0, X31, 0
+	007 Move X1, X31
+	008 Move [X31+32], X8
+	009 Move [X31], V1
+	010 Move [X31+8], V0
+	011 Call ObscuredLong.op_Implicit, X0
+	012 Move X30, [X31+48]
+	013 Add X31, X31, 64
+	014 Return X0
+
+Method: System.Void set_damageProto(System.Int64 value)
+
+Disassembly:
+	0x02930CAC MOVK W8, 0xF8DA0000
+	0x02930CB0 CMP W0, W8
+	0x02930CB4 B.NE 0x2932048
+	0x02930CB8 ADRP X8, 0x3695000
+	0x02930CBC LDR X8, [X8 + 0x7F8]
+	0x02930CC0 B 0x2931718
+	0x02930CC4 MOVZ W8, 0xE4A8
+	0x02930CC8 MOVK W8, 0x1A1E0000
+	0x02930CCC CMP W0, W8
+	0x02930CD0 B.EQ 0x2931780
+	0x02930CD4 MOVZ W8, 0xFC20
+	0x02930CD8 MOVK W8, 0x1C700000
+	0x02930CDC CMP W0, W8
+	0x02930CE0 B.NE 0x2932048
+	0x02930CE4 ADRP X8, 0x3694000
+	0x02930CE8 LDR X8, [X8 + 0x770]
+	0x02930CEC MOV X0, X19
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+96], X30
+	003 Move [X31+104], X19
+	004 Move X19, X0
+	005 Add X8, X31, 8
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call ObscuredLong.op_Implicit, X0
+	009 Move X8, [X31+40]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 NotImplemented "Instruction LDUR not yet implemented."
+	012 Move [X31+80], X8
+	013 Move [X31+48], V1
+	014 Move [X31+56], V0
+	015 Move [X19+48], X8
+	016 Move [X19+16], V1
+	017 Move [X19+24], V0
+	018 Move X30, [X31+96]
+	019 Move X19, [X31+104]
+	020 Add X31, X31, 112
+	021 Return 
+
+Method: System.Collections.Generic.List`1<BlackDeck.Data.DataModelGuildBossChest> get_chestsProto()
+
+Disassembly:
+	0x02930CF0 MOV X2, X31
+	0x02930CF4 LDR X1, [X8]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_chestsProto(System.Collections.Generic.List`1<BlackDeck.Data.DataModelGuildBossChest> value)
+
+Disassembly:
+	0x02930CF8 BL 0x4C557BC
+	0x02930CFC TBZ X0, 0x0, 0x2932048
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02930D00 ADRP X8, 0x3694000
+	0x02930D04 LDR X8, [X8 + 0x4C0]
+	0x02930D08 LDR X0, [X8]
+	0x02930D0C BL 0x259D098
+	0x02930D10 MOV X1, X31
+	0x02930D14 MOV X19, X0
+	0x02930D18 BL 0x2994770
+	0x02930D1C ADD X8, X31, 0x20
+	0x02930D20 MOVZ W0, 0x1
+	0x02930D24 MOV X1, X31
+	0x02930D28 BL 0x2691E6C
+	0x02930D2C LDR V0, [X31 + 0x2]
+	0x02930D30 LDR W8, [X31 + 0x30]
+	0x02930D34 STR V0, [X31 + 0x6]
+	0x02930D38 STR W8, [X31 + 0x70]
+	0x02930D3C CBZ X19, 0x2932004
+	0x02930D40 LDR W8, [X31 + 0x70]
+	0x02930D44 LDR V0, [X31 + 0x6]
+	0x02930D48 STR W8, [X19 + 0x20]
+	0x02930D4C STR V0, [X19 + 0x1]
+	0x02930D50 LDR X0, [X24]
+	0x02930D54 LDR W8, [X0 + 0xE0]
+	0x02930D58 CBNZ W8, 0x2930D64
+	0x02930D5C BL 0x259CF84
+	0x02930D60 LDR X0, [X24]
+	0x02930D64 LDR X8, [X0 + 0xB8]
+	0x02930D68 LDR X20, [X8]
+	0x02930D6C CBZ X20, 0x2932004
+	0x02930D70 LDR X8, [X20]
+	0x02930D74 LDR X1, [X25]
+	0x02930D78 LDRH W9, [X8 + 0x12E]
+	0x02930D7C CBZ X9, 0x2930DA0
+	0x02930D80 LDR X10, [X8 + 0xB0]
+	0x02930D84 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3AF485D]
+	007 Move X22, [0x369A648]
+	008 Move X20, [0x369A650]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x369A650]
+	015 Call 0x25A0E10
+	016 Move X0, [0x369A648]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X21+2141], W8
+	020 Move X0, [X22]
+	021 Call 0x25A1098
+	022 Move X1, [X20]
+	023 Move X20, X0
+	024 Call List`1<Object>..ctor, X0
+	025 Move X0, X19
+	026 Move [X0+56], X20
+	027 Move X1, X20
+	028 Call 0x25A0DBC
+	029 Move X0, X19
+	030 Move X20, [X31+32]
+	031 Move X19, [X31+40]
+	032 Move X22, [X31+16]
+	033 Move X21, [X31+24]
+	034 Move X1, X31
+	035 Move X30, [X31+48]
+	036 Call Object..ctor, X0
+	037 Return 
+

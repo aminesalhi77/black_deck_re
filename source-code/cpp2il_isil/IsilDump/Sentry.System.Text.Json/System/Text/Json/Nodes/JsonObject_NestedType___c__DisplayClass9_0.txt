@@ -1,0 +1,33 @@
+Type: System.Text.Json.Nodes.JsonObject+<>c__DisplayClass9_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05122580 LDR X0, [X0 + 0xA00]
+	0x05122584 BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <SetItem>b__0()
+
+Disassembly:
+	0x0512313C BL 0x259CE10
+	0x05123140 ADRP X0, 0xF05000
+	0x05123144 LDR X0, [X0 + 0xA80]
+	0x05123148 BL 0x259CE10
+	0x0512314C MOVZ W8, 0x1
+	0x05123150 STRB W8, [X19 + 0x568]
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X1, [X8+24]
+	006 Call JsonNode.AssignParent, X0, X1
+	007 Return 
+	008 Return 
+

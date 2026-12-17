@@ -1,0 +1,412 @@
+Type: SayKitInternal.SGSGitLabCommit
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x0505654C MOV X0, X19
+	0x05056550 STR X20, [X0 + 0x10]!
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Id(System.String value)
+
+Disassembly:
+	0x05056554 MOV X1, X20
+	0x05056558 BL 0x259CDBC
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_ShortId()
+
+Disassembly:
+	0x0505655C LDR X0, [X21]
+	0x05056560 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_ShortId(System.String value)
+
+Disassembly:
+	0x05056564 CBNZ W8, 0x505656C
+	0x05056568 BL 0x259CF84
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_CreatedAt()
+
+Disassembly:
+	0x0505656C ADRP X20, 0x13D6000
+	0x05056570 LDRB W8, [X20 + 0xDA0]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_CreatedAt(System.String value)
+
+Disassembly:
+	0x05056574 CBNZ W8, 0x505658C
+	0x05056578 ADRP X0, 0xFA7000
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.List`1<System.String> get_ParentIds()
+
+Disassembly:
+	0x0505657C LDR X0, [X0 + 0xF80]
+	0x05056580 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_ParentIds(System.Collections.Generic.List`1<System.String> value)
+
+Disassembly:
+	0x05056584 MOVZ W8, 0x1
+	0x05056588 STRB W8, [X20 + 0xDA0]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Title()
+
+Disassembly:
+	0x0505658C LDR X0, [X21]
+	0x05056590 ADRP X23, 0xF66000
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_Title(System.String value)
+
+Disassembly:
+	0x05056594 ADRP X22, 0xFCD000
+	0x05056598 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Message()
+
+Disassembly:
+	0x0505659C LDR X23, [X23 + 0xE30]
+	0x050565A0 LDR X22, [X22 + 0xD28]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_Message(System.String value)
+
+Disassembly:
+	0x050565A4 CBNZ W8, 0x50565B0
+	0x050565A8 BL 0x259CF84
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_AuthorName()
+
+Disassembly:
+	0x050565AC LDR X0, [X21]
+	0x050565B0 LDR X8, [X0 + 0xB8]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_AuthorName(System.String value)
+
+Disassembly:
+	0x050565B4 LDR X0, [X23]
+	0x050565B8 LDR X20, [X8 + 0x8]
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_AuthorEmail()
+
+Disassembly:
+	0x050565BC BL 0x259D098
+	0x050565C0 LDR X2, [X22]
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_AuthorEmail(System.String value)
+
+Disassembly:
+	0x050565C4 MOV X1, X19
+	0x050565C8 MOV X3, X31
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_AuthoredDate()
+
+Disassembly:
+	0x050565CC MOV X21, X0
+	0x050565D0 BL 0x495F5C4
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_AuthoredDate(System.String value)
+
+Disassembly:
+	0x050565D4 CBZ X20, 0x50565FC
+	0x050565D8 ADRP X8, 0xFCD000
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_CommitterName()
+
+Disassembly:
+	0x050565DC LDR X8, [X8 + 0x780]
+	0x050565E0 MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_CommitterName(System.String value)
+
+Disassembly:
+	0x050565E4 MOV X1, X21
+	0x050565E8 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X0+88], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_CommitterEmail()
+
+Disassembly:
+	0x050565EC LDR X2, [X8]
+	0x050565F0 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_CommitterEmail(System.String value)
+
+Disassembly:
+	0x050565F4 LDP X30, X23, [X31], #0x30
+	0x050565F8 B 0x3774B34
+
+ISIL:
+	001 Move [X0+96], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_CommittedDate()
+
+Disassembly:
+	0x050565FC BL 0x259D0A4
+	0x05056600 STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_CommittedDate(System.String value)
+
+Disassembly:
+	0x05056604 MOV W2, W31
+	0x05056608 BL 0x505661C
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.Dictionary`2<System.String, System.String> get_Trailers()
+
+Disassembly:
+	0x0505660C ORN W8, W31, W0, 0x0
+	0x05056610 AND W0, W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+112]
+	002 Return X0
+
+Method: System.Void set_Trailers(System.Collections.Generic.Dictionary`2<System.String, System.String> value)
+
+Disassembly:
+	0x05056614 LDR X30, [X31], #0x10
+	0x05056618 RET
+
+ISIL:
+	001 Move [X0+112], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.Dictionary`2<System.String, System.String> get_ExtendedTrailers()
+
+Disassembly:
+	0x0505661C STP X30, X21, [X31 - 0x20]!
+	0x05056620 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+120]
+	002 Return X0
+
+Method: System.Void set_ExtendedTrailers(System.Collections.Generic.Dictionary`2<System.String, System.String> value)
+
+Disassembly:
+	0x05056624 ADRP X21, 0x13D6000
+	0x05056628 ADRP X20, 0xFCD000
+
+ISIL:
+	001 Move [X0+120], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_WebUrl()
+
+Disassembly:
+	0x0505662C LDRB W8, [X21 + 0xD12]
+	0x05056630 LDR X20, [X20 + 0x600]
+
+ISIL:
+	001 Move X0, [X0+128]
+	002 Return X0
+
+Method: System.Void set_WebUrl(System.String value)
+
+Disassembly:
+	0x05056634 MOV X19, X1
+	0x05056638 TBNZ X8, 0x0, 0x505665C
+
+ISIL:
+	001 Move [X0+128], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0505663C ADRP X0, 0xFCD000
+	0x05056640 LDR X0, [X0 + 0x600]
+	0x05056644 BL 0x259CE10
+	0x05056648 ADRP X0, 0xFB6000
+	0x0505664C LDR X0, [X0 + 0x5C0]
+	0x05056650 BL 0x259CE10
+	0x05056654 MOVZ W8, 0x1
+	0x05056658 STRB W8, [X21 + 0xD12]
+	0x0505665C LDR X0, [X20]
+	0x05056660 LDR W8, [X0 + 0xE0]
+	0x05056664 CBNZ W8, 0x505666C
+	0x05056668 BL 0x259CF84
+	0x0505666C ADRP X21, 0x13D6000
+	0x05056670 LDRB W8, [X21 + 0xD9C]
+	0x05056674 CBNZ W8, 0x505668C
+	0x05056678 ADRP X0, 0xFCD000
+	0x0505667C LDR X0, [X0 + 0x600]
+	0x05056680 BL 0x259CE10
+	0x05056684 MOVZ W8, 0x1
+	0x05056688 STRB W8, [X21 + 0xD9C]
+	0x0505668C LDR X0, [X20]
+	0x05056690 LDR W8, [X0 + 0xE0]
+	0x05056694 CBNZ W8, 0x50566A0
+	0x05056698 BL 0x259CF84
+	0x0505669C LDR X0, [X20]
+	0x050566A0 LDR X8, [X0 + 0xB8]
+	0x050566A4 LDR X8, [X8]
+	0x050566A8 CBZ X8, 0x5056708
+	0x050566AC LDRB W8, [X8 + 0x10]
+	0x050566B0 CBZ W8, 0x50566F8
+	0x050566B4 MOV X0, X31
+	0x050566B8 BL 0x50836FC
+	0x050566BC CBZ X0, 0x5056708
+	0x050566C0 MOV X1, X31
+	0x050566C4 BL 0x5083780
+	0x050566C8 CBZ X0, 0x5056708
+	0x050566CC MOV X1, X19
+	0x050566D0 BL 0x50506CC
+	0x050566D4 CBZ X0, 0x50566F8
+	0x050566D8 ADRP X8, 0xFB6000
+	0x050566DC LDR X0, [X0 + 0x20]
+	0x050566E0 LDR X8, [X8 + 0x5C0]
+	0x050566E4 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x13DACED]
+	007 Move X22, [0xF64DF8]
+	008 Move X21, [0xF64E00]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0xF64E00]
+	015 Call 0x25A0E10
+	016 Move X0, [0xF64DF8]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X20+3309], W8
+	020 Move X0, [X22]
+	021 Call 0x25A1098
+	022 Move X1, [X21]
+	023 Move X20, X0
+	024 Call Dictionary`2<Object, Object>..ctor, X0
+	025 Move X0, X19
+	026 Move [X0+112], X20
+	027 Move X1, X20
+	028 Call 0x25A0DBC
+	029 Move X0, [X22]
+	030 Call 0x25A1098
+	031 Move X1, [X21]
+	032 Move X20, X0
+	033 Call Dictionary`2<Object, Object>..ctor, X0
+	034 Move X0, X19
+	035 Move [X0+120], X20
+	036 Move X1, X20
+	037 Call 0x25A0DBC
+	038 Move X0, X19
+	039 Move X20, [X31+32]
+	040 Move X19, [X31+40]
+	041 Move X22, [X31+16]
+	042 Move X21, [X31+24]
+	043 Move X1, X31
+	044 Move X30, [X31+48]
+	045 Call Object..ctor, X0
+	046 Return 
+

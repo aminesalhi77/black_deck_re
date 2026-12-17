@@ -1,0 +1,46 @@
+Type: BlackDeck.Data.DataLogicUtils+<>c__DisplayClass161_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0299C97C BL 0x259CE10
+	0x0299C980 ADRP X0, 0x3629000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <ValidateMissions>b__3(BlackDeck.Data.DataModelMission m)
+
+Disassembly:
+	0x0299C984 LDR X0, [X0 + 0x580]
+	0x0299C988 BL 0x259CE10
+	0x0299C98C ADRP X0, 0x3629000
+	0x0299C990 LDR X0, [X0 + 0x858]
+	0x0299C994 BL 0x259CE10
+	0x0299C998 ADRP X0, 0x3629000
+	0x0299C99C LDR X0, [X0 + 0x898]
+	0x0299C9A0 BL 0x259CE10
+	0x0299C9A4 ADRP X0, 0x3629000
+	0x0299C9A8 LDR X0, [X0 + 0x940]
+	0x0299C9AC BL 0x259CE10
+	0x0299C9B0 ADRP X0, 0x3629000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {15}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call DataModelMission.get_Config, X0
+	009 Move X8, [X19+16]
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 NotImplemented "Instruction CSET not yet implemented."
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return X0
+	015 Call 0x25A10A4
+

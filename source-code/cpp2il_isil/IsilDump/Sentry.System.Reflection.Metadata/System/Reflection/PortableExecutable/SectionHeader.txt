@@ -1,0 +1,142 @@
+Type: System.Reflection.PortableExecutable.SectionHeader
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x050CAFF8 BL 0x259CF84
+	0x050CAFFC MOVZ W2, 0x30
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Int32 get_VirtualSize()
+
+Disassembly:
+	0x050CB000 MOV X0, X22
+	0x050CB004 MOV X1, X25
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Int32 get_VirtualAddress()
+
+Disassembly:
+	0x050CB008 BL 0x50CDAF0
+	0x050CB00C MOV X23, X0
+
+ISIL:
+	001 Move W0, [X0+12]
+	002 Return X0
+
+Method: System.Int32 get_SizeOfRawData()
+
+Disassembly:
+	0x050CB010 MOVZ W2, 0x6
+	0x050CB014 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_PointerToRawData()
+
+Disassembly:
+	0x050CB018 MOV X1, X23
+	0x050CB01C BL 0x50CC960
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(ref System.Reflection.PortableExecutable.PEBinaryReader reader)
+
+Disassembly:
+	0x050C9084 TBZ X0, 0x0, 0x50C90D4
+	0x050C9088 LDR X0, [X22]
+	0x050C908C LDR W8, [X0 + 0xE0]
+	0x050C9090 CBNZ W8, 0x50C9098
+	0x050C9094 BL 0x259CF84
+	0x050C9098 LDR W8, [X19 + 0x10]
+	0x050C909C LDR W9, [X19 + 0x18]
+	0x050C90A0 CMP W8, W9
+	0x050C90A4 B.EQ 0x50C90D4
+	0x050C90A8 LDRSW X8, [X20 + 0x18]
+	0x050C90AC ADD X23, X23, 0x1
+	0x050C90B0 ADD X21, X21, 0x10
+	0x050C90B4 CMP X23, X8
+	0x050C90B8 B.LT 0x50C8FF0
+	0x050C90BC MOV X0, X20
+	0x050C90C0 LDP X20, X19, [X31 + 0x20]
+	0x050C90C4 LDP X22, X21, [X31 + 0x10]
+	0x050C90C8 LDP X30, X23, [X31], #0x30
+	0x050C90CC RET
+	0x050C90D0 BL 0x259D0AC
+	0x050C90D4 ADRP X0, 0xF5D000
+	0x050C90D8 LDR X0, [X0 + 0xF90]
+	0x050C90DC BL 0x259CE24
+	0x050C90E0 BL 0x22DEE88
+	0x050C90E4 BL 0x50C28BC
+	0x050C90E8 B 0x50C9100
+	0x050C90EC ADRP X0, 0xF5D000
+	0x050C90F0 LDR X0, [X0 + 0xF90]
+	0x050C90F4 BL 0x259CE24
+	0x050C90F8 BL 0x22DEE88
+	0x050C90FC BL 0x50C2854
+	0x050C9100 MOV X19, X0
+	0x050C9104 ADRP X0, 0xF44000
+	0x050C9108 LDR X0, [X0 + 0xB50]
+	0x050C910C BL 0x259CE24
+	0x050C9110 BL 0x259D098
+	0x050C9114 MOV X1, X19
+	0x050C9118 MOV X2, X31
+	0x050C911C MOV X20, X0
+	0x050C9120 BL 0x4D5B600
+	0x050C9124 ADRP X0, 0xF5E000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X1
+	005 Move X19, X0
+	006 Move W1, 8
+	007 Move X0, X20
+	008 Call PEBinaryReader.ReadNullPaddedUTF8, X0, X1
+	009 Move X1, X0
+	010 Move [X19], X0
+	011 Move X0, X19
+	012 Call 0x25A0DBC
+	013 Move X0, X20
+	014 Call PEBinaryReader.ReadInt32, X0
+	015 Move [X19+8], W0
+	016 Move X0, X20
+	017 Call PEBinaryReader.ReadInt32, X0
+	018 Move [X19+12], W0
+	019 Move X0, X20
+	020 Call PEBinaryReader.ReadInt32, X0
+	021 Move [X19+16], W0
+	022 Move X0, X20
+	023 Call PEBinaryReader.ReadInt32, X0
+	024 Move [X19+20], W0
+	025 Move X0, X20
+	026 Call PEBinaryReader.ReadInt32, X0
+	027 Move [X19+24], W0
+	028 Move X0, X20
+	029 Call PEBinaryReader.ReadInt32, X0
+	030 Move [X19+28], W0
+	031 Move X0, X20
+	032 Call PEBinaryReader.ReadUInt16, X0
+	033 NotImplemented "Instruction STRH not yet implemented."
+	034 Move X0, X20
+	035 Call PEBinaryReader.ReadUInt16, X0
+	036 NotImplemented "Instruction STRH not yet implemented."
+	037 Move X0, X20
+	038 Call PEBinaryReader.ReadUInt32, X0
+	039 Move [X19+36], W0
+	040 Move X20, [X31+16]
+	041 Move X19, [X31+24]
+	042 Move X30, [X31+32]
+	043 Return 
+

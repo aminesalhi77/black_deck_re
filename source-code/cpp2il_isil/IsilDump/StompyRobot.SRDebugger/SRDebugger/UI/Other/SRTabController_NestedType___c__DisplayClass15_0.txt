@@ -1,0 +1,37 @@
+Type: SRDebugger.UI.Other.SRTabController+<>c__DisplayClass15_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0521C9D0 ADD X21, X21, 0x1
+	0x0521C9D4 CMP X21, 0x3
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <AddTab>b__0()
+
+Disassembly:
+	0x0521CCEC MOV V13.16B, V2.16B
+	0x0521CCF0 MOV V14.16B, V1.16B
+	0x0521CCF4 STR S0, [X31]
+	0x0521CCF8 LDR S0, [X31 + 0x84]
+	0x0521CCFC MOV X19, X0
+	0x0521CD00 STP S0, S6, [X31 + 0x10]
+	0x0521CD04 LDR S0, [X31 + 0x80]
+	0x0521CD08 STR S0, [X31 + 0xC]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {10}
+	005 Move X1, [X0+24]
+	006 Move X0, X8
+	007 Move X30, [X31+16]
+	008 Call SRTabController.MakeActive, X0, X1
+	009 Return 
+	010 Call 0x25A10A4
+

@@ -1,0 +1,126 @@
+Type: Spine.AtlasRegion
+
+Method: System.Int32 get_packedWidth()
+
+Disassembly:
+	0x051C4828 STP X20, X19, [X31 + 0xD0]
+	0x051C482C ADRP X24, 0x1269000
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_packedWidth(System.Int32 value)
+
+Disassembly:
+	0x051C4830 LDRB W8, [X24 + 0xC4E]
+	0x051C4834 MOV V13.16B, V3.16B
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_packedHeight()
+
+Disassembly:
+	0x051C4838 MOV V8.16B, V2.16B
+	0x051C483C MOV W22, W4
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_packedHeight(System.Int32 value)
+
+Disassembly:
+	0x051C4840 MOV W23, W3
+	0x051C4844 MOV W21, W2
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: Spine.AtlasRegion Clone()
+
+Disassembly:
+	0x051C4848 MOV V9.16B, V1.16B
+	0x051C484C MOV V10.16B, V0.16B
+	0x051C4850 MOV X19, X1
+	0x051C4854 MOV X20, X0
+	0x051C4858 TBNZ X8, 0x0, 0x51C4870
+	0x051C485C ADRP X0, 0xDF1000
+	0x051C4860 LDR X0, [X0 + 0xC20]
+	0x051C4864 BL 0x259CE10
+	0x051C4868 MOVZ W8, 0x1
+	0x051C486C STRB W8, [X24 + 0xC4E]
+	0x051C4870 CBZ X20, 0x51C512C
+	0x051C4874 STP S10, S9, [X31 + 0x38]
+	0x051C4878 STR S8, [X31 + 0x18]
+	0x051C487C CBZ X19, 0x51C515C
+	0x051C4880 ADRP X24, 0xDF1000
+	0x051C4884 LDR X24, [X24 + 0xC20]
+	0x051C4888 LDR S1, [X20 + 0x4C]
+	0x051C488C LDR S0, [X20 + 0x50]
+	0x051C4890 LDP S5, S6, [X20 + 0x58]
+	0x051C4894 LDR X0, [X24]
+	0x051C4898 MOVZ W9, 0x43340000
+	0x051C489C STP S0, S1, [X31 + 0x40]
+	0x051C48A0 LDR S0, [X19 + 0x58]
+	0x051C48A4 MOVN W8, 0x0
+	0x051C48A8 FMOV S1, W31
+	0x051C48AC FMOV S2, W9
+	0x051C48B0 FNEG S3, S5
+	0x051C48B4 FCMP S5, 0x0
+	0x051C48B8 LDR S14, [X19 + 0x4C]
+	0x051C48BC LDP S8, S9, [X20 + 0x68]
+	0x051C48C0 FNEG S4, S6
+	0x051C48C4 CSINC W8, W8, W31, MI
+	0x051C48C8 FCSEL S7, S2, S1, MI
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x126DC31]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xE6CEE0]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+3121], W8
+	014 Move X0, X19
+	015 Move X1, X31
+	016 Call Object.MemberwiseClone, X0
+	017 Compare X0, 0
+	018 JumpIfEqual {31}
+	019 Move X8, [0xE6CEE0]
+	020 Move X9, [X0]
+	021 Move X8, [X8]
+	022 Move W11, [X9+304]
+	023 Move W10, [X8+304]
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Move X0, X31
+	026 Move X9, [X9+200]
+	027 Add X9, X9, X10
+	028 NotImplemented "Instruction LDUR not yet implemented."
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 NotImplemented "Instruction CSEL not yet implemented."
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X30, [X31+32]
+	034 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x051C48CC FCSEL S15, S3, S5, MI
+	0x051C48D0 FCMP S6, 0x0
+
+ISIL:
+	001 Move X1, X31
+	002 Call TextureRegion..ctor, X0
+	003 Return 
+

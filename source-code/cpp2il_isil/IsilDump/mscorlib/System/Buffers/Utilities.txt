@@ -1,0 +1,92 @@
+Type: System.Buffers.Utilities
+
+Method: System.Int32 SelectBucketIndex(System.Int32 bufferSize)
+
+Disassembly:
+	0x04DEA668 MOVZ X8, 0x6C00
+	0x04DEA66C MOVK X8, 0x88CA0000
+	0x04DEA670 MOVK X8, 0x93FF
+	0x04DEA674 MOVK X8, 0x77350000
+	0x04DEA678 CMP X23, X8
+	0x04DEA67C B.LS 0x4DEA710
+	0x04DEA680 TBNZ X22, 0x0, 0x4DEA734
+	0x04DEA684 MOV X0, X22
+	0x04DEA688 MOV X1, X21
+	0x04DEA68C MOV X2, X20
+	0x04DEA690 MOV X3, X19
+	0x04DEA694 LDP X20, X19, [X31 + 0x20]
+	0x04DEA698 LDP X22, X21, [X31 + 0x10]
+	0x04DEA69C LDP X30, X23, [X31], #0x30
+	0x04DEA6A0 B 0x4DEAC3C
+	0x04DEA6A4 ADRP X0, 0x120F000
+	0x04DEA6A8 LDR X0, [X0 + 0x3E0]
+	0x04DEA6AC BL 0x259CE10
+	0x04DEA6B0 MOVZ W8, 0x1
+	0x04DEA6B4 STRB W8, [X23 + 0x4AD]
+	0x04DEA6B8 CBNZ W20, 0x4DEA5E0
+	0x04DEA6BC MOV W8, W31
+	0x04DEA6C0 CMP W20, 0x0
+	0x04DEA6C4 STR W8, [X19]
+	0x04DEA6C8 LDP X20, X19, [X31 + 0x20]
+	0x04DEA6CC LDP X22, X21, [X31 + 0x10]
+	0x04DEA6D0 CSET W0, NE
+	0x04DEA6D4 LDP X30, X23, [X31], #0x30
+	0x04DEA6D8 RET
+	0x04DEA6DC LDR X0, [X8]
+	0x04DEA6E0 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Subtract W8, W0, 1
+	002 Move W12, W8
+	003 ShiftRight W12, 20
+	004 And W12, W12, 0x7FFFFFFF
+	005 Move W9, 4
+	006 Move W10, 20
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 NotImplemented "Instruction CSEL not yet implemented."
+	009 NotImplemented "Instruction LSRV not yet implemented."
+	010 Move W11, 8
+	011 NotImplemented "Instruction CSET not yet implemented."
+	012 Move W9, W8
+	013 ShiftRight W9, 8
+	014 And W9, W9, 0x7FFFFFFF
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Move W10, W12
+	017 ShiftRight W10, 28
+	018 And W10, W10, 0x7FFFFFF
+	019 NotImplemented "Instruction BFM not yet implemented."
+	020 NotImplemented "Instruction CSEL not yet implemented."
+	021 NotImplemented "Instruction CSEL not yet implemented."
+	022 Move W9, W8
+	023 ShiftRight W9, 4
+	024 And W9, W9, 0x7FFFFFFF
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Or W11, W10, 4
+	027 NotImplemented "Instruction CSEL not yet implemented."
+	028 NotImplemented "Instruction CSEL not yet implemented."
+	029 Move W9, W8
+	030 ShiftRight W9, 2
+	031 And W9, W9, 0x7FFFFFFF
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Or W11, W10, 2
+	034 NotImplemented "Instruction CSEL not yet implemented."
+	035 NotImplemented "Instruction CSEL not yet implemented."
+	036 NotImplemented "Instruction CMP not yet implemented."
+	037 NotImplemented "Instruction CSET not yet implemented."
+	038 NotImplemented "Instruction CINC not yet implemented."
+	039 NotImplemented "Instruction LSRV not yet implemented."
+	040 Add W0, W10, W8
+	041 Return X0
+
+Method: System.Int32 GetMaxSizeForBucket(System.Int32 binIndex)
+
+Disassembly:
+	0x04DEA6E4 CBNZ W8, 0x4DEA6EC
+	0x04DEA6E8 BL 0x259CF84
+	0x04DEA6EC MOV W0, W22
+
+ISIL:
+	001 Move W8, 16
+	002 NotImplemented "Instruction LSLV not yet implemented."
+	003 Return X0
+

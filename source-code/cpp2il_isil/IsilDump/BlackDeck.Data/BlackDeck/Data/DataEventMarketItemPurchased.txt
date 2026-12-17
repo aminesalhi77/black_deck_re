@@ -1,0 +1,78 @@
+Type: BlackDeck.Data.DataEventMarketItemPurchased
+
+Method: BlackDeck.ConfigEnums+ResourceType get_SpendResource()
+
+Disassembly:
+	0x029E4608 BL 0x259CE10
+	0x029E460C ADRP X0, 0x35E6000
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_SpendAmount()
+
+Disassembly:
+	0x029E4610 LDR X0, [X0 + 0x490]
+	0x029E4614 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: BlackDeck.IDataModelItem get_BuyItem()
+
+Disassembly:
+	0x029E4618 ADRP X0, 0x35E6000
+	0x029E461C LDR X0, [X0 + 0x498]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.ConfigEnums+ResourceType spendResource, System.Int32 spendAmount, BlackDeck.IDataModelItem buyItem)
+
+Disassembly:
+	0x029E4620 BL 0x259CE10
+	0x029E4624 ADRP X0, 0x35E6000
+	0x029E4628 LDR X0, [X0 + 0x4A0]
+	0x029E462C BL 0x259CE10
+	0x029E4630 ADRP X0, 0x35E6000
+	0x029E4634 LDR X0, [X0 + 0x4A8]
+	0x029E4638 BL 0x259CE10
+	0x029E463C ADRP X0, 0x35E6000
+	0x029E4640 LDR X0, [X0 + 0x4B0]
+	0x029E4644 BL 0x259CE10
+	0x029E4648 ADRP X0, 0x35E6000
+	0x029E464C LDR X0, [X0 + 0x4B8]
+	0x029E4650 BL 0x259CE10
+	0x029E4654 ADRP X0, 0x35E6000
+	0x029E4658 LDR X0, [X0 + 0x4C0]
+	0x029E465C BL 0x259CE10
+	0x029E4660 ADRP X0, 0x35E6000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W21, W1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+24], X19
+	013 Move [X22-8], W21
+	014 Move [X22-4], W20
+	015 Move X0, X22
+	016 Move X1, X19
+	017 Move X20, [X31+32]
+	018 Move X19, [X31+40]
+	019 Move X22, [X31+16]
+	020 Move X21, [X31+24]
+	021 Move X30, [X31+48]
+	022 Call 0x25A0DBC
+	023 Return 
+

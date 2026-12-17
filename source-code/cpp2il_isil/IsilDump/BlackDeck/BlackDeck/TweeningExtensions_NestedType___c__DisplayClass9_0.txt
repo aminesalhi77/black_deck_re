@@ -1,0 +1,57 @@
+Type: BlackDeck.TweeningExtensions+<>c__DisplayClass9_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028B2478 STR W8, [X31 + 0x44]
+	0x028B247C STR W8, [X20]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Quaternion <Rotate>b__0()
+
+Disassembly:
+	0x028B3BEC LDR W9, [X8 + 0xE0]
+	0x028B3BF0 CBNZ W9, 0x28B3BFC
+	0x028B3BF4 MOV X0, X8
+	0x028B3BF8 BL 0x259CF84
+	0x028B3BFC MOV X0, X21
+	0x028B3C00 MOV X1, X19
+	0x028B3C04 MOV X2, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.get_rotation, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <Rotate>b__1(UnityEngine.Quaternion x)
+
+Disassembly:
+	0x028B3C08 BL 0x4D93AAC
+	0x028B3C0C LDR X8, [X22]
+	0x028B3C10 MOV X1, X0
+	0x028B3C14 LDR X8, [X8 + 0xB8]
+	0x028B3C18 STR X0, [X8 + 0x10]!
+	0x028B3C1C MOV X0, X8
+	0x028B3C20 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.set_rotation, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

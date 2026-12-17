@@ -1,0 +1,119 @@
+Type: BlackDeck.Data.DataEventCardFoilLevelPurchased
+
+Method: System.String get_CardId()
+
+Disassembly:
+	0x029E3860 MOV X19, X0
+	0x029E3864 ADRP X20, 0x35D4000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_Source()
+
+Disassembly:
+	0x029E3868 LDR X0, [X8]
+	0x029E386C LDR X20, [X20 + 0x200]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_LevelsCount()
+
+Disassembly:
+	0x029E3870 BL 0x259D098
+	0x029E3874 LDR X8, [X19]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 get_TotalPrice()
+
+Disassembly:
+	0x029E3878 LDR X1, [X20]
+	0x029E387C LDR X8, [X8 + 0x40]
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Boolean get_IsMaxUpgrade()
+
+Disassembly:
+	0x029E3880 LDR X9, [X1 + 0x40]
+	0x029E3884 CMP X8, X9
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(System.String cardId, System.String source, System.Int32 levelsCount, System.Int32 totalPrice, System.Boolean isMaxUpgrade)
+
+Disassembly:
+	0x029E3888 B.NE 0x29E3908
+	0x029E388C MOV X20, X0
+	0x029E3890 MOV X0, X19
+	0x029E3894 BL 0x259CF90
+	0x029E3898 LDR X1, [X0]
+	0x029E389C MOV X0, X20
+	0x029E38A0 MOV X2, X31
+	0x029E38A4 BL 0x292F310
+	0x029E38A8 MOV X0, X20
+	0x029E38AC LDP X20, X19, [X31 + 0x20]
+	0x029E38B0 LDP X22, X21, [X31 + 0x10]
+	0x029E38B4 LDP X30, X23, [X31], #0x30
+	0x029E38B8 RET
+	0x029E38BC BL 0x259D0A4
+	0x029E38C0 ADRP X0, 0x35E1000
+	0x029E38C4 LDR X0, [X0 + 0xA30]
+	0x029E38C8 BL 0x259CE24
+	0x029E38CC BL 0x259D098
+	0x029E38D0 MOV X19, X0
+	0x029E38D4 ADRP X0, 0x35E1000
+	0x029E38D8 LDR X0, [X0 + 0xBD0]
+	0x029E38DC BL 0x259CE24
+	0x029E38E0 MOV X1, X0
+	0x029E38E4 MOV X0, X19
+	0x029E38E8 MOV X2, X31
+	0x029E38EC BL 0x4EDD6B0
+	0x029E38F0 ADRP X0, 0x35E7000
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X22, X1
+	009 Move X1, X31
+	010 Move W19, W4
+	011 Move W20, W3
+	012 Move X21, X2
+	013 Move X23, X0
+	014 And W24, W5, 1
+	015 Call Object..ctor, X0
+	016 Move X0, X23
+	017 Move [X0+16], X22
+	018 Move X1, X22
+	019 Call 0x25A0DBC
+	020 Move [X23+24], X21
+	021 Move X0, X23
+	022 Move X1, X21
+	023 Call 0x25A0DBC
+	024 Move [X23+8], W20
+	025 Move [X23+12], W19
+	026 Move [X23+16], W24
+	027 Move X20, [X31+48]
+	028 Move X19, [X31+56]
+	029 Move X22, [X31+32]
+	030 Move X21, [X31+40]
+	031 Move X24, [X31+16]
+	032 Move X23, [X31+24]
+	033 Move X30, [X31+64]
+	034 Return 
+

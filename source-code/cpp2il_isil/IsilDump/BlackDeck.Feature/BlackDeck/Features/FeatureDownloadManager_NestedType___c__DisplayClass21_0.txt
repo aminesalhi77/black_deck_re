@@ -1,0 +1,79 @@
+Type: BlackDeck.Features.FeatureDownloadManager+<>c__DisplayClass21_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02B45D70 CBNZ W8, 0x2B45D90
+	0x02B45D74 ADRP X29, 0x3471000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <IsDownloadGroup>b__0(System.Collections.Generic.KeyValuePair`2<System.Int32, System.Collections.Generic.Queue`1<System.String>> pair)
+
+Disassembly:
+	0x02B4697C CBNZ X21, 0x2B469D8
+	0x02B46980 LDR W8, [X0 + 0xE0]
+	0x02B46984 CBNZ W8, 0x2B46990
+	0x02B46988 BL 0x259CF84
+	0x02B4698C LDR X0, [X24]
+	0x02B46990 ADRP X9, 0x3476000
+	0x02B46994 LDR X8, [X0 + 0xB8]
+	0x02B46998 LDR X9, [X9 + 0xE30]
+	0x02B4699C LDR X22, [X8]
+	0x02B469A0 LDR X0, [X9]
+	0x02B469A4 BL 0x259D098
+	0x02B469A8 ADRP X8, 0x348B000
+	0x02B469AC LDR X8, [X8 + 0x988]
+	0x02B469B0 MOV X21, X0
+	0x02B469B4 LDR X2, [X8]
+	0x02B469B8 MOV X1, X22
+	0x02B469BC MOV X3, X31
+	0x02B469C0 BL 0x495F5C4
+	0x02B469C4 LDR X8, [X24]
+	0x02B469C8 LDR X0, [X8 + 0xB8]
+	0x02B469CC STR X21, [X0 + 0x18]!
+	0x02B469D0 MOV X1, X21
+	0x02B469D4 BL 0x259CDBC
+	0x02B469D8 ADRP X24, 0x346F000
+	0x02B469DC LDR X24, [X24 + 0xF50]
+	0x02B469E0 LDR X22, [X19 + 0x18]
+	0x02B469E4 LDR X0, [X24]
+	0x02B469E8 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x38DF2AA]
+	006 Move X19, X2
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x348F850]
+	013 Call 0x25A0E10
+	014 Move X0, [0x348F858]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+682], W8
+	018 Compare X19, 0
+	019 JumpIfEqual {32}
+	020 Move X8, [0x348F858]
+	021 Move X1, [X20+16]
+	022 Move X0, X19
+	023 Move X2, [X8]
+	024 Call Queue`1<Object>.Contains, X0, X1
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 NotImplemented "Instruction ORN not yet implemented."
+	028 And W0, W8, 1
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 Return X0
+	032 Call 0x25A10A4
+

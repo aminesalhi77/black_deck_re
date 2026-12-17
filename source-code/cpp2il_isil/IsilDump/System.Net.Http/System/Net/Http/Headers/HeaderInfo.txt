@@ -1,0 +1,314 @@
+Type: System.Net.Http.Headers.HeaderInfo
+
+Method: System.Void .ctor(System.String name, System.Net.Http.Headers.HttpHeaderKind headerKind)
+
+Disassembly:
+	0x05400978 LDR X22, [X22 + 0x10]
+	0x0540097C LDR W8, [X0 + 0xE0]
+	0x05400980 CBNZ W8, 0x5400988
+	0x05400984 BL 0x259CF84
+	0x05400988 CBZ X22, 0x54009F4
+	0x0540098C UBFM X8, X21, 0x20, 0x3F
+	0x05400990 ADD W1, W8, 0x1
+	0x05400994 SUB W8, W20, W8
+	0x05400998 SUB W2, W8, 0x2
+	0x0540099C MOV X0, X22
+	0x054009A0 MOV X3, X31
+	0x054009A4 BL 0x4C64190
+	0x054009A8 B 0x54009BC
+	0x054009AC AND X2, X20, 0x0
+	0x054009B0 MOV X0, X22
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+24], X20
+	011 Move X0, X21
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21-4], W19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Move X21, [X31+40]
+	019 Return 
+
+Method: System.Net.Http.Headers.HeaderInfo CreateSingle(System.String name, System.Net.Http.Headers.TryParseDelegate`1<T> parser, System.Net.Http.Headers.HttpHeaderKind headerKind, System.Func`2<System.Object, System.String> toString = null)
+
+Disassembly:
+	0x036D3C34 LDP X20, X19, [X31 + 0x20]
+	0x036D3C38 LDP X22, X21, [X31 + 0x10]
+	0x036D3C3C LDR X30, [X31], #0x30
+	0x036D3C40 RET
+	0x036D3C44 SUB X31, X31, 0xB0
+	0x036D3C48 STR D8, [X31 + 0x70]
+	0x036D3C4C STP X30, X23, [X31 + 0x80]
+	0x036D3C50 STP X22, X21, [X31 + 0x90]
+	0x036D3C54 STP X20, X19, [X31 + 0xA0]
+	0x036D3C58 MRS X23, 0xC000
+	0x036D3C5C LDR X8, [X23 + 0x28]
+	0x036D3C60 MOV X21, X3
+	0x036D3C64 MOV W20, W1
+	0x036D3C68 MOV X19, X0
+	0x036D3C6C STR X8, [X31 + 0x68]
+	0x036D3C70 STR X2, [X31 + 0x8]
+	0x036D3C74 LDR X8, [X3 + 0x38]
+	0x036D3C78 CBNZ X8, 0x36D3C88
+	0x036D3C7C MOV X0, X21
+	0x036D3C80 BL 0x25F4558
+	0x036D3C84 LDR X8, [X21 + 0x38]
+	0x036D3C88 STP X31, X31, [X31 + 0x50]
+	0x036D3C8C STR X31, [X31 + 0x60]
+	0x036D3C90 LDR X1, [X8 + 0x8]
+	0x036D3C94 ADD X0, X31, 0x8
+	0x036D3C98 BL 0x3DFF254
+	0x036D3C9C LDR X8, [X21 + 0x38]
+	0x036D3CA0 MOV W22, W0
+	0x036D3CA4 LDR X8, [X8 + 0x20]
+	0x036D3CA8 LDR X9, [X8 + 0x38]
+	0x036D3CAC CBNZ X9, 0x36D3CB8
+	0x036D3CB0 MOV X0, X8
+	0x036D3CB4 BL 0x25F4558
+	0x036D3CB8 CBZ X19, 0x36D3DE0
+	0x036D3CBC ADD X2, X31, 0x50
+	0x036D3CC0 MOV X0, X19
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X8, [X4+56]
+	008 Move X22, X4
+	009 Move X19, X3
+	010 Move W20, W2
+	011 Move X21, X1
+	012 Move X23, X0
+	013 Compare X8, 0
+	014 JumpIfNotEqual {18}
+	015 Move X0, X22
+	016 Call 0x25F8558
+	017 Move X8, [X22+56]
+	018 Move X0, [X8+8]
+	019 Move W8, [X0+309]
+	020 Move TEMP, X8
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 JumpIfEqual {25}
+	024 Call 0x25F84FC
+	025 Call 0x25A1098
+	026 Move X8, [X22+56]
+	027 Move X1, X23
+	028 Move X2, X21
+	029 Move W3, W20
+	030 Move X4, [X8+16]
+	031 Move X22, X0
+	032 Call 0x49BFB74, X0, X1, X2, X3
+	033 Compare X22, 0
+	034 JumpIfEqual {47}
+	035 Move X0, X22
+	036 Move [X0+32], X19
+	037 Move X1, X19
+	038 Call 0x25A0DBC
+	039 Move X0, X22
+	040 Move X20, [X31+32]
+	041 Move X19, [X31+40]
+	042 Move X22, [X31+16]
+	043 Move X21, [X31+24]
+	044 Move X30, [X31+48]
+	045 Move X23, [X31+56]
+	046 Return X0
+	047 Call 0x25A10A4
+
+Method: System.Net.Http.Headers.HeaderInfo CreateMulti(System.String name, System.Net.Http.Headers.TryParseListDelegate`1<T> elementParser, System.Net.Http.Headers.HttpHeaderKind headerKind, System.Int32 minimalCount = 1, System.String separator = , )
+
+Disassembly:
+	0x036D3BA8 LDP X22, X21, [X31 + 0x10]
+	0x036D3BAC LDR X4, [X3]
+	0x036D3BB0 LDR X30, [X31], #0x30
+	0x036D3BB4 BR X4
+	0x036D3BB8 BL 0x259D0A4
+	0x036D3BBC STR X30, [X31 - 0x30]!
+	0x036D3BC0 STP X22, X21, [X31 + 0x10]
+	0x036D3BC4 STP X20, X19, [X31 + 0x20]
+	0x036D3BC8 LDR X8, [X2 + 0x38]
+	0x036D3BCC MOV X19, X2
+	0x036D3BD0 MOV X20, X1
+	0x036D3BD4 MOV X21, X0
+	0x036D3BD8 CBZ X8, 0x36D3BE4
+	0x036D3BDC CBNZ X21, 0x36D3BF0
+	0x036D3BE0 B 0x36D3C2C
+	0x036D3BE4 MOV X0, X19
+	0x036D3BE8 BL 0x25F4558
+	0x036D3BEC CBZ X21, 0x36D3C2C
+	0x036D3BF0 LDR W8, [X21 + 0x18]
+	0x036D3BF4 CMP W8, 0x1
+	0x036D3BF8 B.LT 0x36D3C2C
+	0x036D3BFC MOV W22, W31
+	0x036D3C00 LDR X8, [X19 + 0x38]
+	0x036D3C04 MOV X0, X21
+	0x036D3C08 MOV W1, W22
+	0x036D3C0C LDR X2, [X8 + 0x8]
+	0x036D3C10 BL 0x3A1055C
+	0x036D3C14 CMP X0, X20
+	0x036D3C18 B.EQ 0x36D3C30
+	0x036D3C1C LDR W8, [X21 + 0x18]
+	0x036D3C20 ADD W22, W22, 0x1
+	0x036D3C24 CMP W22, W8
+	0x036D3C28 B.LT 0x36D3C00
+	0x036D3C2C MOVN W22, 0x0
+	0x036D3C30 MOV W0, W22
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X8, [X5+56]
+	009 Move X23, X5
+	010 Move X19, X4
+	011 Move W20, W3
+	012 Move W21, W2
+	013 Move X22, X1
+	014 Move X24, X0
+	015 Compare X8, 0
+	016 JumpIfNotEqual {20}
+	017 Move X0, X23
+	018 Call 0x25F8558
+	019 Move X8, [X23+56]
+	020 Move X0, [X8+8]
+	021 Move W8, [X0+309]
+	022 Move TEMP, X8
+	023 And TEMP, TEMP, 1
+	024 Compare TEMP, 1
+	025 JumpIfEqual {27}
+	026 Call 0x25F84FC
+	027 Call 0x25A1098
+	028 Move X8, [X23+56]
+	029 Move X1, X24
+	030 Move X2, X22
+	031 Move W3, W21
+	032 Move X6, [X8+16]
+	033 Move W4, W20
+	034 Move X5, X19
+	035 Move X23, X0
+	036 Call 0x43F8AE8, X0, X1, X2, X3, X4, X5
+	037 Move X0, X23
+	038 Move X20, [X31+48]
+	039 Move X19, [X31+56]
+	040 Move X22, [X31+32]
+	041 Move X21, [X31+40]
+	042 Move X24, [X31+16]
+	043 Move X23, [X31+24]
+	044 Move X30, [X31+64]
+	045 Return X0
+
+Method: System.Object CreateCollection(System.Net.Http.Headers.HttpHeaders headers)
+
+Disassembly:
+	0x054009B4 MOV X1, X21
+	0x054009B8 BL 0x53F86E4
+	0x054009BC ADRP X8, 0xBFC000
+	0x054009C0 LDR X8, [X8 + 0xFF0]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X2, X0
+	003 Move X4, [X8+408]
+	004 Move X3, [X8+416]
+	005 CallNoReturn X4
+
+Method: System.Func`2<System.Object, System.String> get_CustomToString()
+
+Disassembly:
+	0x054009C4 MOV X20, X0
+	0x054009C8 LDR X0, [X8]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_CustomToString(System.Func`2<System.Object, System.String> value)
+
+Disassembly:
+	0x054009CC LDR W8, [X0 + 0xE0]
+	0x054009D0 CBNZ W8, 0x54009D8
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Separator()
+
+Disassembly:
+	0x054009D4 BL 0x259CF84
+	0x054009D8 MOV X0, X20
+	0x054009DC MOV X1, X19
+	0x054009E0 LDP X20, X19, [X31 + 0x30]
+	0x054009E4 LDP X22, X21, [X31 + 0x20]
+	0x054009E8 LDP X24, X23, [X31 + 0x10]
+	0x054009EC LDR X30, [X31], #0x40
+	0x054009F0 B 0x54009F8
+	0x054009F4 BL 0x259D0A4
+	0x054009F8 STR X30, [X31 - 0x30]!
+	0x054009FC STP X22, X21, [X31 + 0x10]
+	0x05400A00 STP X20, X19, [X31 + 0x20]
+	0x05400A04 ADRP X22, 0x102F000
+	0x05400A08 ADRP X21, 0xBFC000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xBBA400]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xC3D370]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Void AddToCollection(System.Object collection, System.Object value)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Object CreateCollection(System.Net.Http.Headers.HttpHeaders headers, System.Net.Http.Headers.HeaderInfo headerInfo)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Collections.Generic.List`1<System.String> ToStringCollection(System.Object collection)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Boolean TryParse(System.String value, out System.Object result)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated

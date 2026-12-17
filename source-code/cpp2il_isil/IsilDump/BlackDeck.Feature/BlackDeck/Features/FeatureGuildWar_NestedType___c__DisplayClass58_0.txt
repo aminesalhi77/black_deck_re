@@ -1,0 +1,74 @@
+Type: BlackDeck.Features.FeatureGuildWar+<>c__DisplayClass58_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02B77D18 LDP X8, X1, [X0]
+	0x02B77D1C MOV X0, X20
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <IsCurrentWar>b__0(BlackDeck.NetworkGuildWarInfo w)
+
+Disassembly:
+	0x02B77D20 BLR X8
+	0x02B77D24 CBNZ X21, 0x2B77E30
+	0x02B77D28 CMP W22, 0x1
+	0x02B77D2C B.NE 0x2B77E50
+	0x02B77D30 MOV X0, X23
+	0x02B77D34 BL 0x5C702E0
+	0x02B77D38 MOV X20, X0
+	0x02B77D3C ADRP X0, 0x343E000
+	0x02B77D40 LDR X0, [X0 + 0x918]
+	0x02B77D44 BL 0x259CE24
+	0x02B77D48 LDR X8, [X20]
+	0x02B77D4C LDR X1, [X8]
+	0x02B77D50 BL 0x259D4D0
+	0x02B77D54 TBZ X0, 0x0, 0x2B77E10
+	0x02B77D58 LDR X20, [X20]
+	0x02B77D5C BL 0x5C702F0
+	0x02B77D60 MOVN W8, 0x1
+	0x02B77D64 STR W8, [X19]
+	0x02B77D68 ADRP X21, 0x38A8000
+	0x02B77D6C LDRB W8, [X21 + 0xF33]
+	0x02B77D70 CBNZ W8, 0x2B77D88
+	0x02B77D74 ADRP X0, 0x3445000
+	0x02B77D78 LDR X0, [X0 + 0x5F8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {32}
+	006 Move X20, X0
+	007 Move X19, X1
+	008 Move X0, [X1+16]
+	009 Move X1, [X20+16]
+	010 Move X2, X31
+	011 Call String.op_Equality, X0, X1
+	012 Move TEMP, X0
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfNotEqual {27}
+	016 Move X0, [X20+24]
+	017 Compare X0, 0
+	018 JumpIfEqual {32}
+	019 Move X1, X19
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move W2, 1
+	023 Move X3, X31
+	024 Move X30, [X31+32]
+	025 Call FeatureGuildWar.IsCurrentWar, X0, X1, X2
+	026 Return X0
+	027 Move X20, [X31+16]
+	028 Move X19, [X31+24]
+	029 Move W0, W31
+	030 Move X30, [X31+32]
+	031 Return X0
+	032 Call 0x25A10A4
+

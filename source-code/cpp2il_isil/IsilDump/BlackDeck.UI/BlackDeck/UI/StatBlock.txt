@@ -1,0 +1,79 @@
+Type: BlackDeck.UI.StatBlock
+
+Method: System.Void Setup(System.String title, System.String value, System.Boolean isBadState)
+
+Disassembly:
+	0x03278E38 LDRH W2, [X22 + 0x50]
+	0x03278E3C LDR X21, [X9]
+	0x03278E40 LDRH W9, [X8 + 0x12E]
+	0x03278E44 CBZ X9, 0x3278E68
+	0x03278E48 LDR X10, [X8 + 0xB0]
+	0x03278E4C ADD X10, X10, 0x8
+	0x03278E50 LDUR X11, [X10 - 0x8]
+	0x03278E54 CMP X11, X1
+	0x03278E58 B.EQ 0x3278E74
+	0x03278E5C SUBS X9, X9, 0x1
+	0x03278E60 ADD X10, X10, 0x10
+	0x03278E64 B.NE 0x3278E50
+	0x03278E68 MOV X0, X20
+	0x03278E6C BL 0x25F4600
+	0x03278E70 B 0x3278E84
+	0x03278E74 LDR W9, [X10]
+	0x03278E78 ADD W9, W9, W2
+	0x03278E7C ADD X8, X8, W9, 0x4, SXTW
+	0x03278E80 ADD X0, X8, 0x138
+	0x03278E84 LDR X0, [X0 + 0x8]
+	0x03278E88 MOV X1, X22
+	0x03278E8C BL 0x259CF80
+	0x03278E90 LDR X8, [X0 + 0x8]
+	0x03278E94 MOV X7, X0
+	0x03278E98 MOVZ W3, 0x63
+	0x03278E9C MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X0
+	006 Move X0, [X0+48]
+	007 Compare X0, 0
+	008 JumpIfEqual {34}
+	009 Move X8, [X0]
+	010 Move X21, X2
+	011 Move W19, W3
+	012 Move X9, [X8+1368]
+	013 Move X2, [X8+1376]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move X0, [X20+56]
+	016 Compare X0, 0
+	017 JumpIfEqual {34}
+	018 Move X8, [X0]
+	019 Move X1, X21
+	020 Move X9, [X8+1368]
+	021 Move X2, [X8+1376]
+	022 NotImplemented "Instruction BLR not yet implemented."
+	023 Move X0, [X20+64]
+	024 Compare X0, 0
+	025 JumpIfEqual {34}
+	026 And W1, W19, 1
+	027 Move X20, [X31+16]
+	028 Move X19, [X31+24]
+	029 Move X2, X31
+	030 Move X30, [X31+32]
+	031 Move X21, [X31+40]
+	032 Call GameObject.SetActive, X0, X1
+	033 Return 
+	034 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0327E0B0 LDR X8, [X0 + 0x10]
+	0x0327E0B4 LDR X9, [X9 + 0xAD8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseElement..ctor, X0
+	003 Return 
+

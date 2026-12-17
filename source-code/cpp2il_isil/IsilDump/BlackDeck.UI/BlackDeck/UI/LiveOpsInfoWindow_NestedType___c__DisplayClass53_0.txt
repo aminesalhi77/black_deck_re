@@ -1,0 +1,92 @@
+Type: BlackDeck.UI.LiveOpsInfoWindow+<>c__DisplayClass53_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x030828FC ADD X0, X8, 0x138
+	0x03082900 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <OpenWindow>b__0(BlackDeck.UI.IBaseWindow window)
+
+Disassembly:
+	0x03084750 STP X30, X23, [X31 + 0x10]
+	0x03084754 STP X22, X21, [X31 + 0x20]
+	0x03084758 STP X20, X19, [X31 + 0x30]
+	0x0308475C ADRP X19, 0x339F000
+	0x03084760 LDRB W8, [X19 + 0x583]
+	0x03084764 MOV X20, X0
+	0x03084768 TBNZ X8, 0x0, 0x30847B0
+	0x0308476C ADRP X0, 0x2F32000
+	0x03084770 LDR X0, [X0 + 0x88]
+	0x03084774 BL 0x259CE10
+	0x03084778 ADRP X0, 0x2F68000
+	0x0308477C LDR X0, [X0 + 0xF8]
+	0x03084780 BL 0x259CE10
+	0x03084784 ADRP X0, 0x2F68000
+	0x03084788 LDR X0, [X0 + 0x100]
+	0x0308478C BL 0x259CE10
+	0x03084790 ADRP X0, 0x2F32000
+	0x03084794 LDR X0, [X0 + 0x9D8]
+	0x03084798 BL 0x259CE10
+	0x0308479C ADRP X0, 0x2F35000
+	0x030847A0 LDR X0, [X0 + 0x558]
+	0x030847A4 BL 0x259CE10
+	0x030847A8 MOVZ W8, 0x1
+	0x030847AC STRB W8, [X19 + 0x583]
+	0x030847B0 LDR X19, [X20 + 0x148]
+	0x030847B4 CBZ X19, 0x30849E0
+	0x030847B8 ADRP X10, 0x2F35000
+	0x030847BC LDR X8, [X19]
+	0x030847C0 LDR X10, [X10 + 0x558]
+	0x030847C4 LDRH W9, [X8 + 0x12E]
+	0x030847C8 LDR X1, [X10]
+	0x030847CC CBZ X9, 0x30847F0
+	0x030847D0 LDR X10, [X8 + 0xB0]
+	0x030847D4 ADD X10, X10, 0x8
+	0x030847D8 LDUR X11, [X10 - 0x8]
+	0x030847DC CMP X11, X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x33A356E]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2F54938]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1390], W8
+	016 Move X8, [X20+16]
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 Compare X19, 0
+	019 JumpIfEqual {26}
+	020 Move X8, [0x2F54938]
+	021 Move X9, [X19]
+	022 Move X8, [X8]
+	023 Move W11, [X9+304]
+	024 Move W10, [X8+304]
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move W0, W31
+	027 Move W0, 1
+	028 Move X9, [X9+200]
+	029 Add X9, X9, X10
+	030 NotImplemented "Instruction LDUR not yet implemented."
+	031 NotImplemented "Instruction CMP not yet implemented."
+	032 NotImplemented "Instruction CSET not yet implemented."
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Return X0
+

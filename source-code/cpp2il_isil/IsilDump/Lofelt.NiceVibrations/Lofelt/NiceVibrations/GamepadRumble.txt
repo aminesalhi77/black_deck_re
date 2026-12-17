@@ -1,0 +1,48 @@
+Type: Lofelt.NiceVibrations.GamepadRumble
+
+Method: System.Boolean IsValid()
+
+Disassembly:
+	0x04C06C58 BL 0x259CE10
+	0x04C06C5C ADRP X0, 0x1402000
+	0x04C06C60 LDR X0, [X0 + 0x390]
+	0x04C06C64 BL 0x259CE10
+	0x04C06C68 MOVZ W8, 0x1
+	0x04C06C6C STRB W8, [X19 + 0x411]
+	0x04C06C70 LDR X0, [X22]
+	0x04C06C74 ADRP X24, 0x1402000
+	0x04C06C78 LDR W8, [X0 + 0xE0]
+	0x04C06C7C LDR X24, [X24 + 0x390]
+	0x04C06C80 CBNZ W8, 0x4C06C8C
+	0x04C06C84 BL 0x259CF84
+	0x04C06C88 LDR X0, [X22]
+	0x04C06C8C LDR X8, [X24]
+	0x04C06C90 LDR X9, [X0 + 0xB8]
+	0x04C06C94 ADRP X23, 0x13AF000
+	0x04C06C98 ADRP X21, 0x1402000
+	0x04C06C9C LDR W10, [X8 + 0xE0]
+	0x04C06CA0 LDR X19, [X9 + 0x30]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {20}
+	004 Move X10, [X0+16]
+	005 Compare X10, 0
+	006 JumpIfEqual {20}
+	007 Move X9, [X0+24]
+	008 Compare X9, 0
+	009 JumpIfEqual {20}
+	010 Move W8, [X8+24]
+	011 Move W10, [X10+24]
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 Move W9, [X9+24]
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 NotImplemented "Instruction CSET not yet implemented."
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 NotImplemented "Instruction CSET not yet implemented."
+	018 And W0, W8, W9
+	019 Return X0
+	020 Move W0, W31
+	021 Return X0
+

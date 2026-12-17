@@ -1,0 +1,113 @@
+Type: System.Text.Json.JsonDocument+DbRow
+
+Method: System.Int32 get_Location()
+
+Disassembly:
+	0x050EF0D8 B.EQ 0x50EF744
+	0x050EF0DC CMP W8, W26, UXTB
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Int32 get_SizeOrLength()
+
+Disassembly:
+	0x050E892C MOV X0, X20
+	0x050E8930 BL 0x36F6080
+	0x050E8934 LDR X8, [X31 + 0x60]
+
+ISIL:
+	001 Move W8, [X0+4]
+	002 And W0, W8, 0x7FFFFFFF
+	003 Return X0
+
+Method: System.Boolean get_IsUnknownSize()
+
+Disassembly:
+	0x050EF0E0 B.EQ 0x50EF744
+	0x050EF0E4 MOVZ W1, 0x2
+	0x050EF0E8 MOV X0, X24
+	0x050EF0EC MOV X2, X31
+
+ISIL:
+	001 Move W8, [X0+4]
+	002 Add W31, W8, 1
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Boolean get_HasComplexChildren()
+
+Disassembly:
+	0x050E8F9C BL 0x5C702F0
+	0x050E8FA0 ADD X0, X31, 0x60
+	0x050E8FA4 BL 0x50E43F0
+
+ISIL:
+	001 Move W8, [X0+4]
+	002 Move W0, W8
+	003 ShiftRight W0, 31
+	004 And W0, W0, 0x7FFFFFFF
+	005 Return X0
+
+Method: System.Int32 get_NumberOfRows()
+
+Disassembly:
+	0x050E89A8 LDP X20, X19, [X31 + 0xA0]
+	0x050E89AC LDP X22, X21, [X31 + 0x90]
+	0x050E89B0 LDP X24, X23, [X31 + 0x80]
+
+ISIL:
+	001 Move W8, [X0+8]
+	002 And W0, W8, 0xFFFFFFF
+	003 Return X0
+
+Method: System.Text.Json.JsonTokenType get_TokenType()
+
+Disassembly:
+	0x050E88E4 STRB W8, [X22 + 0x383]
+	0x050E88E8 LDR X0, [X21]
+	0x050E88EC ADRP X24, 0xF40000
+
+ISIL:
+	001 Move W8, [X0+8]
+	002 Move W0, W8
+	003 ShiftRight W0, 28
+	004 And W0, W0, 0x7FFFFFFF
+	005 Return X0
+
+Method: System.Void .ctor(System.Text.Json.JsonTokenType jsonTokenType, System.Int32 location, System.Int32 sizeOrLength)
+
+Disassembly:
+	0x050EF0F0 BL 0x4E5F5E8
+	0x050EF0F4 LDRB W8, [X23, X0, LSL]
+	0x050EF0F8 CMP W8, W20, UXTB
+	0x050EF0FC B.CC 0x50EF74C
+
+ISIL:
+	001 Move W8, W1
+	002 ShiftRight W8, 4
+	003 And W8, W8, 7
+	004 Move [X0], W2
+	005 Move [X0+4], W3
+	006 Move [X0+8], W8
+	007 Return 
+
+Method: System.Boolean get_IsSimpleValue()
+
+Disassembly:
+	0x050E8994 ADD X1, X31, 0x7C
+	0x050E8998 STR W8, [X31 + 0x7C]
+	0x050E899C STR V0, [X31 + 0x5]
+	0x050E89A0 STR X9, [X31 + 0x60]
+	0x050E89A4 BL 0x50FBCD0
+
+ISIL:
+	001 Move W8, [X0+8]
+	002 Move W8, W8
+	003 ShiftRight W8, 28
+	004 And W8, W8, 0x7FFFFFFF
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Return X0
+

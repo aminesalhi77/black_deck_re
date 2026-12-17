@@ -1,0 +1,60 @@
+Type: BlackDeck.Data.DeleteLettersRequestHandler+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AA7C24 ADRP X9, 0x350E000
+	0x02AA7C28 LDUR V0, [X31 + 0x28]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__0(BlackDeck.Data.DataModelLetter l)
+
+Disassembly:
+	0x02AA7C74 B.LS 0x2AA7E30
+	0x02AA7C78 MOV X0, X21
+	0x02AA7C7C STR X20, [X0 + 0x30]!
+	0x02AA7C80 MOV X1, X20
+	0x02AA7C84 BL 0x259CDBC
+	0x02AA7C88 LDR X8, [X19]
+	0x02AA7C8C MOVN X9, 0x0
+	0x02AA7C90 MOVZ W10, 0x2
+	0x02AA7C94 ADD X0, X31, 0x28
+	0x02AA7C98 MOV X1, X31
+	0x02AA7C9C STP X8, X9, [X31 + 0x28]
+	0x02AA7CA0 STR W10, [X31 + 0x38]
+	0x02AA7CA4 BL 0x4E49300
+	0x02AA7CA8 MOV X20, X0
+	0x02AA7CAC CBZ X0, 0x2AA7CC4
+	0x02AA7CB0 LDR X8, [X21]
+	0x02AA7CB4 MOV X0, X20
+	0x02AA7CB8 LDR X1, [X8 + 0x40]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {23}
+	006 Move X8, [X1+64]
+	007 Move V1, [X1+32]
+	008 Move V0, [X1+48]
+	009 Move X19, X0
+	010 Add X0, X31, 0
+	011 Move X1, X31
+	012 Move [X31+32], X8
+	013 Move [X31], V1
+	014 Move [X31+8], V0
+	015 Call ObscuredULong.op_Implicit, X0
+	016 Move X8, [X19+16]
+	017 Move X30, [X31+48]
+	018 Move X19, [X31+56]
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 NotImplemented "Instruction CSET not yet implemented."
+	021 Add X31, X31, 64
+	022 Return X0
+	023 Call 0x25A10A4
+

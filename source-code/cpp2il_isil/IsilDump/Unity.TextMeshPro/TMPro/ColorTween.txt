@@ -1,0 +1,358 @@
+Type: TMPro.ColorTween
+
+Method: UnityEngine.Color get_startColor()
+
+Disassembly:
+	0x0592CDB8 BL 0x59D8378
+	0x0592CDBC CBZ X0, 0x592CDDC
+	0x0592CDC0 ADRP X8, 0x696000
+
+ISIL:
+	001 Move S0, [X0+8]
+	002 Move S1, [X0+12]
+	003 Move S2, [X0+16]
+	004 Move S3, [X0+20]
+	005 Return X0
+
+Method: System.Void set_startColor(UnityEngine.Color value)
+
+Disassembly:
+	0x0592CDC4 LDR X8, [X8 + 0x600]
+	0x0592CDC8 LDR X9, [X0]
+	0x0592CDCC LDR X8, [X8]
+
+ISIL:
+	001 Move [X0+8], S0
+	002 Move [X0+16], S1
+	003 Move [X0+16], S2
+	004 Move [X0+24], S3
+	005 Return 
+
+Method: UnityEngine.Color get_targetColor()
+
+Disassembly:
+	0x0592CDD0 CMP X9, X8
+	0x0592CDD4 CSEL X20, X0, X31, EQ
+	0x0592CDD8 B 0x592CDE0
+
+ISIL:
+	001 Move S0, [X0+24]
+	002 Move S1, [X0+28]
+	003 Move S2, [X0+32]
+	004 Move S3, [X0+36]
+	005 Return X0
+
+Method: System.Void set_targetColor(UnityEngine.Color value)
+
+Disassembly:
+	0x0592CDDC MOV X20, X31
+	0x0592CDE0 LDR X0, [X26 + 0x30]
+	0x0592CDE4 CBZ X0, 0x592D5D4
+
+ISIL:
+	001 Move [X0+24], S0
+	002 Move [X0+32], S1
+	003 Move [X0+32], S2
+	004 Move [X0+40], S3
+	005 Return 
+
+Method: TMPro.ColorTween+ColorTweenMode get_tweenMode()
+
+Disassembly:
+	0x0592CDE8 MOV X1, X31
+	0x0592CDEC BL 0x59D4B40
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_tweenMode(TMPro.ColorTween+ColorTweenMode value)
+
+Disassembly:
+	0x0592CDF0 CBZ X0, 0x592D5D4
+	0x0592CDF4 MOVZ W1, 0x1
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.Single get_duration()
+
+Disassembly:
+	0x0592CDF8 MOV X2, X31
+	0x0592CDFC BL 0x59D84B4
+
+ISIL:
+	001 Move S0, [X0+44]
+	002 Return V0
+
+Method: System.Void set_duration(System.Single value)
+
+Disassembly:
+	0x0592CE00 CBZ X20, 0x592D5D4
+	0x0592CE04 MOV X0, X20
+
+ISIL:
+	001 Move [X0+44], S0
+	002 Return 
+
+Method: System.Boolean get_ignoreTimeScale()
+
+Disassembly:
+	0x0592CE08 MOV X1, X31
+	0x0592CE0C BL 0x59E270C
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_ignoreTimeScale(System.Boolean value)
+
+Disassembly:
+	0x0592CE10 LDR X0, [X26 + 0x30]
+	0x0592CE14 CBZ X0, 0x592D5D4
+	0x0592CE18 MOV X1, X31
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+48], W8
+	003 Return 
+
+Method: System.Void TweenValue(System.Single floatPercentage)
+
+Disassembly:
+	0x0592CE1C MOV V9.16B, V1.16B
+	0x0592CE20 MOV V11.16B, V3.16B
+	0x0592CE24 BL 0x59E270C
+	0x0592CE28 LDR X0, [X26 + 0x30]
+	0x0592CE2C CBZ X0, 0x592D5D4
+	0x0592CE30 MOV X1, X31
+	0x0592CE34 MOV V13.16B, V1.16B
+	0x0592CE38 MOV V14.16B, V3.16B
+	0x0592CE3C BL 0x59E2D68
+	0x0592CE40 LDR X0, [X26 + 0x30]
+	0x0592CE44 CBZ X0, 0x592D5D4
+	0x0592CE48 MOV X1, X31
+	0x0592CE4C MOV V10.16B, V1.16B
+	0x0592CE50 BL 0x59E2D68
+	0x0592CE54 LDR X8, [X19 + 0x160]
+	0x0592CE58 CBZ X8, 0x592D5D4
+	0x0592CE5C LDP W2, W9, [X8 + 0x18]
+	0x0592CE60 MOV V12.16B, V1.16B
+	0x0592CE64 STP X21, X20, [X31 + 0x20]
+	0x0592CE68 STR X24, [X31 + 0x18]
+	0x0592CE6C ADD W9, W9, 0x1
+	0x0592CE70 CMP W2, 0x1
+	0x0592CE74 STP W31, W9, [X8 + 0x18]
+	0x0592CE78 B.LT 0x592CE8C
+	0x0592CE7C LDR X0, [X8 + 0x10]
+	0x0592CE80 MOV W1, W31
+	0x0592CE84 MOV X3, X31
+	0x0592CE88 BL 0x4E35418
+	0x0592CE8C LDR X8, [X19 + 0x138]
+	0x0592CE90 CBZ X8, 0x592D5D4
+	0x0592CE94 ADRP X28, 0x729000
+	0x0592CE98 ADRP X22, 0x729000
+	0x0592CE9C ADD X9, X31, 0x110
+	0x0592CEA0 LDR X28, [X28 + 0x1B8]
+	0x0592CEA4 LDR X22, [X22 + 0xC8]
+	0x0592CEA8 FADD S0, S14, S13
+	0x0592CEAC FADD S1, S11, S9
+	0x0592CEB0 ADD X10, X31, 0xE0
+	0x0592CEB4 ADD X11, X9, 0x10
+	0x0592CEB8 ADD X9, X9, 0x20
+	0x0592CEBC FSUB S2, S13, S9
+	0x0592CEC0 FSUB S0, S0, S1
+	0x0592CEC4 STP X9, X11, [X31 + 0x40]
+	0x0592CEC8 ADD X11, X10, 0x18
+	0x0592CECC ORR X9, X10, 0xF
+	0x0592CED0 MOV X29, X31
+	0x0592CED4 MOV W24, W31
+	0x0592CED8 FADD S10, S2, S10
+	0x0592CEDC STP X9, X11, [X31 + 0x30]
+	0x0592CEE0 FADD S9, S0, S12
+	0x0592CEE4 LDR X8, [X8 + 0x10]
+	0x0592CEE8 CBZ X8, 0x592D5D4
+	0x0592CEEC LDR W8, [X8 + 0x18]
+	0x0592CEF0 CMP W24, W8
+	0x0592CEF4 B.GE 0x592D174
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xB09F6F]
+	006 Move V8, V0
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x72CF78]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3951], W8
+	016 Move X0, [X19]
+	017 Compare X0, 0
+	018 JumpIfEqual {54}
+	019 Move X8, [0x72CF78]
+	020 Move S1, [X19+20]
+	021 Move S3, [X19+36]
+	022 NotImplemented "Instruction LDUR not yet implemented."
+	023 Move S2, 1
+	024 Move W9, [X19+40]
+	025 Move S0, [X19+8]
+	026 NotImplemented "Instruction FCMP not yet implemented."
+	027 Move S5, W31
+	028 NotImplemented "Instruction FMIN not yet implemented."
+	029 NotImplemented "Instruction FCSEL not yet implemented."
+	030 Subtract S3, S3, S1
+	031 Multiply S3, S5, S3
+	032 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	033 NotImplemented "Instruction CMP not yet implemented."
+	034 Add S3, S1, S3
+	035 NotImplemented "Instruction LDUR not yet implemented."
+	036 Move S6, [X19+24]
+	037 NotImplemented "Instruction CMP not yet implemented."
+	038 Subtract V4, V7, V4
+	039 Subtract S6, S6, S0
+	040 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	041 Multiply S6, S5, S6
+	042 NotImplemented "Instruction INVALID not yet implemented."
+	043 Add S0, S0, S6
+	044 Add V2, V2, V4
+	045 Move V3, V1
+	046 Move X1, [X8]
+	047 Move X20, [X31+16]
+	048 Move X19, [X31+24]
+	049 Move X30, [X31+8]
+	050 Move S1, V2.S[1]
+	051 Move V8, [X31+32]
+	052 Call UnityEvent`1<Color>.Invoke, X0, X1
+	053 Return 
+	054 Move X20, [X31+16]
+	055 Move X19, [X31+24]
+	056 Move X30, [X31+8]
+	057 Move V8, [X31+32]
+	058 Return 
+
+Method: System.Void AddOnChangedCallback(UnityEngine.Events.UnityAction`1<UnityEngine.Color> callback)
+
+Disassembly:
+	0x0592CF08 BL 0x4E560C0
+	0x0592CF0C CBZ X20, 0x592D5D4
+	0x0592CF10 MOV X0, X20
+	0x0592CF14 STR X19, [X0 + 0x18]!
+	0x0592CF18 MOV X1, X19
+	0x0592CF1C BL 0x259CDBC
+	0x0592CF20 LDR X8, [X19 + 0x138]
+	0x0592CF24 CBZ X8, 0x592D5D4
+	0x0592CF28 LDR X0, [X8 + 0x10]
+	0x0592CF2C CBZ X0, 0x592D5D4
+	0x0592CF30 LDR X2, [X22]
+	0x0592CF34 MOV W1, W24
+	0x0592CF38 BL 0x3A1055C
+	0x0592CF3C LDR X4, [X19 + 0x160]
+	0x0592CF40 MOV X1, X0
+	0x0592CF44 MOV X0, X19
+	0x0592CF48 MOV W2, W31
+	0x0592CF4C MOV X3, X26
+	0x0592CF50 BL 0x592D71C
+	0x0592CF54 MOV X23, X20
+	0x0592CF58 STR X0, [X23 + 0x10]!
+	0x0592CF5C MOV X1, X0
+	0x0592CF60 MOV X0, X23
+	0x0592CF64 BL 0x259CDBC
+	0x0592CF68 LDR X0, [X27]
+	0x0592CF6C LDR X25, [X23]
+	0x0592CF70 LDR W8, [X0 + 0xE0]
+	0x0592CF74 CBNZ W8, 0x592CF7C
+	0x0592CF78 BL 0x259CF84
+	0x0592CF7C MOV X0, X25
+	0x0592CF80 MOV X1, X31
+	0x0592CF84 MOV X2, X31
+	0x0592CF88 BL 0x59D9670
+	0x0592CF8C TBNZ X0, 0x0, 0x592D164
+	0x0592CF90 LDR X8, [X23]
+	0x0592CF94 CBZ X8, 0x592D5D4
+	0x0592CF98 LDR X0, [X8 + 0x38]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xB09F70]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x72CF80]
+	013 Call 0x25A0E10
+	014 Move X0, [0x72CF88]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+3952], W8
+	018 Move X0, [X20]
+	019 Compare X0, 0
+	020 Invalid "Jump target not found in method."
+	021 Move X8, [0x72CF80]
+	022 Move X0, [X8]
+	023 Call 0x25A1098
+	024 Move X21, X0
+	025 Call ColorTweenCallback..ctor, X0
+	026 Move X0, X20
+	027 Move X1, X21
+	028 Move [X20], X21
+	029 Call 0x25A0DBC
+	030 Move X0, [X20]
+	031 Compare X0, 0
+	032 JumpIfEqual {42}
+	033 Move X8, [0x72CF88]
+	034 Move X1, X19
+	035 Move X20, [X31+16]
+	036 Move X19, [X31+24]
+	037 Move X2, [X8]
+	038 Move X30, [X31+32]
+	039 Move X21, [X31+40]
+	040 Call UnityEvent`1<Color>.AddListener, X0, X1
+	041 Return 
+	042 Call 0x25A10A4
+
+Method: System.Boolean GetIgnoreTimescale()
+
+Disassembly:
+	0x0592CFE4 MOV X1, X20
+	0x0592CFE8 MOV X3, X31
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Single GetDuration()
+
+Disassembly:
+	0x0592CFEC MOV X26, X0
+	0x0592CFF0 LDR X2, [X8]
+
+ISIL:
+	001 Move S0, [X0+44]
+	002 Return V0
+
+Method: System.Boolean ValidTarget()
+
+Disassembly:
+	0x0592CEF8 LDR X0, [X28]
+	0x0592CEFC BL 0x259D098
+	0x0592CF00 MOV X1, X31
+	0x0592CF04 MOV X20, X0
+
+ISIL:
+	001 Move X8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+

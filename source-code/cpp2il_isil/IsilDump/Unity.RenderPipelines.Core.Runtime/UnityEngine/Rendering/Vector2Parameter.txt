@@ -1,0 +1,94 @@
+Type: UnityEngine.Rendering.Vector2Parameter
+
+Method: System.Void .ctor(UnityEngine.Vector2 value, System.Boolean overrideState = False)
+
+Disassembly:
+	0x058DE9F4 LDR X0, [X19 + 0x40]
+	0x058DE9F8 CBZ X0, 0x58DEBB8
+	0x058DE9FC ADRP X9, 0x775000
+	0x058DEA00 LDR W10, [X0 + 0x1C]
+	0x058DEA04 LDR X8, [X0 + 0x10]
+	0x058DEA08 LDR X9, [X9 + 0x430]
+	0x058DEA0C ADD W10, W10, 0x1
+	0x058DEA10 LDR X9, [X9]
+	0x058DEA14 STR W10, [X0 + 0x1C]
+	0x058DEA18 CBZ X8, 0x58DEBB0
+	0x058DEA1C LDRSW X10, [X0 + 0x18]
+	0x058DEA20 LDR W11, [X8 + 0x18]
+	0x058DEA24 CMP W10, W11
+	0x058DEA28 B.CS 0x58DEA4C
+	0x058DEA2C ADD W9, W10, 0x1
+	0x058DEA30 ADD X8, X8, X10, 0x3, LSL
+	0x058DEA34 STR W9, [X0 + 0x18]
+	0x058DEA38 STR X24, [X8 + 0x20]!
+	0x058DEA3C MOV X0, X8
+	0x058DEA40 MOV X1, X24
+	0x058DEA44 BL 0x259CDBC
+	0x058DEA48 B 0x58DEA60
+	0x058DEA4C LDR X8, [X9 + 0x20]
+	0x058DEA50 LDR X8, [X8 + 0xC0]
+	0x058DEA54 LDR X2, [X8 + 0x70]
+	0x058DEA58 MOV X1, X24
+	0x058DEA5C BL 0x3A1082C
+	0x058DEA60 ADRP X8, 0x775000
+
+ISIL:
+	001 Move [X31-64], D9
+	002 Move [X31-56], D8
+	003 Move [X31+16], X30
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, ""
+	009 Move X22, [0x779230]
+	010 Move W19, W1
+	011 Move V8, V1
+	012 Move V9, V0
+	013 Move X20, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0x779230]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X21+3221], W8
+	022 Move X2, [X22]
+	023 And W1, W19, 1
+	024 Move X0, X20
+	025 Move X20, [X31+48]
+	026 Move X19, [X31+56]
+	027 Move X22, [X31+32]
+	028 Move X21, [X31+40]
+	029 Move X30, [X31+16]
+	030 Move V0, V9
+	031 Move V1, V8
+	032 Move D9, [X31+64]
+	033 Move D8, [X31+72]
+	034 Call VolumeParameter`1<Vector2>..ctor, X0, X1, X2
+	035 Return 
+
+Method: System.Void Interp(UnityEngine.Vector2 from, UnityEngine.Vector2 to, System.Single t)
+
+Disassembly:
+	0x058DEA64 LDR X8, [X8 + 0x418]
+	0x058DEA68 LDR X1, [X8]
+	0x058DEA6C MOV X0, X23
+	0x058DEA70 BL 0x36C9364
+	0x058DEA74 STR X31, [X31 + 0x48]
+	0x058DEA78 CBZ X0, 0x58DEBA0
+	0x058DEA7C LDR X2, [X0 + 0x20]
+	0x058DEA80 ADD X4, X31, 0x48
+
+ISIL:
+	001 Subtract S2, S2, S0
+	002 Subtract S3, S3, S1
+	003 Multiply S2, S2, S4
+	004 Multiply S3, S3, S4
+	005 Add S0, S0, S2
+	006 Add S1, S1, S3
+	007 Move [X0+20], S0
+	008 Move [X0+28], S1
+	009 Return 
+

@@ -1,0 +1,54 @@
+Type: BlackDeck.UI.TwoPageSwapScroll+<>c__DisplayClass43_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x032A804C MOV X1, X0
+	0x032A8050 MOV X0, X20
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <ButtonPage2Show>b__0()
+
+Disassembly:
+	0x032A8FD8 CMP X11, X1
+	0x032A8FDC B.EQ 0x32A8FFC
+	0x032A8FE0 SUBS X9, X9, 0x1
+	0x032A8FE4 ADD X10, X10, 0x10
+	0x032A8FE8 B.NE 0x32A8FD4
+	0x032A8FEC MOV X0, X20
+	0x032A8FF0 MOV W2, W31
+	0x032A8FF4 BL 0x25F4600
+	0x032A8FF8 B 0x32A9008
+	0x032A8FFC LDRSW X9, [X10]
+	0x032A9000 ADD X8, X8, X9, 0x4, LSL
+	0x032A9004 ADD X0, X8, 0x138
+	0x032A9008 LDP X8, X1, [X0]
+	0x032A900C MOV X0, X20
+	0x032A9010 BLR X8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {20}
+	007 Call TwoPageSwapScroll.StartButtonPage2Anim, X0
+	008 Move X8, [X19+24]
+	009 Compare X8, 0
+	010 JumpIfEqual {17}
+	011 Move X2, [X8+24]
+	012 Move X0, [X8+64]
+	013 Move X1, [X8+40]
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 CallNoReturn X2
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Return 
+	020 Call 0x25A10A4
+

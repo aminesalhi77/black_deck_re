@@ -1,0 +1,43 @@
+Type: System.Collections.Concurrent.ConcurrentStack`1+Node
+
+Method: System.Void .ctor(T value)
+
+Disassembly:
+	0x03BD2EC8 ADD X10, X10, X11, 0x2, LSL
+	0x03BD2ECC MOV X20, X2
+	0x03BD2ED0 MOV X19, X0
+	0x03BD2ED4 BR X10
+	0x03BD2ED8 LDR X8, [X20 + 0x20]
+	0x03BD2EDC MOV X0, X19
+	0x03BD2EE0 LDR X8, [X8 + 0xC0]
+	0x03BD2EE4 LDR X1, [X8 + 0x50]
+	0x03BD2EE8 LDR X8, [X1]
+	0x03BD2EEC BLR X8
+	0x03BD2EF0 CBZ X0, 0x3BD2FC8
+	0x03BD2EF4 LDR X8, [X20 + 0x20]
+	0x03BD2EF8 LDR X8, [X8 + 0xC0]
+	0x03BD2EFC LDR X1, [X8 + 0x50]
+	0x03BD2F00 LDR X8, [X1]
+	0x03BD2F04 BLR X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move X0, X20
+	009 Move [X0+16], X19
+	010 Move X1, X19
+	011 Call 0x25A0DBC
+	012 Move [X20+24], X31
+	013 Move X0, X20
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X1, X31
+	017 Move X30, [X31+32]
+	018 Call 0x25A0DBC
+	019 Return 
+

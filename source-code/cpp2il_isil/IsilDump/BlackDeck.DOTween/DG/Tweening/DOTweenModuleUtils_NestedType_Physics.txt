@@ -1,0 +1,108 @@
+Type: DG.Tweening.DOTweenModuleUtils+Physics
+
+Method: System.Void SetOrientationOnPath(DG.Tweening.Plugins.Options.PathOptions options, DG.Tweening.Tween t, UnityEngine.Quaternion newRot, UnityEngine.Transform trans)
+
+Disassembly:
+	0x02AF02EC LDR X8, [X19]
+	0x02AF02F0 LDR X1, [X22]
+	0x02AF02F4 LDRH W9, [X8 + 0x12E]
+	0x02AF02F8 CBZ X9, 0x2AF031C
+	0x02AF02FC LDR X10, [X8 + 0xB0]
+	0x02AF0300 ADD X10, X10, 0x8
+
+ISIL:
+	001 Compare X2, 0
+	002 JumpIfEqual {7}
+	003 Move X0, X2
+	004 Move X1, X31
+	005 Call Transform.set_rotation, X0, X1
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0x25A10A4
+
+Method: System.Boolean HasRigidbody2D(UnityEngine.Component target)
+
+Disassembly:
+	0x02AF0304 LDUR X11, [X10 - 0x8]
+	0x02AF0308 CMP X11, X1
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean HasRigidbody(UnityEngine.Component target)
+
+Disassembly:
+	0x02AF030C B.EQ 0x2AF032C
+	0x02AF0310 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: DG.Tweening.Core.TweenerCore`3<UnityEngine.Vector3, DG.Tweening.Plugins.Core.PathCore.Path, DG.Tweening.Plugins.Options.PathOptions> CreateDOTweenPathTween(UnityEngine.MonoBehaviour target, System.Boolean tweenRigidbody, System.Boolean isLocal, DG.Tweening.Plugins.Core.PathCore.Path path, System.Single duration, DG.Tweening.PathMode pathMode)
+
+Disassembly:
+	0x02AF0314 ADD X10, X10, 0x10
+	0x02AF0318 B.NE 0x2AF0304
+	0x02AF031C MOV X0, X19
+	0x02AF0320 MOV W2, W31
+	0x02AF0324 BL 0x25F4600
+	0x02AF0328 B 0x2AF0338
+	0x02AF032C LDRSW X9, [X10]
+	0x02AF0330 ADD X8, X8, X9, 0x4, LSL
+	0x02AF0334 ADD X0, X8, 0x138
+	0x02AF0338 LDP X8, X1, [X0]
+	0x02AF033C MOV X0, X19
+	0x02AF0340 BLR X8
+	0x02AF0344 CBNZ X20, 0x2AF0350
+	0x02AF0348 MOV X0, X21
+	0x02AF034C BL 0x2682F48
+	0x02AF0350 MOV X0, X20
+	0x02AF0354 BL 0x259D09C
+	0x02AF0358 BL 0x22DA5F4
+	0x02AF035C STR X30, [X31 - 0x20]!
+	0x02AF0360 STP X20, X19, [X31 + 0x10]
+	0x02AF0364 MOV W19, W1
+	0x02AF0368 MOV X1, X31
+	0x02AF036C MOV X20, X0
+	0x02AF0370 BL 0x4E560C0
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Compare X0, 0
+	007 JumpIfEqual {36}
+	008 Move X1, X31
+	009 Move W19, W4
+	010 Move V8, V0
+	011 Move X20, X3
+	012 Move W21, W2
+	013 Call Component.get_transform, X0
+	014 Move X1, X20
+	015 Move V0, V8
+	016 Move W2, W19
+	017 Move X3, X31
+	018 Move TEMP, X21
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfNotEqual {29}
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X30, [X31+16]
+	025 Move X21, [X31+24]
+	026 Move V8, [X31+48]
+	027 Call ShortcutExtensions.DOLocalPath, X0, X1, V0, X2
+	028 Return X0
+	029 Move X20, [X31+32]
+	030 Move X19, [X31+40]
+	031 Move X30, [X31+16]
+	032 Move X21, [X31+24]
+	033 Move V8, [X31+48]
+	034 Call ShortcutExtensions.DOPath, X0, X1, V0, X2
+	035 Return X0
+	036 Call 0x25A10A4
+

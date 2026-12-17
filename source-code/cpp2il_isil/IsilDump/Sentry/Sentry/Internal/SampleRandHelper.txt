@@ -1,0 +1,105 @@
+Type: Sentry.Internal.SampleRandHelper
+
+Method: System.Double GenerateSampleRand(System.String traceId)
+
+Disassembly:
+	0x05189680 STP X30, X23, [X31 + 0x10]
+	0x05189684 STP X22, X21, [X31 + 0x20]
+	0x05189688 STP X20, X19, [X31 + 0x30]
+	0x0518968C ADRP X21, 0x12A4000
+	0x05189690 LDRB W8, [X21 + 0xA8B]
+	0x05189694 MOV W20, W1
+	0x05189698 MOV X19, X0
+	0x0518969C TBNZ X8, 0x0, 0x5189720
+	0x051896A0 ADRP X0, 0xEA2000
+	0x051896A4 LDR X0, [X0 + 0xB30]
+	0x051896A8 BL 0x259CE10
+	0x051896AC ADRP X0, 0xE8E000
+	0x051896B0 LDR X0, [X0 + 0xEF0]
+	0x051896B4 BL 0x259CE10
+	0x051896B8 ADRP X0, 0xE74000
+	0x051896BC LDR X0, [X0 + 0x6E0]
+	0x051896C0 BL 0x259CE10
+	0x051896C4 ADRP X0, 0xE2D000
+	0x051896C8 LDR X0, [X0 + 0x430]
+	0x051896CC BL 0x259CE10
+	0x051896D0 ADRP X0, 0xE31000
+	0x051896D4 LDR X0, [X0 + 0x1E8]
+	0x051896D8 BL 0x259CE10
+	0x051896DC ADRP X0, 0xEA2000
+	0x051896E0 LDR X0, [X0 + 0xB38]
+	0x051896E4 BL 0x259CE10
+	0x051896E8 ADRP X0, 0xEA2000
+	0x051896EC LDR X0, [X0 + 0xB40]
+	0x051896F0 BL 0x259CE10
+	0x051896F4 ADRP X0, 0xEA2000
+	0x051896F8 LDR X0, [X0 + 0xB48]
+	0x051896FC BL 0x259CE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x12A8A53]
+	006 Move X20, [0xE308D0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xE308D0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2643], W8
+	016 Move X0, X19
+	017 Move X1, X31
+	018 Call FnvHash.ComputeHash, X0
+	019 Move X8, [X20]
+	020 Move W20, W0
+	021 Move X0, X8
+	022 Call 0x25A1098
+	023 Move W1, W20
+	024 Move X2, X31
+	025 Move X19, X0
+	026 Call Random..ctor, X0, X1
+	027 Compare X19, 0
+	028 JumpIfEqual {38}
+	029 Move X8, [X19]
+	030 Move X0, X19
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X2, [X8+440]
+	034 Move X1, [X8+448]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 CallNoReturn X2
+	038 Call 0x25A10A4
+
+Method: System.Boolean IsSampled(System.Double sampleRand, System.Double rate)
+
+Disassembly:
+	0x05189700 ADRP X0, 0xEA2000
+	0x05189704 LDR X0, [X0 + 0xB50]
+	0x05189708 BL 0x259CE10
+	0x0518970C ADRP X0, 0xEA2000
+	0x05189710 LDR X0, [X0 + 0xB58]
+	0x05189714 BL 0x259CE10
+	0x05189718 MOVZ W8, 0x1
+	0x0518971C STRB W8, [X21 + 0xA8B]
+	0x05189720 MOV X0, X19
+	0x05189724 BL 0x5189B6C
+	0x05189728 LDR X21, [X19 + 0x78]
+
+ISIL:
+	001 Move D2, 1
+	002 NotImplemented "Instruction FCMP not yet implemented."
+	003 NotImplemented "Instruction FCMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 NotImplemented "Instruction FCMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 And W0, W8, W9
+	008 Return X0
+	009 Move W0, 1
+	010 Return X0
+

@@ -1,0 +1,114 @@
+Type: Mono.Security.Interface.MonoLocalCertificateSelectionCallback
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x04C34D08 TBZ X0, 0x0, 0x4C34D70
+	0x04C34D0C LDP X20, X19, [X31 + 0x10]
+	0x04C34D10 MOV X0, X31
+	0x04C34D14 LDR X30, [X31], #0x20
+	0x04C34D18 B 0x4CAA340
+	0x04C34D1C ADRP X8, 0x13D5000
+	0x04C34D20 LDR X8, [X8 + 0x340]
+	0x04C34D24 MOV X0, X19
+	0x04C34D28 MOV X2, X31
+	0x04C34D2C LDR X1, [X8]
+	0x04C34D30 BL 0x4C557BC
+	0x04C34D34 TBZ X0, 0x0, 0x4C34D70
+	0x04C34D38 LDP X20, X19, [X31 + 0x10]
+	0x04C34D3C LDR X30, [X31], #0x20
+	0x04C34D40 B 0x4C2D25C
+	0x04C34D44 ADRP X8, 0x13D4000
+	0x04C34D48 LDR X8, [X8 + 0x760]
+	0x04C34D4C MOV X0, X19
+	0x04C34D50 MOV X2, X31
+	0x04C34D54 LDR X1, [X8]
+	0x04C34D58 BL 0x4C557BC
+	0x04C34D5C TBZ X0, 0x0, 0x4C34D70
+	0x04C34D60 LDP X20, X19, [X31 + 0x10]
+	0x04C34D64 MOV X0, X31
+	0x04C34D68 LDR X30, [X31], #0x20
+	0x04C34D6C B 0x4CAA3E0
+	0x04C34D70 ADRP X8, 0x1381000
+	0x04C34D74 LDR X8, [X8 + 0xB28]
+	0x04C34D78 LDR X0, [X8]
+	0x04C34D7C LDR W8, [X0 + 0xE0]
+	0x04C34D80 CBNZ W8, 0x4C34D88
+	0x04C34D84 BL 0x259CF84
+	0x04C34D88 ADRP X8, 0x138B000
+	0x04C34D8C LDR X8, [X8 + 0x10]
+	0x04C34D90 ADRP X9, 0x13D5000
+	0x04C34D94 LDR X9, [X9 + 0x360]
+	0x04C34D98 LDR X1, [X8]
+	0x04C34D9C LDR X2, [X9]
+	0x04C34DA0 MOV X0, X19
+	0x04C34DA4 BL 0x259D29C
+	0x04C34DA8 MOV X1, X31
+	0x04C34DAC BL 0x4E3D2A8
+	0x04C34DB0 CBZ X0, 0x4C34DE8
+	0x04C34DB4 ADRP X9, 0x13D5000
+	0x04C34DB8 LDR X9, [X9 + 0x358]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X2+8]
+	007 Move X19, X0
+	008 Move [X0+40], X2
+	009 Move X21, X2
+	010 Move [X0+16], X8
+	011 Move [X0+32], X1
+	012 Move X20, X1
+	013 Call 0x25A0DBC
+	014 Move W22, [X21+82]
+	015 Move X0, X21
+	016 Move [X19+64], X19
+	017 Call 0x25A0F0C
+	018 Move TEMP, X0
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfNotEqual {24}
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Add X8, X8, 3536
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Add X8, X8, 3492
+	026 Move [X19+24], X8
+	027 Compare X20, 0
+	028 Invalid "Jump target not found in method."
+	029 Move X8, [X19+16]
+	030 Move X9, [X19+32]
+	031 Move [X19+24], X8
+	032 Move [X19+64], X9
+	033 Add X8, X8, 3372
+	034 Move [X19+56], X8
+	035 Move X20, [X31+32]
+	036 Move X19, [X31+40]
+	037 Move X22, [X31+16]
+	038 Move X21, [X31+24]
+	039 Move X30, [X31+48]
+	040 Return 
+	041 Add X1, X1, 3928
+	042 Move X0, X31
+	043 Call 0x25A10C0
+	044 Move X1, X31
+	045 Call 0x25A0F74
+
+Method: System.Security.Cryptography.X509Certificates.X509Certificate Invoke(System.String targetHost, System.Security.Cryptography.X509Certificates.X509CertificateCollection localCertificates, System.Security.Cryptography.X509Certificates.X509Certificate remoteCertificate, System.String[] acceptableIssuers)
+
+Disassembly:
+	0x04C34DBC LDR X8, [X0]
+	0x04C34DC0 LDR X1, [X9]
+	0x04C34DC4 LDRB W10, [X8 + 0x130]
+	0x04C34DC8 LDRB W9, [X1 + 0x130]
+	0x04C34DCC CMP W10, W9
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X6, [X0+24]
+	003 Move X5, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X6
+

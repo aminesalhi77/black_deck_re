@@ -1,0 +1,57 @@
+Type: Spine.SpineSkeletonExtensions
+
+Method: System.Boolean IsWeighted(Spine.VertexAttachment va)
+
+Disassembly:
+	0x051E58C8 STP S1, S0, [X24 + 0x30]
+	0x051E58CC MOV V0.16B, V3.16B
+	0x051E58D0 B.EQ 0x51E59FC
+	0x051E58D4 STP S1, S0, [X24 + 0x38]
+	0x051E58D8 LDR X0, [X26]
+	0x051E58DC MOV W1, W31
+	0x051E58E0 BL 0x259CEF4
+	0x051E58E4 CBZ X19, 0x51E5A00
+	0x051E58E8 MOV X1, X0
+	0x051E58EC MOV X0, X19
+	0x051E58F0 MOV X2, X31
+	0x051E58F4 BL 0x59B7D68
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {13}
+	004 Move X8, [X0+40]
+	005 Compare X8, 0
+	006 JumpIfEqual {10}
+	007 Move W8, [X8+24]
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 NotImplemented "Instruction CSET not yet implemented."
+	010 Move W0, W31
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Boolean InheritsRotation(Spine.TransformMode mode)
+
+Disassembly:
+	0x051E58F8 MOV X0, X19
+	0x051E58FC MOV X1, X22
+	0x051E5900 MOV X2, X31
+
+ISIL:
+	001 And W31, W0, 1
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean InheritsScale(Spine.TransformMode mode)
+
+Disassembly:
+	0x051E5904 BL 0x59B4BA8
+	0x051E5908 MOV X0, X19
+	0x051E590C MOV X1, X24
+
+ISIL:
+	001 And W31, W0, 2
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+

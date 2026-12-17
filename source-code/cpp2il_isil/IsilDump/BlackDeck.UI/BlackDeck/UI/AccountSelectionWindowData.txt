@@ -1,0 +1,113 @@
+Type: BlackDeck.UI.AccountSelectionWindowData
+
+Method: System.String get_LocalizationLabelKey()
+
+Disassembly:
+	0x0309EAD8 ADRP X0, 0x2F33000
+	0x0309EADC LDR X0, [X0 + 0x6B0]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Collections.Generic.List`1<BlackDeck.AccountUserPanelData> get_UserPanelsData()
+
+Disassembly:
+	0x0309EAE0 BL 0x259CE10
+	0x0309EAE4 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Action`2<BlackDeck.AccountUserPanelData, BlackDeck.AccountUserPanelData> get_OnConfirmButtonClick()
+
+Disassembly:
+	0x0309EAE8 STRB W8, [X20 + 0x641]
+	0x0309EAEC LDR X0, [X19]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Action`1<BlackDeck.AccountUserPanelData> get_OnCancelButtonClick()
+
+Disassembly:
+	0x0309EAF0 LDR W8, [X0 + 0xE0]
+	0x0309EAF4 CBNZ W8, 0x309EB00
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(System.String localizationLabelKey, System.Collections.Generic.List`1<BlackDeck.AccountUserPanelData> userPanelsData, System.Action`2<BlackDeck.AccountUserPanelData, BlackDeck.AccountUserPanelData> onConfirmButtonClick, System.Action`1<BlackDeck.AccountUserPanelData> onCancelButtonClick = null)
+
+Disassembly:
+	0x03091B8C CBZ X19, 0x3091C2C
+	0x03091B90 ADRP X10, 0x2F3E000
+	0x03091B94 LDR X8, [X19]
+	0x03091B98 LDR X10, [X10 + 0xF98]
+	0x03091B9C MOV X20, X0
+	0x03091BA0 LDRH W9, [X8 + 0x12E]
+	0x03091BA4 LDR X1, [X10]
+	0x03091BA8 CBZ X9, 0x3091BCC
+	0x03091BAC LDR X10, [X8 + 0xB0]
+	0x03091BB0 ADD X10, X10, 0x8
+	0x03091BB4 LDUR X11, [X10 - 0x8]
+	0x03091BB8 CMP X11, X1
+	0x03091BBC B.EQ 0x3091BDC
+	0x03091BC0 SUBS X9, X9, 0x1
+	0x03091BC4 ADD X10, X10, 0x10
+	0x03091BC8 B.NE 0x3091BB4
+	0x03091BCC MOVZ W2, 0x5
+	0x03091BD0 MOV X0, X19
+	0x03091BD4 BL 0x25F4600
+	0x03091BD8 B 0x3091BEC
+	0x03091BDC LDR W9, [X10]
+	0x03091BE0 ADD W9, W9, 0x5
+	0x03091BE4 ADD X8, X8, W9, 0x4, SXTW
+	0x03091BE8 ADD X0, X8, 0x138
+	0x03091BEC LDP X8, X2, [X0]
+	0x03091BF0 MOV X0, X19
+	0x03091BF4 MOV X1, X20
+	0x03091BF8 BLR X8
+	0x03091BFC CBZ X21, 0x3091C2C
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call WindowData..ctor, X0
+	014 Move X0, X23
+	015 Move [X0+16], X22
+	016 Move X1, X22
+	017 Call 0x25A0DBC
+	018 Move X0, X23
+	019 Move [X0+24], X21
+	020 Move X1, X21
+	021 Call 0x25A0DBC
+	022 Move X0, X23
+	023 Move [X0+32], X20
+	024 Move X1, X20
+	025 Call 0x25A0DBC
+	026 Move [X23+40], X19
+	027 Move X1, X19
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X0, X23
+	033 Move X30, [X31+48]
+	034 Move X23, [X31+56]
+	035 Call 0x25A0DBC
+	036 Return 
+

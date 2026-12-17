@@ -1,0 +1,72 @@
+Type: System.Text.UnicodeEncoding+Decoder
+
+Method: System.Void .ctor(System.Text.UnicodeEncoding encoding)
+
+Disassembly:
+	0x04C84034 LDR X8, [X22]
+	0x04C84038 MOV X23, X0
+	0x04C8403C MOV X0, X22
+	0x04C84040 MOV X1, X24
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move X2, X31
+	005 Move [X0+48], W8
+	006 Call DecoderNLS..ctor, X0, X1
+	007 Return 
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x04C84818 CSINC X3, X21, X31, NE
+	0x04C8481C MOV X0, X22
+	0x04C84820 MOV W2, W20
+	0x04C84824 MOV W4, W19
+	0x04C84828 LDP X20, X19, [X31 + 0x30]
+	0x04C8482C LDP X22, X21, [X31 + 0x20]
+	0x04C84830 LDP X24, X23, [X31 + 0x10]
+	0x04C84834 LDP X30, X25, [X31], #0x40
+	0x04C84838 BR X6
+	0x04C8483C STP X30, X23, [X31 - 0x30]!
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+24]
+	003 Move TEMP, 0
+	004 Not TEMP
+	005 Move W9, TEMP
+	006 Move [X8+48], W9
+	007 NotImplemented "Instruction STRH not yet implemented."
+	008 Compare X0, 0
+	009 JumpIfEqual {14}
+	010 Move X8, [X0]
+	011 Move X2, [X8+424]
+	012 Move X1, [X8+432]
+	013 CallNoReturn X2
+	014 Return 
+
+Method: System.Boolean get_HasState()
+
+Disassembly:
+	0x04C84840 STP X22, X21, [X31 + 0x10]
+	0x04C84844 STP X20, X19, [X31 + 0x20]
+	0x04C84848 ADRP X23, 0x17A6000
+	0x04C8484C ADRP X22, 0x1386000
+	0x04C84850 LDRB W8, [X23 + 0x833]
+	0x04C84854 LDR X22, [X22 + 0xAA8]
+	0x04C84858 MOV X19, X2
+	0x04C8485C MOV X21, X1
+	0x04C84860 MOV X20, X0
+
+ISIL:
+	001 Move W8, [X0+48]
+	002 Add W31, W8, 1
+	003 Move W0, 1
+	004 Return X0
+	005 NotImplemented "Instruction LDRH not yet implemented."
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Return X0
+

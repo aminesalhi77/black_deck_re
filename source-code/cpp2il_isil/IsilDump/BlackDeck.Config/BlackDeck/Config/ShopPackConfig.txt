@@ -1,0 +1,807 @@
+Type: BlackDeck.Config.ShopPackConfig
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x028971BC STR W8, [X31 + 0x30]
+	0x028971C0 STR V0, [X31 + 0x2]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+ShopTabs BlackDeck.IConfigShopPack.get_Tab()
+
+Disassembly:
+	0x028971C4 STR W8, [X19 + 0x7C]
+	0x028971C8 STUR V0, [X19 + 0x6C]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.String BlackDeck.IConfigShopPack.get_Category()
+
+Disassembly:
+	0x028971CC LDP X30, X19, [X31 + 0xA0]
+	0x028971D0 ADD X31, X31, 0xB0
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IConfigShopPack.get_OpenRank()
+
+Disassembly:
+	0x028971D4 RET
+	0x028971D8 MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+ResourceType BlackDeck.IConfigShopPack.get_ResourceType()
+
+Disassembly:
+	0x028971DC B 0x4E560C0
+	0x028971E0 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Collections.Generic.IEnumerable`1<BlackDeck.IConfigStatisticCondition> get_Conditions()
+
+Disassembly:
+	0x028971E4 RET
+	0x028971E8 LDR W0, [X0 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+112]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+ShopStockLimitType BlackDeck.IConfigShopPack.get_StockLimitType()
+
+Disassembly:
+	0x028971EC RET
+	0x028971F0 LDR X0, [X0 + 0x20]
+	0x028971F4 RET
+	0x028971F8 LDR W0, [X0 + 0x28]
+	0x028971FC RET
+	0x02897200 LDR W0, [X0 + 0x2C]
+	0x02897204 RET
+	0x02897208 LDR W0, [X0 + 0x30]
+	0x0289720C RET
+	0x02897210 LDRB W0, [X0 + 0x34]
+	0x02897214 RET
+	0x02897218 LDR X0, [X0 + 0x38]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+176]
+	004 Move V0, [X0+10]
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Int32 BlackDeck.IConfigShopPack.get_Stock()
+
+Disassembly:
+	0x0289721C RET
+	0x02897220 LDR X0, [X0 + 0x40]
+	0x02897224 RET
+	0x02897228 LDR X0, [X0 + 0x48]
+	0x0289722C RET
+	0x02897230 LDP S0, S1, [X0 + 0x50]
+	0x02897234 LDP S2, S3, [X0 + 0x58]
+	0x02897238 RET
+	0x0289723C LDR X0, [X0 + 0x60]
+	0x02897240 RET
+	0x02897244 LDR X0, [X0 + 0x68]
+	0x02897248 RET
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+196]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Int32 BlackDeck.IConfigShopPack.get_CoolDown()
+
+Disassembly:
+	0x0289724C LDR X0, [X0 + 0x70]
+	0x02897250 RET
+	0x02897254 LDR X0, [X0 + 0x78]
+	0x02897258 RET
+	0x0289725C LDR X0, [X0 + 0x80]
+	0x02897260 RET
+	0x02897264 SUB X31, X31, 0xA0
+	0x02897268 STP D11, D10, [X31 + 0x20]
+	0x0289726C STP D9, D8, [X31 + 0x30]
+	0x02897270 STP X29, X30, [X31 + 0x40]
+	0x02897274 STP X28, X27, [X31 + 0x50]
+	0x02897278 STP X26, X25, [X31 + 0x60]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+216]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Int32 BlackDeck.IConfigShopPack.get_Price()
+
+Disassembly:
+	0x0289727C STP X24, X23, [X31 + 0x70]
+	0x02897280 STP X22, X21, [X31 + 0x80]
+	0x02897284 STP X20, X19, [X31 + 0x90]
+	0x02897288 LDR X9, [X31 + 0xD8]
+	0x0289728C LDR X8, [X31 + 0xD0]
+	0x02897290 LDP X21, X19, [X31 + 0xB0]
+	0x02897294 LDP X24, X22, [X31 + 0xA0]
+	0x02897298 MOV X29, X1
+	0x0289729C STP X8, X9, [X31 + 0x10]
+	0x028972A0 LDP X23, X8, [X31 + 0xC0]
+	0x028972A4 MOV X1, X31
+	0x028972A8 MOV V8.16B, V3.16B
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+236]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Int32 get_Discount()
+
+Disassembly:
+	0x028972AC MOV V9.16B, V2.16B
+	0x028972B0 MOV V10.16B, V1.16B
+
+ISIL:
+	001 Move W0, [X0+128]
+	002 Return X0
+
+Method: System.String BlackDeck.IConfigShopPack.get_TagSprite()
+
+Disassembly:
+	0x028972B4 MOV V11.16B, V0.16B
+	0x028972B8 STP W5, W6, [X31]
+
+ISIL:
+	001 Move X0, [X0+136]
+	002 Return X0
+
+Method: System.String BlackDeck.IConfigShopPack.get_LootPackageId()
+
+Disassembly:
+	0x028972BC MOV W26, W4
+	0x028972C0 MOV X27, X3
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: BlackDeck.IGameItemGroup BlackDeck.IConfigShopPack.get_GameItemGroup()
+
+Disassembly:
+	0x028972C4 MOV W28, W2
+	0x028972C8 MOV X20, X0
+
+ISIL:
+	001 Move X0, [X0+152]
+	002 Return X0
+
+Method: System.String get_ProductId()
+
+Disassembly:
+	0x028972CC STR X8, [X31 + 0x8]
+	0x028972D0 AND W25, W7, 0x1
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Int32 get_Profit()
+
+Disassembly:
+	0x028972D4 BL 0x4E560C0
+	0x028972D8 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+96]
+	002 Return X0
+
+Method: System.String BlackDeck.IConfigShopPack.get_SoftCurrency()
+
+Disassembly:
+	0x028972DC STR X29, [X0 + 0x10]!
+	0x028972E0 MOV X1, X29
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+ShopPriceType get_PriceType()
+
+Disassembly:
+	0x028972E4 BL 0x259CDBC
+	0x028972E8 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+260]
+	002 Return X0
+
+Method: System.Void set_PriceType(BlackDeck.ConfigEnums+ShopPriceType value)
+
+Disassembly:
+	0x028972EC STR W28, [X20 + 0x18]
+	0x028972F0 STR X27, [X0 + 0x20]!
+
+ISIL:
+	001 Move [X0+260], W1
+	002 Return 
+
+Method: System.Void OnBeforeSerialize()
+
+Disassembly:
+	0x028972F4 MOV X1, X27
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x028972F8 BL 0x259CDBC
+	0x028972FC LDR W8, [X31]
+	0x02897300 MOV X0, X20
+	0x02897304 STRB W25, [X20 + 0x34]
+	0x02897308 MOV X1, X24
+	0x0289730C STP W26, W8, [X20 + 0x28]
+	0x02897310 LDR W8, [X31 + 0x4]
+	0x02897314 STR W8, [X20 + 0x30]
+	0x02897318 STR X24, [X0 + 0x38]!
+	0x0289731C BL 0x259CDBC
+	0x02897320 MOV X0, X20
+	0x02897324 STR X22, [X0 + 0x40]!
+	0x02897328 MOV X1, X22
+	0x0289732C BL 0x259CDBC
+	0x02897330 MOV X0, X20
+	0x02897334 STR X21, [X0 + 0x48]!
+	0x02897338 MOV X1, X21
+	0x0289733C BL 0x259CDBC
+	0x02897340 MOV X0, X20
+	0x02897344 STP S11, S10, [X20 + 0x50]
+	0x02897348 STP S9, S8, [X20 + 0x58]
+	0x0289734C STR X19, [X0 + 0x60]!
+	0x02897350 MOV X1, X19
+	0x02897354 BL 0x259CDBC
+	0x02897358 MOV X0, X20
+	0x0289735C STR X23, [X0 + 0x68]!
+	0x02897360 MOV X1, X23
+	0x02897364 BL 0x259CDBC
+	0x02897368 LDR X1, [X31 + 0x8]
+	0x0289736C MOV X0, X20
+	0x02897370 STR X1, [X0 + 0x70]!
+	0x02897374 BL 0x259CDBC
+	0x02897378 LDR X1, [X31 + 0x10]
+	0x0289737C MOV X0, X20
+	0x02897380 STR X1, [X0 + 0x78]!
+	0x02897384 BL 0x259CDBC
+	0x02897388 LDR X1, [X31 + 0x18]
+	0x0289738C LDP X22, X21, [X31 + 0x80]
+	0x02897390 LDP X24, X23, [X31 + 0x70]
+	0x02897394 LDP X26, X25, [X31 + 0x60]
+	0x02897398 STR X1, [X20 + 0x80]!
+	0x0289739C MOV X0, X20
+	0x028973A0 LDP X20, X19, [X31 + 0x90]
+	0x028973A4 LDP X28, X27, [X31 + 0x50]
+	0x028973A8 LDP X29, X30, [X31 + 0x40]
+	0x028973AC LDP D9, D8, [X31 + 0x30]
+	0x028973B0 LDP D11, D10, [X31 + 0x20]
+	0x028973B4 ADD X31, X31, 0xA0
+	0x028973B8 B 0x259CDBC
+	0x028973BC LDR W0, [X0 + 0x10]
+	0x028973C0 RET
+	0x028973C4 LDR S0, [X0 + 0x14]
+	0x028973C8 RET
+	0x028973CC LDR S0, [X0 + 0x18]
+	0x028973D0 RET
+	0x028973D4 LDR S0, [X0 + 0x1C]
+	0x028973D8 RET
+	0x028973DC LDR S0, [X0 + 0x20]
+	0x028973E0 RET
+	0x028973E4 LDR S0, [X0 + 0x24]
+	0x028973E8 RET
+	0x028973EC STR D10, [X31 - 0x30]!
+	0x028973F0 STP D9, D8, [X31 + 0x8]
+	0x028973F4 STR X30, [X31 + 0x18]
+	0x028973F8 STP X20, X19, [X31 + 0x20]
+	0x028973FC ADRP X8, 0xFFFFFFFFFE730000
+	0x02897400 MOV V10.16B, V0.16B
+	0x02897404 LDR D0, [X8 + 0x920]
+	0x02897408 MOV W19, W1
+	0x0289740C MOV X1, X31
+	0x02897410 MOV V8.16B, V2.16B
+	0x02897414 MOV V9.16B, V1.16B
+	0x02897418 MOV X20, X0
+	0x0289741C STR D0, [X0 + 0x20]
+	0x02897420 BL 0x4E560C0
+	0x02897424 MOVZ W8, 0x42C80000
+	0x02897428 FMOV S1, W8
+	0x0289742C FMOV S0, W31
+	0x02897430 FCMP S10, S1
+	0x02897434 FCCMP S10, S0, 0x8, LS
+	0x02897438 FCSEL S2, S0, S10, LT
+	0x0289743C FCMP S9, S1
+	0x02897440 FCCMP S9, S0, 0x8, LS
+	0x02897444 FCSEL S3, S0, S9, LT
+	0x02897448 FCMP S8, S1
+	0x0289744C FCCMP S8, S0, 0x8, LS
+	0x02897450 FCSEL S0, S0, S8, LT
+	0x02897454 STR W19, [X20 + 0x10]
+	0x02897458 STP S2, S3, [X20 + 0x14]
+	0x0289745C STR S0, [X20 + 0x1C]
+	0x02897460 LDP X20, X19, [X31 + 0x20]
+	0x02897464 LDR X30, [X31 + 0x18]
+	0x02897468 LDP D9, D8, [X31 + 0x8]
+	0x0289746C LDR V10, [X31], #0x30
+	0x02897470 RET
+	0x02897474 LDR X0, [X0]
+	0x02897478 RET
+	0x0289747C LDR X0, [X0 + 0x8]
+	0x02897480 RET
+	0x02897484 LDR X0, [X0 + 0x10]
+	0x02897488 RET
+	0x0289748C LDR X0, [X0 + 0x10]
+	0x02897490 RET
+	0x02897494 STR X30, [X31 - 0x20]!
+	0x02897498 STP X20, X19, [X31 + 0x10]
+	0x0289749C MOV X19, X1
+	0x028974A0 MOV X1, X31
+	0x028974A4 MOV X20, X0
+	0x028974A8 BL 0x4E560C0
+	0x028974AC STR X19, [X20 + 0x10]!
+	0x028974B0 MOV X0, X20
+	0x028974B4 MOV X1, X19
+	0x028974B8 LDP X20, X19, [X31 + 0x10]
+	0x028974BC LDR X30, [X31], #0x20
+	0x028974C0 B 0x259CDBC
+	0x028974C4 LDR X0, [X0 + 0x10]
+	0x028974C8 RET
+	0x028974CC STR X30, [X31 - 0x20]!
+	0x028974D0 STP X20, X19, [X31 + 0x10]
+	0x028974D4 MOV X19, X1
+	0x028974D8 MOV X1, X31
+	0x028974DC MOV X20, X0
+	0x028974E0 BL 0x4E560C0
+	0x028974E4 STR X19, [X20 + 0x10]!
+	0x028974E8 MOV X0, X20
+	0x028974EC MOV X1, X19
+	0x028974F0 LDP X20, X19, [X31 + 0x10]
+	0x028974F4 LDR X30, [X31], #0x20
+	0x028974F8 B 0x259CDBC
+	0x028974FC SUB X31, X31, 0x30
+	0x02897500 STR X30, [X31 + 0x20]
+	0x02897504 LDR W8, [X0 + 0x38]
+	0x02897508 LDUR V0, [X0 + 0x28]
+	0x0289750C ADD X0, X31, 0x0
+	0x02897510 MOV X1, X31
+	0x02897514 STR W8, [X31 + 0x10]
+	0x02897518 STR V0, [X31]
+	0x0289751C BL 0x2691EBC
+	0x02897520 LDR X30, [X31 + 0x20]
+	0x02897524 ADD X31, X31, 0x30
+	0x02897528 RET
+	0x0289752C STP X30, X21, [X31 - 0x20]!
+	0x02897530 STP X20, X19, [X31 + 0x10]
+	0x02897534 MOV W20, W1
+	0x02897538 MOV X1, X31
+	0x0289753C MOV X19, X2
+	0x02897540 MOV X21, X0
+	0x02897544 BL 0x4E560C0
+	0x02897548 STR X19, [X21 + 0x10]!
+	0x0289754C MOV X0, X21
+	0x02897550 MOV X1, X19
+	0x02897554 BL 0x259CDBC
+	0x02897558 STR W20, [X21 + 0x8]
+	0x0289755C LDP X20, X19, [X31 + 0x10]
+	0x02897560 LDP X30, X21, [X31], #0x20
+	0x02897564 RET
+	0x02897568 LDR X0, [X0 + 0x20]
+	0x0289756C RET
+	0x02897570 SUB X31, X31, 0x50
+	0x02897574 STP X30, X19, [X31 + 0x40]
+	0x02897578 MOV X19, X0
+	0x0289757C LDR W0, [X0 + 0x18]
+	0x02897580 ADD X8, X31, 0x8
+	0x02897584 MOV X1, X31
+	0x02897588 BL 0x2691E6C
+	0x0289758C LDR W8, [X31 + 0x18]
+	0x02897590 LDUR V0, [X31 + 0x8]
+	0x02897594 STR W8, [X31 + 0x30]
+	0x02897598 STR V0, [X31 + 0x2]
+	0x0289759C STR W8, [X19 + 0x38]
+	0x028975A0 STUR V0, [X19 + 0x28]
+	0x028975A4 LDP X30, X19, [X31 + 0x40]
+	0x028975A8 ADD X31, X31, 0x50
+	0x028975AC RET
+	0x028975B0 SUB X31, X31, 0x50
+	0x028975B4 STP X30, X19, [X31 + 0x40]
+	0x028975B8 MOV X19, X0
+	0x028975BC LDR W0, [X0 + 0x18]
+	0x028975C0 ADD X8, X31, 0x8
+	0x028975C4 MOV X1, X31
+	0x028975C8 BL 0x2691E6C
+	0x028975CC LDR W8, [X31 + 0x18]
+	0x028975D0 LDUR V0, [X31 + 0x8]
+	0x028975D4 STR W8, [X31 + 0x30]
+	0x028975D8 STR V0, [X31 + 0x2]
+	0x028975DC STR W8, [X19 + 0x38]
+	0x028975E0 STUR V0, [X19 + 0x28]
+	0x028975E4 LDP X30, X19, [X31 + 0x40]
+	0x028975E8 ADD X31, X31, 0x50
+	0x028975EC RET
+	0x028975F0 LDR W0, [X0 + 0x3C]
+
+ISIL:
+	001 Subtract X31, X31, 240
+	002 Move [X31+160], X30
+	003 Move [X31+168], X27
+	004 Move [X31+176], X26
+	005 Move [X31+184], X25
+	006 Move [X31+192], X24
+	007 Move [X31+200], X23
+	008 Move [X31+208], X22
+	009 Move [X31+216], X21
+	010 Move [X31+224], X20
+	011 Move [X31+232], X19
+	012 Move W8, [0x3B8D448]
+	013 Move X19, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {30}
+	018 Move X0, [0x372EA20]
+	019 Call 0x25A0E10
+	020 Move X0, [0x372EA28]
+	021 Call 0x25A0E10
+	022 Move X0, [0x372EA30]
+	023 Call 0x25A0E10
+	024 Move X0, [0x3722A30]
+	025 Call 0x25A0E10
+	026 Move X0, [0x37242F8]
+	027 Call 0x25A0E10
+	028 Move W8, 1
+	029 Move [X20+1096], W8
+	030 Move W0, [X19+44]
+	031 Add X8, X31, 96
+	032 Move X1, X31
+	033 Call ObscuredInt.op_Implicit, X0
+	034 Move W8, [X31+112]
+	035 Move V0, [X31+6]
+	036 Move X1, X31
+	037 Move [X31+144], W8
+	038 Move [X31+8], V0
+	039 Move W0, [X19+48]
+	040 Move [X19+176], W8
+	041 Add X8, X31, 64
+	042 Move [X19+10], V0
+	043 Call ObscuredInt.op_Implicit, X0
+	044 Move W8, [X31+80]
+	045 Move V0, [X31+4]
+	046 Move X1, X31
+	047 Move [X31+112], W8
+	048 Move [X31+6], V0
+	049 Move W0, [X19+52]
+	050 Move [X19+196], W8
+	051 Add X8, X31, 32
+	052 Move [X19+180], V0
+	053 Call ObscuredInt.op_Implicit, X0
+	054 Move W8, [X31+48]
+	055 Move V0, [X31+2]
+	056 Move X1, X31
+	057 Move [X31+80], W8
+	058 Move [X31+4], V0
+	059 Move W0, [X19+80]
+	060 Move [X19+216], W8
+	061 Add X8, X31, 8
+	062 Move [X19+200], V0
+	063 Call ObscuredInt.op_Implicit, X0
+	064 Move W8, [X31+24]
+	065 NotImplemented "Instruction LDUR not yet implemented."
+	066 Move X1, X31
+	067 Move [X31+48], W8
+	068 Move [X31+2], V0
+	069 Move X0, [X19+88]
+	070 Move [X19+236], W8
+	071 Move [X19+220], V0
+	072 Call String.IsNullOrEmpty, X0
+	073 Move TEMP, X0
+	074 And TEMP, TEMP, 1
+	075 Compare TEMP, 1
+	076 JumpIfEqual {80}
+	077 Move X1, [X19+88]
+	078 Move X0, X19
+	079 Call ShopPackConfig.SetTag, X0, X1
+	080 Move X0, [X19+56]
+	081 Move X1, X31
+	082 Call String.IsNullOrEmpty, X0
+	083 Move TEMP, X0
+	084 And TEMP, TEMP, 1
+	085 Compare TEMP, 1
+	086 JumpIfNotEqual {90}
+	087 Move W8, [X19+64]
+	088 Add W31, W8, 1
+	089 Move W8, 2
+	090 Move [X19+260], W31
+	091 Move X0, [X19+72]
+	092 Move X1, X31
+	093 Call String.IsNullOrEmpty, X0
+	094 Move TEMP, X0
+	095 And TEMP, TEMP, 1
+	096 Compare TEMP, 1
+	097 JumpIfNotEqual {99}
+	098 Move W8, 3
+	099 Move W8, 1
+	100 Move [X19+260], W8
+	101 Move X20, X19
+	102 Add X20, X20, 120
+	103 Move X0, [X20]
+	104 Move X1, X31
+	105 Call String.IsNullOrEmpty, X0
+	106 Move TEMP, X0
+	107 And TEMP, TEMP, 1
+	108 Compare TEMP, 1
+	109 JumpIfEqual {172}
+	110 Move X0, [X20]
+	111 Compare X0, 0
+	112 JumpIfEqual {164}
+	113 Move X8, [0x37242F8]
+	114 Move W2, W31
+	115 Move X3, X31
+	116 Move X1, [X8]
+	117 Call String.Split, X0, X1, X2
+	118 Compare X0, 0
+	119 JumpIfEqual {164}
+	120 Move X8, [0x372EA20]
+	121 Move X21, X0
+	122 Move W1, [X21+24]
+	123 Move X0, [X8]
+	124 Call 0x25A0EF4
+	125 Move X22, X19
+	126 Move [X22+112], X0
+	127 Move X1, X0
+	128 Move X0, X22
+	129 Call 0x25A0DBC
+	130 Move X27, [X22]
+	131 Compare X27, 0
+	132 JumpIfEqual {164}
+	133 Move X26, [0x372EA28]
+	134 Move X25, X31
+	135 NotImplemented "Instruction LDRSW not yet implemented."
+	136 NotImplemented "Instruction CMP not yet implemented."
+	137 Move W8, [X21+24]
+	138 NotImplemented "Instruction CMP not yet implemented."
+	139 Add X8, X21, X25
+	140 Move X0, [X26]
+	141 Move X24, [X8+32]
+	142 Call 0x25A1098
+	143 Move X1, X24
+	144 Move X23, X0
+	145 Call ConfigStatisticCondition..ctor, X0, X1
+	146 Compare X23, 0
+	147 JumpIfEqual {154}
+	148 Move X8, [X27]
+	149 Move X0, X23
+	150 Move X1, [X8+64]
+	151 Call 0x25A0F88
+	152 Compare X0, 0
+	153 JumpIfEqual {203}
+	154 Move W8, [X27+24]
+	155 NotImplemented "Instruction CMP not yet implemented."
+	156 Add X0, X27, X25
+	157 Move [X0+32], X23
+	158 Move X1, X23
+	159 Call 0x25A0DBC
+	160 Move X27, [X22]
+	161 Add X25, X25, 1
+	162 Compare X27, 0
+	163 JumpIfNotEqual {135}
+	164 Call 0x25A10A4
+	165 Move X8, [0x3722A30]
+	166 Move X0, X20
+	167 Move X8, [X8]
+	168 Move X8, [X8+184]
+	169 Move X1, [X8]
+	170 Move [X20], X1
+	171 Call 0x25A0DBC
+	172 Move X20, [X19+144]
+	173 Compare X20, 0
+	174 JumpIfEqual {190}
+	175 Move W8, [X20+24]
+	176 NotImplemented "Instruction CMP not yet implemented."
+	177 Move X21, [X19+16]
+	178 Move X8, [0x372EA30]
+	179 Move X0, [X8]
+	180 Call 0x25A1098
+	181 Move X1, X20
+	182 Move W2, W31
+	183 Move X3, X21
+	184 Move X22, X0
+	185 Call GameItemGroup..ctor, X0, X1, X2, X3
+	186 Move [X19+152], X22
+	187 Move X0, X19
+	188 Move X1, X22
+	189 Call 0x25A0DBC
+	190 Move X20, [X31+224]
+	191 Move X19, [X31+232]
+	192 Move X22, [X31+208]
+	193 Move X21, [X31+216]
+	194 Move X24, [X31+192]
+	195 Move X23, [X31+200]
+	196 Move X26, [X31+176]
+	197 Move X25, [X31+184]
+	198 Move X30, [X31+160]
+	199 Move X27, [X31+168]
+	200 Add X31, X31, 240
+	201 Return 
+	202 Call 0x25A10AC
+	203 Call 0x25A10C8
+	204 Move X1, X31
+	205 Call 0x25A0F74
+
+Method: System.Void SetTag(System.String tag)
+
+Disassembly:
+	0x028975F4 RET
+	0x028975F8 STR X30, [X31 - 0x30]!
+	0x028975FC STP X22, X21, [X31 + 0x10]
+	0x02897600 STP X20, X19, [X31 + 0x20]
+	0x02897604 MOV W21, W1
+	0x02897608 MOV X1, X31
+	0x0289760C MOV X19, X3
+	0x02897610 MOV W20, W2
+	0x02897614 MOV X22, X0
+	0x02897618 BL 0x4E560C0
+	0x0289761C STR X19, [X22 + 0x10]!
+	0x02897620 MOV X0, X22
+	0x02897624 MOV X1, X19
+	0x02897628 BL 0x259CDBC
+	0x0289762C STR W21, [X22 + 0x8]
+	0x02897630 STR W20, [X22 + 0x2C]
+	0x02897634 LDP X20, X19, [X31 + 0x20]
+	0x02897638 LDP X22, X21, [X31 + 0x10]
+	0x0289763C LDR X30, [X31], #0x30
+	0x02897640 RET
+	0x02897644 LDR X0, [X0 + 0x10]
+	0x02897648 RET
+	0x0289764C STR X30, [X31 - 0x20]!
+	0x02897650 STP X20, X19, [X31 + 0x10]
+	0x02897654 MOV X19, X1
+	0x02897658 MOV X1, X31
+	0x0289765C MOV X20, X0
+	0x02897660 BL 0x4E560C0
+	0x02897664 STR X19, [X20 + 0x10]!
+	0x02897668 MOV X0, X20
+	0x0289766C MOV X1, X19
+	0x02897670 LDP X20, X19, [X31 + 0x10]
+	0x02897674 LDR X30, [X31], #0x20
+	0x02897678 B 0x259CDBC
+	0x0289767C SUB X31, X31, 0x30
+	0x02897680 STR X30, [X31 + 0x20]
+	0x02897684 LDR W8, [X0 + 0x28]
+	0x02897688 LDUR V0, [X0 + 0x18]
+	0x0289768C ADD X0, X31, 0x0
+	0x02897690 MOV X1, X31
+	0x02897694 STR W8, [X31 + 0x10]
+	0x02897698 STR V0, [X31]
+	0x0289769C BL 0x2691EBC
+	0x028976A0 LDR X30, [X31 + 0x20]
+	0x028976A4 ADD X31, X31, 0x30
+	0x028976A8 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3B8D449]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 Invalid "Jump target not found in method."
+	012 Move X0, [0x3722A30]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1097], W8
+	016 Move X21, [0x3722A30]
+	017 Move X0, X20
+	018 Move X1, X31
+	019 Call String.IsNullOrEmpty, X0
+	020 Move TEMP, X0
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 JumpIfNotEqual {36}
+	024 Move X8, [X21]
+	025 Move X8, [X8+184]
+	026 Move X1, [X8]
+	027 Move [X19+136], X1
+	028 Move X0, X19
+	029 Call 0x25A0DBC
+	030 Move [X19-8], W31
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X30, [X31+32]
+	034 Move X21, [X31+40]
+	035 Return 
+	036 Add X1, X19, 128
+	037 Move X0, X20
+	038 Move X2, X31
+	039 Call Int32.TryParse, X0, X1
+	040 Move TEMP, X0
+	041 And TEMP, TEMP, 1
+	042 Compare TEMP, 1
+	043 JumpIfNotEqual {49}
+	044 Move X8, [X21]
+	045 Move X8, [X8+184]
+	046 Move X1, [X8]
+	047 Move [X19+136], X1
+	048 Move X0, X19
+	049 Move [X19+136], X20
+	050 Move X0, X19
+	051 Move X1, X20
+	052 Move [X19-8], W31
+	053 Move X20, [X31+16]
+	054 Move X19, [X31+24]
+	055 Move X30, [X31+32]
+	056 Move X21, [X31+40]
+	057 Call 0x25A0DBC
+	058 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028979BC ADRP X0, 0x3728000
+	0x028979C0 LDR X0, [X0 + 0x410]
+	0x028979C4 BL 0x259CE10
+	0x028979C8 ADRP X0, 0x371F000
+
+ISIL:
+	001 Move W8, 6
+	002 Move X1, X31
+	003 Move [X0+24], W8
+	004 Call Object..ctor, X0
+	005 Return 
+

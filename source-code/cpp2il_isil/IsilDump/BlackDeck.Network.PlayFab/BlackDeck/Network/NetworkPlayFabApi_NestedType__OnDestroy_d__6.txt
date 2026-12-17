@@ -1,0 +1,32 @@
+Type: BlackDeck.Network.NetworkPlayFabApi+<OnDestroy>d__6
+
+Method: System.Void MoveNext()
+
+Disassembly:
+	0x02EAE8C4 LDR X0, [X0 + 0x5F0]
+	0x02EAE8C8 BL 0x259CE10
+	0x02EAE8CC ADRP X0, 0x3136000
+	0x02EAE8D0 LDR X0, [X0 + 0x228]
+
+ISIL:
+	001 Move TEMP, 1
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move [X0+8], W8
+	005 Move X1, X31
+	006 Call 0x26A1B8C
+	007 Return 
+
+Method: System.Void SetStateMachine(System.Runtime.CompilerServices.IAsyncStateMachine stateMachine)
+
+Disassembly:
+	0x02EAE8D4 BL 0x259CE10
+	0x02EAE8D8 MOVZ W8, 0x1
+	0x02EAE8DC STRB W8, [X21 + 0xA84]
+
+ISIL:
+	001 Add X0, X0, 8
+	002 Move X2, X31
+	003 Call AsyncUniTaskVoidMethodBuilder.SetStateMachine, X0, X1
+	004 Return 
+

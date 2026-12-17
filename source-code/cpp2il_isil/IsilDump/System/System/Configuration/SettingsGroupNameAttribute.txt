@@ -1,0 +1,45 @@
+Type: System.Configuration.SettingsGroupNameAttribute
+
+Method: System.Void .ctor(System.String groupName)
+
+Disassembly:
+	0x0566B780 MOVZ W22, 0x6
+
+ISIL:
+	001 Return 
+
+Method: System.String get_GroupName()
+
+Disassembly:
+	0x0566B784 B 0x566B790
+	0x0566B788 MOVZ W22, 0x6
+	0x0566B78C MOV X21, X20
+	0x0566B790 LDR X8, [X23]
+	0x0566B794 LDR X8, [X8 + 0xB8]
+	0x0566B798 CBZ X21, 0x566B82C
+	0x0566B79C LDR W9, [X21 + 0x18]
+	0x0566B7A0 CMP W22, W9
+	0x0566B7A4 B.CS 0x566B830
+	0x0566B7A8 LDR X1, [X8]
+	0x0566B7AC ADD X0, X21, W22, 0x3, UXTW
+	0x0566B7B0 STR X1, [X0 + 0x20]!
+	0x0566B7B4 BL 0x259CDBC
+	0x0566B7B8 LDR W8, [X21 + 0x18]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xDC957E]
+	005 Move X20, [0x9DD358]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x9DD358]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1406], W8
+	014 Move X0, [X20]
+	015 Call 0x25A0F24
+

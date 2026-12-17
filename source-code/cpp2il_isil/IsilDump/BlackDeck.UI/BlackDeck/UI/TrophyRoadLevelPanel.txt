@@ -1,0 +1,217 @@
+Type: BlackDeck.UI.TrophyRoadLevelPanel
+
+Method: System.Void Setup(BlackDeck.UI.TrophyRoadDynamicGridController controller)
+
+Disassembly:
+	0x03215A3C STP X30, X21, [X31 - 0x20]!
+	0x03215A40 STP X20, X19, [X31 + 0x10]
+	0x03215A44 ADRP X20, 0x320E000
+	0x03215A48 ADRP X21, 0x2DA0000
+	0x03215A4C LDRB W8, [X20 + 0xEA7]
+	0x03215A50 LDR X21, [X21 + 0xF50]
+	0x03215A54 MOV X19, X0
+	0x03215A58 TBNZ X8, 0x0, 0x3215A70
+	0x03215A5C ADRP X0, 0x2DA0000
+	0x03215A60 LDR X0, [X0 + 0xF50]
+	0x03215A64 BL 0x259CE10
+	0x03215A68 MOVZ W8, 0x1
+	0x03215A6C STRB W8, [X20 + 0xEA7]
+	0x03215A70 LDR X0, [X21]
+	0x03215A74 LDR W8, [X0 + 0xE0]
+	0x03215A78 CBNZ W8, 0x3215A80
+	0x03215A7C BL 0x259CF84
+	0x03215A80 ADRP X20, 0x320A000
+	0x03215A84 LDRB W8, [X20 + 0xA41]
+	0x03215A88 CBNZ W8, 0x3215AA0
+	0x03215A8C ADRP X0, 0x2DA0000
+	0x03215A90 LDR X0, [X0 + 0xFF0]
+	0x03215A94 BL 0x259CE10
+	0x03215A98 MOVZ W8, 0x1
+	0x03215A9C STRB W8, [X20 + 0xA41]
+	0x03215AA0 LDR X20, [X19 + 0x260]
+	0x03215AA4 CBZ X20, 0x3215B14
+	0x03215AA8 ADRP X10, 0x2DA0000
+	0x03215AAC LDR X8, [X20]
+	0x03215AB0 LDRH W21, [X19 + 0x268]
+	0x03215AB4 LDR X10, [X10 + 0xFF0]
+	0x03215AB8 LDRH W9, [X8 + 0x12E]
+	0x03215ABC LDR X1, [X10]
+	0x03215AC0 CBZ X9, 0x3215AE4
+	0x03215AC4 LDR X10, [X8 + 0xB0]
+	0x03215AC8 ADD X10, X10, 0x8
+	0x03215ACC LDUR X11, [X10 - 0x8]
+	0x03215AD0 CMP X11, X1
+	0x03215AD4 B.EQ 0x3215AF4
+	0x03215AD8 SUBS X9, X9, 0x1
+	0x03215ADC ADD X10, X10, 0x10
+	0x03215AE0 B.NE 0x3215ACC
+	0x03215AE4 MOV X0, X20
+	0x03215AE8 MOV W2, W31
+	0x03215AEC BL 0x25F4600
+	0x03215AF0 B 0x3215B00
+	0x03215AF4 LDRSW X9, [X10]
+	0x03215AF8 ADD X8, X8, X9, 0x4, LSL
+	0x03215AFC ADD X0, X8, 0x138
+	0x03215B00 LDP X8, X2, [X0]
+	0x03215B04 MOV X0, X20
+	0x03215B08 MOV W1, W21
+	0x03215B0C BLR X8
+	0x03215B10 CBZ W0, 0x3215B28
+	0x03215B14 MOV X0, X19
+	0x03215B18 LDP X20, X19, [X31 + 0x10]
+	0x03215B1C MOV W1, W31
+	0x03215B20 LDP X30, X21, [X31], #0x20
+	0x03215B24 B 0x3215B34
+	0x03215B28 LDP X20, X19, [X31 + 0x10]
+	0x03215B2C LDP X30, X21, [X31], #0x20
+	0x03215B30 RET
+	0x03215B34 STP X30, X21, [X31 - 0x20]!
+	0x03215B38 STP X20, X19, [X31 + 0x10]
+	0x03215B3C ADRP X21, 0x320E000
+	0x03215B40 LDRB W8, [X21 + 0xEB3]
+	0x03215B44 MOV W20, W1
+	0x03215B48 MOV X19, X0
+	0x03215B4C TBNZ X8, 0x0, 0x3215BA0
+	0x03215B50 ADRP X0, 0x2DDD000
+	0x03215B54 LDR X0, [X0 + 0xE0]
+	0x03215B58 BL 0x259CE10
+	0x03215B5C ADRP X0, 0x2DDD000
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Compare X1, 0
+	007 JumpIfEqual {89}
+	008 Move X8, [X1+16]
+	009 Move X19, X1
+	010 Compare X8, 0
+	011 JumpIfEqual {89}
+	012 Move X20, X0
+	013 Move X0, [X0+80]
+	014 Compare X0, 0
+	015 JumpIfEqual {89}
+	016 Move W2, [X19+24]
+	017 Move X1, [X8+32]
+	018 Call TrophyRoadLevelItem.Setup, X0, X1, X2
+	019 Move X0, [X20+88]
+	020 Compare X0, 0
+	021 JumpIfEqual {89}
+	022 Move X1, X31
+	023 Call Component.get_transform, X0
+	024 Move W8, [X19+28]
+	025 Move X21, X0
+	026 Compare W8, 0
+	027 JumpIfEqual {31}
+	028 Move X0, [X20+96]
+	029 Compare X0, 0
+	030 JumpIfNotEqual {34}
+	031 Move X0, [X20+104]
+	032 Compare X0, 0
+	033 JumpIfEqual {89}
+	034 Move X1, X31
+	035 Call Transform.get_position, X0
+	036 Compare X21, 0
+	037 JumpIfEqual {89}
+	038 Move X0, X21
+	039 Move X1, X31
+	040 Call Transform.set_position, X0, X1
+	041 Move X21, [X20+112]
+	042 Compare X21, 0
+	043 JumpIfEqual {89}
+	044 Move W8, [X19+28]
+	045 Move W9, 124
+	046 Move X0, X21
+	047 Move X1, X31
+	048 NotImplemented "Instruction CMP not yet implemented."
+	049 Move W8, 120
+	050 NotImplemented "Instruction CSEL not yet implemented."
+	051 Move V8, [X20]
+	052 Call RectTransform.get_offsetMin, X0
+	053 Move X0, X21
+	054 Move V0, V8
+	055 Move X1, X31
+	056 Call RectTransform.set_offsetMin, X0, X1
+	057 Move X21, [X20+112]
+	058 Compare X21, 0
+	059 JumpIfEqual {89}
+	060 Move W8, [X19+28]
+	061 Move W9, 124
+	062 Move X0, X21
+	063 Move X1, X31
+	064 NotImplemented "Instruction CMP not yet implemented."
+	065 Move W8, 120
+	066 NotImplemented "Instruction CSEL not yet implemented."
+	067 Move V8, [X20]
+	068 Call RectTransform.get_offsetMax, X0
+	069 Move X0, X21
+	070 Move V0, V8
+	071 Move X1, X31
+	072 Call RectTransform.set_offsetMax, X0, X1
+	073 Move X8, [X19+16]
+	074 Compare X8, 0
+	075 JumpIfEqual {89}
+	076 Move X0, [X20+88]
+	077 Compare X0, 0
+	078 JumpIfEqual {89}
+	079 Move X3, [X19+32]
+	080 Move W2, [X19+24]
+	081 Move X1, [X8+24]
+	082 Move X20, [X31+32]
+	083 Move X19, [X31+40]
+	084 Move X30, [X31+16]
+	085 Move X21, [X31+24]
+	086 Move V8, [X31+48]
+	087 Call TrophyRoadRewardItem.Setup, X0, X1, X2, X3
+	088 Return 
+	089 Call 0x25A10A4
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x03216C88 TBNZ X8, 0x0, 0x3216D18
+	0x03216C8C ADRP X0, 0x2DDC000
+	0x03216C90 LDR X0, [X0 + 0x158]
+	0x03216C94 BL 0x259CE10
+	0x03216C98 ADRP X0, 0x2DDC000
+	0x03216C9C LDR X0, [X0 + 0x160]
+	0x03216CA0 BL 0x259CE10
+	0x03216CA4 ADRP X0, 0x2DDC000
+	0x03216CA8 LDR X0, [X0 + 0x168]
+	0x03216CAC BL 0x259CE10
+	0x03216CB0 ADRP X0, 0x2DDC000
+	0x03216CB4 LDR X0, [X0 + 0x170]
+	0x03216CB8 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+80]
+	005 Compare X0, 0
+	006 JumpIfEqual {17}
+	007 Move X8, [X0]
+	008 Move X9, [X8+520]
+	009 Move X1, [X8+528]
+	010 NotImplemented "Instruction BLR not yet implemented."
+	011 Move X0, X19
+	012 Move X1, X31
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Call BaseElement.ResetElement, X0
+	016 Return 
+	017 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03216CBC ADRP X0, 0x2DDC000
+	0x03216CC0 LDR X0, [X0 + 0x178]
+
+ISIL:
+	001 Move X1, X31
+	002 Call PoolElement..ctor, X0
+	003 Return 
+

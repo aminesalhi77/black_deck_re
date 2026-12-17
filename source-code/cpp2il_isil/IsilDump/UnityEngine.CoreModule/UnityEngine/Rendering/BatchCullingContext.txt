@@ -1,0 +1,72 @@
+Type: UnityEngine.Rendering.BatchCullingContext
+
+Method: System.Void .ctor(Unity.Collections.NativeArray`1<UnityEngine.Plane> inCullingPlanes, Unity.Collections.NativeArray`1<UnityEngine.Rendering.CullingSplit> inCullingSplits, UnityEngine.Rendering.LODParameters inLodParameters, UnityEngine.Matrix4x4 inLocalToWorldMatrix, UnityEngine.Rendering.BatchCullingViewType inViewType, UnityEngine.Rendering.BatchCullingProjectionType inProjectionType, UnityEngine.Rendering.BatchCullingFlags inBatchCullingFlags, System.UInt64 inViewID, System.UInt32 inCullingLayerMask, System.UInt64 inSceneCullingMask, System.Int32 inReceiverPlaneOffset, System.Int32 inReceiverPlaneCount)
+
+Disassembly:
+	0x05A01B68 STP X30, X21, [X31 - 0x20]!
+	0x05A01B6C STP X20, X19, [X31 + 0x10]
+	0x05A01B70 ADRP X21, 0xA35000
+	0x05A01B74 LDR X2, [X21 + 0x4F0]
+	0x05A01B78 MOV W19, W1
+	0x05A01B7C MOV W20, W0
+	0x05A01B80 CBNZ X2, 0x5A01B98
+	0x05A01B84 ADRP X0, 0xFFFFFFFFFB5D7000
+	0x05A01B88 ADD X0, X0, 0x80B
+	0x05A01B8C BL 0x259CDD4
+	0x05A01B90 MOV X2, X0
+	0x05A01B94 STR X0, [X21 + 0x4F0]
+	0x05A01B98 AND W1, W19, 0x1
+	0x05A01B9C MOV W0, W20
+	0x05A01BA0 LDP X20, X19, [X31 + 0x10]
+	0x05A01BA4 LDP X30, X21, [X31], #0x20
+	0x05A01BA8 BR X2
+	0x05A01BAC STR X30, [X31 - 0x30]!
+	0x05A01BB0 STP X22, X21, [X31 + 0x10]
+	0x05A01BB4 STP X20, X19, [X31 + 0x20]
+	0x05A01BB8 ADRP X21, 0xA35000
+	0x05A01BBC ADRP X22, 0x651000
+	0x05A01BC0 LDRB W8, [X21 + 0x4F8]
+	0x05A01BC4 LDR X22, [X22 + 0x958]
+	0x05A01BC8 MOV W20, W1
+	0x05A01BCC MOV W19, W0
+	0x05A01BD0 TBNZ X8, 0x0, 0x5A01BE8
+	0x05A01BD4 ADRP X0, 0x651000
+	0x05A01BD8 LDR X0, [X0 + 0x958]
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], X2
+	003 Move [X0+16], X3
+	004 Move [X0+24], X4
+	005 Move W14, [X5+24]
+	006 Move X15, [X5+16]
+	007 Move V0, [X5]
+	008 Move W8, [X31+48]
+	009 Move [X0+56], W14
+	010 Move [X0+48], X15
+	011 Move [X0+2], V0
+	012 Move W9, [X31+40]
+	013 Move X10, [X31+32]
+	014 Move W11, [X31+24]
+	015 Move X12, [X31+16]
+	016 Move W13, [X31+8]
+	017 Move W16, [X31]
+	018 Move V0, [X6]
+	019 Move V1, [X6+16]
+	020 Move V2, [X6+32]
+	021 Move V3, [X6+48]
+	022 Move [X0+132], W13
+	023 Move [X0+124], W7
+	024 Move [X0+128], W16
+	025 Move [X0+136], X12
+	026 Move [X0+144], W11
+	027 Move [X0+152], X10
+	028 Move [X0+164], W9
+	029 Move [X0+168], W8
+	030 Move [X0+108], V3
+	031 Move [X0+92], V2
+	032 Move [X0+76], V1
+	033 Move [X0+60], V0
+	034 Move [X0+160], W31
+	035 Return 
+

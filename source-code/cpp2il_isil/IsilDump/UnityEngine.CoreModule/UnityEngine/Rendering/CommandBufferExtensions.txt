@@ -1,0 +1,234 @@
+Type: UnityEngine.Rendering.CommandBufferExtensions
+
+Method: System.Void Internal_SwitchIntoFastMemory(UnityEngine.Rendering.CommandBuffer cmd, ref UnityEngine.Rendering.RenderTargetIdentifier rt, UnityEngine.Rendering.FastMemoryFlags fastMemoryFlags, System.Single residency, System.Boolean copyContents)
+
+Disassembly:
+	0x059F92C8 LDP X20, X19, [X31 + 0x10]
+	0x059F92CC LDR X0, [X8 + 0x18]
+	0x059F92D0 LDR X30, [X31], #0x20
+	0x059F92D4 RET
+	0x059F92D8 STP X30, X21, [X31 - 0x20]!
+	0x059F92DC STP X20, X19, [X31 + 0x10]
+	0x059F92E0 ADRP X20, 0xA3D000
+	0x059F92E4 LDRB W8, [X20 + 0x32B]
+	0x059F92E8 MOV X19, X0
+	0x059F92EC TBNZ X8, 0x0, 0x59F9310
+	0x059F92F0 ADRP X0, 0x603000
+	0x059F92F4 LDR X0, [X0 + 0xFB0]
+	0x059F92F8 BL 0x259CE10
+	0x059F92FC ADRP X0, 0x65F000
+	0x059F9300 LDR X0, [X0 + 0x3B0]
+	0x059F9304 BL 0x259CE10
+	0x059F9308 MOVZ W8, 0x1
+	0x059F930C STRB W8, [X20 + 0x32B]
+	0x059F9310 CBZ X19, 0x59F9338
+	0x059F9314 MOV X0, X19
+	0x059F9318 MOV X1, X31
+	0x059F931C BL 0x4E56888
+	0x059F9320 CBZ X0, 0x59F938C
+	0x059F9324 LDR X8, [X0]
+	0x059F9328 LDP X9, X1, [X8 + 0x168]
+	0x059F932C BLR X9
+	0x059F9330 MOV X20, X0
+
+ISIL:
+	001 Move [X31-64], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X4, [0xA412F8]
+	009 Move W20, W3
+	010 Move V8, V0
+	011 Move W19, W2
+	012 Move X21, X1
+	013 Move X22, X0
+	014 Compare X4, 0
+	015 JumpIfNotEqual {20}
+	016 Add X0, X0, 1470
+	017 Call 0x25A0DD4
+	018 Move X4, X0
+	019 Move [X23+760], X0
+	020 And W3, W20, 1
+	021 Move X0, X22
+	022 Move X1, X21
+	023 Move W2, W19
+	024 Move X20, [X31+48]
+	025 Move X19, [X31+56]
+	026 Move X22, [X31+32]
+	027 Move X21, [X31+40]
+	028 Move X30, [X31+16]
+	029 Move X23, [X31+24]
+	030 Move V0, V8
+	031 Move V8, [X31+64]
+	032 CallNoReturn X4
+
+Method: System.Void Internal_SwitchOutOfFastMemory(UnityEngine.Rendering.CommandBuffer cmd, ref UnityEngine.Rendering.RenderTargetIdentifier rt, System.Boolean copyContents)
+
+Disassembly:
+	0x059F9334 B 0x59F9344
+	0x059F9338 ADRP X8, 0x65F000
+	0x059F933C LDR X8, [X8 + 0x3B0]
+	0x059F9340 LDR X20, [X8]
+	0x059F9344 ADRP X21, 0x603000
+	0x059F9348 LDR X21, [X21 + 0xFB0]
+	0x059F934C LDR X0, [X21]
+	0x059F9350 LDR W8, [X0 + 0xE0]
+	0x059F9354 CBNZ W8, 0x59F9360
+	0x059F9358 BL 0x259CF84
+	0x059F935C LDR X0, [X21]
+	0x059F9360 LDR X0, [X0 + 0xB8]
+	0x059F9364 MOV X1, X20
+	0x059F9368 STR X20, [X0 + 0x10]!
+	0x059F936C BL 0x259CDBC
+	0x059F9370 LDR X8, [X21]
+	0x059F9374 MOV X1, X19
+	0x059F9378 LDR X0, [X8 + 0xB8]
+	0x059F937C STR X19, [X0 + 0x18]!
+	0x059F9380 LDP X20, X19, [X31 + 0x10]
+	0x059F9384 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X3, [0xA41300]
+	007 Move W20, W2
+	008 Move X19, X1
+	009 Move X21, X0
+	010 Compare X3, 0
+	011 JumpIfNotEqual {16}
+	012 Add X0, X0, 1883
+	013 Call 0x25A0DD4
+	014 Move X3, X0
+	015 Move [X22+768], X0
+	016 And W2, W20, 1
+	017 Move X0, X21
+	018 Move X1, X19
+	019 Move X20, [X31+32]
+	020 Move X19, [X31+40]
+	021 Move X22, [X31+16]
+	022 Move X21, [X31+24]
+	023 Move X30, [X31+48]
+	024 CallNoReturn X3
+
+Method: System.Void SwitchIntoFastMemory(UnityEngine.Rendering.CommandBuffer cmd, UnityEngine.Rendering.RenderTargetIdentifier rid, UnityEngine.Rendering.FastMemoryFlags fastMemoryFlags, System.Single residency, System.Boolean copyContents)
+
+Disassembly:
+	0x059F9388 B 0x259CDBC
+	0x059F938C BL 0x259D0A4
+	0x059F9390 STP X30, X25, [X31 - 0x40]!
+	0x059F9394 STP X24, X23, [X31 + 0x10]
+	0x059F9398 STP X22, X21, [X31 + 0x20]
+	0x059F939C STP X20, X19, [X31 + 0x30]
+	0x059F93A0 ADRP X20, 0xA3D000
+	0x059F93A4 ADRP X24, 0x603000
+	0x059F93A8 LDRB W8, [X20 + 0x32C]
+	0x059F93AC LDR X24, [X24 + 0xFB0]
+	0x059F93B0 MOV X19, X0
+	0x059F93B4 TBNZ X8, 0x0, 0x59F93D8
+	0x059F93B8 ADRP X0, 0x636000
+	0x059F93BC LDR X0, [X0 + 0xDA0]
+	0x059F93C0 BL 0x259CE10
+	0x059F93C4 ADRP X0, 0x603000
+	0x059F93C8 LDR X0, [X0 + 0xFB0]
+	0x059F93CC BL 0x259CE10
+	0x059F93D0 MOVZ W8, 0x1
+	0x059F93D4 STRB W8, [X20 + 0x32C]
+	0x059F93D8 LDR X0, [X24]
+	0x059F93DC LDR W8, [X0 + 0xE0]
+	0x059F93E0 CBNZ W8, 0x59F93EC
+	0x059F93E4 BL 0x259CF84
+	0x059F93E8 LDR X0, [X24]
+	0x059F93EC LDR X8, [X0 + 0xB8]
+	0x059F93F0 ADRP X25, 0x636000
+
+ISIL:
+	001 Move [X31-64], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X4, [0xA412F8]
+	009 Move W20, W3
+	010 Move V8, V0
+	011 Move W19, W2
+	012 Move X21, X1
+	013 Move X22, X0
+	014 Compare X4, 0
+	015 JumpIfNotEqual {20}
+	016 Add X0, X0, 1470
+	017 Call 0x25A0DD4
+	018 Move X4, X0
+	019 Move [X23+760], X0
+	020 And W3, W20, 1
+	021 Move X0, X22
+	022 Move X1, X21
+	023 Move W2, W19
+	024 Move X20, [X31+48]
+	025 Move X19, [X31+56]
+	026 Move X22, [X31+32]
+	027 Move X21, [X31+40]
+	028 Move X30, [X31+16]
+	029 Move X23, [X31+24]
+	030 Move V0, V8
+	031 Move V8, [X31+64]
+	032 CallNoReturn X4
+
+Method: System.Void SwitchOutOfFastMemory(UnityEngine.Rendering.CommandBuffer cmd, UnityEngine.Rendering.RenderTargetIdentifier rid, System.Boolean copyContents)
+
+Disassembly:
+	0x059F93F4 LDR X20, [X8 + 0x20]
+	0x059F93F8 LDR X25, [X25 + 0xDA0]
+	0x059F93FC MOV X0, X20
+	0x059F9400 MOV X1, X19
+	0x059F9404 MOV X2, X31
+	0x059F9408 BL 0x4E595E4
+	0x059F940C CBZ X0, 0x59F942C
+	0x059F9410 LDR X23, [X25]
+	0x059F9414 MOV X22, X0
+	0x059F9418 MOV X1, X23
+	0x059F941C BL 0x259CF88
+	0x059F9420 MOV X21, X0
+	0x059F9424 CBNZ X0, 0x59F9430
+	0x059F9428 B 0x59F9478
+	0x059F942C MOV X21, X31
+	0x059F9430 LDR X0, [X24]
+	0x059F9434 LDR W8, [X0 + 0xE0]
+	0x059F9438 CBNZ W8, 0x59F9444
+	0x059F943C BL 0x259CF84
+	0x059F9440 LDR X0, [X24]
+	0x059F9444 LDR X8, [X0 + 0xB8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X3, [0xA41300]
+	007 Move W20, W2
+	008 Move X19, X1
+	009 Move X21, X0
+	010 Compare X3, 0
+	011 JumpIfNotEqual {16}
+	012 Add X0, X0, 1883
+	013 Call 0x25A0DD4
+	014 Move X3, X0
+	015 Move [X22+768], X0
+	016 And W2, W20, 1
+	017 Move X0, X21
+	018 Move X1, X19
+	019 Move X20, [X31+32]
+	020 Move X19, [X31+40]
+	021 Move X22, [X31+16]
+	022 Move X21, [X31+24]
+	023 Move X30, [X31+48]
+	024 CallNoReturn X3
+

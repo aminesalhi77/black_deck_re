@@ -1,0 +1,38 @@
+Type: BlackDeck.UI.SelectCardPopUp+<>c__DisplayClass33_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03163A94 ADD W9, W9, 0xF
+	0x03163A98 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <CheckCard>b__0()
+
+Disassembly:
+	0x031654EC BL 0x259CDBC
+	0x031654F0 B 0x3165508
+	0x031654F4 LDR X8, [X9 + 0x20]
+	0x031654F8 MOV X0, X19
+	0x031654FC LDR X8, [X8 + 0xC0]
+	0x03165500 LDR X2, [X8 + 0x70]
+	0x03165504 BL 0x3A1082C
+	0x03165508 LDRB W8, [X20 + 0x1B0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Move X1, [X0+24]
+	006 Move X2, [X0+32]
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call SelectCardPopUp.CheckFoil, X0, X1, X2
+	010 Return 
+	011 Call 0x25A10A4
+

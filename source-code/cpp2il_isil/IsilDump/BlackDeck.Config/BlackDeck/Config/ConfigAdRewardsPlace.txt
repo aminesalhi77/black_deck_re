@@ -1,0 +1,63 @@
+Type: BlackDeck.Config.ConfigAdRewardsPlace
+
+Method: System.String get_PlaceId()
+
+Disassembly:
+	0x0286D924 SUB W8, W20, W25
+	0x0286D928 STR W8, [X19]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_IsActive()
+
+Disassembly:
+	0x0286D92C LDP X20, X19, [X31 + 0x40]
+	0x0286D930 LDP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_VideoCount()
+
+Disassembly:
+	0x0286D934 LDP X24, X23, [X31 + 0x20]
+	0x0286D938 LDP X26, X25, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Int32 get_RewardParam()
+
+Disassembly:
+	0x0286D93C LDR X30, [X31], #0x50
+	0x0286D940 RET
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 get_ExtraParam()
+
+Disassembly:
+	0x0286D944 BL 0x259D0A4
+	0x0286D948 STR X30, [X31 - 0x40]!
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0286D94C STP X24, X23, [X31 + 0x10]
+	0x0286D950 STP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

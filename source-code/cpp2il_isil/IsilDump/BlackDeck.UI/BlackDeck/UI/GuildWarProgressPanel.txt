@@ -1,0 +1,111 @@
+Type: BlackDeck.UI.GuildWarProgressPanel
+
+Method: UnityEngine.UI.Slider get_Slider()
+
+Disassembly:
+	0x0301FFF0 CSET W1, EQ
+	0x0301FFF4 BL 0x59D84B4
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void Setup(System.ValueTuple`2<System.Int32, System.Int32> points)
+
+Disassembly:
+	0x0301F5C4 LDR X0, [X0 + 0x7F8]
+	0x0301F5C8 BL 0x259CE10
+	0x0301F5CC ADRP X0, 0x2FB3000
+	0x0301F5D0 LDR X0, [X0 + 0x6D8]
+	0x0301F5D4 BL 0x259CE10
+	0x0301F5D8 ADRP X0, 0x2F9A000
+	0x0301F5DC LDR X0, [X0 + 0xAB8]
+	0x0301F5E0 BL 0x259CE10
+	0x0301F5E4 ADRP X0, 0x2F9B000
+	0x0301F5E8 LDR X0, [X0 + 0x20]
+	0x0301F5EC BL 0x259CE10
+	0x0301F5F0 ADRP X0, 0x2FCB000
+	0x0301F5F4 LDR X0, [X0 + 0x800]
+	0x0301F5F8 BL 0x259CE10
+	0x0301F5FC ADRP X0, 0x2F97000
+	0x0301F600 LDR X0, [X0 + 0xB60]
+	0x0301F604 BL 0x259CE10
+	0x0301F608 ADRP X0, 0x2F96000
+	0x0301F60C LDR X0, [X0 + 0xF50]
+	0x0301F610 BL 0x259CE10
+	0x0301F614 ADRP X0, 0x2FCB000
+	0x0301F618 LDR X0, [X0 + 0x808]
+	0x0301F61C BL 0x259CE10
+	0x0301F620 MOVZ W8, 0x1
+	0x0301F624 STRB W8, [X20 + 0x36A]
+	0x0301F628 STP X31, X31, [X31]
+	0x0301F62C ADRP X24, 0x2F96000
+	0x0301F630 LDR W8, [X19]
+	0x0301F634 LDR X22, [X19 + 0x18]
+	0x0301F638 LDR X24, [X24 + 0xF50]
+	0x0301F63C ADRP X23, 0x3400000
+	0x0301F640 CBZ W8, 0x301F664
+	0x0301F644 CMP W8, 0x1
+	0x0301F648 B.NE 0x301F67C
+	0x0301F64C LDUR V0, [X19 + 0x28]
+	0x0301F650 MOVN W8, 0x0
+	0x0301F654 STR V0, [X31]
+	0x0301F658 STP X31, X31, [X19 + 0x28]
+	0x0301F65C STR W8, [X19]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, X1
+	003 ShiftRight X8, 32
+	004 And X8, X8, 0x7FFFFFFF
+	005 Or W9, W8, W1
+	006 Compare W9, 0
+	007 JumpIfEqual {16}
+	008 Compare W1, 0
+	009 JumpIfNotEqual {21}
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move X0, [X0+48]
+	012 Compare X0, 0
+	013 JumpIfEqual {43}
+	014 Move X8, [X0]
+	015 Move S0, W31
+	016 Move X0, [X0+48]
+	017 Compare X0, 0
+	018 JumpIfEqual {43}
+	019 Move X8, [X0]
+	020 Move S0, 0.5
+	021 Move X0, [X0+48]
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Compare W8, 0
+	024 JumpIfNotEqual {33}
+	025 Compare X0, 0
+	026 JumpIfEqual {43}
+	027 Move X8, [X0]
+	028 Move S0, 1
+	029 Move X2, [X8+1064]
+	030 Move X1, [X8+1072]
+	031 Move X30, [X31+16]
+	032 CallNoReturn X2
+	033 Compare X0, 0
+	034 JumpIfEqual {43}
+	035 Move X9, [X0]
+	036 Add W10, W8, W1
+	037 NotImplemented "Instruction SCVTF not yet implemented."
+	038 NotImplemented "Instruction SCVTF not yet implemented."
+	039 Move X8, [X9+1072]
+	040 Move X2, [X9+1064]
+	041 NotImplemented "Instruction FDIV not yet implemented."
+	042 Move X1, X8
+	043 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0301FFF8 LDR X21, [X19 + 0x48]
+	0x0301FFFC CBZ X21, 0x30203B0
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseElement..ctor, X0
+	003 Return 
+

@@ -1,0 +1,185 @@
+Type: System.Text.DecoderReplacementFallbackBuffer
+
+Method: System.Void .ctor(System.Text.DecoderReplacementFallback fallback)
+
+Disassembly:
+	0x04C6FF6C BL 0x259CE24
+	0x04C6FF70 BL 0x259D098
+	0x04C6FF74 MOV X19, X0
+	0x04C6FF78 ADRP X0, 0x1353000
+	0x04C6FF7C LDR X0, [X0 + 0xE20]
+	0x04C6FF80 BL 0x259CE24
+	0x04C6FF84 MOV X20, X0
+	0x04C6FF88 ADRP X0, 0x139B000
+	0x04C6FF8C LDR X0, [X0 + 0x260]
+	0x04C6FF90 BL 0x259CE24
+	0x04C6FF94 MOV X2, X0
+	0x04C6FF98 MOV X0, X19
+	0x04C6FF9C MOV X1, X20
+	0x04C6FFA0 MOV X3, X31
+	0x04C6FFA4 BL 0x4D5AD5C
+	0x04C6FFA8 B 0x4C7005C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X1
+	005 NotImplemented "Instruction MOVI not yet implemented."
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Move [X0+40], D0
+	009 Call Object..ctor, X0
+	010 Compare X20, 0
+	011 JumpIfEqual {20}
+	012 Move X1, [X20+16]
+	013 Move [X19+32], X1
+	014 Move X0, X19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Call 0x25A0DBC
+	019 Return 
+	020 Call 0x25A10A4
+
+Method: System.Boolean Fallback(System.Byte[] bytesUnknown, System.Int32 index)
+
+Disassembly:
+	0x04C70068 MOV X1, X0
+	0x04C7006C MOV X0, X19
+	0x04C70070 BL 0x259CF74
+	0x04C70074 STP X30, X21, [X31 - 0x20]!
+	0x04C70078 STP X20, X19, [X31 + 0x10]
+	0x04C7007C ADRP X20, 0x17BA000
+	0x04C70080 ADRP X21, 0x139A000
+	0x04C70084 LDRB W8, [X20 + 0x7A3]
+	0x04C70088 LDR X21, [X21 + 0x448]
+	0x04C7008C MOV X19, X0
+	0x04C70090 TBNZ X8, 0x0, 0x4C700A8
+	0x04C70094 ADRP X0, 0x139A000
+	0x04C70098 LDR X0, [X0 + 0x448]
+	0x04C7009C BL 0x259CE10
+	0x04C700A0 MOVZ W8, 0x1
+	0x04C700A4 STRB W8, [X20 + 0x7A3]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0+40]
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Move X8, [X0+32]
+	005 Compare X8, 0
+	006 JumpIfEqual {20}
+	007 Move W8, [X8+16]
+	008 Compare W8, 0
+	009 JumpIfEqual {15}
+	010 Move TEMP, 0
+	011 Not TEMP
+	012 Move W9, TEMP
+	013 Move [X0+40], W8
+	014 Move [X0+44], W9
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 NotImplemented "Instruction CSET not yet implemented."
+	017 Move X30, [X31+16]
+	018 Return X0
+	019 Call DecoderFallbackBuffer.ThrowLastBytesRecursive, X0, X1
+	020 Call 0x25A10A4
+
+Method: System.Char GetNextChar()
+
+Disassembly:
+	0x04C700A8 LDR X0, [X21]
+	0x04C700AC BL 0x259D098
+	0x04C700B0 MOV X1, X19
+	0x04C700B4 MOV X20, X0
+	0x04C700B8 BL 0x4C6B068
+	0x04C700BC MOV X0, X20
+	0x04C700C0 LDP X20, X19, [X31 + 0x10]
+	0x04C700C4 LDP X30, X21, [X31], #0x20
+	0x04C700C8 RET
+	0x04C700CC STP X30, X21, [X31 - 0x20]!
+	0x04C700D0 STP X20, X19, [X31 + 0x10]
+	0x04C700D4 ADRP X20, 0x17BA000
+	0x04C700D8 ADRP X21, 0x139A000
+	0x04C700DC LDRB W8, [X20 + 0x7A4]
+	0x04C700E0 LDR X21, [X21 + 0x450]
+	0x04C700E4 MOV X19, X0
+	0x04C700E8 TBNZ X8, 0x0, 0x4C70100
+	0x04C700EC ADRP X0, 0x139A000
+	0x04C700F0 LDR X0, [X0 + 0x450]
+	0x04C700F4 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0+40]
+	003 Move W9, [X0+44]
+	004 Subtract W8, W8, 1
+	005 Add W1, W9, 1
+	006 Move [X0+40], W8
+	007 Move [X0+44], W1
+	008 Move TEMP, 0x80000000
+	009 Not TEMP
+	010 Move W9, TEMP
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Move TEMP, 0
+	013 Not TEMP
+	014 Move W8, TEMP
+	015 Move [X0+40], W8
+	016 Move W0, W31
+	017 Move X30, [X31+16]
+	018 Return X0
+	019 Move X0, [X0+32]
+	020 Compare X0, 0
+	021 JumpIfEqual {26}
+	022 Move X2, X31
+	023 Move X30, [X31+16]
+	024 Call String.get_Chars, X0, X1
+	025 Return X0
+	026 Call 0x25A10A4
+
+Method: System.Int32 get_Remaining()
+
+Disassembly:
+	0x04C700F8 MOVZ W8, 0x1
+	0x04C700FC STRB W8, [X20 + 0x7A4]
+	0x04C70100 LDR X0, [X21]
+
+ISIL:
+	001 Move W8, [X0+40]
+	002 NotImplemented "Instruction BIC not yet implemented."
+	003 Return X0
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x04C70104 BL 0x259D098
+	0x04C70108 MOV X1, X19
+	0x04C7010C MOV X20, X0
+	0x04C70110 BL 0x4C6DC70
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Move [X0+40], D0
+	003 Move [X0+16], X31
+	004 Return 
+
+Method: System.Int32 InternalFallback(System.Byte[] bytes, System.Byte* pBytes)
+
+Disassembly:
+	0x04C70114 MOV X0, X20
+	0x04C70118 LDP X20, X19, [X31 + 0x10]
+	0x04C7011C LDP X30, X21, [X31], #0x20
+	0x04C70120 RET
+	0x04C70124 STP X30, X23, [X31 - 0x30]!
+	0x04C70128 STP X22, X21, [X31 + 0x10]
+	0x04C7012C STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+32]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move W0, [X8+16]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+

@@ -1,0 +1,152 @@
+Type: BlackDeck.DataRequestResetCardSkin
+
+Method: System.String get_CardId()
+
+Disassembly:
+	0x03371448 LDR X1, [X21]
+	0x0337144C MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.String get_SkinId()
+
+Disassembly:
+	0x03371450 LDP X20, X19, [X31 + 0x10]
+	0x03371454 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Int32 get_Price()
+
+Disassembly:
+	0x03371458 B 0x439B6D0
+	0x0337145C STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+ResourceType get_PriceResource()
+
+Disassembly:
+	0x03371460 STP X22, X21, [X31 + 0x10]
+	0x03371464 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move W0, [X0+92]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.ConfigEnums+ResourceType, System.Int32> get_ReturnResources()
+
+Disassembly:
+	0x03371468 ADRP X21, 0x30B3000
+	0x0337146C ADRP X22, 0x2C5D000
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Void .ctor(System.String cardId, System.String skinId, System.Int32 price, BlackDeck.ConfigEnums+ResourceType priceResource, System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.ConfigEnums+ResourceType, System.Int32> returnResources)
+
+Disassembly:
+	0x03371470 ADRP X20, 0x2C5D000
+	0x03371474 LDRB W8, [X21 + 0x78A]
+	0x03371478 LDR X22, [X22 + 0x6C0]
+	0x0337147C LDR X20, [X20 + 0x6B8]
+	0x03371480 MOV X19, X0
+	0x03371484 TBNZ X8, 0x0, 0x33714A8
+	0x03371488 ADRP X0, 0x2C5D000
+	0x0337148C LDR X0, [X0 + 0x6B8]
+	0x03371490 BL 0x259CE10
+	0x03371494 ADRP X0, 0x2C5D000
+	0x03371498 LDR X0, [X0 + 0x6C0]
+	0x0337149C BL 0x259CE10
+	0x033714A0 MOVZ W8, 0x1
+	0x033714A4 STRB W8, [X21 + 0x78A]
+	0x033714A8 LDR X0, [X22]
+	0x033714AC BL 0x259D098
+	0x033714B0 LDR X1, [X20]
+	0x033714B4 MOV X20, X0
+	0x033714B8 BL 0x3A0FFF8
+	0x033714BC MOV X0, X19
+	0x033714C0 STR X20, [X0 + 0x18]!
+	0x033714C4 MOV X1, X20
+	0x033714C8 BL 0x259CDBC
+	0x033714CC MOV X0, X19
+	0x033714D0 LDP X20, X19, [X31 + 0x20]
+	0x033714D4 LDP X22, X21, [X31 + 0x10]
+	0x033714D8 LDR X30, [X31], #0x30
+	0x033714DC B 0x336C558
+	0x033714E0 STP X30, X21, [X31 - 0x20]!
+	0x033714E4 STP X20, X19, [X31 + 0x10]
+	0x033714E8 ADRP X20, 0x30B3000
+	0x033714EC ADRP X21, 0x2C86000
+	0x033714F0 LDRB W8, [X20 + 0x78B]
+	0x033714F4 LDR X21, [X21 + 0xA98]
+	0x033714F8 MOV X19, X0
+	0x033714FC TBNZ X8, 0x0, 0x3371514
+	0x03371500 ADRP X0, 0x2C86000
+	0x03371504 LDR X0, [X0 + 0xA98]
+	0x03371508 BL 0x259CE10
+	0x0337150C MOVZ W8, 0x1
+	0x03371510 STRB W8, [X20 + 0x78B]
+	0x03371514 LDR X1, [X21]
+
+ISIL:
+	001 Move [X31-80], X30
+	002 Move [X31+16], X26
+	003 Move [X31+24], X25
+	004 Move [X31+32], X24
+	005 Move [X31+40], X23
+	006 Move [X31+48], X22
+	007 Move [X31+56], X21
+	008 Move [X31+64], X20
+	009 Move [X31+72], X19
+	010 Move W8, [0x30B76E0]
+	011 Move X26, [0x2C8A678]
+	012 Move X19, X5
+	013 Move W20, W4
+	014 Move W21, W3
+	015 Move X23, X2
+	016 Move X24, X1
+	017 Move X22, X0
+	018 Move TEMP, X8
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfEqual {26}
+	022 Move X0, [0x2C8A678]
+	023 Call 0x25A0E10
+	024 Move W8, 1
+	025 Move [X25+1760], W8
+	026 Move X1, [X26]
+	027 Move X0, X22
+	028 Call 0x439F6D0, X0
+	029 Move X0, X22
+	030 Move [X0+72], X24
+	031 Move X1, X24
+	032 Call 0x25A0DBC
+	033 Move X0, X22
+	034 Move [X0+80], X23
+	035 Move X1, X23
+	036 Call 0x25A0DBC
+	037 Move [X22+96], X19
+	038 Move [X22-8], W21
+	039 Move [X22-4], W20
+	040 Move X0, X22
+	041 Move X1, X19
+	042 Move X20, [X31+64]
+	043 Move X19, [X31+72]
+	044 Move X22, [X31+48]
+	045 Move X21, [X31+56]
+	046 Move X24, [X31+32]
+	047 Move X23, [X31+40]
+	048 Move X26, [X31+16]
+	049 Move X25, [X31+24]
+	050 Move X30, [X31+80]
+	051 Call 0x25A0DBC
+	052 Return 
+

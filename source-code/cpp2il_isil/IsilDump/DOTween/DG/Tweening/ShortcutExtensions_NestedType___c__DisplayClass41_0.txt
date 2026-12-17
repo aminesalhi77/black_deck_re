@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass41_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033CD51C LDR X8, [X8 + 0x578]
+	0x033CD520 LDR X8, [X8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Quaternion <DORotateQuaternion>b__0()
+
+Disassembly:
+	0x033D35CC CBNZ W8, 0x33D35D4
+	0x033D35D0 BL 0x259CF84
+	0x033D35D4 FCVT S11, S10
+	0x033D35D8 ADD X0, X31, 0x48
+	0x033D35DC MOV V0.16B, V11.16B
+	0x033D35E0 BL 0x5C70340
+	0x033D35E4 FCMP S10, 0x0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.get_rotation, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DORotateQuaternion>b__1(UnityEngine.Quaternion x)
+
+Disassembly:
+	0x033D35E8 B.GE 0x33D37B0
+	0x033D35EC FMOV D1, -0.5
+	0x033D35F0 FCMP D0, D1
+	0x033D35F4 B.NE 0x33D3834
+	0x033D35F8 LDR D0, [X31 + 0x48]
+	0x033D35FC FMOV D1, -1
+	0x033D3600 B 0x33D37C4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.set_rotation, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

@@ -1,0 +1,45 @@
+Type: System.Reflection.Metadata.Ecma335.AssemblyRefProcessorTableReader
+
+Method: System.Void .ctor(System.Int32 numberOfRows, System.Int32 assemblyRefTableRowRefSize, System.Reflection.Internal.MemoryBlock containingBlock, System.Int32 containingBlockOffset)
+
+Disassembly:
+	0x050D17AC BL 0x259CF84
+	0x050D17B0 MOV X0, X21
+	0x050D17B4 MOV W1, W20
+	0x050D17B8 MOV X2, X22
+	0x050D17BC MOV X3, X19
+	0x050D17C0 LDP X20, X19, [X31 + 0x20]
+	0x050D17C4 LDP X22, X21, [X31 + 0x10]
+	0x050D17C8 LDP X30, X23, [X31], #0x30
+	0x050D17CC B 0x50D1824
+	0x050D17D0 CBZ W20, 0x50D17FC
+	0x050D17D4 CBZ X19, 0x50D1820
+	0x050D17D8 LDR X8, [X19]
+	0x050D17DC MOV X0, X19
+	0x050D17E0 MOV X1, X21
+	0x050D17E4 MOV W2, W20
+	0x050D17E8 LDP X4, X3, [X8 + 0x178]
+	0x050D17EC LDP X20, X19, [X31 + 0x20]
+	0x050D17F0 LDP X22, X21, [X31 + 0x10]
+	0x050D17F4 LDP X30, X23, [X31], #0x30
+
+ISIL:
+	001 Move [X31-16], X30
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Add W9, W2, 4
+	004 Move D0, [68178128]
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 Multiply W8, W9, W1
+	007 Move [X0+4], W10
+	008 Add X10, X8, W5
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move [X0], W1
+	011 Move [X0+8], D0
+	012 Move [X0+16], W9
+	013 Add X9, X3, W5
+	014 Move [X0+24], X9
+	015 Move [X0+32], X8
+	016 Move X30, [X31+16]
+	017 Return 
+	018 Call Throw.OutOfBounds
+

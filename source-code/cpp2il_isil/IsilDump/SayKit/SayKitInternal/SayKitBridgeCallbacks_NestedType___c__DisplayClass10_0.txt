@@ -1,0 +1,45 @@
+Type: SayKitInternal.SayKitBridgeCallbacks+<>c__DisplayClass10_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05082D74 BL 0x5C702F0
+	0x05082D78 ADRP X0, 0xFA3000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <OnInitStateChanged>b__0()
+
+Disassembly:
+	0x05083CEC MOV X2, X0
+	0x05083CF0 MOV X0, X22
+	0x05083CF4 MOV X1, X21
+	0x05083CF8 MOV X3, X19
+	0x05083CFC MOV X4, X31
+	0x05083D00 BL 0x4C628BC
+	0x05083D04 CBZ X20, 0x5083D68
+	0x05083D08 MOV X19, X0
+	0x05083D0C ADRP X0, 0xF7A000
+	0x05083D10 LDR X0, [X0 + 0x5B0]
+	0x05083D14 BL 0x259CE24
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X31
+	005 Call SKManager.get_Instance
+	006 Compare X0, 0
+	007 JumpIfEqual {15}
+	008 Move S0, [X19+20]
+	009 Move W1, [X19+16]
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call SKManager.UpdateInitState, X0, X1, V0
+	014 Return 
+	015 Call 0x25A10A4
+

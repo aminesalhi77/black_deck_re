@@ -1,0 +1,81 @@
+Type: SR
+
+Method: System.String GetString(System.String name, System.Object[] args)
+
+Disassembly:
+	0x05418CFC CBZ X19, 0x5418D84
+	0x05418D00 MOVZ W1, 0x54
+	0x05418D04 MOV X0, X19
+	0x05418D08 MOV X2, X31
+	0x05418D0C BL 0x4C6A744
+	0x05418D10 ADD X0, X31, 0x8
+	0x05418D14 MOV X1, X31
+	0x05418D18 BL 0x4DF1958
+	0x05418D1C MOV W20, W0
+	0x05418D20 ADD X0, X31, 0x8
+	0x05418D24 MOV X1, X31
+	0x05418D28 BL 0x4DF1B48
+	0x05418D2C MOV W21, W0
+	0x05418D30 ADD X0, X31, 0x8
+	0x05418D34 MOV X1, X31
+	0x05418D38 BL 0x4DF1DAC
+	0x05418D3C LDR X8, [X31 + 0x8]
+	0x05418D40 MOV W22, W0
+	0x05418D44 MOV X0, X8
+	0x05418D48 BL 0x5418D88
+	0x05418D4C MOV W4, W0
+	0x05418D50 MOV X0, X19
+	0x05418D54 MOV W1, W20
+	0x05418D58 MOV W2, W21
+	0x05418D5C MOV W3, W22
+	0x05418D60 BL 0x54176C0
+	0x05418D64 LDR X8, [X19]
+	0x05418D68 MOV X0, X19
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x101B1FF]
+	007 Move X22, [0xBA2048]
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xBA2048]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+511], W8
+	018 Move X0, [X22]
+	019 Move W8, [X0+224]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0x25A0F84
+	023 Move X0, X31
+	024 Call CultureInfo.get_InvariantCulture
+	025 Move X1, X20
+	026 Move X2, X19
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X22, [X31+16]
+	030 Move X21, [X31+24]
+	031 Move X3, X31
+	032 Move X30, [X31+48]
+	033 Call String.Format, X0, X1, X2
+	034 Return X0
+
+Method: System.String GetString(System.Globalization.CultureInfo culture, System.String name, System.Object[] args)
+
+Disassembly:
+	0x05418D6C LDP X9, X1, [X8 + 0x168]
+	0x05418D70 BLR X9
+
+ISIL:
+	001 Move X3, X31
+	002 Call String.Format, X0, X1, X2
+	003 Return X0
+

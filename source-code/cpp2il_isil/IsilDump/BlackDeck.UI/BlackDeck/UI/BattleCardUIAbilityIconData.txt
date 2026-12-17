@@ -1,0 +1,82 @@
+Type: BlackDeck.UI.BattleCardUIAbilityIconData
+
+Method: System.String get_IconName()
+
+Disassembly:
+	0x032C1848 CBZ X0, 0x32C19F8
+	0x032C184C MOVZ W1, 0x1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+BattleCardEffectBoostType get_BoostType()
+
+Disassembly:
+	0x032C1850 MOV X2, X31
+	0x032C1854 BL 0x59D84B4
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_BoostType(BlackDeck.ConfigEnums+BattleCardEffectBoostType value)
+
+Disassembly:
+	0x032C1858 LDR X8, [X19]
+	0x032C185C LDR X1, [X27]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Void .ctor(System.String iconName, BlackDeck.ConfigEnums+BattleCardEffectBoostType boostType)
+
+Disassembly:
+	0x032C1860 LDRH W9, [X8 + 0x12E]
+	0x032C1864 CBZ X9, 0x32C1888
+	0x032C1868 LDR X10, [X8 + 0xB0]
+	0x032C186C ADD X10, X10, 0x8
+	0x032C1870 LDUR X11, [X10 - 0x8]
+	0x032C1874 CMP X11, X1
+	0x032C1878 B.EQ 0x32C1898
+	0x032C187C SUBS X9, X9, 0x1
+	0x032C1880 ADD X10, X10, 0x10
+	0x032C1884 B.NE 0x32C1870
+	0x032C1888 MOV X0, X19
+	0x032C188C MOV W2, W31
+	0x032C1890 BL 0x25F4600
+	0x032C1894 B 0x32C18A4
+	0x032C1898 LDRSW X9, [X10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move X0, X21
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+8], W19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Move X21, [X31+40]
+	019 Return 
+
+Method: System.Void UpdateBoostType(BlackDeck.ConfigEnums+BattleCardEffectBoostType boostType)
+
+Disassembly:
+	0x032C189C ADD X8, X8, X9, 0x4, LSL
+	0x032C18A0 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+

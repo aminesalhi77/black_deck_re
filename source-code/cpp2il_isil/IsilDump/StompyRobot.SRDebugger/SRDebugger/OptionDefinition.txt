@@ -1,0 +1,500 @@
+Type: SRDebugger.OptionDefinition
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x0520F280 MOV X0, X19
+	0x0520F284 BL 0x25F4600
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Name(System.String value)
+
+Disassembly:
+	0x0520F288 B 0x520F29C
+	0x0520F28C LDR W9, [X10]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Category()
+
+Disassembly:
+	0x0520F290 ADD W9, W9, 0xB
+	0x0520F294 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Category(System.String value)
+
+Disassembly:
+	0x0520F298 ADD X0, X8, 0x138
+	0x0520F29C LDP X3, X2, [X0]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_SortPriority()
+
+Disassembly:
+	0x0520F2A0 MOV X0, X19
+	0x0520F2A4 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_SortPriority(System.Int32 value)
+
+Disassembly:
+	0x0520F2A8 MOV W1, W31
+	0x0520F2AC LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Boolean get_IsMethod()
+
+Disassembly:
+	0x0520F2B0 BR X3
+	0x0520F2B4 BL 0x259D0A4
+	0x0520F2B8 MOV X1, X31
+	0x0520F2BC B 0x5238EAC
+
+ISIL:
+	001 Move X8, [X0+40]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Boolean get_IsProperty()
+
+Disassembly:
+	0x0520F2C0 STR X30, [X31 - 0x40]!
+	0x0520F2C4 STP X24, X23, [X31 + 0x10]
+	0x0520F2C8 STP X22, X21, [X31 + 0x20]
+	0x0520F2CC STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move X8, [X0+48]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: SRF.Helpers.MethodReference get_Method()
+
+Disassembly:
+	0x0520F2D0 ADRP X21, 0x121E000
+	0x0520F2D4 ADRP X20, 0xDDD000
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_Method(SRF.Helpers.MethodReference value)
+
+Disassembly:
+	0x0520F2D8 LDRB W8, [X21 + 0xE36]
+	0x0520F2DC LDR X20, [X20 + 0xA30]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: SRF.Helpers.PropertyReference get_Property()
+
+Disassembly:
+	0x0520F2E0 MOV X19, X0
+	0x0520F2E4 TBNZ X8, 0x0, 0x520F3F8
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_Property(SRF.Helpers.PropertyReference value)
+
+Disassembly:
+	0x0520F2E8 ADRP X0, 0xE1F000
+	0x0520F2EC LDR X0, [X0 + 0xAB8]
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor(System.String name, System.String category, System.Int32 sortPriority)
+
+Disassembly:
+	0x0520F2F0 BL 0x259CE10
+	0x0520F2F4 ADRP X0, 0xE1F000
+	0x0520F2F8 LDR X0, [X0 + 0xD70]
+	0x0520F2FC BL 0x259CE10
+	0x0520F300 ADRP X0, 0xDDD000
+	0x0520F304 LDR X0, [X0 + 0xA30]
+	0x0520F308 BL 0x259CE10
+	0x0520F30C ADRP X0, 0xE1F000
+	0x0520F310 LDR X0, [X0 + 0xAE0]
+	0x0520F314 BL 0x259CE10
+	0x0520F318 ADRP X0, 0xE1F000
+	0x0520F31C LDR X0, [X0 + 0xD78]
+	0x0520F320 BL 0x259CE10
+	0x0520F324 ADRP X0, 0xE1F000
+	0x0520F328 LDR X0, [X0 + 0xD80]
+	0x0520F32C BL 0x259CE10
+	0x0520F330 ADRP X0, 0xE1F000
+	0x0520F334 LDR X0, [X0 + 0xD88]
+	0x0520F338 BL 0x259CE10
+	0x0520F33C ADRP X0, 0xE1F000
+	0x0520F340 LDR X0, [X0 + 0xD90]
+	0x0520F344 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+16], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+24], X20
+	017 Move X0, X22
+	018 Move X1, X20
+	019 Call 0x25A0DBC
+	020 Move [X22+8], W19
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X30, [X31+48]
+	026 Return 
+
+Method: System.Void .ctor(System.String name, System.String category, System.Int32 sortPriority, SRF.Helpers.MethodReference method)
+
+Disassembly:
+	0x0520F348 ADRP X0, 0xE1F000
+	0x0520F34C LDR X0, [X0 + 0xD98]
+	0x0520F350 BL 0x259CE10
+	0x0520F354 ADRP X0, 0xE1F000
+	0x0520F358 LDR X0, [X0 + 0xDA0]
+	0x0520F35C BL 0x259CE10
+	0x0520F360 ADRP X0, 0xE1F000
+	0x0520F364 LDR X0, [X0 + 0xDA8]
+	0x0520F368 BL 0x259CE10
+	0x0520F36C ADRP X0, 0xE1F000
+	0x0520F370 LDR X0, [X0 + 0xDB0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X4
+	005 Move X20, X0
+	006 Call OptionDefinition..ctor, X0, X1, X2, X3
+	007 Move [X20+40], X19
+	008 Move X0, X20
+	009 Move X1, X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Call 0x25A0DBC
+	014 Return 
+
+Method: System.Void .ctor(System.String name, System.String category, System.Int32 sortPriority, SRF.Helpers.PropertyReference property)
+
+Disassembly:
+	0x0520F374 BL 0x259CE10
+	0x0520F378 ADRP X0, 0xE1F000
+	0x0520F37C LDR X0, [X0 + 0xDB8]
+	0x0520F380 BL 0x259CE10
+	0x0520F384 ADRP X0, 0xE1F000
+	0x0520F388 LDR X0, [X0 + 0xDC0]
+	0x0520F38C BL 0x259CE10
+	0x0520F390 ADRP X0, 0xE1F000
+	0x0520F394 LDR X0, [X0 + 0xDC8]
+	0x0520F398 BL 0x259CE10
+	0x0520F39C ADRP X0, 0xE1F000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X4
+	005 Move X20, X0
+	006 Call OptionDefinition..ctor, X0, X1, X2, X3
+	007 Move [X20+48], X19
+	008 Move X0, X20
+	009 Move X1, X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Call 0x25A0DBC
+	014 Return 
+
+Method: SRDebugger.OptionDefinition FromMethod(System.String name, System.Action callback, System.String category = Default, System.Int32 sortPriority = 0)
+
+Disassembly:
+	0x0520F3A0 LDR X0, [X0 + 0xDD0]
+	0x0520F3A4 BL 0x259CE10
+	0x0520F3A8 ADRP X0, 0xE1F000
+	0x0520F3AC LDR X0, [X0 + 0xDD8]
+	0x0520F3B0 BL 0x259CE10
+	0x0520F3B4 ADRP X0, 0xE1F000
+	0x0520F3B8 LDR X0, [X0 + 0xDE0]
+	0x0520F3BC BL 0x259CE10
+	0x0520F3C0 ADRP X0, 0xDDA000
+	0x0520F3C4 LDR X0, [X0 + 0x138]
+	0x0520F3C8 BL 0x259CE10
+	0x0520F3CC ADRP X0, 0xE1F000
+	0x0520F3D0 LDR X0, [X0 + 0x180]
+	0x0520F3D4 BL 0x259CE10
+	0x0520F3D8 ADRP X0, 0xE1F000
+	0x0520F3DC LDR X0, [X0 + 0x190]
+	0x0520F3E0 BL 0x259CE10
+	0x0520F3E4 ADRP X0, 0xDDA000
+	0x0520F3E8 LDR X0, [X0 + 0x140]
+	0x0520F3EC BL 0x259CE10
+	0x0520F3F0 MOVZ W8, 0x1
+	0x0520F3F4 STRB W8, [X21 + 0xE36]
+	0x0520F3F8 MOV X0, X19
+	0x0520F3FC MOV X1, X31
+	0x0520F400 BL 0x5238E94
+	0x0520F404 LDR X1, [X20]
+	0x0520F408 MOV X0, X19
+	0x0520F40C BL 0x3647674
+	0x0520F410 MOV X20, X19
+	0x0520F414 STR X0, [X20 + 0x30]!
+	0x0520F418 MOV X1, X0
+	0x0520F41C MOV X0, X20
+	0x0520F420 BL 0x259CDBC
+	0x0520F424 LDR X21, [X20 + 0x10]
+	0x0520F428 CBZ X21, 0x520F9E0
+	0x0520F42C ADRP X22, 0xE1F000
+	0x0520F430 LDR X8, [X21]
+	0x0520F434 LDR X22, [X22 + 0xDD0]
+	0x0520F438 LDR X20, [X20 + 0x38]
+	0x0520F43C LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0x1222E0D]
+	009 Move X23, [0xDF2AD8]
+	010 Move W19, W3
+	011 Move X20, X2
+	012 Move X22, X1
+	013 Move X21, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0xDF2AD8]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X24+3597], W8
+	022 Move X0, X22
+	023 Move X1, X31
+	024 Call MethodReference.op_Implicit, X0
+	025 Move X8, [X23]
+	026 Move X22, X0
+	027 Move X0, X8
+	028 Call 0x25A1098
+	029 Move X1, X21
+	030 Move X2, X20
+	031 Move W3, W19
+	032 Move X23, X0
+	033 Call OptionDefinition..ctor, X0, X1, X2, X3
+	034 Move X0, X23
+	035 Move [X0+40], X22
+	036 Move X1, X22
+	037 Call 0x25A0DBC
+	038 Move X0, X23
+	039 Move X20, [X31+48]
+	040 Move X19, [X31+56]
+	041 Move X22, [X31+32]
+	042 Move X21, [X31+40]
+	043 Move X24, [X31+16]
+	044 Move X23, [X31+24]
+	045 Move X30, [X31+64]
+	046 Return X0
+
+Method: SRDebugger.OptionDefinition Create(System.String name, System.Func`1<T> getter, System.Action`1<T> setter = null, System.String category = Default, System.Int32 sortPriority = 0)
+
+Disassembly:
+	0x0371A7E4 LDR X9, [X19 + 0x38]
+	0x0371A7E8 MOV X19, X0
+	0x0371A7EC LDR X8, [X8]
+	0x0371A7F0 LDR X20, [X9]
+	0x0371A7F4 LDR W10, [X8 + 0xE0]
+	0x0371A7F8 CBNZ W10, 0x371A804
+	0x0371A7FC MOV X0, X8
+	0x0371A800 BL 0x259CF84
+	0x0371A804 MOV X0, X20
+	0x0371A808 MOV X1, X31
+	0x0371A80C BL 0x4E209DC
+	0x0371A810 MOV X1, X0
+	0x0371A814 MOV X0, X19
+	0x0371A818 LDP X20, X19, [X31 + 0x10]
+	0x0371A81C MOV X2, X31
+	0x0371A820 LDR X30, [X31], #0x20
+	0x0371A824 B 0x4E2A040
+	0x0371A828 STR X30, [X31 - 0x20]!
+	0x0371A82C STP X20, X19, [X31 + 0x10]
+	0x0371A830 LDR X8, [X1 + 0x38]
+	0x0371A834 MOV X19, X1
+	0x0371A838 MOV X20, X0
+	0x0371A83C CBNZ X8, 0x371A868
+	0x0371A840 ADRP X0, 0x28E3000
+	0x0371A844 LDR X0, [X0 + 0xBC8]
+	0x0371A848 BL 0x259CE10
+	0x0371A84C ADRP X0, 0x289B000
+	0x0371A850 LDR X0, [X0 + 0xB28]
+	0x0371A854 BL 0x259CE10
+	0x0371A858 LDR X8, [X19 + 0x38]
+	0x0371A85C CBNZ X8, 0x371A868
+	0x0371A860 MOV X0, X19
+	0x0371A864 BL 0x25F4558
+	0x0371A868 ADRP X8, 0x28E3000
+	0x0371A86C LDR X8, [X8 + 0xBC8]
+	0x0371A870 LDR X0, [X8]
+	0x0371A874 LDR W8, [X0 + 0xE0]
+	0x0371A878 CBNZ W8, 0x371A880
+	0x0371A87C BL 0x259CF84
+	0x0371A880 MOV X0, X20
+	0x0371A884 MOV X1, X31
+	0x0371A888 BL 0x59FF3DC
+	0x0371A88C ADRP X8, 0x289B000
+	0x0371A890 LDR X8, [X8 + 0xB28]
+	0x0371A894 LDR X9, [X19 + 0x38]
+	0x0371A898 MOV X19, X0
+	0x0371A89C LDR X8, [X8]
+	0x0371A8A0 LDR X20, [X9]
+	0x0371A8A4 LDR W10, [X8 + 0xE0]
+	0x0371A8A8 CBNZ W10, 0x371A8B4
+	0x0371A8AC MOV X0, X8
+	0x0371A8B0 BL 0x259CF84
+	0x0371A8B4 MOV X0, X20
+	0x0371A8B8 MOV X1, X31
+	0x0371A8BC BL 0x4E209DC
+	0x0371A8C0 MOV X1, X0
+	0x0371A8C4 MOV X0, X19
+	0x0371A8C8 LDP X20, X19, [X31 + 0x10]
+	0x0371A8CC MOV X2, X31
+	0x0371A8D0 LDR X30, [X31], #0x20
+	0x0371A8D4 B 0x4E2A040
+	0x0371A8D8 STR X30, [X31 - 0x20]!
+	0x0371A8DC STP X20, X19, [X31 + 0x10]
+	0x0371A8E0 LDR X8, [X1 + 0x38]
+	0x0371A8E4 MOV X19, X1
+	0x0371A8E8 MOV X20, X0
+	0x0371A8EC CBNZ X8, 0x371A918
+	0x0371A8F0 ADRP X0, 0x28E3000
+	0x0371A8F4 LDR X0, [X0 + 0xBC8]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move X8, [X5+56]
+	010 Move X24, X5
+	011 Move W19, W4
+	012 Move X20, X3
+	013 Move X22, X2
+	014 Move X23, X1
+	015 Move X21, X0
+	016 Compare X8, 0
+	017 Invalid "Jump target not found in method."
+	018 Move X0, [0x28E7AD0]
+	019 Call 0x25A0E10
+	020 Move X0, [0x28E7AD8]
+	021 Call 0x25A0E10
+	022 Move X8, [X24+56]
+	023 Compare X8, 0
+	024 Invalid "Jump target not found in method."
+	025 Move X0, X24
+	026 Call 0x25F8558
+	027 Move X8, [0x28E7AD0]
+	028 Move X25, [X8]
+	029 Move X8, [X25+56]
+	030 Compare X8, 0
+	031 JumpIfNotEqual {35}
+	032 Move X0, X25
+	033 Call 0x25F8558
+	034 Move X8, [X25+56]
+	035 Move X0, [X8+16]
+	036 Move W8, [X0+309]
+	037 Move TEMP, X8
+	038 And TEMP, TEMP, 1
+	039 Compare TEMP, 1
+	040 JumpIfEqual {42}
+	041 Call 0x25F84FC
+	042 Move W8, [X0+224]
+	043 Compare W8, 0
+	044 JumpIfNotEqual {46}
+	045 Call 0x25A0F84
+	046 Move X8, [X25+56]
+	047 Move X0, [X8+16]
+	048 Move W8, [X0+309]
+	049 Move TEMP, X8
+	050 And TEMP, TEMP, 1
+	051 Compare TEMP, 1
+	052 JumpIfEqual {54}
+	053 Call 0x25F84FC
+	054 Move X8, [X24+56]
+	055 Move X9, [X0+184]
+	056 Move X0, X23
+	057 Move X1, X22
+	058 Move X3, [X8+16]
+	059 Move X2, [X9]
+	060 Move X8, [X3]
+	061 NotImplemented "Instruction BLR not yet implemented."
+	062 Move X8, [0x28E7AD8]
+	063 Move X22, X0
+	064 Move X8, [X8]
+	065 Move X0, X8
+	066 Call 0x25A1098
+	067 Move X1, X21
+	068 Move X2, X20
+	069 Move W3, W19
+	070 Move X4, X22
+	071 Move X5, X31
+	072 Move X23, X0
+	073 Call OptionDefinition..ctor, X0, X1, X2, X3, X4
+	074 Move X0, X23
+	075 Move X20, [X31+48]
+	076 Move X19, [X31+56]
+	077 Move X22, [X31+32]
+	078 Move X21, [X31+40]
+	079 Move X24, [X31+16]
+	080 Move X23, [X31+24]
+	081 Move X30, [X31+64]
+	082 Move X25, [X31+72]
+	083 Return X0
+

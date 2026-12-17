@@ -1,0 +1,57 @@
+Type: BlackDeck.TweeningExtensions+<>c__DisplayClass1_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028B0DE0 LDR X0, [X0 + 0x630]
+	0x028B0DE4 BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Single <Fade>b__0()
+
+Disassembly:
+	0x028B3A1C MOV X1, X31
+	0x028B3A20 BL 0x4D8558C
+	0x028B3A24 LDR X0, [X22]
+	0x028B3A28 LDR W8, [X0 + 0xE0]
+	0x028B3A2C CBNZ W8, 0x28B3A38
+	0x028B3A30 BL 0x259CF84
+	0x028B3A34 LDR X0, [X22]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call CanvasGroup.get_alpha, X0
+	008 Return V0
+	009 Call 0x25A10A4
+
+Method: System.Void <Fade>b__1(System.Single x)
+
+Disassembly:
+	0x028B3A38 LDR X8, [X0 + 0xB8]
+	0x028B3A3C LDR X9, [X8 + 0x30]
+	0x028B3A40 CBZ X9, 0x28B3CE4
+	0x028B3A44 LDP W2, W10, [X9 + 0x18]
+	0x028B3A48 ADD W10, W10, 0x1
+	0x028B3A4C CMP W2, 0x1
+	0x028B3A50 STP W31, W10, [X9 + 0x18]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call CanvasGroup.set_alpha, X0, V0
+	008 Return 
+	009 Call 0x25A10A4
+

@@ -1,0 +1,514 @@
+Type: System.Net.WebClient+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x055BF6E0 BL 0x259D0A4
+	0x055BF6E4 STP X30, X21, [X31 - 0x20]!
+	0x055BF6E8 STP X20, X19, [X31 + 0x10]
+	0x055BF6EC ADRP X21, 0xE70000
+	0x055BF6F0 LDRB W8, [X21 + 0xDF3]
+	0x055BF6F4 MOV X19, X1
+	0x055BF6F8 MOV X20, X0
+	0x055BF6FC TBNZ X8, 0x0, 0x55BF714
+	0x055BF700 ADRP X0, 0xA80000
+	0x055BF704 LDR X0, [X0 + 0x8A8]
+	0x055BF708 BL 0x259CE10
+	0x055BF70C MOVZ W8, 0x1
+	0x055BF710 STRB W8, [X21 + 0xDF3]
+	0x055BF714 CBZ X19, 0x55BF77C
+	0x055BF718 ADRP X8, 0xA80000
+	0x055BF71C LDR X8, [X8 + 0x8A8]
+	0x055BF720 LDR X9, [X19]
+	0x055BF724 LDR X8, [X8]
+	0x055BF728 LDRB W11, [X9 + 0x130]
+	0x055BF72C LDRB W10, [X8 + 0x130]
+	0x055BF730 CMP W11, W10
+	0x055BF734 B.CC 0x55BF7A0
+	0x055BF738 LDR X9, [X9 + 0xC8]
+	0x055BF73C ADD X9, X9, X10, 0x3, LSL
+	0x055BF740 LDUR X9, [X9 - 0x8]
+	0x055BF744 CMP X9, X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xE74DCE]
+	005 Move X20, [0xA846B0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xA846B0]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+3534], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x055BF748 B.NE 0x55BF7A0
+	0x055BF74C LDR X0, [X20 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.String <DownloadStringTaskAsync>b__192_1(System.Net.DownloadStringCompletedEventArgs args)
+
+Disassembly:
+	0x055BF750 LDR X1, [X19 + 0x18]
+	0x055BF754 MOVZ W2, 0x5
+	0x055BF758 MOV X3, X31
+	0x055BF75C BL 0x4C60B04
+	0x055BF760 CBNZ W0, 0x55BF77C
+	0x055BF764 LDR X0, [X20 + 0x10]
+	0x055BF768 LDR X1, [X19 + 0x10]
+	0x055BF76C MOVZ W2, 0x5
+	0x055BF770 MOV X3, X31
+	0x055BF774 BL 0x4C60B04
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {13}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call AsyncCompletedEventArgs.RaiseExceptionIfNecessary, X0
+	009 Move X0, [X19+40]
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Void <DownloadStringTaskAsync>b__192_2(System.Net.WebClient webClient, System.Net.DownloadStringCompletedEventHandler completion)
+
+Disassembly:
+	0x055BF794 CMP W8, W9
+	0x055BF798 CSET W0, EQ
+	0x055BF79C B 0x55BF780
+	0x055BF7A0 BL 0x259D0A4
+	0x055BF7A4 SUB X31, X31, 0x40
+	0x055BF7A8 STP X30, X23, [X31 + 0x10]
+	0x055BF7AC STP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move X0, X1
+	004 Move X1, X2
+	005 Move X2, X31
+	006 Call WebClient.remove_DownloadStringCompleted, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+
+Method: System.IO.Stream <OpenReadTaskAsync>b__194_1(System.Net.OpenReadCompletedEventArgs args)
+
+Disassembly:
+	0x055BF7B0 STP X20, X19, [X31 + 0x30]
+	0x055BF7B4 ADRP X20, 0xE70000
+	0x055BF7B8 ADRP X21, 0x9F6000
+	0x055BF7BC LDRB W8, [X20 + 0xDF4]
+	0x055BF7C0 LDR X21, [X21 + 0xEF8]
+	0x055BF7C4 MOV X19, X0
+	0x055BF7C8 TBNZ X8, 0x0, 0x55BF810
+	0x055BF7CC ADRP X0, 0x9F6000
+	0x055BF7D0 LDR X0, [X0 + 0xEF8]
+	0x055BF7D4 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {13}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call AsyncCompletedEventArgs.RaiseExceptionIfNecessary, X0
+	009 Move X0, [X19+40]
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Void <OpenReadTaskAsync>b__194_2(System.Net.WebClient webClient, System.Net.OpenReadCompletedEventHandler completion)
+
+Disassembly:
+	0x055BF7F4 LDR X0, [X0 + 0xC18]
+	0x055BF7F8 BL 0x259CE10
+	0x055BF7FC ADRP X0, 0xA03000
+	0x055BF800 LDR X0, [X0 + 0x6E8]
+	0x055BF804 BL 0x259CE10
+	0x055BF808 MOVZ W8, 0x1
+	0x055BF80C STRB W8, [X20 + 0xDF4]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move X0, X1
+	004 Move X1, X2
+	005 Move X2, X31
+	006 Call WebClient.remove_OpenReadCompleted, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+
+Method: System.IO.Stream <OpenWriteTaskAsync>b__198_1(System.Net.OpenWriteCompletedEventArgs args)
+
+Disassembly:
+	0x055BF810 LDR X0, [X21]
+	0x055BF814 MOVZ W1, 0x8
+	0x055BF818 BL 0x259CEF4
+	0x055BF81C CBZ X0, 0x55BF9B8
+	0x055BF820 LDR W8, [X0 + 0x18]
+	0x055BF824 MOV X20, X0
+	0x055BF828 CBZ W8, 0x55BF9B4
+	0x055BF82C ADRP X8, 0xA03000
+	0x055BF830 LDR X8, [X8 + 0x6E8]
+	0x055BF834 MOV X0, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {13}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call AsyncCompletedEventArgs.RaiseExceptionIfNecessary, X0
+	009 Move X0, [X19+40]
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Void <OpenWriteTaskAsync>b__198_2(System.Net.WebClient webClient, System.Net.OpenWriteCompletedEventHandler completion)
+
+Disassembly:
+	0x055BF854 STR W8, [X31 + 0xC]
+	0x055BF858 BL 0x4DB91C0
+	0x055BF85C MOV X1, X0
+	0x055BF860 ADD X0, X31, 0xC
+	0x055BF864 MOV X2, X31
+	0x055BF868 BL 0x4E0F280
+	0x055BF86C LDR W8, [X20 + 0x18]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move X0, X1
+	004 Move X1, X2
+	005 Move X2, X31
+	006 Call WebClient.remove_OpenWriteCompleted, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+
+Method: System.String <UploadStringTaskAsync>b__202_1(System.Net.UploadStringCompletedEventArgs args)
+
+Disassembly:
+	0x055BF870 CMP W8, 0x1
+	0x055BF874 B.LS 0x55BF9B4
+	0x055BF878 MOV X21, X20
+	0x055BF87C STR X0, [X21 + 0x28]!
+	0x055BF880 MOV X1, X0
+	0x055BF884 MOV X0, X21
+	0x055BF888 BL 0x259CDBC
+	0x055BF88C LDUR W8, [X21 - 0x10]
+	0x055BF890 CMP W8, 0x2
+	0x055BF894 B.LS 0x55BF9B4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {13}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call AsyncCompletedEventArgs.RaiseExceptionIfNecessary, X0
+	009 Move X0, [X19+40]
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Void <UploadStringTaskAsync>b__202_2(System.Net.WebClient webClient, System.Net.UploadStringCompletedEventHandler completion)
+
+Disassembly:
+	0x055BF8B4 LDUR W8, [X21 - 0x18]
+	0x055BF8B8 CMP W8, 0x3
+	0x055BF8BC B.LS 0x55BF9B4
+	0x055BF8C0 LDR X1, [X19 + 0x10]
+	0x055BF8C4 MOV X21, X20
+	0x055BF8C8 STR X1, [X21 + 0x38]!
+	0x055BF8CC MOV X0, X21
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move X0, X1
+	004 Move X1, X2
+	005 Move X2, X31
+	006 Call WebClient.remove_UploadStringCompleted, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+
+Method: System.Byte[] <DownloadDataTaskAsync>b__204_1(System.Net.DownloadDataCompletedEventArgs args)
+
+Disassembly:
+	0x055BF8D0 BL 0x259CDBC
+	0x055BF8D4 LDUR W8, [X21 - 0x20]
+	0x055BF8D8 CMP W8, 0x4
+	0x055BF8DC B.LS 0x55BF9B4
+	0x055BF8E0 ADRP X23, 0x9FC000
+	0x055BF8E4 LDR X23, [X23 + 0xC18]
+	0x055BF8E8 MOV X21, X20
+	0x055BF8EC LDR X1, [X23]
+	0x055BF8F0 STR X1, [X21 + 0x40]!
+	0x055BF8F4 MOV X0, X21
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {13}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call AsyncCompletedEventArgs.RaiseExceptionIfNecessary, X0
+	009 Move X0, [X19+40]
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Void <DownloadDataTaskAsync>b__204_2(System.Net.WebClient webClient, System.Net.DownloadDataCompletedEventHandler completion)
+
+Disassembly:
+	0x055BF914 BL 0x4E0F280
+	0x055BF918 LDUR W8, [X21 - 0x28]
+	0x055BF91C CMP W8, 0x5
+	0x055BF920 B.LS 0x55BF9B4
+	0x055BF924 MOV X21, X20
+	0x055BF928 STR X0, [X21 + 0x48]!
+	0x055BF92C MOV X1, X0
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move X0, X1
+	004 Move X1, X2
+	005 Move X2, X31
+	006 Call WebClient.remove_DownloadDataCompleted, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+
+Method: System.Object <DownloadFileTaskAsync>b__206_1(System.ComponentModel.AsyncCompletedEventArgs args)
+
+Disassembly:
+	0x055BF930 MOV X0, X21
+	0x055BF934 BL 0x259CDBC
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Void <DownloadFileTaskAsync>b__206_2(System.Net.WebClient webClient, System.ComponentModel.AsyncCompletedEventHandler completion)
+
+Disassembly:
+	0x055BF938 LDUR W8, [X21 - 0x30]
+	0x055BF93C CMP W8, 0x6
+	0x055BF940 B.LS 0x55BF9B4
+	0x055BF944 LDR X1, [X23]
+	0x055BF948 ADRP X21, 0xA80000
+	0x055BF94C LDR X21, [X21 + 0x870]
+	0x055BF950 MOV X0, X20
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move X0, X1
+	004 Move X1, X2
+	005 Move X2, X31
+	006 Call WebClient.remove_DownloadFileCompleted, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+
+Method: System.Byte[] <UploadDataTaskAsync>b__210_1(System.Net.UploadDataCompletedEventArgs args)
+
+Disassembly:
+	0x055BF954 STR X1, [X0 + 0x50]!
+	0x055BF958 BL 0x259CDBC
+	0x055BF95C LDR X0, [X21]
+	0x055BF960 LDR X19, [X19 + 0x18]
+	0x055BF964 LDR W8, [X0 + 0xE0]
+	0x055BF968 CBNZ W8, 0x55BF970
+	0x055BF96C BL 0x259CF84
+	0x055BF970 MOV X0, X19
+	0x055BF974 BL 0x55BF9BC
+	0x055BF978 LDR W8, [X20 + 0x18]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {13}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call AsyncCompletedEventArgs.RaiseExceptionIfNecessary, X0
+	009 Move X0, [X19+40]
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Void <UploadDataTaskAsync>b__210_2(System.Net.WebClient webClient, System.Net.UploadDataCompletedEventHandler completion)
+
+Disassembly:
+	0x055BF998 MOV X1, X31
+	0x055BF99C BL 0x4C629C4
+	0x055BF9A0 LDP X20, X19, [X31 + 0x30]
+	0x055BF9A4 LDP X22, X21, [X31 + 0x20]
+	0x055BF9A8 LDP X30, X23, [X31 + 0x10]
+	0x055BF9AC ADD X31, X31, 0x40
+	0x055BF9B0 RET
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move X0, X1
+	004 Move X1, X2
+	005 Move X2, X31
+	006 Call WebClient.remove_UploadDataCompleted, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+
+Method: System.Byte[] <UploadFileTaskAsync>b__214_1(System.Net.UploadFileCompletedEventArgs args)
+
+Disassembly:
+	0x055BF9B4 BL 0x259D0AC
+	0x055BF9B8 BL 0x259D0A4
+	0x055BF9BC STR X30, [X31 - 0x20]!
+	0x055BF9C0 STP X20, X19, [X31 + 0x10]
+	0x055BF9C4 ADRP X20, 0xE70000
+	0x055BF9C8 LDRB W8, [X20 + 0xE16]
+	0x055BF9CC MOV X19, X0
+	0x055BF9D0 TBNZ X8, 0x0, 0x55BFA3C
+	0x055BF9D4 ADRP X0, 0x9F6000
+	0x055BF9D8 LDR X0, [X0 + 0x918]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {13}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call AsyncCompletedEventArgs.RaiseExceptionIfNecessary, X0
+	009 Move X0, [X19+40]
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Void <UploadFileTaskAsync>b__214_2(System.Net.WebClient webClient, System.Net.UploadFileCompletedEventHandler completion)
+
+Disassembly:
+	0x055BF9F8 ADRP X0, 0xA80000
+	0x055BF9FC LDR X0, [X0 + 0x870]
+	0x055BFA00 BL 0x259CE10
+	0x055BFA04 ADRP X0, 0x9F9000
+	0x055BFA08 LDR X0, [X0 + 0x408]
+	0x055BFA0C BL 0x259CE10
+	0x055BFA10 ADRP X0, 0x9F9000
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move X0, X1
+	004 Move X1, X2
+	005 Move X2, X31
+	006 Call WebClient.remove_UploadFileCompleted, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+
+Method: System.Byte[] <UploadValuesTaskAsync>b__218_1(System.Net.UploadValuesCompletedEventArgs args)
+
+Disassembly:
+	0x055BFA14 LDR X0, [X0 + 0x948]
+	0x055BFA18 BL 0x259CE10
+	0x055BFA1C ADRP X0, 0xA80000
+	0x055BFA20 LDR X0, [X0 + 0x918]
+	0x055BFA24 BL 0x259CE10
+	0x055BFA28 ADRP X0, 0xA43000
+	0x055BFA2C LDR X0, [X0 + 0x8F8]
+	0x055BFA30 BL 0x259CE10
+	0x055BFA34 MOVZ W8, 0x1
+	0x055BFA38 STRB W8, [X20 + 0xE16]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {13}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call AsyncCompletedEventArgs.RaiseExceptionIfNecessary, X0
+	009 Move X0, [X19+40]
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Void <UploadValuesTaskAsync>b__218_2(System.Net.WebClient webClient, System.Net.UploadValuesCompletedEventHandler completion)
+
+Disassembly:
+	0x055BFA58 B.NE 0x55BFA64
+	0x055BFA5C LDR W9, [X19 + 0x10]
+	0x055BFA60 CBZ W9, 0x55BFB48
+	0x055BFA64 ADRP X20, 0x9F6000
+	0x055BFA68 LDR X20, [X20 + 0x918]
+	0x055BFA6C LDRB W11, [X8 + 0x130]
+	0x055BFA70 LDR X9, [X20]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {8}
+	003 Move X0, X1
+	004 Move X1, X2
+	005 Move X2, X31
+	006 Call WebClient.remove_UploadValuesCompleted, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+

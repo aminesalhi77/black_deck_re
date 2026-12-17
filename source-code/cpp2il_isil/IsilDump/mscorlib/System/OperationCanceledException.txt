@@ -1,0 +1,239 @@
+Type: System.OperationCanceledException
+
+Method: System.Threading.CancellationToken get_CancellationToken()
+
+Disassembly:
+	0x04E24BD8 CBNZ X23, 0x4E24BAC
+	0x04E24BDC MOV X24, X31
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Return X0
+
+Method: System.Void set_CancellationToken(System.Threading.CancellationToken value)
+
+Disassembly:
+	0x04E24BE0 ADRP X25, 0x1607000
+	0x04E24BE4 LDRB W8, [X25 + 0x304]
+	0x04E24BE8 CBNZ W8, 0x4E24C0C
+
+ISIL:
+	001 Move [X0+144], X1
+	002 Move X1, X31
+	003 Call 0x25A0DBC
+	004 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04E24BEC ADRP X0, 0x11E6000
+	0x04E24BF0 LDR X0, [X0 + 0x100]
+	0x04E24BF4 BL 0x259CE10
+	0x04E24BF8 ADRP X0, 0x11DA000
+	0x04E24BFC LDR X0, [X0 + 0x330]
+	0x04E24C00 BL 0x259CE10
+	0x04E24C04 MOVZ W8, 0x1
+	0x04E24C08 STRB W8, [X25 + 0x304]
+	0x04E24C0C CMP W21, W23
+	0x04E24C10 B.NE 0x4E24C44
+	0x04E24C14 CBZ W21, 0x4E24C3C
+	0x04E24C18 ADRP X8, 0x11E6000
+	0x04E24C1C LDR X8, [X8 + 0x100]
+	0x04E24C20 MOV X0, X20
+	0x04E24C24 MOV X1, X21
+	0x04E24C28 MOV X2, X24
+	0x04E24C2C LDR X4, [X8]
+	0x04E24C30 MOV X3, X23
+	0x04E24C34 BL 0x4C6A390
+	0x04E24C38 TBZ X0, 0x0, 0x4E24C44
+	0x04E24C3C MOVZ W8, 0x7F800000
+	0x04E24C40 B 0x4E24D88
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x160B6E6]
+	006 Move X21, [0x11F4BA8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x11F4BA8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1766], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Call SystemException..ctor, X0, X1
+	019 Move W8, 0x153B
+	020 NotImplemented "Instruction MOVK not yet implemented."
+	021 Move [X19+96], W8
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x04E24CBC ADRP X8, 0x11E6000
+	0x04E24CC0 LDR X8, [X8 + 0x100]
+	0x04E24CC4 MOV X0, X20
+	0x04E24CC8 MOV X1, X21
+	0x04E24CCC MOV X2, X24
+	0x04E24CD0 LDR X4, [X8]
+	0x04E24CD4 MOV X3, X23
+	0x04E24CD8 BL 0x4C6A390
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call SystemException..ctor, X0, X1
+	005 Move W8, 0x153B
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 Move [X19+96], W8
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception innerException)
+
+Disassembly:
+	0x04E24CDC TBZ X0, 0x0, 0x4E24CE8
+	0x04E24CE0 MOVZ W8, 0xFF800000
+	0x04E24CE4 B 0x4E24D88
+	0x04E24CE8 LDRB W8, [X26 + 0x743]
+	0x04E24CEC LDR X22, [X22 + 0x68]
+	0x04E24CF0 CBZ W8, 0x4E24D10
+	0x04E24CF4 CBZ X22, 0x4E24D28
+	0x04E24CF8 MOV X0, X22
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call SystemException..ctor, X0, X1, X2
+	005 Move W8, 0x153B
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 Move [X19+96], W8
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Void .ctor(System.Threading.CancellationToken token)
+
+Disassembly:
+	0x04E24D7C BL 0x4C6A390
+	0x04E24D80 TBZ X0, 0x0, 0x4E24DA8
+	0x04E24D84 MOVZ W8, 0x7FC00000
+	0x04E24D88 STR W8, [X19]
+	0x04E24D8C MOVZ W0, 0x1
+	0x04E24D90 LDP X20, X19, [X31 + 0x40]
+	0x04E24D94 LDP X22, X21, [X31 + 0x30]
+	0x04E24D98 LDP X24, X23, [X31 + 0x20]
+	0x04E24D9C LDP X26, X25, [X31 + 0x10]
+	0x04E24DA0 LDR X30, [X31], #0x50
+	0x04E24DA4 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X20, X0
+	006 Call OperationCanceledException..ctor, X0
+	007 Move [X20+144], X19
+	008 Move X0, X20
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X1, X31
+	012 Move X30, [X31+32]
+	013 Call 0x25A0DBC
+	014 Return 
+
+Method: System.Void .ctor(System.String message, System.Threading.CancellationToken token)
+
+Disassembly:
+	0x04E24DA8 MOV W0, W31
+	0x04E24DAC B 0x4E24D90
+	0x04E24DB0 BL 0x259D0A4
+	0x04E24DB4 STP X30, X23, [X31 - 0x30]!
+	0x04E24DB8 STP X22, X21, [X31 + 0x10]
+	0x04E24DBC STP X20, X19, [X31 + 0x20]
+	0x04E24DC0 MOV W20, W1
+	0x04E24DC4 MOV X22, X0
+	0x04E24DC8 MOV W0, W1
+	0x04E24DCC MOV X1, X31
+	0x04E24DD0 MOV X19, X3
+	0x04E24DD4 MOV X21, X2
+	0x04E24DD8 BL 0x4DB9D78
+	0x04E24DDC CBZ X22, 0x4E24E44
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X2
+	005 Move X20, X0
+	006 Call SystemException..ctor, X0, X1
+	007 Move W8, 0x153B
+	008 Move [X20+144], X19
+	009 NotImplemented "Instruction MOVK not yet implemented."
+	010 Move [X20-48], W8
+	011 Move X0, X20
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X1, X31
+	015 Move X30, [X31+32]
+	016 Call 0x25A0DBC
+	017 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception innerException, System.Threading.CancellationToken token)
+
+Disassembly:
+	0x04E24DE0 ADRP X23, 0x15FC000
+	0x04E24DE4 LDRB W8, [X23 + 0x743]
+	0x04E24DE8 CBNZ W8, 0x4E24E00
+	0x04E24DEC ADRP X0, 0x11A0000
+	0x04E24DF0 LDR X0, [X0 + 0xA58]
+	0x04E24DF4 BL 0x259CE10
+	0x04E24DF8 MOVZ W8, 0x1
+	0x04E24DFC STRB W8, [X23 + 0x743]
+	0x04E24E00 MOV X0, X22
+	0x04E24E04 MOV X1, X31
+	0x04E24E08 BL 0x4C60900
+	0x04E24E0C LDR W22, [X22 + 0x10]
+	0x04E24E10 MOV X23, X0
+	0x04E24E14 MOV X0, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X3
+	005 Move X20, X0
+	006 Call SystemException..ctor, X0, X1, X2
+	007 Move W8, 0x153B
+	008 Move [X20+144], X19
+	009 NotImplemented "Instruction MOVK not yet implemented."
+	010 Move [X20-48], W8
+	011 Move X0, X20
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X1, X31
+	015 Move X30, [X31+32]
+	016 Call 0x25A0DBC
+	017 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x04E24E18 MOV X1, X31
+
+ISIL:
+No ISIL was generated

@@ -1,0 +1,114 @@
+Type: System.Numerics.ConstantHelper
+
+Method: System.Byte GetByteWithAllBitsSet()
+
+Disassembly:
+	0x04D488A4 LDR X0, [X0 + 0x330]
+	0x04D488A8 BL 0x259CE10
+
+ISIL:
+	001 Move W0, 255
+	002 Return X0
+
+Method: System.SByte GetSByteWithAllBitsSet()
+
+Disassembly:
+	0x04D488AC MOVZ W8, 0x1
+	0x04D488B0 STRB W8, [X22 + 0xEE7]
+
+ISIL:
+	001 Move W0, 255
+	002 Return X0
+
+Method: System.UInt16 GetUInt16WithAllBitsSet()
+
+Disassembly:
+	0x04D488B4 LDR X0, [X21]
+	0x04D488B8 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move W0, 0xFFFF
+	002 Return X0
+
+Method: System.Int16 GetInt16WithAllBitsSet()
+
+Disassembly:
+	0x04D488BC CBNZ W8, 0x4D488C4
+	0x04D488C0 BL 0x259CF84
+
+ISIL:
+	001 Move W0, 0xFFFF
+	002 Return X0
+
+Method: System.UInt32 GetUInt32WithAllBitsSet()
+
+Disassembly:
+	0x04D488C4 MOV X0, X20
+	0x04D488C8 MOV X1, X19
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W0, TEMP
+	004 Return X0
+
+Method: System.Int32 GetInt32WithAllBitsSet()
+
+Disassembly:
+	0x04D488CC BL 0x4D484BC
+	0x04D488D0 CMP W0, W19
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W0, TEMP
+	004 Return X0
+
+Method: System.UInt64 GetUInt64WithAllBitsSet()
+
+Disassembly:
+	0x04D488D4 LDP X20, X19, [X31 + 0x20]
+	0x04D488D8 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move X0, TEMP
+	004 Return X0
+
+Method: System.Int64 GetInt64WithAllBitsSet()
+
+Disassembly:
+	0x04D488DC CSET W0, EQ
+	0x04D488E0 LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move X0, TEMP
+	004 Return X0
+
+Method: System.Single GetSingleWithAllBitsSet()
+
+Disassembly:
+	0x04D488E4 RET
+	0x04D488E8 STR X30, [X31 - 0x30]!
+	0x04D488EC STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move S0, W8
+	005 Return V0
+
+Method: System.Double GetDoubleWithAllBitsSet()
+
+Disassembly:
+	0x04D488F0 STP X20, X19, [X31 + 0x20]
+	0x04D488F4 ADRP X22, 0x16E2000
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Return V0
+

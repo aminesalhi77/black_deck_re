@@ -1,0 +1,114 @@
+Type: System.Numerics.ConstantHelper
+
+Method: System.Byte GetByteWithAllBitsSet()
+
+Disassembly:
+	0x050C58C8 BL 0x259CDBC
+	0x050C58CC STR X21, [X20 + 0x10]
+
+ISIL:
+	001 Move W0, 255
+	002 Return X0
+
+Method: System.SByte GetSByteWithAllBitsSet()
+
+Disassembly:
+	0x050C58D0 STR W19, [X20 + 0x18]
+	0x050C58D4 STRB W23, [X20 + 0x8]
+
+ISIL:
+	001 Move W0, 255
+	002 Return X0
+
+Method: System.UInt16 GetUInt16WithAllBitsSet()
+
+Disassembly:
+	0x050C58D8 STRB W24, [X20 + 0xA]
+	0x050C58DC STRB W24, [X20 + 0x9]
+
+ISIL:
+	001 Move W0, 0xFFFF
+	002 Return X0
+
+Method: System.Int16 GetInt16WithAllBitsSet()
+
+Disassembly:
+	0x050C58E0 LDP X20, X19, [X31 + 0x40]
+	0x050C58E4 LDP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move W0, 0xFFFF
+	002 Return X0
+
+Method: System.UInt32 GetUInt32WithAllBitsSet()
+
+Disassembly:
+	0x050C58E8 LDP X24, X23, [X31 + 0x20]
+	0x050C58EC LDP X26, X25, [X31 + 0x10]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W0, TEMP
+	004 Return X0
+
+Method: System.Int32 GetInt32WithAllBitsSet()
+
+Disassembly:
+	0x050C58F0 LDR X30, [X31], #0x50
+	0x050C58F4 RET
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W0, TEMP
+	004 Return X0
+
+Method: System.UInt64 GetUInt64WithAllBitsSet()
+
+Disassembly:
+	0x050C58F8 STR X30, [X31 - 0x40]!
+	0x050C58FC STP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move X0, TEMP
+	004 Return X0
+
+Method: System.Int64 GetInt64WithAllBitsSet()
+
+Disassembly:
+	0x050C5900 STP X22, X21, [X31 + 0x20]
+	0x050C5904 STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move X0, TEMP
+	004 Return X0
+
+Method: System.Single GetSingleWithAllBitsSet()
+
+Disassembly:
+	0x050C5908 ADRP X19, 0x1368000
+	0x050C590C ADRP X24, 0xF62000
+	0x050C5910 LDRB W8, [X19 + 0x251]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move S0, W8
+	005 Return V0
+
+Method: System.Double GetDoubleWithAllBitsSet()
+
+Disassembly:
+	0x050C5914 LDR X24, [X24 + 0x260]
+	0x050C5918 MOV W20, W3
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Return V0
+

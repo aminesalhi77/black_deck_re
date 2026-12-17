@@ -1,0 +1,140 @@
+Type: SummonDropRateCardUI
+
+Method: System.Boolean RarityFrameVisible()
+
+Disassembly:
+	0x02EE8334 LDRB W8, [X20 + 0xBFB]
+	0x02EE8338 LDR X19, [X19 + 0xB60]
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Void Setup(BlackDeck.IConfigCard cardConfig, System.Action`1<BlackDeck.IConfigCard> onCardClicked)
+
+Disassembly:
+	0x02EE833C TBNZ X8, 0x0, 0x2EE836C
+	0x02EE8340 ADRP X0, 0x30F2000
+	0x02EE8344 LDR X0, [X0 + 0xD00]
+	0x02EE8348 BL 0x259CE10
+	0x02EE834C ADRP X0, 0x30CE000
+	0x02EE8350 LDR X0, [X0 + 0xB60]
+	0x02EE8354 BL 0x259CE10
+	0x02EE8358 ADRP X0, 0x30F2000
+	0x02EE835C LDR X0, [X0 + 0xD08]
+	0x02EE8360 BL 0x259CE10
+	0x02EE8364 MOVZ W8, 0x1
+	0x02EE8368 STRB W8, [X20 + 0xBFB]
+	0x02EE836C LDR X0, [X19]
+	0x02EE8370 LDR W8, [X0 + 0xE0]
+	0x02EE8374 CBNZ W8, 0x2EE837C
+	0x02EE8378 BL 0x259CF84
+	0x02EE837C ADRP X20, 0x3537000
+	0x02EE8380 LDRB W8, [X20 + 0xEA5]
+	0x02EE8384 CBNZ W8, 0x2EE839C
+	0x02EE8388 ADRP X0, 0x30CE000
+	0x02EE838C LDR X0, [X0 + 0xB60]
+	0x02EE8390 BL 0x259CE10
+	0x02EE8394 MOVZ W8, 0x1
+	0x02EE8398 STRB W8, [X20 + 0xEA5]
+	0x02EE839C LDR X0, [X19]
+	0x02EE83A0 LDR W8, [X0 + 0xE0]
+	0x02EE83A4 CBNZ W8, 0x2EE83B0
+	0x02EE83A8 BL 0x259CF84
+	0x02EE83AC LDR X0, [X19]
+	0x02EE83B0 LDR X8, [X0 + 0xB8]
+	0x02EE83B4 LDR X19, [X8 + 0x48]
+	0x02EE83B8 CBZ X19, 0x2EE8460
+	0x02EE83BC ADRP X9, 0x30F2000
+	0x02EE83C0 LDR X9, [X9 + 0xD00]
+	0x02EE83C4 LDR X8, [X19]
+	0x02EE83C8 LDR X21, [X9]
+	0x02EE83CC ADRP X9, 0x30F2000
+	0x02EE83D0 LDR X9, [X9 + 0xD08]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move X19, X1
+	009 NotImplemented "Instruction CSET not yet implemented."
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move X1, X31
+	012 Move X21, X2
+	013 Move X20, X0
+	014 NotImplemented "Instruction CSET not yet implemented."
+	015 Call Component.get_gameObject, X0
+	016 Compare X0, 0
+	017 JumpIfEqual {50}
+	018 And W22, W22, W23
+	019 Move W1, W22
+	020 Move X2, X31
+	021 Call GameObject.SetActive, X0, X1
+	022 Compare W22, 0
+	023 JumpIfEqual {43}
+	024 Move X0, X20
+	025 Move [X0+184], X19
+	026 Move X1, X19
+	027 Call 0x25A0DBC
+	028 Move X0, X20
+	029 Move [X0+192], X21
+	030 Move X1, X21
+	031 Call 0x25A0DBC
+	032 Move X0, X20
+	033 Move X1, X19
+	034 Move X20, [X31+32]
+	035 Move X19, [X31+40]
+	036 Move X22, [X31+16]
+	037 Move X21, [X31+24]
+	038 Move X2, X31
+	039 Move X30, [X31+48]
+	040 Move X23, [X31+56]
+	041 Call CardFakeUI.Setup, X0, X1
+	042 Return 
+	043 Move X20, [X31+32]
+	044 Move X19, [X31+40]
+	045 Move X22, [X31+16]
+	046 Move X21, [X31+24]
+	047 Move X30, [X31+48]
+	048 Move X23, [X31+56]
+	049 Return 
+	050 Call 0x25A10A4
+
+Method: System.Void OnClick()
+
+Disassembly:
+	0x02EE83D4 LDR X1, [X21 + 0x20]
+	0x02EE83D8 LDRH W2, [X21 + 0x50]
+	0x02EE83DC LDR X20, [X9]
+	0x02EE83E0 LDRH W9, [X8 + 0x12E]
+	0x02EE83E4 CBZ X9, 0x2EE8408
+	0x02EE83E8 LDR X10, [X8 + 0xB0]
+	0x02EE83EC ADD X10, X10, 0x8
+	0x02EE83F0 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X8, [X0+192]
+	002 Compare X8, 0
+	003 JumpIfEqual {9}
+	004 Move X1, [X0+184]
+	005 Move X3, [X8+24]
+	006 Move X0, [X8+64]
+	007 Move X2, [X8+40]
+	008 CallNoReturn X3
+	009 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02EE83F4 CMP X11, X1
+	0x02EE83F8 B.EQ 0x2EE8414
+
+ISIL:
+	001 Move X1, X31
+	002 Call CardFakeUI..ctor, X0
+	003 Return 
+

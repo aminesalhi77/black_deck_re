@@ -1,0 +1,708 @@
+Type: UnityEngine.Hash128
+
+Method: System.Void .ctor(System.UInt32 u32_0, System.UInt32 u32_1, System.UInt32 u32_2, System.UInt32 u32_3)
+
+Disassembly:
+	0x059C9478 STP X20, X19, [X31 + 0x10]
+	0x059C947C ADRP X20, 0xA6C000
+	0x059C9480 LDR X1, [X20 + 0x148]
+	0x059C9484 MOV X19, X0
+	0x059C9488 CBNZ X1, 0x59C94A0
+	0x059C948C ADRP X0, 0xFFFFFFFFFB612000
+
+ISIL:
+	001 Move W8, W1
+	002 Move W9, W3
+	003 NotImplemented "Instruction BFM not yet implemented."
+	004 NotImplemented "Instruction BFM not yet implemented."
+	005 Move [X0], X8
+	006 Move [X0+8], X9
+	007 Return 
+
+Method: System.Void .ctor(System.UInt64 u64_0, System.UInt64 u64_1)
+
+Disassembly:
+	0x059C9490 ADD X0, X0, 0x671
+	0x059C9494 BL 0x259CDD4
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], X2
+	003 Return 
+
+Method: System.Boolean get_isValid()
+
+Disassembly:
+	0x059C9498 MOV X1, X0
+	0x059C949C STR X0, [X20 + 0x148]
+	0x059C94A0 MOV X0, X19
+	0x059C94A4 LDP X20, X19, [X31 + 0x10]
+	0x059C94A8 LDR X30, [X31], #0x20
+	0x059C94AC BR X1
+	0x059C94B0 STP X30, X21, [X31 - 0x20]!
+	0x059C94B4 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move W0, 1
+	005 Return X0
+	006 Move X8, [X0+8]
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 NotImplemented "Instruction CSET not yet implemented."
+	009 Return X0
+
+Method: System.Int32 CompareTo(UnityEngine.Hash128 rhs)
+
+Disassembly:
+	0x059C94B8 ADRP X21, 0xA6C000
+	0x059C94BC LDR X2, [X21 + 0x150]
+	0x059C94C0 MOV X19, X1
+	0x059C94C4 MOV X20, X0
+	0x059C94C8 CBNZ X2, 0x59C94E0
+	0x059C94CC ADRP X0, 0xFFFFFFFFFB602000
+	0x059C94D0 ADD X0, X0, 0xCBF
+	0x059C94D4 BL 0x259CDD4
+	0x059C94D8 MOV X2, X0
+	0x059C94DC STR X0, [X21 + 0x150]
+	0x059C94E0 MOV X0, X20
+	0x059C94E4 MOV X1, X19
+	0x059C94E8 LDP X20, X19, [X31 + 0x10]
+	0x059C94EC LDP X30, X21, [X31], #0x20
+	0x059C94F0 BR X2
+	0x059C94F4 STR X30, [X31 - 0x20]!
+	0x059C94F8 STP X20, X19, [X31 + 0x10]
+	0x059C94FC MOV X1, X31
+	0x059C9500 MOV X19, X0
+	0x059C9504 BL 0x4E560C0
+	0x059C9508 ADRP X20, 0xA6C000
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X9, [X0+8]
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 NotImplemented "Instruction CSEL not yet implemented."
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 NotImplemented "Instruction CSET not yet implemented."
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 NotImplemented "Instruction CSET not yet implemented."
+	014 NotImplemented "Instruction CSET not yet implemented."
+	015 NotImplemented "Instruction CSEL not yet implemented."
+	016 And W8, W8, W10
+	017 Or W8, W9, W8
+	018 Xor W0, W8, 1
+	019 Return X0
+	020 Move TEMP, 0
+	021 Not TEMP
+	022 Move W0, TEMP
+	023 Return X0
+
+Method: System.String ToString()
+
+Disassembly:
+	0x059C9560 MOV X8, X0
+	0x059C9564 STR X0, [X20 + 0x148]
+	0x059C9568 MOV X0, X19
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X1, [X0+8]
+	003 Move X0, X8
+
+Method: UnityEngine.Hash128 Parse(System.String hashString)
+
+Disassembly:
+	0x059C95AC CBNZ X20, 0x59C95C4
+	0x059C95B0 LDP X20, X19, [X31 + 0x10]
+	0x059C95B4 LDP X30, X21, [X31], #0x20
+	0x059C95B8 RET
+	0x059C95BC MOV X20, X31
+	0x059C95C0 B 0x59C95D0
+	0x059C95C4 MOV X0, X20
+	0x059C95C8 BL 0x259D09C
+	0x059C95CC MOV X21, X0
+	0x059C95D0 MOV X0, X19
+	0x059C95D4 MOV X1, X31
+	0x059C95D8 BL 0x4E642A0
+	0x059C95DC CBNZ X20, 0x59C95E8
+	0x059C95E0 MOV X0, X21
+	0x059C95E4 BL 0x2682F48
+	0x059C95E8 MOV X0, X20
+	0x059C95EC BL 0x259D09C
+	0x059C95F0 BL 0x22DA5F4
+	0x059C95F4 SUB X31, X31, 0x30
+	0x059C95F8 STR D8, [X31 + 0x10]
+	0x059C95FC STR X30, [X31 + 0x18]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [0xA700E0]
+	007 Move X19, X0
+	008 Move [X31], X31
+	009 Compare X8, 0
+	010 JumpIfNotEqual {15}
+	011 Add X0, X0, 461
+	012 Call 0x25A0DD4
+	013 Move X8, X0
+	014 Move [X20+224], X0
+	015 Add X1, X31, 0
+	016 Move X0, X19
+	017 NotImplemented "Instruction BLR not yet implemented."
+	018 Move X0, [X31]
+	019 Move X1, [X31+8]
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X30, [X31+16]
+	023 Add X31, X31, 48
+	024 Return X0
+
+Method: System.String Hash128ToStringImpl(UnityEngine.Hash128 hash)
+
+Disassembly:
+	0x059C956C BLR X8
+	0x059C9570 MOV X0, X19
+	0x059C9574 LDP X20, X19, [X31 + 0x10]
+	0x059C9578 MOV X1, X31
+	0x059C957C LDP X30, X21, [X31], #0x20
+	0x059C9580 B 0x4E642A0
+	0x059C9584 CMP W1, 0x1
+	0x059C9588 MOV X21, X0
+	0x059C958C B.NE 0x59C95BC
+	0x059C9590 MOV X0, X21
+	0x059C9594 BL 0x5C702E0
+	0x059C9598 LDR X20, [X0]
+	0x059C959C BL 0x5C702F0
+	0x059C95A0 MOV X0, X19
+	0x059C95A4 MOV X1, X31
+	0x059C95A8 BL 0x4E642A0
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X8, [0xA700E8]
+	005 Move [X31], X0
+	006 Move [X31+8], X1
+	007 Compare X8, 0
+	008 JumpIfNotEqual {13}
+	009 Add X0, X0, 1395
+	010 Call 0x25A0DD4
+	011 Move X8, X0
+	012 Move [X19+232], X0
+	013 Add X0, X31, 0
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Add X31, X31, 32
+	018 Return X0
+
+Method: System.Void ComputeFromString(System.String data, ref UnityEngine.Hash128 hash)
+
+Disassembly:
+	0x059C9680 ADRP X0, 0xFFFFFFFFFB636000
+	0x059C9684 ADD X0, X0, 0xFA0
+	0x059C9688 BL 0x259CDD4
+	0x059C968C MOV X2, X0
+	0x059C9690 STR X0, [X21 + 0x180]
+	0x059C9694 MOV X0, X20
+	0x059C9698 MOV X1, X19
+	0x059C969C LDP X20, X19, [X31 + 0x20]
+	0x059C96A0 LDP X30, X21, [X31 + 0x10]
+	0x059C96A4 MOV V0.16B, V8.16B
+	0x059C96A8 LDR V8, [X31], #0x30
+	0x059C96AC BR X2
+	0x059C96B0 STR X30, [X31 - 0x20]!
+	0x059C96B4 STP X20, X19, [X31 + 0x10]
+	0x059C96B8 ADRP X20, 0xA6C000
+	0x059C96BC LDR X1, [X20 + 0x158]
+	0x059C96C0 MOV X19, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X2, [0xA700D0]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Compare X2, 0
+	009 JumpIfNotEqual {14}
+	010 Add X0, X0, 2302
+	011 Call 0x25A0DD4
+	012 Move X2, X0
+	013 Move [X21+208], X0
+	014 Move X0, X20
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X30, [X31+32]
+	019 Move X21, [X31+40]
+	020 CallNoReturn X2
+
+Method: UnityEngine.Hash128 Compute(System.String data)
+
+Disassembly:
+	0x059C96C4 CBNZ X1, 0x59C96DC
+	0x059C96C8 ADRP X0, 0xFFFFFFFFFB62B000
+	0x059C96CC ADD X0, X0, 0x89
+	0x059C96D0 BL 0x259CDD4
+	0x059C96D4 MOV X1, X0
+	0x059C96D8 STR X0, [X20 + 0x158]
+	0x059C96DC MOV X0, X19
+	0x059C96E0 LDP X20, X19, [X31 + 0x10]
+	0x059C96E4 LDR X30, [X31], #0x20
+	0x059C96E8 BR X1
+	0x059C96EC STP X30, X21, [X31 - 0x20]!
+	0x059C96F0 STP X20, X19, [X31 + 0x10]
+	0x059C96F4 ADRP X21, 0xA6C000
+	0x059C96F8 LDR X2, [X21 + 0x160]
+	0x059C96FC MOV X19, X1
+	0x059C9700 MOV X20, X0
+	0x059C9704 CBNZ X2, 0x59C971C
+	0x059C9708 ADRP X0, 0xFFFFFFFFFB601000
+	0x059C970C ADD X0, X0, 0x2DA
+	0x059C9710 BL 0x259CDD4
+	0x059C9714 MOV X2, X0
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [0xA700D0]
+	007 Move X19, X0
+	008 Move [X31], X31
+	009 Compare X8, 0
+	010 JumpIfNotEqual {15}
+	011 Add X0, X0, 2302
+	012 Call 0x25A0DD4
+	013 Move X8, X0
+	014 Move [X20+208], X0
+	015 Add X1, X31, 0
+	016 Move X0, X19
+	017 NotImplemented "Instruction BLR not yet implemented."
+	018 Move X0, [X31]
+	019 Move X1, [X31+8]
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X30, [X31+16]
+	023 Add X31, X31, 48
+	024 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x059C9718 STR X0, [X21 + 0x160]
+	0x059C971C MOV X0, X20
+	0x059C9720 MOV X1, X19
+	0x059C9724 LDP X20, X19, [X31 + 0x10]
+	0x059C9728 LDP X30, X21, [X31], #0x20
+	0x059C972C BR X2
+	0x059C9730 STR X30, [X31 - 0x20]!
+	0x059C9734 STP X20, X19, [X31 + 0x10]
+	0x059C9738 ADRP X20, 0xA6C000
+	0x059C973C LDR X1, [X20 + 0x168]
+	0x059C9740 MOV X19, X0
+	0x059C9744 CBNZ X1, 0x59C975C
+	0x059C9748 ADRP X0, 0xFFFFFFFFFB614000
+	0x059C974C ADD X0, X0, 0x6FB
+	0x059C9750 BL 0x259CDD4
+	0x059C9754 MOV X1, X0
+	0x059C9758 STR X0, [X20 + 0x168]
+	0x059C975C MOV X0, X19
+	0x059C9760 LDP X20, X19, [X31 + 0x10]
+	0x059C9764 LDR X30, [X31], #0x20
+	0x059C9768 BR X1
+	0x059C976C STR X30, [X31 - 0x30]!
+	0x059C9770 STP X22, X21, [X31 + 0x10]
+	0x059C9774 STP X20, X19, [X31 + 0x20]
+	0x059C9778 ADRP X22, 0xA6C000
+	0x059C977C LDR X3, [X22 + 0x170]
+	0x059C9780 MOV X19, X2
+	0x059C9784 MOV X20, X1
+	0x059C9788 MOV X21, X0
+	0x059C978C CBNZ X3, 0x59C97A4
+	0x059C9790 ADRP X0, 0xFFFFFFFFFB626000
+	0x059C9794 ADD X0, X0, 0x246
+	0x059C9798 BL 0x259CDD4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xA700D8]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x687B28]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+216], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x687B28]
+	019 Move X9, [X19]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X20, [X20]
+	024 Move X21, [X20+8]
+	025 Move X0, X19
+	026 Call 0x25A0F90
+	027 Move X8, [X0]
+	028 Move X9, [X0+8]
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 NotImplemented "Instruction CSET not yet implemented."
+	031 NotImplemented "Instruction CMP not yet implemented."
+	032 NotImplemented "Instruction CSET not yet implemented."
+	033 And W0, W8, W9
+	034 Move X20, [X31+16]
+	035 Move X19, [X31+24]
+	036 Move X30, [X31+32]
+	037 Move X21, [X31+40]
+	038 Return X0
+
+Method: System.Boolean Equals(UnityEngine.Hash128 obj)
+
+Disassembly:
+	0x059C97B4 LDP X22, X21, [X31 + 0x10]
+	0x059C97B8 LDR X30, [X31], #0x30
+	0x059C97BC BR X3
+	0x059C97C0 STR X30, [X31 - 0x30]!
+	0x059C97C4 STP X22, X21, [X31 + 0x10]
+	0x059C97C8 STP X20, X19, [X31 + 0x20]
+	0x059C97CC ADRP X21, 0xA6C000
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X9, [X0+8]
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 And W0, W8, W9
+	008 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x059C97D0 LDRB W8, [X21 + 0x178]
+	0x059C97D4 MOV X19, X1
+	0x059C97D8 MOV X20, X0
+	0x059C97DC TBNZ X8, 0x0, 0x59C9800
+	0x059C97E0 ADRP X0, 0x623000
+	0x059C97E4 LDR X0, [X0 + 0x298]
+	0x059C97E8 BL 0x259CE10
+	0x059C97EC ADRP X0, 0x5EC000
+	0x059C97F0 LDR X0, [X0 + 0xB28]
+	0x059C97F4 BL 0x259CE10
+	0x059C97F8 MOVZ W8, 0x1
+	0x059C97FC STRB W8, [X21 + 0x178]
+	0x059C9800 CBZ X19, 0x59C985C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X1, X31
+	005 Move X19, X0
+	006 Call UInt64.GetHashCode, X0
+	007 Move W20, W0
+	008 Add X0, X19, 8
+	009 Move X1, X31
+	010 Call UInt64.GetHashCode, X0
+	011 Xor W0, W0, W20
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return X0
+
+Method: System.Int32 CompareTo(System.Object obj)
+
+Disassembly:
+	0x059C9804 CMP X20, X19
+	0x059C9808 B.EQ 0x59C9864
+	0x059C980C MOV X0, X19
+	0x059C9810 MOV X1, X31
+	0x059C9814 BL 0x4E56888
+	0x059C9818 MOV X21, X0
+	0x059C981C MOV X0, X20
+	0x059C9820 MOV X1, X31
+	0x059C9824 BL 0x4E56888
+	0x059C9828 ADRP X8, 0x5EC000
+	0x059C982C LDR X8, [X8 + 0xB28]
+	0x059C9830 MOV X22, X0
+	0x059C9834 LDR X8, [X8]
+	0x059C9838 LDR W9, [X8 + 0xE0]
+	0x059C983C CBNZ W9, 0x59C9848
+	0x059C9840 MOV X0, X8
+	0x059C9844 BL 0x259CF84
+	0x059C9848 MOV X0, X21
+	0x059C984C MOV X1, X22
+	0x059C9850 MOV X2, X31
+	0x059C9854 BL 0x4E2AE18
+	0x059C9858 TBZ X0, 0x0, 0x59C9878
+	0x059C985C MOV W0, W31
+	0x059C9860 B 0x59C9868
+	0x059C9864 MOVZ W0, 0x1
+	0x059C9868 LDP X20, X19, [X31 + 0x20]
+	0x059C986C LDP X22, X21, [X31 + 0x10]
+	0x059C9870 LDR X30, [X31], #0x30
+	0x059C9874 RET
+	0x059C9878 ADRP X9, 0x623000
+	0x059C987C LDR X9, [X9 + 0x298]
+	0x059C9880 LDR X8, [X19]
+	0x059C9884 LDR X1, [X9]
+	0x059C9888 LDRB W10, [X8 + 0x130]
+	0x059C988C LDRB W9, [X1 + 0x130]
+	0x059C9890 CMP W10, W9
+	0x059C9894 B.CC 0x59C98C4
+	0x059C9898 LDR X8, [X8 + 0xC8]
+	0x059C989C ADD X8, X8, X9, 0x3, LSL
+	0x059C98A0 LDUR X8, [X8 - 0x8]
+	0x059C98A4 CMP X8, X1
+	0x059C98A8 B.NE 0x59C98C4
+	0x059C98AC MOV X0, X20
+	0x059C98B0 MOV X1, X19
+	0x059C98B4 LDP X20, X19, [X31 + 0x20]
+	0x059C98B8 LDP X22, X21, [X31 + 0x10]
+	0x059C98BC LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xA700D9]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x687B28]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+217], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x687B28]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, 1
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return X0
+	028 Move X0, X20
+	029 Call 0x25A0F90
+	030 Move X8, [X0]
+	031 Move X10, [X0+8]
+	032 Move X9, [X19]
+	033 Move X11, [X19+8]
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 NotImplemented "Instruction CSET not yet implemented."
+	036 NotImplemented "Instruction CMP not yet implemented."
+	037 NotImplemented "Instruction CSET not yet implemented."
+	038 NotImplemented "Instruction CSEL not yet implemented."
+	039 NotImplemented "Instruction CMP not yet implemented."
+	040 NotImplemented "Instruction CMP not yet implemented."
+	041 NotImplemented "Instruction CSET not yet implemented."
+	042 NotImplemented "Instruction CSET not yet implemented."
+	043 NotImplemented "Instruction CMP not yet implemented."
+	044 NotImplemented "Instruction CSET not yet implemented."
+	045 NotImplemented "Instruction CSET not yet implemented."
+	046 NotImplemented "Instruction CSEL not yet implemented."
+	047 And W8, W8, W11
+	048 Or W8, W9, W8
+	049 Xor W0, W8, 1
+	050 Move TEMP, 0
+	051 Not TEMP
+	052 Move W0, TEMP
+
+Method: System.Boolean op_Equality(UnityEngine.Hash128 hash1, UnityEngine.Hash128 hash2)
+
+Disassembly:
+	0x059C979C MOV X3, X0
+	0x059C97A0 STR X0, [X22 + 0x170]
+	0x059C97A4 MOV X0, X21
+	0x059C97A8 MOV X1, X20
+	0x059C97AC MOV X2, X19
+	0x059C97B0 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 And W0, W8, W9
+	006 Return X0
+
+Method: System.Boolean op_Inequality(UnityEngine.Hash128 hash1, UnityEngine.Hash128 hash2)
+
+Disassembly:
+	0x059C98C0 B 0x59C98CC
+	0x059C98C4 MOV X0, X19
+	0x059C98C8 BL 0x259D440
+	0x059C98CC SUB X31, X31, 0x30
+	0x059C98D0 STP X30, X21, [X31 + 0x10]
+	0x059C98D4 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 Or W0, W8, W9
+	006 Return X0
+
+Method: System.Boolean op_LessThan(UnityEngine.Hash128 x, UnityEngine.Hash128 y)
+
+Disassembly:
+	0x059C950C LDR X8, [X20 + 0x140]
+	0x059C9510 CBNZ X8, 0x59C9528
+	0x059C9514 ADRP X0, 0xFFFFFFFFFB601000
+	0x059C9518 ADD X0, X0, 0x2BD
+	0x059C951C BL 0x259CDD4
+	0x059C9520 MOV X8, X0
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 NotImplemented "Instruction CSEL not yet implemented."
+	006 Return X0
+
+Method: System.Boolean op_GreaterThan(UnityEngine.Hash128 x, UnityEngine.Hash128 y)
+
+Disassembly:
+	0x059C9524 STR X0, [X20 + 0x140]
+	0x059C9528 BLR X8
+	0x059C952C STR X0, [X19 + 0x10]
+	0x059C9530 LDP X20, X19, [X31 + 0x10]
+	0x059C9534 LDR X30, [X31], #0x20
+	0x059C9538 RET
+	0x059C953C STP X30, X21, [X31 - 0x20]!
+	0x059C9540 STP X20, X19, [X31 + 0x10]
+	0x059C9544 ADRP X20, 0xA6C000
+	0x059C9548 LDR X8, [X20 + 0x148]
+	0x059C954C MOV X19, X0
+	0x059C9550 CBNZ X8, 0x59C9568
+	0x059C9554 ADRP X0, 0xFFFFFFFFFB612000
+	0x059C9558 ADD X0, X0, 0x671
+	0x059C955C BL 0x259CDD4
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 NotImplemented "Instruction CSEL not yet implemented."
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 NotImplemented "Instruction CSET not yet implemented."
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Or W0, W8, W9
+	012 Return X0
+	013 Move W0, W31
+	014 Return X0
+
+Method: System.Void Parse_Injected(System.String hashString, out UnityEngine.Hash128 ret)
+
+Disassembly:
+	0x059C9600 STP X20, X19, [X31 + 0x20]
+	0x059C9604 ADRP X20, 0xA6C000
+	0x059C9608 LDR X8, [X20 + 0x180]
+	0x059C960C MOV V8.16B, V0.16B
+	0x059C9610 MOV X19, X0
+	0x059C9614 STP X31, X31, [X31]
+	0x059C9618 CBNZ X8, 0x59C9630
+	0x059C961C ADRP X0, 0xFFFFFFFFFB636000
+	0x059C9620 ADD X0, X0, 0xFA0
+	0x059C9624 BL 0x259CDD4
+	0x059C9628 MOV X8, X0
+	0x059C962C STR X0, [X20 + 0x180]
+	0x059C9630 ADD X1, X31, 0x0
+	0x059C9634 MOV X0, X19
+	0x059C9638 MOV V0.16B, V8.16B
+	0x059C963C BLR X8
+	0x059C9640 LDP S0, S1, [X31]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X2, [0xA700E0]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Compare X2, 0
+	009 JumpIfNotEqual {14}
+	010 Add X0, X0, 461
+	011 Call 0x25A0DD4
+	012 Move X2, X0
+	013 Move [X21+224], X0
+	014 Move X0, X20
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X30, [X31+32]
+	019 Move X21, [X31+40]
+	020 CallNoReturn X2
+
+Method: System.String Hash128ToStringImpl_Injected(ref UnityEngine.Hash128 hash)
+
+Disassembly:
+	0x059C9644 LDP S2, S3, [X31 + 0x8]
+	0x059C9648 LDP X20, X19, [X31 + 0x20]
+	0x059C964C LDR X30, [X31 + 0x18]
+	0x059C9650 LDR D8, [X31 + 0x10]
+	0x059C9654 ADD X31, X31, 0x30
+	0x059C9658 RET
+	0x059C965C STR D8, [X31 - 0x30]!
+	0x059C9660 STP X30, X21, [X31 + 0x10]
+	0x059C9664 STP X20, X19, [X31 + 0x20]
+	0x059C9668 ADRP X21, 0xA6C000
+	0x059C966C LDR X2, [X21 + 0x180]
+	0x059C9670 MOV X19, X1
+	0x059C9674 MOV V8.16B, V0.16B
+	0x059C9678 MOV X20, X0
+	0x059C967C CBNZ X2, 0x59C9694
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X1, [0xA700E8]
+	005 Move X19, X0
+	006 Compare X1, 0
+	007 JumpIfNotEqual {12}
+	008 Add X0, X0, 1395
+	009 Call 0x25A0DD4
+	010 Move X1, X0
+	011 Move [X20+232], X0
+	012 Move X0, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 CallNoReturn X1
+

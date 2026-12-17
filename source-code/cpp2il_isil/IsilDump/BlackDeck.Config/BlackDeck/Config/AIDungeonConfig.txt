@@ -1,0 +1,43 @@
+Type: BlackDeck.Config.AIDungeonConfig
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x028710C8 MOV X1, X20
+	0x028710CC MOV X2, X19
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.IDataAI get_Bot()
+
+Disassembly:
+	0x028710D0 MOV X21, X0
+	0x028710D4 BL 0x28710E8
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.IDataAI get_Player()
+
+Disassembly:
+	0x028710D8 LDP X20, X19, [X31 + 0x10]
+	0x028710DC MOV X0, X21
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028710E0 LDP X30, X21, [X31], #0x20
+	0x028710E4 RET
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

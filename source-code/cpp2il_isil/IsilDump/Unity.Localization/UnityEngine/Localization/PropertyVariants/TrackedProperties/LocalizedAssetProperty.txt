@@ -1,0 +1,80 @@
+Type: UnityEngine.Localization.PropertyVariants.TrackedProperties.LocalizedAssetProperty
+
+Method: UnityEngine.Localization.LocalizedAssetBase get_LocalizedObject()
+
+Disassembly:
+	0x05860E54 LDR W8, [X0 + 0xE0]
+	0x05860E58 CBNZ W8, 0x5860E64
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_LocalizedObject(UnityEngine.Localization.LocalizedAssetBase value)
+
+Disassembly:
+	0x05860E5C BL 0x259CF84
+	0x05860E60 LDR X0, [X22]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_PropertyPath()
+
+Disassembly:
+	0x05860E64 LDR X8, [X0 + 0xB8]
+	0x05860E68 LDR X0, [X8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_PropertyPath(System.String value)
+
+Disassembly:
+	0x05860E6C CBZ X0, 0x5860E98
+	0x05860E70 ADRP X8, 0x7EF000
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean HasVariant(UnityEngine.Localization.LocaleIdentifier localeIdentifier)
+
+Disassembly:
+	0x05860E74 LDR X8, [X8 + 0x740]
+	0x05860E78 MOV X1, X19
+	0x05860E7C LDR X2, [X8]
+	0x05860E80 BL 0x3C41F28
+	0x05860E84 LDP X20, X19, [X31 + 0x30]
+	0x05860E88 LDP X22, X21, [X31 + 0x20]
+	0x05860E8C LDP X24, X23, [X31 + 0x10]
+	0x05860E90 LDR X30, [X31], #0x40
+	0x05860E94 RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X1, X31
+	006 Call LocalizedReference.get_IsEmpty, X0
+	007 Move W0, W31
+	008 Move X30, [X31+16]
+	009 Return X0
+	010 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05860E98 BL 0x259D0A4
+	0x05860E9C SUB X31, X31, 0x50
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,44 @@
+Type: System.Text.Encodings.Web.AsciiByteMap
+
+Method: System.Void InsertAsciiChar(System.Char key, System.Byte value)
+
+Disassembly:
+	0x050D89CC LDUR X8, [X29 - 0x20]
+	0x050D89D0 SUB X2, X29, 0xD0
+	0x050D89D4 SUB X3, X29, 0xF0
+	0x050D89D8 STUR V0, [X29 - 0xD0]
+	0x050D89DC STUR X8, [X29 - 0xC0]
+	0x050D89E0 LDR V0, [X20]
+
+ISIL:
+	001 And W8, W1, 0xFFFF
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 And X8, X1, 0xFFFF
+	004 Move [X8], W2
+	005 Return 
+
+Method: System.Boolean TryLookup(System.Text.Rune key, out System.Byte value)
+
+Disassembly:
+	0x050D89E4 LDR X8, [X20 + 0x10]
+	0x050D89E8 SUB X4, X29, 0x40
+	0x050D89EC MOV X0, X23
+	0x050D89F0 MOV W1, W24
+	0x050D89F4 STUR V0, [X29 - 0xF0]
+	0x050D89F8 STUR X8, [X29 - 0xE0]
+	0x050D89FC BL 0x50D8014
+	0x050D8A00 TBZ X0, 0x0, 0x50D8D48
+	0x050D8A04 ADRP X9, 0xF4E000
+	0x050D8A08 LDURSW X19, [X29 - 0x3C]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Move W8, [X0]
+	003 Compare W8, 0
+	004 JumpIfEqual {6}
+	005 Move W0, 1
+	006 Move W8, W31
+	007 Move W0, W31
+	008 Move [X2], W8
+	009 Return X0
+

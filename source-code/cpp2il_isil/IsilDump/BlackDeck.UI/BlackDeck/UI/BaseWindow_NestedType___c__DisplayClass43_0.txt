@@ -1,0 +1,42 @@
+Type: BlackDeck.UI.BaseWindow+<>c__DisplayClass43_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F12D74 LDR V8, [X31], #0x30
+	0x02F12D78 RET
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: BlackDeck.UI.IBaseWindow <Hide>g__Action|0()
+
+Disassembly:
+	0x02F13FF0 ADD X8, X8, W9, 0x4, SXTW
+	0x02F13FF4 ADD X0, X8, 0x138
+	0x02F13FF8 LDP X8, X1, [X0]
+	0x02F13FFC MOV X0, X21
+	0x02F14000 BLR X8
+	0x02F14004 LDR X0, [X19 + 0xA0]
+	0x02F14008 CBZ X0, 0x2F14098
+	0x02F1400C LDR X2, [X23]
+	0x02F14010 MOV W1, W20
+	0x02F14014 BL 0x3A1055C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {13}
+	007 Move W1, [X19+24]
+	008 Call BaseWindow.HideWindow, X0, X1
+	009 Move X0, [X19+16]
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0x25A10A4
+

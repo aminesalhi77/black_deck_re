@@ -1,0 +1,200 @@
+Type: System.IO.Pipelines.Pipe+DefaultPipeWriter
+
+Method: System.Void .ctor(System.IO.Pipelines.Pipe pipe)
+
+Disassembly:
+	0x053E8D00 BL 0x53E8C18
+	0x053E8D04 MOV X21, X31
+	0x053E8D08 LDRB W8, [X31 + 0x2C]
+	0x053E8D0C CBZ W8, 0x53E8D1C
+	0x053E8D10 MOV X0, X20
+	0x053E8D14 MOV X1, X31
+	0x053E8D18 BL 0x4E80F94
+	0x053E8D1C CBNZ X21, 0x53E8DCC
+	0x053E8D20 LDR X8, [X19 + 0x30]
+	0x053E8D24 CBZ X8, 0x53E8DC8
+	0x053E8D28 ADRP X20, 0xC11000
+	0x053E8D2C LDR X20, [X20 + 0x2B8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+24], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.Void Complete(System.Exception exception = null)
+
+Disassembly:
+	0x053ED1D4 MOV X19, X0
+	0x053ED1D8 MOV X0, X8
+	0x053ED1DC BL 0x259D098
+	0x053ED1E0 MOV X1, X19
+	0x053ED1E4 MOV X2, X31
+	0x053ED1E8 MOV X20, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X30, [X31+16]
+	006 Call Pipe.CompleteWriter, X0, X1
+	007 Return 
+	008 Call 0x25A10A4
+
+Method: System.Threading.Tasks.ValueTask`1<System.IO.Pipelines.FlushResult> FlushAsync(System.Threading.CancellationToken cancellationToken = null)
+
+Disassembly:
+	0x053ED1EC BL 0x4E118D8
+	0x053ED1F0 MOV X0, X20
+	0x053ED1F4 LDP X20, X19, [X31 + 0x10]
+	0x053ED1F8 LDR X30, [X31], #0x20
+	0x053ED1FC RET
+	0x053ED200 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X30, [X31+16]
+	006 Call Pipe.FlushAsync, X0, X1
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Void Advance(System.Int32 bytes)
+
+Disassembly:
+	0x053ED204 STP X20, X19, [X31 + 0x10]
+	0x053ED208 ADRP X20, 0x1042000
+	0x053ED20C ADRP X19, 0xC4B000
+	0x053ED210 LDRB W8, [X20 + 0x48]
+	0x053ED214 LDR X19, [X19 + 0x990]
+	0x053ED218 TBNZ X8, 0x0, 0x53ED23C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X30, [X31+16]
+	006 Call Pipe.Advance, X0, X1
+	007 Return 
+	008 Call 0x25A10A4
+
+Method: System.Span`1<System.Byte> GetSpan(System.Int32 sizeHint = 0)
+
+Disassembly:
+	0x053ED21C ADRP X0, 0xBC9000
+	0x053ED220 LDR X0, [X0 + 0xF70]
+	0x053ED224 BL 0x259CE10
+	0x053ED228 ADRP X0, 0xC4B000
+	0x053ED22C LDR X0, [X0 + 0x990]
+	0x053ED230 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X30, [X31+16]
+	006 Call Pipe.GetSpan, X0, X1
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Threading.Tasks.Sources.ValueTaskSourceStatus GetStatus(System.Int16 token)
+
+Disassembly:
+	0x053ED234 MOVZ W8, 0x1
+	0x053ED238 STRB W8, [X20 + 0x48]
+	0x053ED23C LDR X0, [X19]
+	0x053ED240 ADRP X19, 0xBC9000
+	0x053ED244 LDR W8, [X0 + 0xE0]
+	0x053ED248 LDR X19, [X19 + 0xF70]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X30, [X31+16]
+	006 Call Pipe.GetFlushAsyncStatus, X0
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.IO.Pipelines.FlushResult GetResult(System.Int16 token)
+
+Disassembly:
+	0x053ED24C CBNZ W8, 0x53ED254
+	0x053ED250 BL 0x259CF84
+	0x053ED254 BL 0x53E33C4
+	0x053ED258 LDR X8, [X19]
+	0x053ED25C MOV X19, X0
+	0x053ED260 MOV X0, X8
+	0x053ED264 BL 0x259D098
+	0x053ED268 MOV X1, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Call Pipe.GetFlushAsyncResult, X0
+	006 And X0, X0, 255
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void OnCompleted(System.Action`1<System.Object> continuation, System.Object state, System.Int16 token, System.Threading.Tasks.Sources.ValueTaskSourceOnCompletedFlags flags)
+
+Disassembly:
+	0x053ED26C MOV X2, X31
+	0x053ED270 MOV X20, X0
+	0x053ED274 BL 0x4E118D8
+	0x053ED278 MOV X0, X20
+	0x053ED27C LDP X20, X19, [X31 + 0x10]
+	0x053ED280 LDR X30, [X31], #0x20
+	0x053ED284 RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move W3, W4
+	006 Move X30, [X31+16]
+	007 Call Pipe.OnFlushAsyncCompleted, X0, X1, X2, X3
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Threading.Tasks.ValueTask`1<System.IO.Pipelines.FlushResult> WriteAsync(System.ReadOnlyMemory`1<System.Byte> source, System.Threading.CancellationToken cancellationToken = null)
+
+Disassembly:
+	0x053ED288 STR X30, [X31 - 0x20]!
+	0x053ED28C STP X20, X19, [X31 + 0x10]
+	0x053ED290 ADRP X20, 0x1042000
+	0x053ED294 ADRP X19, 0xC4B000
+	0x053ED298 LDRB W8, [X20 + 0x49]
+	0x053ED29C LDR X19, [X19 + 0x990]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X30, [X31+16]
+	006 Call Pipe.WriteAsync, X0, X1, X2
+	007 Return X0
+	008 Call 0x25A10A4
+

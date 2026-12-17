@@ -1,0 +1,38 @@
+Type: BlackDeck.UI.CloudsController+<>c__DisplayClass17_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03092E88 LDR X30, [X31], #0x30
+	0x03092E8C B 0x2F01704
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <CreateMoveTween>b__0()
+
+Disassembly:
+	0x0309327C BL 0x259CF84
+	0x03093280 LDR X2, [X29]
+	0x03093284 ADD X1, X31, 0x8
+	0x03093288 MOV X0, X22
+	0x0309328C BL 0x3666F20
+	0x03093290 LDR X0, [X19 + 0x58]
+	0x03093294 CBZ X0, 0x30935F4
+	0x03093298 LDR W1, [X31 + 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Move X1, [X0+24]
+	006 Move X2, [X0+32]
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call CloudsController.CloudAnimComplete, X0, X1, X2
+	010 Return 
+	011 Call 0x25A10A4
+

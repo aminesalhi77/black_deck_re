@@ -1,0 +1,47 @@
+Type: SRDebugger.UI.Other.SetLayerFromSettings
+
+Method: System.Void Start()
+
+Disassembly:
+	0x0521C594 FMOV S0, W31
+	0x0521C598 LDP X20, X19, [X31 + 0x20]
+	0x0521C59C LDP X30, X21, [X31 + 0x10]
+	0x0521C5A0 LDR V8, [X31], #0x30
+	0x0521C5A4 RET
+	0x0521C5A8 SUB X31, X31, 0x30
+	0x0521C5AC STP D9, D8, [X31 + 0x10]
+	0x0521C5B0 STP X30, X19, [X31 + 0x20]
+	0x0521C5B4 MOV X1, X31
+	0x0521C5B8 BL 0x5A7C75C
+	0x0521C5BC CBZ X0, 0x521C6A0
+	0x0521C5C0 MOV X1, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Call Component.get_gameObject, X0
+	005 Move X19, X0
+	006 Call Settings.get_Instance
+	007 Compare X0, 0
+	008 JumpIfEqual {16}
+	009 Move W1, [X0+100]
+	010 Move X0, X19
+	011 Move X2, X31
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Call SRFGameObjectExtensions.SetLayerRecursive, X0, X1
+	015 Return 
+	016 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0521C5C4 BL 0x59E270C
+	0x0521C5C8 ADRP X19, 0x1204000
+
+ISIL:
+	001 Move X1, X31
+	002 Call SRMonoBehaviour..ctor, X0
+	003 Return 
+

@@ -1,0 +1,45 @@
+Type: BlackDeck.Assets.RemoteDynamicPoolConfig+<>c__DisplayClass3_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02794518 ADRP X26, 0x3828000
+	0x0279451C LDR X1, [X8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <TryGetPoolConfig>b__0(BlackDeck.Assets.PoolConfig poolConfig)
+
+Disassembly:
+	0x027946C4 LDR X25, [X25 + 0x590]
+	0x027946C8 LDR X22, [X22 + 0x598]
+	0x027946CC MOV W19, W3
+	0x027946D0 MOV X21, X2
+	0x027946D4 MOV X23, X1
+	0x027946D8 MOV X20, X0
+	0x027946DC TBNZ X8, 0x0, 0x2794718
+	0x027946E0 ADRP X0, 0x3828000
+	0x027946E4 LDR X0, [X0 + 0x8A8]
+	0x027946E8 BL 0x259CE10
+	0x027946EC ADRP X0, 0x3825000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {15}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call Object.get_name, X0
+	009 Move X1, [X19+16]
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call String.op_Equality, X0, X1
+	014 Return X0
+	015 Call 0x25A10A4
+

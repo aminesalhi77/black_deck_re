@@ -1,0 +1,148 @@
+Type: AppleAuth.Native.LoginWithAppleIdResponse
+
+Method: System.Boolean get_Success()
+
+Disassembly:
+	0x026A9B94 MOV X21, X31
+	0x026A9B98 MOVZ W22, 0x5
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: AppleAuth.Interfaces.IAppleError get_Error()
+
+Disassembly:
+	0x026A9B9C CBZ X20, 0x26A9C00
+	0x026A9BA0 ADRP X10, 0x390D000
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: AppleAuth.Interfaces.IAppleIDCredential get_AppleIDCredential()
+
+Disassembly:
+	0x026A9BA4 LDR X8, [X20]
+	0x026A9BA8 LDR X10, [X10 + 0x88]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: AppleAuth.Interfaces.IPasswordCredential get_PasswordCredential()
+
+Disassembly:
+	0x026A9BAC LDRH W9, [X8 + 0x12E]
+	0x026A9BB0 LDR X1, [X10]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void OnBeforeSerialize()
+
+Disassembly:
+	0x026A9BB4 CBZ X9, 0x26A9BD8
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x026A9BB8 LDR X10, [X8 + 0xB0]
+	0x026A9BBC ADD X10, X10, 0x8
+	0x026A9BC0 LDUR X11, [X10 - 0x8]
+	0x026A9BC4 CMP X11, X1
+	0x026A9BC8 B.EQ 0x26A9BE8
+	0x026A9BCC SUBS X9, X9, 0x1
+	0x026A9BD0 ADD X10, X10, 0x10
+	0x026A9BD4 B.NE 0x26A9BC0
+	0x026A9BD8 MOV X0, X20
+	0x026A9BDC MOV W2, W31
+	0x026A9BE0 BL 0x25F4600
+	0x026A9BE4 B 0x26A9BF4
+	0x026A9BE8 LDRSW X9, [X10]
+	0x026A9BEC ADD X8, X8, X9, 0x4, LSL
+	0x026A9BF0 ADD X0, X8, 0x138
+	0x026A9BF4 LDP X8, X1, [X0]
+	0x026A9BF8 MOV X0, X20
+	0x026A9BFC BLR X8
+	0x026A9C00 CBNZ X21, 0x26A9C60
+	0x026A9C04 CMP W22, 0x5
+	0x026A9C08 B.EQ 0x26A9C10
+	0x026A9C0C CBNZ W22, 0x26A9C2C
+	0x026A9C10 LDR X0, [X19 + 0x18]
+	0x026A9C14 CBZ X0, 0x26A9C68
+	0x026A9C18 ADRP X8, 0x390D000
+	0x026A9C1C LDR X8, [X8 + 0x9B8]
+	0x026A9C20 LDR X1, [X8]
+	0x026A9C24 BL 0x44A02D8
+	0x026A9C28 STRB W31, [X19 + 0x21]
+	0x026A9C2C MOV X0, X19
+	0x026A9C30 LDP X20, X19, [X31 + 0x30]
+	0x026A9C34 LDP X22, X21, [X31 + 0x20]
+	0x026A9C38 LDR X30, [X31 + 0x10]
+	0x026A9C3C ADD X31, X31, 0x40
+	0x026A9C40 RET
+	0x026A9C44 BL 0x259D0A4
+	0x026A9C48 BL 0x259D0A4
+	0x026A9C4C BL 0x259D0A4
+	0x026A9C50 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x3D7AAA3]
+	008 Move X22, [0x3911538]
+	009 Move X21, [0x3911548]
+	010 Move X20, [0x3911550]
+	011 Move X19, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {24}
+	016 Move X0, [0x3911538]
+	017 Call 0x25A0E10
+	018 Move X0, [0x3911548]
+	019 Call 0x25A0E10
+	020 Move X0, [0x3911550]
+	021 Call 0x25A0E10
+	022 Move W8, 1
+	023 Move [X23+2723], W8
+	024 Move W1, [X19+19]
+	025 Move X2, [X22]
+	026 Add X0, X19, 40
+	027 Call SerializationTools.FixSerializationForObject, X0, X1
+	028 Move W1, [X19+17]
+	029 Move X2, [X21]
+	030 Add X0, X19, 24
+	031 Call SerializationTools.FixSerializationForObject, X0, X1
+	032 Move W1, [X19+18]
+	033 Move X2, [X20]
+	034 Add X0, X19, 32
+	035 Move X20, [X31+32]
+	036 Move X19, [X31+40]
+	037 Move X22, [X31+16]
+	038 Move X21, [X31+24]
+	039 Move X30, [X31+48]
+	040 Move X23, [X31+56]
+	041 Call SerializationTools.FixSerializationForObject, X0, X1
+	042 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026A9C54 BL 0x259D0A4
+	0x026A9C58 BL 0x259D0A4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

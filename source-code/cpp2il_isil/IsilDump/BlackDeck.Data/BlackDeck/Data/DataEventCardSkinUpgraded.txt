@@ -1,0 +1,113 @@
+Type: BlackDeck.Data.DataEventCardSkinUpgraded
+
+Method: System.String get_SkinId()
+
+Disassembly:
+	0x029E310C LDR X0, [X0 + 0xB70]
+	0x029E3110 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_Source()
+
+Disassembly:
+	0x029E3114 ADRP X0, 0x35E1000
+	0x029E3118 LDR X0, [X0 + 0xB78]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String get_CardId()
+
+Disassembly:
+	0x029E311C BL 0x259CE10
+	0x029E3120 ADRP X0, 0x35D7000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.ConfigEnums+ResourceType, System.Int32> get_Price()
+
+Disassembly:
+	0x029E3124 LDR X0, [X0 + 0x860]
+	0x029E3128 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(System.String skinId, System.String source, System.String cardId, System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.ConfigEnums+ResourceType, System.Int32> price)
+
+Disassembly:
+	0x029E312C ADRP X0, 0x35D8000
+	0x029E3130 LDR X0, [X0 + 0xC28]
+	0x029E3134 BL 0x259CE10
+	0x029E3138 ADRP X0, 0x35E1000
+	0x029E313C LDR X0, [X0 + 0xB80]
+	0x029E3140 BL 0x259CE10
+	0x029E3144 ADRP X0, 0x35E1000
+	0x029E3148 LDR X0, [X0 + 0xB88]
+	0x029E314C BL 0x259CE10
+	0x029E3150 MOVZ W8, 0x1
+	0x029E3154 STRB W8, [X19 + 0xBFE]
+	0x029E3158 STP X31, X31, [X31 + 0x38]
+	0x029E315C STR X31, [X31 + 0x30]
+	0x029E3160 STP X31, X31, [X31 + 0x80]
+	0x029E3164 STR X31, [X31 + 0x90]
+	0x029E3168 STP X31, X31, [X31 + 0x60]
+	0x029E316C STR X31, [X31 + 0x70]
+	0x029E3170 CBZ X20, 0x29E345C
+	0x029E3174 LDR X8, [X20]
+	0x029E3178 MOV X0, X20
+	0x029E317C STR X21, [X31 + 0x28]
+	0x029E3180 LDP X9, X1, [X8 + 0x1F8]
+	0x029E3184 BLR X9
+	0x029E3188 LDR X8, [X20]
+	0x029E318C MOV X19, X0
+	0x029E3190 MOV X0, X20
+	0x029E3194 LDP X9, X1, [X8 + 0x1E8]
+	0x029E3198 BLR X9
+	0x029E319C STR X0, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move X0, X23
+	015 Move [X0+16], X22
+	016 Move X1, X22
+	017 Call 0x25A0DBC
+	018 Move X0, X23
+	019 Move [X0+24], X21
+	020 Move X1, X21
+	021 Call 0x25A0DBC
+	022 Move X0, X23
+	023 Move [X0+40], X19
+	024 Move X1, X19
+	025 Call 0x25A0DBC
+	026 Move [X23+32], X20
+	027 Move X1, X20
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X0, X23
+	033 Move X30, [X31+48]
+	034 Move X23, [X31+56]
+	035 Call 0x25A0DBC
+	036 Return 
+

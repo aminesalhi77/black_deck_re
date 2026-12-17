@@ -1,0 +1,58 @@
+Type: BlackDeck.UI.ArenaLeaguePointsMilestone
+
+Method: System.Void Setup(System.Int32 points)
+
+Disassembly:
+	0x0322F95C ADRP X22, 0x31F4000
+	0x0322F960 ADRP X21, 0x2D86000
+	0x0322F964 LDRB W8, [X22 + 0xF3D]
+	0x0322F968 LDR X21, [X21 + 0x970]
+	0x0322F96C MOV X19, X1
+	0x0322F970 MOV X20, X0
+	0x0322F974 TBNZ X8, 0x0, 0x322F98C
+	0x0322F978 ADRP X0, 0x2D86000
+	0x0322F97C LDR X0, [X0 + 0x970]
+	0x0322F980 BL 0x259CE10
+	0x0322F984 MOVZ W8, 0x1
+	0x0322F988 STRB W8, [X22 + 0xF3D]
+	0x0322F98C LDR X0, [X21]
+	0x0322F990 LDR X21, [X20 + 0x40]
+	0x0322F994 LDR W8, [X0 + 0xE0]
+	0x0322F998 CBNZ W8, 0x322F9A0
+	0x0322F99C BL 0x259CF84
+	0x0322F9A0 MOV X0, X21
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move [X31+12], W1
+	005 Move X19, [X0+80]
+	006 Add X0, X31, 12
+	007 Move X1, X31
+	008 Call Int32.ToString, X0
+	009 Compare X19, 0
+	010 JumpIfEqual {21}
+	011 Move X8, [X19]
+	012 Move X1, X0
+	013 Move X0, X19
+	014 Move X9, [X8+1368]
+	015 Move X2, [X8+1376]
+	016 NotImplemented "Instruction BLR not yet implemented."
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Add X31, X31, 32
+	020 Return 
+	021 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0322F9A4 MOV X1, X31
+	0x0322F9A8 MOV X2, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call PoolElement..ctor, X0
+	003 Return 
+

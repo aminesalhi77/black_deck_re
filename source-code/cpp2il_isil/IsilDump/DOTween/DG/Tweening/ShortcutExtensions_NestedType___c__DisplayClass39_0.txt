@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass39_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033CD184 MOV X1, X21
+	0x033CD188 BL 0x259CDBC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Vector3 <DOLocalMoveZ>b__0()
+
+Disassembly:
+	0x033D355C LDR X1, [X22 + 0x28]
+	0x033D3560 BLR X8
+	0x033D3564 CBZ X21, 0x33D3A10
+	0x033D3568 LDR W8, [X21 + 0x18]
+	0x033D356C CMP W24, W8
+	0x033D3570 B.CS 0x33D3A14
+	0x033D3574 CBZ X25, 0x33D3A10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.get_localPosition, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOLocalMoveZ>b__1(UnityEngine.Vector3 x)
+
+Disassembly:
+	0x033D3578 LDR W8, [X25 + 0x18]
+	0x033D357C CMP W24, W8
+	0x033D3580 B.CS 0x33D3A14
+	0x033D3584 SXTW X8, W24
+	0x033D3588 MOVZ W9, 0xC
+	0x033D358C MOVZ W10, 0xC
+	0x033D3590 MADD X9, X8, X9, X21
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.set_localPosition, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

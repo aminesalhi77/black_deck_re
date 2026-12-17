@@ -1,0 +1,153 @@
+Type: BlackDeck.Data.DataRootModelOffers
+
+Method: System.Int32 get_MultiSelectAttackTypeIndexProto()
+
+Disassembly:
+	0x029977B0 BL 0x25F4600
+	0x029977B4 B 0x29977C4
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_MultiSelectAttackTypeIndexProto(System.Int32 value)
+
+Disassembly:
+	0x029977B8 LDRSW X9, [X10]
+	0x029977BC ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_MultiSelectFactionIndexProto()
+
+Disassembly:
+	0x029977C0 ADD X0, X8, 0x138
+	0x029977C4 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_MultiSelectFactionIndexProto(System.Int32 value)
+
+Disassembly:
+	0x029977C8 MOV X0, X19
+	0x029977CC BLR X8
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Int32 get_ShowOffersCountProto()
+
+Disassembly:
+	0x029977D0 LDP X20, X19, [X31 + 0x10]
+	0x029977D4 CMP W0, 0x1
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_ShowOffersCountProto(System.Int32 value)
+
+Disassembly:
+	0x029977D8 CSET W0, EQ
+	0x029977DC LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Int32 BlackDeck.IDataModelOffers.get_MultiSelectAttackTypeIndex()
+
+Disassembly:
+	0x029977E0 RET
+	0x029977E4 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IDataModelOffers.get_MultiSelectFactionIndex()
+
+Disassembly:
+	0x029977E8 STR X30, [X31 - 0x20]!
+	0x029977EC STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 get_MultiSelectAttackTypeIndex()
+
+Disassembly:
+	0x029977F0 ADRP X20, 0x3A89000
+	0x029977F4 LDRB W8, [X20 + 0xA27]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_MultiSelectAttackTypeIndex(System.Int32 value)
+
+Disassembly:
+	0x029977F8 MOV X19, X1
+	0x029977FC TBNZ X8, 0x0, 0x2997814
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_MultiSelectFactionIndex()
+
+Disassembly:
+	0x02997800 ADRP X0, 0x3623000
+	0x02997804 LDR X0, [X0 + 0x868]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_MultiSelectFactionIndex(System.Int32 value)
+
+Disassembly:
+	0x02997808 BL 0x259CE10
+	0x0299780C MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Int32 get_ShowOffersCount()
+
+Disassembly:
+	0x02997810 STRB W8, [X20 + 0xA27]
+	0x02997814 CBZ X19, 0x2997880
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_ShowOffersCount(System.Int32 value)
+
+Disassembly:
+	0x02997818 ADRP X10, 0x3623000
+	0x0299781C LDR X8, [X19]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02997820 LDR X10, [X10 + 0x868]
+	0x02997824 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move X1, X31
+	002 Call DataModelBase..ctor, X0
+	003 Return 
+

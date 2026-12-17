@@ -1,0 +1,33 @@
+Type: BlackDeck.RefreshFoundCardsRequestResult
+
+Method: System.Boolean get_IsRefresh()
+
+Disassembly:
+	0x033726C4 BL 0x439B6D0
+	0x033726C8 STRB W20, [X19 + 0x48]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_IsRefresh(System.Boolean value)
+
+Disassembly:
+	0x033726CC LDP X20, X19, [X31 + 0x20]
+	0x033726D0 LDP X22, X21, [X31 + 0x10]
+	0x033726D4 LDR X30, [X31], #0x30
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033726D8 RET
+
+ISIL:
+	001 Call BaseResult..ctor, X0
+	002 Return 
+

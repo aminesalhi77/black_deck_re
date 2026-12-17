@@ -1,0 +1,117 @@
+Type: System.Reflection.Metadata.AssemblyDefinitionHandle
+
+Method: System.Void .ctor(System.Int32 rowId)
+
+Disassembly:
+	0x050CBCAC LDR X1, [X8]
+	0x050CBCB0 STR X1, [X23 + 0x90]!
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x050CBCB4 MOV X0, X23
+	0x050CBCB8 BL 0x259CDBC
+	0x050CBCBC LDUR W8, [X23 - 0x78]
+	0x050CBCC0 CMP W8, 0xF
+	0x050CBCC4 B.LS 0x50CC510
+	0x050CBCC8 ADRP X8, 0xF5C000
+	0x050CBCCC LDR X8, [X8 + 0x4C8]
+	0x050CBCD0 MOV X23, X22
+	0x050CBCD4 LDR X1, [X8]
+	0x050CBCD8 STR X1, [X23 + 0x98]!
+	0x050CBCDC MOV X0, X23
+	0x050CBCE0 BL 0x259CDBC
+	0x050CBCE4 LDUR W8, [X23 - 0x80]
+	0x050CBCE8 CMP W8, 0x10
+	0x050CBCEC B.LS 0x50CC510
+	0x050CBCF0 ADRP X8, 0xF41000
+	0x050CBCF4 LDR X8, [X8 + 0xD38]
+	0x050CBCF8 MOV X23, X22
+	0x050CBCFC LDR X1, [X8]
+	0x050CBD00 STR X1, [X23 + 0xA0]!
+	0x050CBD04 MOV X0, X23
+	0x050CBD08 BL 0x259CDBC
+	0x050CBD0C LDUR W8, [X23 - 0x88]
+	0x050CBD10 CMP W8, 0x11
+	0x050CBD14 B.LS 0x50CC510
+	0x050CBD18 ADRP X8, 0xF5C000
+	0x050CBD1C LDR X8, [X8 + 0x550]
+	0x050CBD20 MOV X23, X22
+	0x050CBD24 LDR X1, [X8]
+	0x050CBD28 STR X1, [X23 + 0xA8]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x13661F7]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xF60310]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+503], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0xF60310]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X0, X20
+	024 Call 0x25A0F90
+	025 Move W8, [X0]
+	026 Move W9, [X19]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+
+Method: System.Boolean Equals(System.Reflection.Metadata.AssemblyDefinitionHandle other)
+
+Disassembly:
+	0x050CBD2C MOV X0, X23
+	0x050CBD30 BL 0x259CDBC
+	0x050CBD34 LDUR W8, [X23 - 0x90]
+	0x050CBD38 CMP W8, 0x12
+
+ISIL:
+	001 Move W8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x050CBD3C B.LS 0x50CC510
+	0x050CBD40 ADRP X8, 0xF5C000
+	0x050CBD44 LDR X8, [X8 + 0x5D0]
+	0x050CBD48 MOV X23, X22
+	0x050CBD4C LDR X1, [X8]
+	0x050CBD50 STR X1, [X23 + 0xB0]!
+	0x050CBD54 MOV X0, X23
+	0x050CBD58 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0]
+	003 Add X0, X31, 12
+	004 Move X1, X31
+	005 Move [X31+12], W8
+	006 Call Int32.GetHashCode, X0
+	007 Move X30, [X31+16]
+	008 Return X0
+

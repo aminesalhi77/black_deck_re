@@ -1,0 +1,36 @@
+Type: System.Xml.Schema.NamespaceListV1Compat
+
+Method: System.Void .ctor(System.String namespaces, System.String targetNamespace)
+
+Disassembly:
+	0x0544E7C0 MOV X0, X21
+
+ISIL:
+	001 Call NamespaceList..ctor, X0, X1, X2
+	002 Return 
+
+Method: System.Boolean Allows(System.String ns)
+
+Disassembly:
+	0x0544E7C4 LDR X8, [X8 + 0xC0]
+	0x0544E7C8 LDR X2, [X8 + 0x70]
+	0x0544E7CC BL 0x3A1082C
+	0x0544E7D0 B 0x544E460
+	0x0544E7D4 CBZ X21, 0x544E128
+	0x0544E7D8 LDR W8, [X21 + 0x18]
+	0x0544E7DC CMP W8, 0x1
+	0x0544E7E0 B.LT 0x544E828
+	0x0544E7E4 ADRP X23, 0xBEC000
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Move X8, [X0+32]
+	004 Move X0, X1
+	005 Move X2, X31
+	006 Move X1, X8
+	007 Call String.op_Inequality, X0, X1
+	008 Return X0
+	009 Call NamespaceList.Allows, X0, X1
+	010 Return X0
+

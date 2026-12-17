@@ -1,0 +1,71 @@
+Type: UnityEngine.EventSystems.EventSystem+<>c__DisplayClass56_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05C03A54 ADRP X23, 0x835000
+	0x05C03A58 LDRB W8, [X23 + 0xD6E]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <CreateUIToolkitPanelGameObject>b__0()
+
+Disassembly:
+	0x05C043E4 FSUB S1, S1, S3
+	0x05C043E8 FMUL S0, S0, S0
+	0x05C043EC FMUL S1, S1, S1
+	0x05C043F0 FADD S0, S0, S1
+	0x05C043F4 FMUL S1, S4, S4
+	0x05C043F8 FCMP S0, S1
+	0x05C043FC CSET W0, GE
+	0x05C04400 RET
+	0x05C04404 MOVZ W0, 0x1
+	0x05C04408 RET
+	0x05C0440C STR X30, [X31 - 0x20]!
+	0x05C04410 STP X20, X19, [X31 + 0x10]
+	0x05C04414 MOV X20, X0
+	0x05C04418 MOV X0, X31
+	0x05C0441C MOV X19, X1
+	0x05C04420 BL 0x59C6A58
+	0x05C04424 CMP W0, 0x1
+	0x05C04428 MOV X2, X31
+	0x05C0442C B.EQ 0x5C04438
+	0x05C04430 CBZ X19, 0x5C0444C
+	0x05C04434 LDR X2, [X19 + 0x50]
+	0x05C04438 MOV X0, X20
+	0x05C0443C MOV X1, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x838D3A]
+	006 Move X20, [0x3B5970]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3B5970]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+3386], W8
+	016 Move X0, [X20]
+	017 Move X19, [X19+16]
+	018 Move W8, [X0+224]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0x25A0F84
+	022 Move X0, X19
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X1, X31
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call Object.DestroyImmediate, X0
+	029 Return 
+

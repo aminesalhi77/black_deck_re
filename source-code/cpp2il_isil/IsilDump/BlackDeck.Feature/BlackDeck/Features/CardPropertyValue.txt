@@ -1,0 +1,146 @@
+Type: BlackDeck.Features.CardPropertyValue
+
+Method: BlackDeck.Config.CardPropertyType get_PropertyType()
+
+Disassembly:
+	0x02CD36B4 B 0x2CD36BC
+	0x02CD36B8 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_PropertyType(BlackDeck.Config.CardPropertyType value)
+
+Disassembly:
+	0x02CD36BC STR X30, [X31 - 0x40]!
+	0x02CD36C0 STP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.String get_PropertyName()
+
+Disassembly:
+	0x02CD36C4 STP X22, X21, [X31 + 0x20]
+	0x02CD36C8 STP X20, X19, [X31 + 0x30]
+	0x02CD36CC ADRP X23, 0x374E000
+	0x02CD36D0 LDRB W8, [X23 + 0xA5C]
+	0x02CD36D4 MOV X19, X3
+	0x02CD36D8 MOV X20, X2
+	0x02CD36DC MOV X21, X1
+	0x02CD36E0 MOV X22, X0
+	0x02CD36E4 TBNZ X8, 0x0, 0x2CD3708
+	0x02CD36E8 ADRP X0, 0x3302000
+	0x02CD36EC LDR X0, [X0 + 0xDC0]
+	0x02CD36F0 BL 0x259CE10
+	0x02CD36F4 ADRP X0, 0x3302000
+	0x02CD36F8 LDR X0, [X0 + 0xDC8]
+	0x02CD36FC BL 0x259CE10
+	0x02CD3700 MOVZ W8, 0x1
+	0x02CD3704 STRB W8, [X23 + 0xA5C]
+	0x02CD3708 LDR X22, [X22 + 0x18]
+	0x02CD370C CBZ X22, 0x2CD37E4
+	0x02CD3710 ADRP X9, 0x3302000
+	0x02CD3714 LDR X9, [X9 + 0xDC0]
+	0x02CD3718 LDR X8, [X22]
+	0x02CD371C LDR X24, [X9]
+	0x02CD3720 ADRP X9, 0x3302000
+	0x02CD3724 LDR X9, [X9 + 0xDC8]
+	0x02CD3728 LDR X1, [X24 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+32], X30
+	003 Move [X31+40], X21
+	004 Move [X31+48], X20
+	005 Move [X31+56], X19
+	006 Move W8, [0x3752A12]
+	007 Move X20, [0x32F08E0]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x32F08E0]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+2578], W8
+	017 Move X8, [X20]
+	018 Move W9, [X19+16]
+	019 Move TEMP, 0
+	020 Not TEMP
+	021 Move X10, TEMP
+	022 Add X0, X31, 8
+	023 Move X1, X31
+	024 Move [X31+8], X8
+	025 Move [X31+16], X10
+	026 Move [X31+24], W9
+	027 Call Enum.ToString, X0
+	028 Move X20, [X31+48]
+	029 Move X19, [X31+56]
+	030 Move X30, [X31+32]
+	031 Move X21, [X31+40]
+	032 Add X31, X31, 64
+	033 Return X0
+
+Method: System.Type get_ValueType()
+
+Disassembly:
+	0x02CD372C LDRH W2, [X24 + 0x50]
+	0x02CD3730 LDR X23, [X9]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_ValueType(System.Type value)
+
+Disassembly:
+	0x02CD3734 LDRH W9, [X8 + 0x12E]
+	0x02CD3738 CBZ X9, 0x2CD375C
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_ValueString()
+
+Disassembly:
+	0x02CD373C LDR X10, [X8 + 0xB0]
+	0x02CD3740 ADD X10, X10, 0x8
+	0x02CD3744 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X2, [X8+472]
+	003 Move X1, [X8+480]
+	004 CallNoReturn X2
+
+Method: T GetValue()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.String GetValueString()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02CD3748 CMP X11, X1
+	0x02CD374C B.EQ 0x2CD3768
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

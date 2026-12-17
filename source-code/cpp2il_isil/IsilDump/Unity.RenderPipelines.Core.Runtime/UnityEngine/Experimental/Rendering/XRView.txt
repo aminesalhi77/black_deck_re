@@ -1,0 +1,188 @@
+Type: UnityEngine.Experimental.Rendering.XRView
+
+Method: System.Void .ctor(UnityEngine.Matrix4x4 projMatrix, UnityEngine.Matrix4x4 viewMatrix, UnityEngine.Rect viewport, UnityEngine.Mesh occlusionMesh, System.Int32 textureArraySlice)
+
+Disassembly:
+	0x058739F8 ADD X0, X31, 0x8
+	0x058739FC MOV X1, X31
+	0x05873A00 BL 0x5896DFC
+	0x05873A04 CBNZ X20, 0x5873A10
+	0x05873A08 MOV X0, X19
+	0x05873A0C BL 0x2682F48
+	0x05873A10 MOV X0, X20
+	0x05873A14 BL 0x259D09C
+	0x05873A18 BL 0x22DA5F4
+	0x05873A1C SUB X31, X31, 0x80
+	0x05873A20 STP X30, X23, [X31 + 0x50]
+	0x05873A24 STP X22, X21, [X31 + 0x60]
+	0x05873A28 STP X20, X19, [X31 + 0x70]
+	0x05873A2C ADRP X23, 0xBBE000
+	0x05873A30 ADRP X21, 0x7DD000
+	0x05873A34 ADRP X22, 0x7DD000
+	0x05873A38 LDRB W8, [X23 + 0x897]
+	0x05873A3C LDR X21, [X21 + 0x4E0]
+	0x05873A40 LDR X22, [X22 + 0x4E8]
+	0x05873A44 MOV X19, X1
+	0x05873A48 MOV X20, X0
+	0x05873A4C TBNZ X8, 0x0, 0x5873AA0
+	0x05873A50 ADRP X0, 0x7DD000
+	0x05873A54 LDR X0, [X0 + 0x4F0]
+	0x05873A58 BL 0x259CE10
+	0x05873A5C ADRP X0, 0x7DD000
+	0x05873A60 LDR X0, [X0 + 0x4F8]
+	0x05873A64 BL 0x259CE10
+	0x05873A68 ADRP X0, 0x7DD000
+	0x05873A6C LDR X0, [X0 + 0x4E8]
+	0x05873A70 BL 0x259CE10
+	0x05873A74 ADRP X0, 0x7DD000
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+64], X30
+	003 Move [X31+72], X21
+	004 Move [X31+80], X20
+	005 Move [X31+88], X19
+	006 Move V5, [X1+32]
+	007 Move V4, [X1+48]
+	008 Move V7, [X1]
+	009 Move V6, [X1+16]
+	010 Move X21, X0
+	011 Move X20, X1
+	012 Move [X0+32], V5
+	013 Move [X0+40], V4
+	014 Move [X0], V7
+	015 Move [X0+8], V6
+	016 Move V4, [X2]
+	017 Move V5, [X2+16]
+	018 Move V6, [X2+32]
+	019 Move V7, [X2+48]
+	020 Move [X21+144], X3
+	021 Move X0, X21
+	022 Move X1, X3
+	023 Move W19, W4
+	024 Move [X21-16], S0
+	025 Move [X21-8], S1
+	026 Move [X21-48], V6
+	027 Move [X21-40], V7
+	028 Move [X21-80], V4
+	029 Move [X21-72], V5
+	030 Move [X21-8], S2
+	031 Move [X21], S3
+	032 Call 0x25A0DBC
+	033 Move [X21+8], W19
+	034 Move V1, [X20+32]
+	035 Move V0, [X20+48]
+	036 Move V3, [X20]
+	037 Move V2, [X20+16]
+	038 Add X0, X31, 0
+	039 Move [X31+32], V1
+	040 Move [X31+40], V0
+	041 Move [X31], V3
+	042 Move [X31+8], V2
+	043 Call XRView.ComputeEyeCenterUV, X0
+	044 Move [X21+12], S0
+	045 Move [X21+20], S1
+	046 Move X20, [X31+80]
+	047 Move X19, [X31+88]
+	048 Move X30, [X31+64]
+	049 Move X21, [X31+72]
+	050 Add X31, X31, 96
+	051 Return 
+
+Method: UnityEngine.Vector2 ComputeEyeCenterUV(UnityEngine.Matrix4x4 proj)
+
+Disassembly:
+	0x05873A78 LDR X0, [X0 + 0x500]
+	0x05873A7C BL 0x259CE10
+	0x05873A80 ADRP X0, 0x7DD000
+	0x05873A84 LDR X0, [X0 + 0x508]
+	0x05873A88 BL 0x259CE10
+	0x05873A8C ADRP X0, 0x7DD000
+	0x05873A90 LDR X0, [X0 + 0x4E0]
+	0x05873A94 BL 0x259CE10
+	0x05873A98 MOVZ W8, 0x1
+	0x05873A9C STRB W8, [X23 + 0x897]
+	0x05873AA0 LDR X1, [X21]
+	0x05873AA4 LDR X4, [X22]
+	0x05873AA8 MOVI V0.2D, 0x0
+	0x05873AAC ADD X8, X31, 0x8
+	0x05873AB0 ADD X2, X31, 0x28
+	0x05873AB4 MOV X0, X20
+	0x05873AB8 MOV X3, X31
+	0x05873ABC STP V0, V0, [X31 + 0x30]
+	0x05873AC0 STR X31, [X31 + 0x28]
+	0x05873AC4 BL 0x375E56C
+	0x05873AC8 LDUR V0, [X31 + 0x8]
+	0x05873ACC LDUR V1, [X31 + 0x18]
+	0x05873AD0 LDR X0, [X31 + 0x28]
+	0x05873AD4 STP V0, V1, [X31 + 0x30]
+	0x05873AD8 CBZ X0, 0x5873BB8
+	0x05873ADC STR X19, [X0 + 0x10]!
+	0x05873AE0 MOV X1, X19
+	0x05873AE4 BL 0x259CDBC
+	0x05873AE8 LDR X8, [X31 + 0x30]
+	0x05873AEC CBZ X8, 0x5873BBC
+	0x05873AF0 ADRP X21, 0x7DD000
+	0x05873AF4 LDR X21, [X21 + 0x508]
+	0x05873AF8 STRB W31, [X8 + 0x29]
+	0x05873AFC STRB W31, [X8 + 0x48]
+	0x05873B00 LDR X8, [X21]
+	0x05873B04 LDR W9, [X8 + 0xE0]
+	0x05873B08 CBNZ W9, 0x5873B18
+	0x05873B0C MOV X0, X8
+	0x05873B10 BL 0x259CF84
+	0x05873B14 LDR X8, [X21]
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+32], D11
+	003 Move [X31+40], D10
+	004 Move [X31+48], D9
+	005 Move [X31+56], D8
+	006 Move [X31+64], X30
+	007 Move [X31+72], X21
+	008 Move [X31+80], X20
+	009 Move [X31+88], X19
+	010 Move W8, [0xBC287E]
+	011 Move X20, [0x746C20]
+	012 Move X19, X0
+	013 Move TEMP, X8
+	014 And TEMP, TEMP, 1
+	015 Compare TEMP, 1
+	016 JumpIfEqual {21}
+	017 Move X0, [0x746C20]
+	018 Call 0x25A0E10
+	019 Move W8, 1
+	020 Move [X21+2174], W8
+	021 Add X8, X31, 8
+	022 Move X0, X19
+	023 Move X1, X31
+	024 Call Matrix4x4.get_decomposeProjection, X0
+	025 Move X0, [X20]
+	026 Move S11, [X31+8]
+	027 Move S9, [X31+12]
+	028 Move S8, [X31+16]
+	029 Move S10, [X31+20]
+	030 Move W8, [X0+224]
+	031 Compare W8, 0
+	032 JumpIfNotEqual {34}
+	033 Call 0x25A0F84
+	034 NotImplemented "Instruction FABS not yet implemented."
+	035 NotImplemented "Instruction FABS not yet implemented."
+	036 NotImplemented "Instruction FABS not yet implemented."
+	037 NotImplemented "Instruction FABS not yet implemented."
+	038 Move X20, [X31+80]
+	039 Move X19, [X31+88]
+	040 Move X30, [X31+64]
+	041 Move X21, [X31+72]
+	042 Move D9, [X31+48]
+	043 Move D8, [X31+56]
+	044 Move D11, [X31+32]
+	045 Move D10, [X31+40]
+	046 Add S1, S0, S1
+	047 Add S3, S3, S2
+	048 NotImplemented "Instruction FDIV not yet implemented."
+	049 NotImplemented "Instruction FDIV not yet implemented."
+	050 Add X31, X31, 96
+	051 Return X0
+

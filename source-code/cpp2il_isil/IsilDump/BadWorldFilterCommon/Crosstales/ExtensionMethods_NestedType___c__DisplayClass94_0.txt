@@ -1,0 +1,45 @@
+Type: Crosstales.ExtensionMethods+<>c__DisplayClass94_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026E12EC MOV V11.16B, V0.16B
+	0x026E12F0 FMOV S12, W9
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <CTFindAll>b__0(UnityEngine.GameObject child)
+
+Disassembly:
+	0x026E3838 ADD X31, X31, 0x30
+	0x026E383C RET
+	0x026E3840 STP D9, D8, [X31 - 0x40]!
+	0x026E3844 STR X30, [X31 + 0x10]
+	0x026E3848 STP X22, X21, [X31 + 0x20]
+	0x026E384C STP X20, X19, [X31 + 0x30]
+	0x026E3850 ADRP X20, 0x3D3C000
+	0x026E3854 ADRP X22, 0x38D5000
+	0x026E3858 ADRP X21, 0x38D5000
+	0x026E385C LDRB W8, [X20 + 0xCCA]
+	0x026E3860 LDR X22, [X22 + 0xDB0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {15}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call Object.get_name, X0
+	009 Move X1, [X19+16]
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call String.op_Equality, X0, X1
+	014 Return X0
+	015 Call 0x25A10A4
+

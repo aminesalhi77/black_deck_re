@@ -1,0 +1,191 @@
+Type: System.Security.Cryptography.KeySizes
+
+Method: System.Int32 get_MinSize()
+
+Disassembly:
+	0x04C9BC20 STR X1, [X20 + 0x38]!
+	0x04C9BC24 MOV X19, X0
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_MaxSize()
+
+Disassembly:
+	0x04C9BC28 MOV X0, X20
+	0x04C9BC2C BL 0x259CDBC
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 get_SkipSize()
+
+Disassembly:
+	0x04C9BC30 LDR X0, [X20]
+	0x04C9BC34 BL 0x4C9443C
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.Int32 minSize, System.Int32 maxSize, System.Int32 skipSize)
+
+Disassembly:
+	0x04C9A3CC MOV X0, X8
+	0x04C9A3D0 BL 0x4C6259C
+	0x04C9A3D4 MOV X1, X0
+	0x04C9A3D8 MOV X0, X20
+	0x04C9A3DC MOV X2, X31
+	0x04C9A3E0 BL 0x4C6A794
+	0x04C9A3E4 MOV X0, X27
+	0x04C9A3E8 MOV X1, X31
+	0x04C9A3EC BL 0x4D68348
+	0x04C9A3F0 ADRP X8, 0x136F000
+	0x04C9A3F4 LDR X8, [X8 + 0x560]
+	0x04C9A3F8 LDR X2, [X22]
+	0x04C9A3FC MOV X1, X0
+	0x04C9A400 MOV X3, X31
+	0x04C9A404 LDR X8, [X8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W21, W1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], W21
+	013 Move [X22+20], W20
+	014 Move [X22+24], W19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X22, [X31+16]
+	018 Move X21, [X31+24]
+	019 Move X30, [X31+48]
+	020 Return 
+
+Method: System.Boolean IsLegal(System.Int32 keySize)
+
+Disassembly:
+	0x04C9BC38 MOV X1, X0
+	0x04C9BC3C MOV X0, X19
+	0x04C9BC40 STR X1, [X0 + 0x40]!
+	0x04C9BC44 BL 0x259CDBC
+	0x04C9BC48 LDR X0, [X20]
+	0x04C9BC4C BL 0x4C9443C
+	0x04C9BC50 STR X0, [X19 + 0x48]!
+	0x04C9BC54 MOV X1, X0
+	0x04C9BC58 MOV X0, X19
+	0x04C9BC5C LDP X20, X19, [X31 + 0x10]
+	0x04C9BC60 LDR X30, [X31], #0x20
+	0x04C9BC64 B 0x259CDBC
+	0x04C9BC68 ADRP X0, 0x1370000
+	0x04C9BC6C LDR X0, [X0 + 0x370]
+	0x04C9BC70 BL 0x259CE24
+	0x04C9BC74 MOV X1, X31
+	0x04C9BC78 BL 0x4E560B8
+	0x04C9BC7C MOV X19, X0
+	0x04C9BC80 ADRP X0, 0x136D000
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 Subtract W8, W1, W8
+	003 Move W10, [X0+20]
+	004 Move W9, [X0+24]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 NotImplemented "Instruction CSET not yet implemented."
+	009 And W0, W12, W11
+	010 Compare W9, 0
+	011 JumpIfEqual {17}
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 NotImplemented "Instruction SDIV not yet implemented."
+	014 NotImplemented "Instruction MSUB not yet implemented."
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 NotImplemented "Instruction CSET not yet implemented."
+	017 Return X0
+	018 Move W0, W31
+	019 Return X0
+
+Method: System.Boolean IsLegalKeySize(System.Security.Cryptography.KeySizes[] legalKeys, System.Int32 size)
+
+Disassembly:
+	0x04C9BC84 LDR X0, [X0 + 0x6F0]
+	0x04C9BC88 BL 0x259CE24
+	0x04C9BC8C BL 0x259D098
+	0x04C9BC90 MOV X1, X19
+	0x04C9BC94 MOV X20, X0
+	0x04C9BC98 BL 0x4C96560
+	0x04C9BC9C ADRP X0, 0x1370000
+	0x04C9BCA0 LDR X0, [X0 + 0x378]
+	0x04C9BCA4 BL 0x259CE24
+	0x04C9BCA8 MOV X1, X0
+	0x04C9BCAC MOV X0, X20
+	0x04C9BCB0 BL 0x259CF74
+	0x04C9BCB4 STR X30, [X31 - 0x20]!
+	0x04C9BCB8 STP X20, X19, [X31 + 0x10]
+	0x04C9BCBC ADRP X19, 0x178F000
+	0x04C9BCC0 ADRP X20, 0x136D000
+	0x04C9BCC4 LDRB W8, [X19 + 0x919]
+	0x04C9BCC8 LDR X20, [X20 + 0x7F8]
+	0x04C9BCCC TBNZ X8, 0x0, 0x4C9BCE4
+	0x04C9BCD0 ADRP X0, 0x136D000
+	0x04C9BCD4 LDR X0, [X0 + 0x7F8]
+	0x04C9BCD8 BL 0x259CE10
+	0x04C9BCDC MOVZ W8, 0x1
+	0x04C9BCE0 STRB W8, [X19 + 0x919]
+	0x04C9BCE4 LDR X0, [X20]
+	0x04C9BCE8 BL 0x259D098
+	0x04C9BCEC MOV X19, X0
+	0x04C9BCF0 BL 0x4C9BD04
+	0x04C9BCF4 MOV X0, X19
+	0x04C9BCF8 LDP X20, X19, [X31 + 0x10]
+	0x04C9BCFC LDR X30, [X31], #0x20
+	0x04C9BD00 RET
+	0x04C9BD04 STP X30, X21, [X31 - 0x20]!
+	0x04C9BD08 STP X20, X19, [X31 + 0x10]
+	0x04C9BD0C ADRP X20, 0x178F000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {33}
+	004 Move W8, [X0+24]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move W9, W31
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Add X10, X0, W9
+	009 Move X12, [X10+32]
+	010 Compare X12, 0
+	011 JumpIfEqual {33}
+	012 Move W10, [X12+16]
+	013 Subtract W11, W1, W10
+	014 Move W12, [X12+20]
+	015 Move W10, [X12+24]
+	016 Compare W10, 0
+	017 JumpIfEqual {23}
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 NotImplemented "Instruction SDIV not yet implemented."
+	020 NotImplemented "Instruction MSUB not yet implemented."
+	021 Compare W10, 0
+	022 JumpIfNotEqual {26}
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Compare W10, 0
+	025 JumpIfEqual {29}
+	026 Add W9, W9, 1
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move W0, W31
+	029 Move W0, 1
+	030 Move X30, [X31+16]
+	031 Return X0
+	032 Call 0x25A10AC
+	033 Call 0x25A10A4
+

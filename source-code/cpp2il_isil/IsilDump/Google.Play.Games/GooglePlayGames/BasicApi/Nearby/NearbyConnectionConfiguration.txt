@@ -1,0 +1,90 @@
+Type: GooglePlayGames.BasicApi.Nearby.NearbyConnectionConfiguration
+
+Method: System.Void .ctor(System.Action`1<GooglePlayGames.BasicApi.Nearby.InitializationStatus> callback, System.Int64 localClientId)
+
+Disassembly:
+	0x04B69294 STP X31, X31, [X31 + 0x20]
+	0x04B69298 CBZ X20, 0x4B6932C
+	0x04B6929C LDR X8, [X20]
+	0x04B692A0 ADRP X21, 0x1499000
+	0x04B692A4 MOV X0, X20
+	0x04B692A8 LDP X9, X1, [X8 + 0x178]
+	0x04B692AC LDR X21, [X21 + 0xCA0]
+	0x04B692B0 BLR X9
+	0x04B692B4 LDR W2, [X20 + 0x10]
+	0x04B692B8 LDR X3, [X21]
+	0x04B692BC MOV X1, X0
+	0x04B692C0 ADD X0, X31, 0x10
+	0x04B692C4 STP X31, X31, [X31 + 0x10]
+	0x04B692C8 BL 0x3C40560
+	0x04B692CC LDR V0, [X31 + 0x1]
+	0x04B692D0 STR V0, [X31 + 0x2]
+	0x04B692D4 CBZ X19, 0x4B6932C
+	0x04B692D8 LDR X8, [X19]
+	0x04B692DC ADRP X20, 0x1499000
+	0x04B692E0 MOV X0, X19
+	0x04B692E4 LDP X9, X1, [X8 + 0x178]
+	0x04B692E8 LDR X20, [X20 + 0xD00]
+	0x04B692EC BLR X9
+	0x04B692F0 LDR W2, [X19 + 0x10]
+	0x04B692F4 LDR X3, [X21]
+	0x04B692F8 MOV X1, X0
+	0x04B692FC ADD X0, X31, 0x0
+	0x04B69300 STP X31, X31, [X31]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x18C4BCC]
+	008 Move X23, [0x149DA80]
+	009 Move X19, X2
+	010 Move X21, X1
+	011 Move X20, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x149DA80]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X22+3020], W8
+	020 Move X1, [X23]
+	021 Move X0, X21
+	022 Call 0x3709DB4, X0
+	023 Move X1, X0
+	024 Move [X20], X0
+	025 Move X0, X20
+	026 Call 0x25A0DBC
+	027 Move [X20+8], X19
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X30, [X31+48]
+	033 Move X23, [X31+56]
+	034 Return 
+
+Method: System.Int64 get_LocalClientId()
+
+Disassembly:
+	0x04B69304 BL 0x3C40560
+	0x04B69308 LDP X1, X2, [X31]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.Action`1<GooglePlayGames.BasicApi.Nearby.InitializationStatus> get_InitializationCallback()
+
+Disassembly:
+	0x04B6930C LDR X3, [X20]
+	0x04B69310 ADD X0, X31, 0x20
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+

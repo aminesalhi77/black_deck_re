@@ -1,0 +1,103 @@
+Type: BlackDeck.Data.DataModelTempleRaidingItem
+
+Method: System.Int32 get_X()
+
+Disassembly:
+	0x02932394 MOV X0, X24
+	0x02932398 BLR X8
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_X(System.Int32 value)
+
+Disassembly:
+	0x0293239C CMP W23, W0
+	0x029323A0 B.GE 0x2932638
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_Y()
+
+Disassembly:
+	0x029323A4 LDR X8, [X21]
+	0x029323A8 LDR X1, [X27]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_Y(System.Int32 value)
+
+Disassembly:
+	0x029323AC LDRH W9, [X8 + 0x12E]
+	0x029323B0 CBZ X9, 0x29323D4
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: UnityEngine.Vector2Int get_Position()
+
+Disassembly:
+	0x029323B4 LDR X10, [X8 + 0xB0]
+	0x029323B8 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_XProto()
+
+Disassembly:
+	0x029323BC LDUR X11, [X10 - 0x8]
+	0x029323C0 CMP X11, X1
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_XProto(System.Int32 value)
+
+Disassembly:
+	0x029323C4 B.EQ 0x29323E4
+	0x029323C8 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_YProto()
+
+Disassembly:
+	0x029323CC ADD X10, X10, 0x10
+	0x029323D0 B.NE 0x29323BC
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_YProto(System.Int32 value)
+
+Disassembly:
+	0x029323D4 MOVZ W2, 0xD
+	0x029323D8 MOV X0, X21
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029323DC BL 0x25F4600
+	0x029323E0 B 0x29323F4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

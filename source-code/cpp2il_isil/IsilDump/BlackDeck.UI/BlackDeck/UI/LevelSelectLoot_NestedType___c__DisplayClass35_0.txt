@@ -1,0 +1,39 @@
+Type: BlackDeck.UI.LevelSelectLoot+<>c__DisplayClass35_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x030621A4 MOV X0, X8
+	0x030621A8 BL 0x259CF84
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <SetupDungeonFragments>g__Action|0()
+
+Disassembly:
+	0x0306298C BL 0x305EC20
+	0x03062990 LDR X20, [X31 + 0x38]
+	0x03062994 CBZ X20, 0x30623A8
+	0x03062998 LDR X8, [X20]
+	0x0306299C ADRP X10, 0x2F64000
+	0x030629A0 LDRH W9, [X8 + 0x12E]
+	0x030629A4 LDR X10, [X10 + 0xC30]
+	0x030629A8 LDR X1, [X10]
+	0x030629AC CBZ X9, 0x30629D0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+24]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Move X0, [X0+16]
+	006 Move X1, [X8+160]
+	007 Move X2, X31
+	008 Move X30, [X31+16]
+	009 Call PopUpUtils.ShowInfo, X0, X1
+	010 Return 
+	011 Call 0x25A10A4
+

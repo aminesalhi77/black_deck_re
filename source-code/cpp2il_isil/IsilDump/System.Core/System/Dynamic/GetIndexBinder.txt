@@ -1,0 +1,128 @@
+Type: System.Dynamic.GetIndexBinder
+
+Method: System.Dynamic.DynamicMetaObject Bind(System.Dynamic.DynamicMetaObject target, System.Dynamic.DynamicMetaObject[] args)
+
+Disassembly:
+	0x052C195C BL 0x259CF84
+	0x052C1960 MOV X0, X19
+	0x052C1964 MOV X1, X20
+	0x052C1968 BL 0x52BCFDC
+	0x052C196C TBZ X0, 0x0, 0x52C1A10
+	0x052C1970 LDR X0, [X21]
+	0x052C1974 LDR W8, [X0 + 0xE0]
+	0x052C1978 CBNZ W8, 0x52C1980
+	0x052C197C BL 0x259CF84
+	0x052C1980 MOV X0, X19
+	0x052C1984 BL 0x52BFAEC
+	0x052C1988 ADRP X8, 0xCF4000
+	0x052C198C LDR X8, [X8 + 0xB28]
+	0x052C1990 ADRP X9, 0xCF4000
+	0x052C1994 MOV X19, X0
+	0x052C1998 LDR X8, [X8]
+	0x052C199C LDR X9, [X9 + 0xB30]
+	0x052C19A0 LDR W10, [X8 + 0xE0]
+	0x052C19A4 LDR X20, [X9]
+	0x052C19A8 CBNZ W10, 0x52C19B4
+	0x052C19AC MOV X0, X8
+	0x052C19B0 BL 0x259CF84
+	0x052C19B4 MOV X0, X20
+	0x052C19B8 MOV X1, X31
+	0x052C19BC BL 0x4E209DC
+	0x052C19C0 MOV X1, X0
+	0x052C19C4 MOV X0, X19
+	0x052C19C8 MOV X2, X31
+	0x052C19CC BL 0x4E2A040
+	0x052C19D0 TBNZ X0, 0x0, 0x52C1A60
+	0x052C19D4 LDR X0, [X21]
+	0x052C19D8 LDR W8, [X0 + 0xE0]
+	0x052C19DC CBNZ W8, 0x52C19E4
+	0x052C19E0 BL 0x259CF84
+	0x052C19E4 MOV X0, X19
+	0x052C19E8 BL 0x52BFEC8
+	0x052C19EC TBNZ X0, 0x0, 0x52C1A60
+	0x052C19F0 CBZ X19, 0x52C1A70
+	0x052C19F4 LDR X8, [X19]
+	0x052C19F8 MOV X0, X19
+	0x052C19FC LDP X20, X19, [X31 + 0x10]
+	0x052C1A00 LDR X2, [X8 + 0x598]
+	0x052C1A04 LDR X1, [X8 + 0x5A0]
+	0x052C1A08 LDP X30, X21, [X31], #0x20
+	0x052C1A0C BR X2
+	0x052C1A10 MOV W0, W31
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W8, [0x117160A]
+	010 Move X25, [0xCFC9A0]
+	011 Move X22, [0xD43340]
+	012 Move X23, [0xD76370]
+	013 Move X19, X2
+	014 Move X21, X1
+	015 Move X20, X0
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {28}
+	020 Move X0, [0xD76370]
+	021 Call 0x25A0E10
+	022 Move X0, [0xCFC9A0]
+	023 Call 0x25A0E10
+	024 Move X0, [0xD43340]
+	025 Call 0x25A0E10
+	026 Move W8, 1
+	027 Move [X24+1546], W8
+	028 Move X1, [X25]
+	029 Move X0, X21
+	030 Call ContractUtils.RequiresNotNull, X0, X1
+	031 Move X1, [X22]
+	032 Move X2, [X23]
+	033 Move X0, X19
+	034 Call 0x364E9D0, X0, X1
+	035 Compare X21, 0
+	036 JumpIfEqual {52}
+	037 Move X8, [X21]
+	038 Move X0, X21
+	039 Move X1, X20
+	040 Move X2, X19
+	041 Move X4, [X8+440]
+	042 Move X3, [X8+448]
+	043 Move X20, [X31+48]
+	044 Move X19, [X31+56]
+	045 Move X22, [X31+32]
+	046 Move X21, [X31+40]
+	047 Move X24, [X31+16]
+	048 Move X23, [X31+24]
+	049 Move X30, [X31+64]
+	050 Move X25, [X31+72]
+	051 CallNoReturn X4
+	052 Call 0x25A10A4
+
+Method: System.Dynamic.DynamicMetaObject FallbackGetIndex(System.Dynamic.DynamicMetaObject target, System.Dynamic.DynamicMetaObject[] indexes)
+
+Disassembly:
+	0x052C1A14 B 0x52C1A64
+	0x052C1A18 ADRP X21, 0xD3F000
+	0x052C1A1C LDR X21, [X21 + 0x268]
+	0x052C1A20 LDR X0, [X21]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X3, X31
+	003 Move X5, [X8+456]
+	004 Move X4, [X8+464]
+	005 CallNoReturn X5
+
+Method: System.Dynamic.DynamicMetaObject FallbackGetIndex(System.Dynamic.DynamicMetaObject target, System.Dynamic.DynamicMetaObject[] indexes, System.Dynamic.DynamicMetaObject errorSuggestion)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated

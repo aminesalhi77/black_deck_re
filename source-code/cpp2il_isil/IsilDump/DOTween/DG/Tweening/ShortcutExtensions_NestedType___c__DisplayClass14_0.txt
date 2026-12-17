@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass14_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033CA444 FCMP S9, 0x0
+	0x033CA448 B.LS 0x33CA50C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Single <DOShadowStrength>b__0()
+
+Disassembly:
+	0x033D2EF4 ADD X8, X8, 0x1
+	0x033D2EF8 CMP X9, X8
+	0x033D2EFC ADD X10, X10, 0xC
+	0x033D2F00 B.NE 0x33D2E98
+	0x033D2F04 LDP X20, X19, [X31 + 0x20]
+	0x033D2F08 LDR X30, [X31 + 0x18]
+	0x033D2F0C LDP D9, D8, [X31 + 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Light.get_shadowStrength, X0
+	008 Return V0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOShadowStrength>b__1(System.Single x)
+
+Disassembly:
+	0x033D2F10 LDR V10, [X31], #0x30
+	0x033D2F14 RET
+	0x033D2F18 BL 0x259D0A4
+	0x033D2F1C BL 0x259D0AC
+	0x033D2F20 STR X30, [X31 - 0x10]!
+	0x033D2F24 CBZ X1, 0x33D3000
+	0x033D2F28 LDR X8, [X1 + 0x130]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Light.set_shadowStrength, X0, V0
+	008 Return 
+	009 Call 0x25A10A4
+

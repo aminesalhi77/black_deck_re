@@ -1,0 +1,86 @@
+Type: Mono.X509PalImplMono
+
+Method: System.Security.Cryptography.X509Certificates.X509CertificateImpl Import(System.Byte[] data)
+
+Disassembly:
+	0x052CAE54 ADD X9, X20, 0x20
+
+ISIL:
+	001 Call X509PalImpl.ImportFallback, X0, X1
+	002 Return X0
+
+Method: System.Security.Cryptography.X509Certificates.X509Certificate2Impl Import(System.Byte[] data, Microsoft.Win32.SafeHandles.SafePasswordHandle password, System.Security.Cryptography.X509Certificates.X509KeyStorageFlags keyStorageFlags)
+
+Disassembly:
+	0x052CAE58 CMP W8, 0x0
+
+ISIL:
+	001 Call X509PalImpl.ImportFallback, X0, X1, X2, X3
+	002 Return X0
+
+Method: System.Security.Cryptography.X509Certificates.X509Certificate2Impl Import(System.Security.Cryptography.X509Certificates.X509Certificate cert)
+
+Disassembly:
+	0x052CAE5C CSEL X21, X31, X9, EQ
+	0x052CAE60 BL 0x52C78E4
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x052CA40C CSET W8, NE
+	0x052CA410 UBFM W0, W8, 0x1F, 0x1E
+	0x052CA414 RET
+	0x052CA418 STR X30, [X31 - 0x40]!
+	0x052CA41C STP X24, X23, [X31 + 0x10]
+	0x052CA420 STP X22, X21, [X31 + 0x20]
+	0x052CA424 STP X20, X19, [X31 + 0x30]
+	0x052CA428 ADRP X23, 0x1164000
+	0x052CA42C LDRB W8, [X23 + 0x676]
+	0x052CA430 MOV X19, X3
+	0x052CA434 MOV X20, X2
+	0x052CA438 MOV X21, X1
+	0x052CA43C MOV X22, X0
+	0x052CA440 TBNZ X8, 0x0, 0x52CA458
+	0x052CA444 ADRP X0, 0xCEF000
+	0x052CA448 LDR X0, [X0 + 0x120]
+	0x052CA44C BL 0x259CE10
+	0x052CA450 MOVZ W8, 0x1
+	0x052CA454 STRB W8, [X23 + 0x676]
+	0x052CA458 CBZ X22, 0x52CA5C4
+	0x052CA45C ADRP X8, 0xCEF000
+	0x052CA460 LDR X8, [X8 + 0x120]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x1168669]
+	006 Move X21, [0xD6D7E8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xD6D7E8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1641], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+224]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0x25A0F84
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X1, X31
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Call Object..ctor, X0
+	028 Return 
+

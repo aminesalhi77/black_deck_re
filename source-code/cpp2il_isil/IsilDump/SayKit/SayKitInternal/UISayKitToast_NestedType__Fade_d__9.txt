@@ -1,0 +1,223 @@
+Type: SayKitInternal.UISayKitToast+<Fade>d__9
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x050735D4 MOV X0, X21
+	0x050735D8 STR X19, [X0 + 0x48]!
+	0x050735DC MOV X1, X19
+	0x050735E0 BL 0x259CDBC
+	0x050735E4 MOV X0, X21
+	0x050735E8 MOV X1, X31
+	0x050735EC BL 0x4C629C4
+	0x050735F0 MOV X1, X31
+	0x050735F4 BL 0x504E91C
+	0x050735F8 ADRP X0, 0xF42000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x05073658 MOV X2, X20
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x0507365C BL 0x3FB9608
+	0x05073660 LDP X21, X22, [X31 + 0x18]
+	0x05073664 MOV X0, X21
+	0x05073668 MOV X1, X22
+	0x0507366C LDP X20, X19, [X31 + 0x70]
+	0x05073670 LDP X22, X21, [X31 + 0x60]
+	0x05073674 LDP X24, X23, [X31 + 0x50]
+	0x05073678 LDP X30, X25, [X31 + 0x40]
+	0x0507367C ADD X31, X31, 0x80
+	0x05073680 RET
+	0x05073684 BL 0x259D0AC
+	0x05073688 BL 0x259D0A4
+	0x0507368C BL 0x259D0A4
+	0x05073690 BL 0x259D0A4
+	0x05073694 MOV X0, X23
+	0x05073698 BL 0x259D09C
+	0x0507369C BL 0x259D0A4
+	0x050736A0 BL 0x259D0A4
+	0x050736A4 BL 0x259D0A4
+	0x050736A8 B 0x50736F0
+	0x050736AC B 0x50736F0
+	0x050736B0 B 0x50736F0
+	0x050736B4 B 0x50736F0
+	0x050736B8 B 0x50736F0
+	0x050736BC B 0x50736F0
+	0x050736C0 B 0x50736F0
+	0x050736C4 B 0x50736F0
+	0x050736C8 B 0x50736F0
+	0x050736CC B 0x50736F0
+	0x050736D0 B 0x50736F0
+	0x050736D4 B 0x50736F0
+	0x050736D8 B 0x50736F0
+	0x050736DC B 0x50736F0
+	0x050736E0 B 0x50736F0
+	0x050736E4 B 0x50737B0
+	0x050736E8 B 0x50736F0
+	0x050736EC B 0x50736F0
+	0x050736F0 MOV X22, X1
+	0x050736F4 MOV X21, X0
+	0x050736F8 CMP W22, 0x1
+	0x050736FC B.NE 0x507372C
+	0x05073700 MOV X0, X21
+	0x05073704 BL 0x5C702E0
+	0x05073708 LDR X8, [X0]
+	0x0507370C STR X8, [X31 + 0x8]
+	0x05073710 BL 0x5C702F0
+	0x05073714 LDR X23, [X31 + 0x8]
+	0x05073718 MOV X21, X31
+	0x0507371C MOV X22, X31
+	0x05073720 MOVZ W25, 0x1
+	0x05073724 CBNZ X20, 0x507346C
+	0x05073728 B 0x50734C4
+	0x0507372C STR X31, [X31 + 0x8]
+	0x05073730 CBZ X20, 0x507378C
+	0x05073734 LDR X8, [X20]
+	0x05073738 LDR X1, [X24]
+	0x0507373C LDRH W9, [X8 + 0x12E]
+	0x05073740 CBZ X9, 0x5073764
+	0x05073744 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-32], D9
+	002 Move [X31-24], D8
+	003 Move [X31+16], X30
+	004 Move [X31+24], X19
+	005 Move W8, [X0+16]
+	006 Move X19, X0
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Compare W8, 0
+	009 JumpIfNotEqual {34}
+	010 Move TEMP, 0
+	011 Not TEMP
+	012 Move W8, TEMP
+	013 Move X0, X31
+	014 Move [X19+16], W8
+	015 Call Time.get_time
+	016 Move S1, [X19+32]
+	017 Move S2, [X19+36]
+	018 NotImplemented "Instruction FCMP not yet implemented."
+	019 Move [X19+56], S0
+	020 Move [X19+64], S1
+	021 Move S1, [X19+60]
+	022 Move TEMP, 0
+	023 Not TEMP
+	024 Move W8, TEMP
+	025 Move [X19+16], W8
+	026 Move S8, [X19+40]
+	027 NotImplemented "Instruction FCMP not yet implemented."
+	028 Move X0, [X19+48]
+	029 Compare X0, 0
+	030 JumpIfEqual {67}
+	031 Move S0, [X19+40]
+	032 Move X1, X31
+	033 Call CanvasGroup.set_alpha, X0, V0
+	034 Move W0, W31
+	035 Move X30, [X31+16]
+	036 Move X19, [X31+24]
+	037 Move D9, [X31+32]
+	038 Move D8, [X31+40]
+	039 Return X0
+	040 Move S9, [X19+32]
+	041 Move X0, X31
+	042 Call Time.get_time
+	043 Move S1, [X19+56]
+	044 Move S2, [X19+36]
+	045 Move S3, 1
+	046 Move S4, W31
+	047 Subtract S0, S0, S1
+	048 NotImplemented "Instruction FDIV not yet implemented."
+	049 Move X0, [X19+48]
+	050 NotImplemented "Instruction FMIN not yet implemented."
+	051 NotImplemented "Instruction FCMP not yet implemented."
+	052 NotImplemented "Instruction FCSEL not yet implemented."
+	053 Subtract S1, S8, S9
+	054 Multiply S0, S1, S0
+	055 Add S0, S9, S0
+	056 Move [X19+60], S0
+	057 Compare X0, 0
+	058 JumpIfEqual {67}
+	059 Move X1, X31
+	060 Call CanvasGroup.set_alpha, X0, V0
+	061 Move [X19+24], X31
+	062 Move X0, X19
+	063 Move X1, X31
+	064 Call 0x25A0DBC
+	065 Move W0, 1
+	066 Move [X19-8], W0
+	067 Call 0x25A10A4
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x05073748 ADD X10, X10, 0x8
+	0x0507374C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x05073750 CMP X11, X1
+	0x05073754 B.EQ 0x5073774
+	0x05073758 SUBS X9, X9, 0x1
+	0x0507375C ADD X10, X10, 0x10
+	0x05073760 B.NE 0x507374C
+	0x05073764 MOV X0, X20
+	0x05073768 MOV W2, W31
+	0x0507376C BL 0x25F4600
+	0x05073770 B 0x5073780
+	0x05073774 LDRSW X9, [X10]
+	0x05073778 ADD X8, X8, X9, 0x4, LSL
+	0x0507377C ADD X0, X8, 0x138
+	0x05073780 LDP X8, X1, [X0]
+	0x05073784 MOV X0, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xF47400]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xFB58B8]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x05073788 BLR X8
+	0x0507378C LDR X8, [X31 + 0x8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

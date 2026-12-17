@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass4_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033C90EC MOV X1, X22
+	0x033C90F0 MOV X3, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Single <DONearClipPlane>b__0()
+
+Disassembly:
+	0x033D2B94 BR X3
+	0x033D2B98 LDP X20, X19, [X31 + 0x10]
+	0x033D2B9C LDP X30, X21, [X31], #0x20
+	0x033D2BA0 RET
+	0x033D2BA4 BL 0x259D0A4
+	0x033D2BA8 MOV X0, X2
+	0x033D2BAC RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Camera.get_nearClipPlane, X0
+	008 Return V0
+	009 Call 0x25A10A4
+
+Method: System.Void <DONearClipPlane>b__1(System.Single x)
+
+Disassembly:
+	0x033D2BB0 STR X30, [X31 - 0x10]!
+	0x033D2BB4 CBZ X1, 0x33D2BCC
+	0x033D2BB8 LDP X9, X8, [X1 + 0x128]
+	0x033D2BBC ADD X8, X9, X8
+	0x033D2BC0 STR X8, [X1 + 0x130]
+	0x033D2BC4 LDR X30, [X31], #0x10
+	0x033D2BC8 RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Camera.set_nearClipPlane, X0, V0
+	008 Return 
+	009 Call 0x25A10A4
+

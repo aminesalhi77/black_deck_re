@@ -1,0 +1,76 @@
+Type: System.Collections.Generic.SortedSet`1+<>c__DisplayClass52_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0392034C BL 0x259CE10
+	0x03920350 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <CopyTo>b__0(System.Collections.Generic.SortedSet`1+Node<T> node)
+
+Disassembly:
+	0x03920354 STRB W8, [X21 + 0x277]
+	0x03920358 LDR X8, [X19 + 0x20]
+	0x0392035C ADD X9, X31, 0x0
+	0x03920360 LDR X8, [X8 + 0xC0]
+	0x03920364 LDR X8, [X8 + 0x10]
+	0x03920368 LDR W8, [X8 + 0xFC]
+	0x0392036C ADD X8, X8, 0xF
+	0x03920370 AND X8, X8, 0x1FFFFFFFF
+	0x03920374 SUB X21, X9, X8
+	0x03920378 ADD X31, X21, 0x0
+	0x0392037C LDR X0, [X25]
+	0x03920380 LDR W8, [X0 + 0xE0]
+	0x03920384 CBNZ W8, 0x392038C
+	0x03920388 BL 0x259CF84
+	0x0392038C ADRP X26, 0x2AFF000
+	0x03920390 LDRB W8, [X26 + 0xEA5]
+	0x03920394 CBNZ W8, 0x39203AC
+	0x03920398 ADRP X0, 0x2696000
+	0x0392039C LDR X0, [X0 + 0xB60]
+	0x039203A0 BL 0x259CE10
+	0x039203A4 MOVZ W8, 0x1
+	0x039203A8 STRB W8, [X26 + 0xEA5]
+	0x039203AC LDR X0, [X25]
+	0x039203B0 LDR W8, [X0 + 0xE0]
+	0x039203B4 CBNZ W8, 0x39203C0
+	0x039203B8 BL 0x259CF84
+	0x039203BC LDR X0, [X25]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, [X0+16]
+	005 Move W20, [X0+20]
+	006 Move X19, W19
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move X8, [X0+24]
+	009 Add W9, W19, 1
+	010 Move [X0+16], W9
+	011 Compare X1, 0
+	012 JumpIfEqual {29}
+	013 Compare X8, 0
+	014 JumpIfEqual {29}
+	015 Move W9, [X8+24]
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Move V0, [X1+1]
+	018 Add X8, X8, X19
+	019 Add X0, X8, 40
+	020 Move X1, X31
+	021 Move [X8+2], V0
+	022 Call 0x25A0DBC
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 NotImplemented "Instruction CSET not yet implemented."
+	027 Move X30, [X31+32]
+	028 Return X0
+	029 Call 0x25A10A4
+	030 Call 0x25A10AC
+

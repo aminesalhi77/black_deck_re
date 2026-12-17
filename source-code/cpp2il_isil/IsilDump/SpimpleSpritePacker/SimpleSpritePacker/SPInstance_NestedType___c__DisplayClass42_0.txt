@@ -1,0 +1,46 @@
+Type: SimpleSpritePacker.SPInstance+<>c__DisplayClass42_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x051B3D90 MOVZ W2, 0x2
+	0x051B3D94 MOV X0, X21
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <QueueAction_RemoveSprite>b__0(SimpleSpritePacker.SPAction a)
+
+Disassembly:
+	0x051B4B54 LDR S0, [X20 + 0x44]
+	0x051B4B58 LDR S1, [X8 + 0x40]
+	0x051B4B5C FSUB S1, S1, S0
+	0x051B4B60 FMUL S1, S1, S8
+	0x051B4B64 B 0x51B4B70
+	0x051B4B68 LDR S1, [X20 + 0x44]
+	0x051B4B6C FMUL S0, S0, S8
+	0x051B4B70 FADD S0, S0, S1
+	0x051B4B74 STR S0, [X20 + 0x44]
+	0x051B4B78 LDP X20, X19, [X31 + 0x10]
+	0x051B4B7C LDR X30, [X31 + 0x8]
+	0x051B4B80 LDR V8, [X31], #0x20
+	0x051B4B84 RET
+	0x051B4B88 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move W8, [X1+16]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move X8, [X1+32]
+	007 Move X9, [X0+16]
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 NotImplemented "Instruction CSET not yet implemented."
+	010 Move W0, W31
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+

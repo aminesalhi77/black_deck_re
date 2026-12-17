@@ -1,0 +1,75 @@
+Type: BlackDeck.Data.DataEventArenaMilestoneCollected
+
+Method: System.Int32 get_LostBattles()
+
+Disassembly:
+	0x029E35EC ADD X0, X31, 0x8
+	0x029E35F0 LDR X1, [X8]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_LostBattles(System.Int32 value)
+
+Disassembly:
+	0x029E35F4 LDR X19, [X19 + 0x998]
+	0x029E35F8 BL 0x3BE5AD4
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_MilestoneTier()
+
+Disassembly:
+	0x029E35FC LDR X8, [X19]
+	0x029E3600 MOV W19, W0
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_MilestoneTier(System.Int32 value)
+
+Disassembly:
+	0x029E3604 MOV X0, X8
+	0x029E3608 BL 0x259D098
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Boolean get_IsAutoCollect()
+
+Disassembly:
+	0x029E360C MOV X1, X20
+	0x029E3610 MOV X2, X31
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_IsAutoCollect(System.Boolean value)
+
+Disassembly:
+	0x029E3614 MOV W3, W19
+	0x029E3618 MOV X4, X31
+	0x029E361C MOV X21, X0
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029E3620 BL 0x292F1CC
+	0x029E3624 MOV X0, X21
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

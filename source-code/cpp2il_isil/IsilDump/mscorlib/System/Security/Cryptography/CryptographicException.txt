@@ -1,0 +1,322 @@
+Type: System.Security.Cryptography.CryptographicException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04C9BD10 ADRP X21, 0x1370000
+	0x04C9BD14 LDRB W8, [X20 + 0x922]
+	0x04C9BD18 LDR X21, [X21 + 0x168]
+	0x04C9BD1C MOV X19, X0
+	0x04C9BD20 TBNZ X8, 0x0, 0x4C9BD38
+	0x04C9BD24 ADRP X0, 0x1370000
+	0x04C9BD28 LDR X0, [X0 + 0x168]
+	0x04C9BD2C BL 0x259CE10
+	0x04C9BD30 MOVZ W8, 0x1
+	0x04C9BD34 STRB W8, [X20 + 0x922]
+	0x04C9BD38 LDR X0, [X21]
+	0x04C9BD3C LDR W8, [X0 + 0xE0]
+	0x04C9BD40 CBNZ W8, 0x4C9BD48
+	0x04C9BD44 BL 0x259CF84
+	0x04C9BD48 MOVZ W0, 0x40
+	0x04C9BD4C MOV X1, X31
+	0x04C9BD50 BL 0x4CB1FF8
+	0x04C9BD54 MOV X1, X0
+	0x04C9BD58 MOV X0, X19
+	0x04C9BD5C LDP X20, X19, [X31 + 0x10]
+	0x04C9BD60 MOV W2, W31
+	0x04C9BD64 LDP X30, X21, [X31], #0x20
+	0x04C9BD68 B 0x4C9C6E8
+	0x04C9BD6C STP X30, X21, [X31 - 0x20]!
+	0x04C9BD70 STP X20, X19, [X31 + 0x10]
+	0x04C9BD74 ADRP X20, 0x178F000
+	0x04C9BD78 ADRP X21, 0x136D000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x17938F1]
+	006 Move X21, [0x1374150]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x1374150]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2289], W8
+	016 Move X0, [X21]
+	017 Move X1, X31
+	018 Call Environment.GetResourceString, X0
+	019 Move X1, X0
+	020 Move X0, X19
+	021 Move X2, X31
+	022 Call SystemException..ctor, X0, X1
+	023 Move X0, X19
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move W1, 0x1430
+	027 NotImplemented "Instruction MOVK not yet implemented."
+	028 Move X2, X31
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 Call Exception.SetErrorCode, X0, X1
+	032 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x04C9A560 MOV X3, X31
+	0x04C9A564 MOV X0, X8
+	0x04C9A568 BL 0x4C6259C
+	0x04C9A56C MOV X1, X0
+	0x04C9A570 MOV X0, X20
+	0x04C9A574 MOV X2, X31
+	0x04C9A578 BL 0x4C6A794
+	0x04C9A57C LDR X0, [X22]
+	0x04C9A580 LDR W8, [X0 + 0xE0]
+	0x04C9A584 CBNZ W8, 0x4C9A58C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X2, X31
+	004 Move X19, X0
+	005 Call SystemException..ctor, X0, X1
+	006 Move W1, 0x1430
+	007 NotImplemented "Instruction MOVK not yet implemented."
+	008 Move X0, X19
+	009 Move X2, X31
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Call Exception.SetErrorCode, X0, X1
+	013 Return 
+
+Method: System.Void .ctor(System.String format, System.String insert)
+
+Disassembly:
+	0x04C9BD7C LDRB W8, [X20 + 0x91A]
+	0x04C9BD80 LDR X21, [X21 + 0x5E0]
+	0x04C9BD84 MOV X19, X0
+	0x04C9BD88 TBNZ X8, 0x0, 0x4C9BDAC
+	0x04C9BD8C ADRP X0, 0x136D000
+	0x04C9BD90 LDR X0, [X0 + 0x5E0]
+	0x04C9BD94 BL 0x259CE10
+	0x04C9BD98 ADRP X0, 0x1370000
+	0x04C9BD9C LDR X0, [X0 + 0x380]
+	0x04C9BDA0 BL 0x259CE10
+	0x04C9BDA4 MOVZ W8, 0x1
+	0x04C9BDA8 STRB W8, [X20 + 0x91A]
+	0x04C9BDAC LDR X0, [X21]
+	0x04C9BDB0 LDR W8, [X0 + 0xE0]
+	0x04C9BDB4 CBNZ W8, 0x4C9BDBC
+	0x04C9BDB8 BL 0x259CF84
+	0x04C9BDBC MOV X0, X19
+	0x04C9BDC0 MOV X1, X31
+	0x04C9BDC4 BL 0x4CA5C28
+	0x04C9BDC8 CBZ X0, 0x4C9BE00
+	0x04C9BDCC ADRP X9, 0x1370000
+	0x04C9BDD0 LDR X9, [X9 + 0x380]
+	0x04C9BDD4 LDR X8, [X0]
+	0x04C9BDD8 LDR X1, [X9]
+	0x04C9BDDC LDRB W10, [X8 + 0x130]
+	0x04C9BDE0 LDRB W9, [X1 + 0x130]
+	0x04C9BDE4 CMP W10, W9
+	0x04C9BDE8 B.CC 0x4C9BE0C
+	0x04C9BDEC LDR X8, [X8 + 0xC8]
+	0x04C9BDF0 ADD X8, X8, X9, 0x3, LSL
+	0x04C9BDF4 LDUR X8, [X8 - 0x8]
+	0x04C9BDF8 CMP X8, X1
+	0x04C9BDFC B.NE 0x4C9BE0C
+	0x04C9BE00 LDP X20, X19, [X31 + 0x10]
+	0x04C9BE04 LDP X30, X21, [X31], #0x20
+	0x04C9BE08 RET
+	0x04C9BE0C BL 0x259D440
+	0x04C9BE10 STP X30, X19, [X31 - 0x10]!
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x17938F2]
+	008 Move X23, [0x131F048]
+	009 Move X20, X2
+	010 Move X21, X1
+	011 Move X19, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x131F048]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X22+2290], W8
+	020 Move X0, [X23]
+	021 Move W8, [X0+224]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {25}
+	024 Call 0x25A0F84
+	025 Move X0, X31
+	026 Call CultureInfo.get_CurrentCulture
+	027 Move X1, X21
+	028 Move X2, X20
+	029 Move X3, X31
+	030 Call String.Format, X0, X1, X2
+	031 Move X1, X0
+	032 Move X0, X19
+	033 Move X2, X31
+	034 Call SystemException..ctor, X0, X1
+	035 Move X0, X19
+	036 Move X20, [X31+32]
+	037 Move X19, [X31+40]
+	038 Move X22, [X31+16]
+	039 Move X21, [X31+24]
+	040 Move W1, 0x1430
+	041 NotImplemented "Instruction MOVK not yet implemented."
+	042 Move X2, X31
+	043 Move X30, [X31+48]
+	044 Move X23, [X31+56]
+	045 Call Exception.SetErrorCode, X0, X1
+	046 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception inner)
+
+Disassembly:
+	0x04C9BE14 MOV X19, X0
+	0x04C9BE18 LDR X0, [X0 + 0x40]
+	0x04C9BE1C CBZ X0, 0x4C9BE54
+	0x04C9BE20 LDR X8, [X0]
+	0x04C9BE24 LDR X9, [X8 + 0x278]
+	0x04C9BE28 LDR X1, [X8 + 0x280]
+	0x04C9BE2C BLR X9
+	0x04C9BE30 LDR X0, [X19 + 0x48]
+	0x04C9BE34 CBZ X0, 0x4C9BE54
+	0x04C9BE38 LDR X8, [X0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X3, X31
+	004 Move X19, X0
+	005 Call SystemException..ctor, X0, X1, X2
+	006 Move W1, 0x1430
+	007 NotImplemented "Instruction MOVK not yet implemented."
+	008 Move X0, X19
+	009 Move X2, X31
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Call Exception.SetErrorCode, X0, X1
+	013 Return 
+
+Method: System.Void .ctor(System.Int32 hr)
+
+Disassembly:
+	0x04C9BE3C LDR X9, [X8 + 0x278]
+	0x04C9BE40 LDR X1, [X8 + 0x280]
+	0x04C9BE44 BLR X9
+	0x04C9BE48 STRB W31, [X19 + 0x60]
+	0x04C9BE4C LDP X30, X19, [X31], #0x10
+	0x04C9BE50 RET
+	0x04C9BE54 BL 0x259D0A4
+	0x04C9BE58 STR X30, [X31 - 0x30]!
+	0x04C9BE5C STP X22, X21, [X31 + 0x10]
+	0x04C9BE60 STP X20, X19, [X31 + 0x20]
+	0x04C9BE64 LDRB W8, [X0 + 0x60]
+	0x04C9BE68 MOV W20, W3
+	0x04C9BE6C MOV W19, W2
+	0x04C9BE70 MOV X22, X0
+	0x04C9BE74 MOV X21, X1
+	0x04C9BE78 CBNZ W8, 0x4C9BEA8
+	0x04C9BE7C LDR X1, [X22 + 0x50]
+	0x04C9BE80 CBZ X1, 0x4C9BED4
+	0x04C9BE84 LDR X0, [X22 + 0x40]
+	0x04C9BE88 CBZ X0, 0x4C9BED4
+	0x04C9BE8C LDR W3, [X1 + 0x18]
+	0x04C9BE90 MOV W2, W31
+	0x04C9BE94 MOV X4, X1
+	0x04C9BE98 MOV W5, W31
+	0x04C9BE9C BL 0x4C94D54
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X20, X0
+	006 Move W0, W1
+	007 Move X1, X31
+	008 Call Win32Native.GetMessage, X0
+	009 Move X1, X0
+	010 Move X0, X20
+	011 Move X2, X31
+	012 Call SystemException..ctor, X0, X1
+	013 Move W1, 0x1430
+	014 NotImplemented "Instruction MOVK not yet implemented."
+	015 Move X0, X20
+	016 Move X2, X31
+	017 Call Exception.SetErrorCode, X0, X1
+	018 Move W8, 0x80070000
+	019 NotImplemented "Instruction BFM not yet implemented."
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 NotImplemented "Instruction CSEL not yet implemented."
+	022 Move X0, X20
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X2, X31
+	026 Move X30, [X31+32]
+	027 Call Exception.SetErrorCode, X0, X1
+	028 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x04C9BEA0 MOVZ W8, 0x1
+	0x04C9BEA4 STRB W8, [X22 + 0x60]
+
+ISIL:
+	001 Move X4, X31
+	002 Call SystemException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void ThrowCryptographicException(System.Int32 hr)
+
+Disassembly:
+	0x04C9BEA8 LDR X0, [X22 + 0x40]
+	0x04C9BEAC CBZ X0, 0x4C9BED4
+	0x04C9BEB0 MOV X1, X21
+	0x04C9BEB4 MOV W2, W19
+	0x04C9BEB8 MOV W3, W20
+	0x04C9BEBC MOV X4, X21
+	0x04C9BEC0 MOV W5, W19
+	0x04C9BEC4 LDP X20, X19, [X31 + 0x20]
+	0x04C9BEC8 LDP X22, X21, [X31 + 0x10]
+	0x04C9BECC LDR X30, [X31], #0x30
+	0x04C9BED0 B 0x4C94D54
+	0x04C9BED4 BL 0x259D0A4
+	0x04C9BED8 STP X30, X21, [X31 - 0x20]!
+	0x04C9BEDC STP X20, X19, [X31 + 0x10]
+	0x04C9BEE0 ADRP X20, 0x178F000
+	0x04C9BEE4 LDRB W8, [X20 + 0x91B]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W0
+	005 Move X0, [0x13716F0]
+	006 Call 0x25A0E24
+	007 Call 0x25A1098
+	008 Move W1, W19
+	009 Move X20, X0
+	010 Call CryptographicException..ctor, X0, X1
+	011 Move X0, [0x1374158]
+	012 Call 0x25A0E24
+	013 Move X1, X0
+	014 Move X0, X20
+	015 Call 0x25A0F74
+

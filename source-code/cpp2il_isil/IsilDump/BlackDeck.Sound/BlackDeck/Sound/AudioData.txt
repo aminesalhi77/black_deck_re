@@ -1,0 +1,64 @@
+Type: BlackDeck.Sound.AudioData
+
+Method: System.String get_AudioName()
+
+Disassembly:
+	0x02EC537C LDR X0, [X0 + 0xB60]
+	0x02EC5380 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Single get_Timer()
+
+Disassembly:
+	0x02EC5384 MOVZ W8, 0x1
+	0x02EC5388 STRB W8, [X24 + 0xEA4]
+
+ISIL:
+	001 Move S0, [X0+24]
+	002 Return V0
+
+Method: System.Void .ctor(System.String audioName, System.Single timer)
+
+Disassembly:
+	0x02EC4E80 ADRP X10, 0x30F8000
+	0x02EC4E84 LDR X8, [X21]
+	0x02EC4E88 LDR X10, [X10 + 0x5F8]
+	0x02EC4E8C LDRH W9, [X8 + 0x12E]
+	0x02EC4E90 LDR X1, [X10]
+	0x02EC4E94 CBZ X9, 0x2EC4EB8
+	0x02EC4E98 LDR X10, [X8 + 0xB0]
+	0x02EC4E9C ADD X10, X10, 0x8
+	0x02EC4EA0 LDUR X11, [X10 - 0x8]
+	0x02EC4EA4 CMP X11, X1
+	0x02EC4EA8 B.EQ 0x2EC4EDC
+	0x02EC4EAC SUBS X9, X9, 0x1
+	0x02EC4EB0 ADD X10, X10, 0x10
+	0x02EC4EB4 B.NE 0x2EC4EA0
+	0x02EC4EB8 MOVZ W2, 0x3
+	0x02EC4EBC MOV X0, X21
+	0x02EC4EC0 BL 0x25F4600
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X1, X31
+	007 Move V8, V0
+	008 Move X20, X0
+	009 Call Object..ctor, X0
+	010 Move [X20+16], X19
+	011 Move X0, X20
+	012 Move X1, X19
+	013 Call 0x25A0DBC
+	014 Move [X20+8], S8
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+8]
+	018 Move V8, [X31+32]
+	019 Return 
+

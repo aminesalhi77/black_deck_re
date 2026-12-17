@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass5_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033C9274 LDR X28, [X28 + 0x2E0]
+	0x033C9278 LDR X24, [X24 + 0x4F0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Single <DOOrthoSize>b__0()
+
+Disassembly:
+	0x033D2BCC BL 0x259D0A4
+	0x033D2BD0 STR X30, [X31 - 0x10]!
+	0x033D2BD4 CBZ X1, 0x33D2BEC
+	0x033D2BD8 LDP X9, X8, [X1 + 0x128]
+	0x033D2BDC SUB X8, X8, X9
+	0x033D2BE0 STR X8, [X1 + 0x138]
+	0x033D2BE4 LDR X30, [X31], #0x10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Camera.get_orthographicSize, X0
+	008 Return V0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOOrthoSize>b__1(System.Single x)
+
+Disassembly:
+	0x033D2BE8 RET
+	0x033D2BEC BL 0x259D0A4
+	0x033D2BF0 UCVTF D1, X2
+	0x00000000 INVALID
+	0x033D2BF8 FDIV S0, S1, S0
+	0x033D2BFC FNEG S1, S0
+	0x033D2C00 FCMP S0, 0x0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Camera.set_orthographicSize, X0, V0
+	008 Return 
+	009 Call 0x25A10A4
+

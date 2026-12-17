@@ -1,0 +1,63 @@
+Type: BlackDeck.Config.ConfigAdRewardsBattleRewardCategory
+
+Method: System.String get_Category()
+
+Disassembly:
+	0x0286D8CC MOV W1, W24
+	0x0286D8D0 BL 0x39E9A20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_MaxDailyRewards()
+
+Disassembly:
+	0x0286D8D4 ADD W8, W0, W25
+	0x0286D8D8 CMP W8, W20
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_MaxConsecutiveRewards()
+
+Disassembly:
+	0x0286D8DC B.GT 0x286D924
+	0x0286D8E0 LDR W8, [X21]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Int32 get_Cooldown()
+
+Disassembly:
+	0x0286D8E4 CMP W8, W22
+	0x0286D8E8 B.GT 0x286D924
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 get_SkipCooldown()
+
+Disassembly:
+	0x0286D8EC LDR X2, [X26]
+	0x0286D8F0 MOV X0, X23
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0286D8F4 MOV W1, W24
+	0x0286D8F8 BL 0x39E9A20
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

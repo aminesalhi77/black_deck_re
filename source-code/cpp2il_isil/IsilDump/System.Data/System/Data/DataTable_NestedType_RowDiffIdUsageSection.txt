@@ -1,0 +1,34 @@
+Type: System.Data.DataTable+RowDiffIdUsageSection
+
+Method: System.Void Prepare(System.Data.DataTable table)
+
+Disassembly:
+	0x05311FC0 LDP X22, X21, [X31 + 0x50]
+	0x05311FC4 LDP X24, X23, [X31 + 0x40]
+	0x05311FC8 LDP X26, X25, [X31 + 0x30]
+	0x05311FCC LDP X28, X27, [X31 + 0x20]
+	0x05311FD0 LDP X29, X30, [X31 + 0x10]
+	0x05311FD4 ADD X31, X31, 0x70
+	0x05311FD8 RET
+	0x05311FDC BL 0x259D0A4
+	0x05311FE0 BL 0x259D0AC
+	0x05311FE4 BL 0x259D0C8
+	0x05311FE8 MOV X1, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X1
+	004 Move [X0], X1
+	005 Call 0x25A0DBC
+	006 Compare X19, 0
+	007 JumpIfEqual {15}
+	008 Add X0, X19, 528
+	009 Move [X19+528], X31
+	010 Move X1, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call 0x25A0DBC
+	014 Return 
+	015 Call 0x25A10A4
+

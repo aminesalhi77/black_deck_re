@@ -1,0 +1,366 @@
+Type: Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle
+
+Method: System.Void .ctor(System.UInt64 handle)
+
+Disassembly:
+	0x05995390 STP X22, X21, [X31 + 0x10]
+	0x05995394 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.Boolean get_Valid()
+
+Disassembly:
+	0x05995398 ADRP X22, 0xA9E000
+	0x0599539C LDR X3, [X22 + 0x5B8]
+	0x059953A0 MOV W20, W2
+	0x059953A4 MOV X19, X1
+	0x059953A8 MOV X21, X0
+
+ISIL:
+	001 Move X8, [X0]
+	002 Add X8, X8, 1
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 Return X0
+
+Method: Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderDescription GetDescription(Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle handle)
+
+Disassembly:
+	0x059953AC CBNZ X3, 0x59953C4
+	0x059953B0 ADRP X0, 0xFFFFFFFFFB639000
+	0x059953B4 ADD X0, X0, 0xDBA
+	0x059953B8 BL 0x259CDD4
+	0x059953BC MOV X3, X0
+	0x059953C0 STR X0, [X22 + 0x5B8]
+	0x059953C4 AND W2, W20, 0x1
+	0x059953C8 MOV X0, X21
+	0x059953CC MOV X1, X19
+	0x059953D0 LDP X20, X19, [X31 + 0x20]
+	0x059953D4 LDP X22, X21, [X31 + 0x10]
+	0x059953D8 LDR X30, [X31], #0x30
+	0x059953DC BR X3
+	0x059953E0 STR X30, [X31 - 0x20]!
+	0x059953E4 STP X20, X19, [X31 + 0x10]
+	0x059953E8 ADRP X20, 0xA9E000
+	0x059953EC LDRB W8, [X20 + 0x5A8]
+	0x059953F0 MOV X19, X0
+	0x059953F4 TBNZ X8, 0x0, 0x599540C
+	0x059953F8 ADRP X0, 0x620000
+	0x059953FC LDR X0, [X0 + 0x9B8]
+	0x05995400 BL 0x259CE10
+	0x05995404 MOVZ W8, 0x1
+	0x05995408 STRB W8, [X20 + 0x5A8]
+	0x0599540C LDR X0, [X19]
+	0x05995410 MOV X1, X31
+	0x05995414 BL 0x4C628A0
+	0x05995418 TBNZ X0, 0x0, 0x599543C
+	0x0599541C ADRP X8, 0x620000
+	0x05995420 LDR X8, [X8 + 0x9B8]
+	0x05995424 LDP X1, X2, [X19]
+	0x05995428 LDR X3, [X19 + 0x10]
+	0x0599542C LDP X20, X19, [X31 + 0x10]
+	0x05995430 LDR X0, [X8]
+	0x05995434 LDR X30, [X31], #0x20
+	0x05995438 B 0x5995484
+	0x0599543C ADRP X0, 0x621000
+	0x05995440 LDR X0, [X0 + 0x790]
+	0x05995444 BL 0x259CE24
+	0x05995448 BL 0x259D098
+	0x0599544C MOV X19, X0
+	0x05995450 ADRP X0, 0x6C1000
+	0x05995454 LDR X0, [X0 + 0xA28]
+	0x05995458 BL 0x259CE24
+	0x0599545C MOV X1, X0
+	0x05995460 MOV X0, X19
+	0x05995464 MOV X2, X31
+	0x05995468 BL 0x4D59810
+	0x0599546C ADRP X0, 0x6C1000
+	0x05995470 LDR X0, [X0 + 0xA48]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+32], X30
+	003 Move [X31+48], X20
+	004 Move [X31+56], X19
+	005 NotImplemented "Instruction MRS not yet implemented."
+	006 Move X19, X8
+	007 Move X8, [X20+40]
+	008 Add X9, X0, 1
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move [X31+24], X8
+	011 Move [X31], X31
+	012 Move [X31+8], X31
+	013 Move [X31+16], X31
+	014 Add X8, X31, 0
+	015 Call ProfilerRecorderHandle.GetDescriptionInternal, X0
+	016 Move X8, [X31+16]
+	017 Move V0, [X31]
+	018 Move [X19+16], X8
+	019 Move [X19], V0
+	020 Move X8, [X20+40]
+	021 Move X9, [X31+24]
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move X20, [X31+48]
+	024 Move X19, [X31+56]
+	025 Move X30, [X31+32]
+	026 Add X31, X31, 64
+	027 Return X0
+	028 Move X0, [0x625790]
+	029 Call 0x25A0E24
+	030 Call 0x25A1098
+	031 Move X19, X0
+	032 Move X0, [0x6C5998]
+	033 Call 0x25A0E24
+	034 Move X20, X0
+	035 Move X0, [0x680448]
+	036 Call 0x25A0E24
+	037 Move X2, X0
+	038 Move X0, X19
+	039 Move X1, X20
+	040 Move X3, X31
+	041 Call ArgumentException..ctor, X0, X1, X2
+	042 Move X0, [0x6C59A0]
+	043 Call 0x25A0E24
+	044 Move X1, X0
+	045 Move X0, X19
+	046 Call 0x25A0F74
+	047 Call 0x5C74320
+
+Method: Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle GetByName__Unmanaged(Unity.Profiling.ProfilerCategory category, System.Byte* name, System.Int32 nameLen)
+
+Disassembly:
+	0x059954F8 MOV X20, X1
+	0x059954FC MOV X21, X0
+	0x05995500 CBNZ X3, 0x5995518
+	0x05995504 ADRP X0, 0xFFFFFFFFFB657000
+	0x05995508 ADD X0, X0, 0xCD1
+	0x0599550C BL 0x259CDD4
+	0x05995510 MOV X3, X0
+	0x05995514 STR X0, [X22 + 0x5C0]
+	0x05995518 MOV X0, X21
+	0x0599551C MOV X1, X20
+	0x05995520 MOV X2, X19
+	0x05995524 LDP X20, X19, [X31 + 0x20]
+	0x05995528 LDP X22, X21, [X31 + 0x10]
+	0x0599552C LDR X30, [X31], #0x30
+	0x05995530 BR X3
+	0x05995534 SUB X31, X31, 0x40
+	0x05995538 STR X30, [X31 + 0x10]
+	0x0599553C STP X22, X21, [X31 + 0x20]
+	0x05995540 STP X20, X19, [X31 + 0x30]
+	0x05995544 ADRP X20, 0xA9E000
+	0x05995548 LDRB W8, [X20 + 0x5A9]
+	0x0599554C MOV X19, X0
+	0x05995550 TBNZ X8, 0x0, 0x5995568
+	0x05995554 ADRP X0, 0x621000
+	0x05995558 LDR X0, [X0 + 0x108]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [0xAA2318]
+	007 Move W19, W2
+	008 Move X20, X1
+	009 NotImplemented "Instruction STRH not yet implemented."
+	010 Move [X31], X31
+	011 Compare X8, 0
+	012 JumpIfNotEqual {17}
+	013 Add X0, X0, 146
+	014 Call 0x25A0DD4
+	015 Move X8, X0
+	016 Move [X21+792], X0
+	017 Add X0, X31, 8
+	018 Add X3, X31, 0
+	019 Move X1, X20
+	020 Move W2, W19
+	021 NotImplemented "Instruction BLR not yet implemented."
+	022 Move X0, [X31]
+	023 Move X20, [X31+32]
+	024 Move X19, [X31+40]
+	025 Move X30, [X31+16]
+	026 Move X21, [X31+24]
+	027 Add X31, X31, 48
+	028 Return X0
+
+Method: Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderDescription GetDescriptionInternal(Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle handle)
+
+Disassembly:
+	0x05995474 BL 0x259CE24
+	0x05995478 MOV X1, X0
+	0x0599547C MOV X0, X19
+	0x05995480 BL 0x259CF74
+	0x05995484 SUB X31, X31, 0x30
+	0x05995488 STP X30, X21, [X31 + 0x10]
+	0x0599548C STP X20, X19, [X31 + 0x20]
+	0x05995490 ADRP X21, 0xA9E000
+	0x05995494 LDR X8, [X21 + 0x5C0]
+	0x05995498 MOV X19, X1
+	0x0599549C MOV X20, X0
+	0x059954A0 STP X2, X3, [X31]
+	0x059954A4 CBNZ X8, 0x59954BC
+	0x059954A8 ADRP X0, 0xFFFFFFFFFB657000
+	0x059954AC ADD X0, X0, 0xCD1
+	0x059954B0 BL 0x259CDD4
+	0x059954B4 MOV X8, X0
+	0x059954B8 STR X0, [X21 + 0x5C0]
+	0x059954BC ADD X2, X31, 0x0
+	0x059954C0 MOV X0, X20
+	0x059954C4 MOV X1, X19
+	0x059954C8 BLR X8
+	0x059954CC LDP X20, X19, [X31 + 0x20]
+	0x059954D0 LDP X30, X21, [X31 + 0x10]
+	0x059954D4 AND W0, W0, 0x1
+	0x059954D8 ADD X31, X31, 0x30
+	0x059954DC RET
+	0x059954E0 STR X30, [X31 - 0x30]!
+	0x059954E4 STP X22, X21, [X31 + 0x10]
+	0x059954E8 STP X20, X19, [X31 + 0x20]
+	0x059954EC ADRP X22, 0xA9E000
+	0x059954F0 LDR X3, [X22 + 0x5C0]
+	0x059954F4 MOV X19, X2
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+48], X30
+	003 Move [X31+56], X21
+	004 Move [X31+64], X20
+	005 Move [X31+72], X19
+	006 NotImplemented "Instruction MRS not yet implemented."
+	007 Move X19, X8
+	008 Move X8, [X20+40]
+	009 Move [X31+40], X8
+	010 Move X8, [0xAA2320]
+	011 Move [X31+8], X0
+	012 Move [X31+16], X31
+	013 Move [X31+24], X31
+	014 Move [X31+32], X31
+	015 Compare X8, 0
+	016 JumpIfNotEqual {21}
+	017 Add X0, X0, 693
+	018 Call 0x25A0DD4
+	019 Move X8, X0
+	020 Move [X21+800], X0
+	021 Add X0, X31, 8
+	022 Add X1, X31, 16
+	023 NotImplemented "Instruction BLR not yet implemented."
+	024 Move X8, [X31+32]
+	025 Move V0, [X31+1]
+	026 Move [X19+16], X8
+	027 Move [X19], V0
+	028 Move X8, [X20+40]
+	029 Move X9, [X31+40]
+	030 NotImplemented "Instruction CMP not yet implemented."
+	031 Move X20, [X31+64]
+	032 Move X19, [X31+72]
+	033 Move X30, [X31+48]
+	034 Move X21, [X31+56]
+	035 Add X31, X31, 80
+	036 Return X0
+	037 Call 0x5C74320
+
+Method: System.Void GetByName__Unmanaged_Injected(ref Unity.Profiling.ProfilerCategory category, System.Byte* name, System.Int32 nameLen, out Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle ret)
+
+Disassembly:
+	0x0599555C BL 0x259CE10
+	0x05995560 MOVZ W8, 0x1
+	0x05995564 STRB W8, [X20 + 0x5A9]
+	0x05995568 MOV X0, X19
+	0x0599556C MOV X1, X31
+	0x05995570 BL 0x4C628A0
+	0x05995574 TBNZ X0, 0x0, 0x59956C4
+	0x05995578 CBZ X19, 0x59956C0
+	0x0599557C ADRP X20, 0x621000
+	0x05995580 LDR X20, [X20 + 0x108]
+	0x05995584 MOVZ W1, 0x5C
+	0x05995588 MOVZ W2, 0x2F
+	0x0599558C MOV X0, X19
+	0x05995590 MOV X3, X31
+	0x05995594 BL 0x4C64A80
+	0x05995598 LDR X8, [X20]
+	0x0599559C MOV X20, X0
+	0x059955A0 LDR W9, [X8 + 0xE0]
+	0x059955A4 CBNZ W9, 0x59955B0
+	0x059955A8 MOV X0, X8
+	0x059955AC BL 0x259CF84
+	0x059955B0 ADRP X21, 0xA9E000
+	0x059955B4 LDR X8, [X21 + 0x4B8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X4, [0xAA2318]
+	008 Move X19, X3
+	009 Move W20, W2
+	010 Move X21, X1
+	011 Move X22, X0
+	012 Compare X4, 0
+	013 JumpIfNotEqual {18}
+	014 Add X0, X0, 146
+	015 Call 0x25A0DD4
+	016 Move X4, X0
+	017 Move [X23+792], X0
+	018 Move X0, X22
+	019 Move X1, X21
+	020 Move W2, W20
+	021 Move X3, X19
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X22, [X31+16]
+	025 Move X21, [X31+24]
+	026 Move X30, [X31+48]
+	027 Move X23, [X31+56]
+	028 CallNoReturn X4
+
+Method: System.Void GetDescriptionInternal_Injected(ref Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle handle, out Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderDescription ret)
+
+Disassembly:
+	0x059955B8 CBNZ X8, 0x59955D0
+	0x059955BC ADRP X0, 0xFFFFFFFFFB65E000
+	0x059955C0 ADD X0, X0, 0xA5D
+	0x059955C4 BL 0x259CDD4
+	0x059955C8 MOV X8, X0
+	0x059955CC STR X0, [X21 + 0x4B8]
+	0x059955D0 BLR X8
+	0x059955D4 CBZ X20, 0x59956C0
+	0x059955D8 MOV X1, X0
+	0x059955DC MOV X0, X20
+	0x059955E0 MOV X2, X31
+	0x059955E4 BL 0x4C62040
+	0x059955E8 TBZ X0, 0x0, 0x59955F4
+	0x059955EC MOVZ W20, 0x1
+	0x059955F0 B 0x5995614
+	0x059955F4 MOV X0, X19
+	0x059955F8 MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X2, [0xAA2320]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Compare X2, 0
+	009 JumpIfNotEqual {14}
+	010 Add X0, X0, 693
+	011 Call 0x25A0DD4
+	012 Move X2, X0
+	013 Move [X21+800], X0
+	014 Move X0, X20
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X30, [X31+32]
+	019 Move X21, [X31+40]
+	020 CallNoReturn X2
+

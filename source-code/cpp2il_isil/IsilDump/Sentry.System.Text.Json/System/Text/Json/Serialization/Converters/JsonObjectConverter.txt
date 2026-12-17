@@ -1,0 +1,77 @@
+Type: System.Text.Json.Serialization.Converters.JsonObjectConverter
+
+Method: System.Void Write(System.Text.Json.Utf8JsonWriter writer, System.Text.Json.Nodes.JsonObject value, System.Text.Json.JsonSerializerOptions options)
+
+Disassembly:
+	0x0512DD78 LDP X8, X1, [X0]
+	0x0512DD7C MOV X0, X22
+	0x0512DD80 BLR X8
+	0x0512DD84 CBNZ X21, 0x512DE34
+	0x0512DD88 CMP W23, 0x1
+	0x0512DD8C B.NE 0x512DDA4
+	0x0512DD90 MOV X0, X24
+	0x0512DD94 BL 0x5C702E0
+	0x0512DD98 LDR X22, [X0]
+	0x0512DD9C BL 0x5C702F0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X2, 0
+	003 JumpIfEqual {12}
+	004 Move X8, [X2]
+	005 Move X0, X2
+	006 Move X2, X3
+	007 Move X4, [X8+440]
+	008 Move X8, [X8+448]
+	009 Move X3, X8
+	010 Move X30, [X31+16]
+	011 CallNoReturn X4
+	012 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0512D8F4 ADRP X0, 0xEBC000
+	0x0512D8F8 LDR X0, [X0 + 0x328]
+	0x0512D8FC BL 0x259CE10
+	0x0512D900 ADRP X0, 0xE88000
+	0x0512D904 LDR X0, [X0 + 0x900]
+	0x0512D908 BL 0x259CE10
+	0x0512D90C ADRP X0, 0xE89000
+	0x0512D910 LDR X0, [X0 + 0x88]
+	0x0512D914 BL 0x259CE10
+	0x0512D918 ADRP X0, 0xE89000
+	0x0512D91C LDR X0, [X0 + 0x50]
+	0x0512D920 BL 0x259CE10
+	0x0512D924 ADRP X0, 0xE8C000
+	0x0512D928 LDR X0, [X0 + 0x870]
+	0x0512D92C BL 0x259CE10
+	0x0512D930 ADRP X0, 0xEFC000
+	0x0512D934 LDR X0, [X0 + 0x30]
+	0x0512D938 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x13045B2]
+	006 Move X21, [0xEFFEE0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xEFFEE0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1458], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call JsonConverter`1<Object>..ctor, X0
+	023 Return 
+

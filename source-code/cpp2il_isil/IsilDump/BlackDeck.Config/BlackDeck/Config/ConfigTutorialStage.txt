@@ -1,0 +1,192 @@
+Type: BlackDeck.Config.ConfigTutorialStage
+
+Method: System.String ToString()
+
+Disassembly:
+	0x0289A158 BL 0x4E560C0
+	0x0289A15C STR W21, [X20 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x0289A160 STR S8, [X20 + 0x14]
+	0x0289A164 LDR X0, [X23]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object.get_name, X0
+	003 Return X0
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x0289A168 BL 0x259D098
+	0x0289A16C LDR X1, [X22]
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_Id(System.String value)
+
+Disassembly:
+	0x0289A170 MOV X21, X0
+	0x0289A174 BL 0x3A0FFF8
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void Init()
+
+Disassembly:
+	0x0289A178 MOV X0, X20
+	0x0289A17C STR X21, [X0 + 0x18]!
+	0x0289A180 MOV X1, X21
+	0x0289A184 BL 0x259CDBC
+	0x0289A188 STR X19, [X20 + 0x20]!
+	0x0289A18C MOV X0, X20
+	0x0289A190 MOV X1, X19
+	0x0289A194 LDP X20, X19, [X31 + 0x30]
+	0x0289A198 LDP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Object.get_name, X0
+	006 Move [X19+104], X0
+	007 Move X1, X0
+	008 Move X0, X19
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Call 0x25A0DBC
+	012 Return 
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigTutorialStep> BlackDeck.IConfigTutorialStage.get_Steps()
+
+Disassembly:
+	0x0289A19C LDP X24, X23, [X31 + 0x10]
+	0x0289A1A0 LDR X30, [X31 + 0x8]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigTutorialStep> get_StepsStart()
+
+Disassembly:
+	0x0289A1A4 LDR V8, [X31], #0x40
+	0x0289A1A8 B 0x259CDBC
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: BlackDeck.IConfigTutorialStep BlackDeck.IConfigTutorialStage.get_StepSave()
+
+Disassembly:
+	0x0289A1AC STR D8, [X31 - 0x40]!
+	0x0289A1B0 STR X30, [X31 + 0x8]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: BlackDeck.IConfigCampaignStage BlackDeck.IConfigTutorialStage.get_StageSettings()
+
+Disassembly:
+	0x0289A1B4 STP X24, X23, [X31 + 0x10]
+	0x0289A1B8 STP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataLootConfig> BlackDeck.IConfigTutorialStage.get_StageResultLoot()
+
+Disassembly:
+	0x0289A1BC STP X20, X19, [X31 + 0x30]
+	0x0289A1C0 ADRP X24, 0x3B86000
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IConfigTutorialStage.get_StageResultLevel()
+
+Disassembly:
+	0x0289A1C4 ADRP X23, 0x371C000
+	0x0289A1C8 ADRP X22, 0x371C000
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigTutorialStageBattleTurn> BlackDeck.IConfigTutorialStage.get_StageTurns()
+
+Disassembly:
+	0x0289A1CC LDRB W8, [X24 + 0x489]
+	0x0289A1D0 LDR X23, [X23 + 0x590]
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+OverrideCardItemId BlackDeck.IConfigTutorialStage.get_OverrideCardItemId()
+
+Disassembly:
+	0x0289A1D4 LDR X22, [X22 + 0x598]
+	0x0289A1D8 MOV W21, W2
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IConfigTutorialStage.get_IsMain()
+
+Disassembly:
+	0x0289A1DC MOV X20, X1
+	0x0289A1E0 MOV V8.16B, V0.16B
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IConfigTutorialStage.get_IsGuild()
+
+Disassembly:
+	0x0289A1E4 MOV X19, X0
+	0x0289A1E8 TBNZ X8, 0x0, 0x289A20C
+
+ISIL:
+	001 Move W0, [X0+92]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+GuildRoleAction BlackDeck.IConfigTutorialStage.get_GuildRoleAction()
+
+Disassembly:
+	0x0289A1EC ADRP X0, 0x371C000
+	0x0289A1F0 LDR X0, [X0 + 0x598]
+
+ISIL:
+	001 Move W0, [X0+96]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0289A1F4 BL 0x259CE10
+	0x0289A1F8 ADRP X0, 0x371C000
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseConfig..ctor, X0
+	003 Return 
+

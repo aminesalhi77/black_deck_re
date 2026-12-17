@@ -1,0 +1,30 @@
+Type: UnityEngine.Android.AndroidAssetPackUseMobileDataRequestResult
+
+Method: System.Void .ctor(System.Boolean allowed)
+
+Disassembly:
+	0x059864AC ADRP X21, 0xAAC000
+	0x059864B0 LDR X2, [X21 + 0xDD0]
+	0x059864B4 MOV X19, X1
+	0x059864B8 MOV X20, X0
+	0x059864BC CBNZ X2, 0x59864D4
+	0x059864C0 ADRP X0, 0xFFFFFFFFFB663000
+	0x059864C4 ADD X0, X0, 0x7E9
+	0x059864C8 BL 0x259CDD4
+	0x059864CC MOV X2, X0
+	0x059864D0 STR X0, [X21 + 0xDD0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 And W20, W1, 1
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call Object..ctor, X0
+	008 Move [X19+16], W20
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

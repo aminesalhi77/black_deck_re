@@ -1,0 +1,56 @@
+Type: UnityEngine.Rendering.DebugDisplaySettingsPanel`1
+
+Method: T get_data()
+
+Disassembly:
+	0x044FC63C CBZ X0, 0x44FC94C
+	0x044FC640 LDR X8, [X0]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_data(T value)
+
+Disassembly:
+	0x044FC644 LDR X9, [X8 + 0x208]
+	0x044FC648 LDR X1, [X8 + 0x210]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor(T data)
+
+Disassembly:
+	0x044FC64C BLR X9
+	0x044FC650 LDR X21, [X19 + 0xF8]
+	0x044FC654 CBZ X21, 0x44FC6EC
+	0x044FC658 ADRP X8, 0x1ABA000
+	0x044FC65C LDR X8, [X8 + 0x7F0]
+	0x044FC660 ADRP X23, 0x1ABD000
+	0x044FC664 LDR X0, [X8]
+	0x044FC668 LDR X23, [X23 + 0xAB8]
+	0x044FC66C BL 0x259D098
+	0x044FC670 LDR X8, [X20 + 0x20]
+	0x044FC674 MOV X1, X19
+	0x044FC678 MOV X3, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call DebugDisplaySettingsPanel..ctor, X0
+	008 Move [X20+32], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

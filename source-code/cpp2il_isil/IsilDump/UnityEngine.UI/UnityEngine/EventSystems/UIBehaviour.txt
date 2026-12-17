@@ -1,0 +1,170 @@
+Type: UnityEngine.EventSystems.UIBehaviour
+
+Method: System.Void Awake()
+
+Disassembly:
+	0x05C0D950 LDP X2, X1, [X8 + 0x1A8]
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnEnable()
+
+Disassembly:
+	0x05BFE0D4 LDR X8, [X8 + 0x4E0]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Start()
+
+Disassembly:
+	0x05C03A68 MOV X21, X0
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnDisable()
+
+Disassembly:
+	0x05BFE0DC LDR X1, [X8]
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnDestroy()
+
+Disassembly:
+	0x05C0D954 BR X2
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean IsActive()
+
+Disassembly:
+	0x05C0D958 LDR X8, [X0]
+	0x05C0D95C LDP X2, X1, [X8 + 0x1B8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Behaviour.get_isActiveAndEnabled, X0
+	003 Return X0
+
+Method: System.Void OnRectTransformDimensionsChange()
+
+Disassembly:
+	0x05C0D960 BR X2
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnBeforeTransformParentChanged()
+
+Disassembly:
+	0x05C0D964 MOV X0, X31
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnTransformParentChanged()
+
+Disassembly:
+	0x05C0C5E8 MOVZ W8, 0x1
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnDidApplyAnimationProperties()
+
+Disassembly:
+	0x05C0D968 MOV X1, X31
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnCanvasGroupChanged()
+
+Disassembly:
+	0x05C0D96C RET
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnCanvasHierarchyChanged()
+
+Disassembly:
+	0x05C0C5D8 BL 0x259CE10
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean IsDestroyed()
+
+Disassembly:
+	0x05C0D970 B 0x5C0D974
+	0x05C0D974 SUB X31, X31, 0x30
+	0x05C0D978 STR X30, [X31 + 0x10]
+	0x05C0D97C STP X20, X19, [X31 + 0x20]
+	0x05C0D980 ADRP X20, 0x82B000
+	0x05C0D984 LDRB W8, [X20 + 0xE50]
+	0x05C0D988 MOV X19, X0
+	0x05C0D98C TBNZ X8, 0x0, 0x5C0D9B0
+	0x05C0D990 ADRP X0, 0x457000
+	0x05C0D994 LDR X0, [X0 + 0xB38]
+	0x05C0D998 BL 0x259CE10
+	0x05C0D99C ADRP X0, 0x445000
+	0x05C0D9A0 LDR X0, [X0 + 0x340]
+	0x05C0D9A4 BL 0x259CE10
+	0x05C0D9A8 MOVZ W8, 0x1
+	0x05C0D9AC STRB W8, [X20 + 0xE50]
+	0x05C0D9B0 STP X31, X31, [X31]
+	0x05C0D9B4 CBZ X19, 0x5C0D9F4
+	0x05C0D9B8 LDR X8, [X19]
+	0x05C0D9BC MOV X0, X19
+	0x05C0D9C0 LDP X9, X1, [X8 + 0x198]
+	0x05C0D9C4 BLR X9
+	0x05C0D9C8 STP X0, X1, [X31]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x82FD9C]
+	006 Move X21, [0x3AC970]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3AC970]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3484], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+224]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0x25A0F84
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X1, X31
+	025 Move X2, X31
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call Object.op_Equality, X0, X1
+	029 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05C0049C MOV X20, X0
+	0x05C004A0 LDR X1, [X8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

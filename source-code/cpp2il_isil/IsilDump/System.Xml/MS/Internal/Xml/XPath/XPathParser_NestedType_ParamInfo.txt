@@ -1,0 +1,94 @@
+Type: MS.Internal.Xml.XPath.XPathParser+ParamInfo
+
+Method: MS.Internal.Xml.XPath.Function+FunctionType get_FType()
+
+Disassembly:
+	0x054F1198 MOVZ W1, 0x3A
+	0x054F119C MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Minargs()
+
+Disassembly:
+	0x054F11A0 MOV X2, X31
+	0x054F11A4 BL 0x4C67128
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 get_Maxargs()
+
+Disassembly:
+	0x054F11A8 ADDS W31, W0, 0x1
+	0x054F11AC B.EQ 0x54F11C0
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Xml.XPath.XPathResultType[] get_ArgTypes()
+
+Disassembly:
+	0x054F11B0 MOV X0, X19
+	0x054F11B4 MOV X1, X20
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(MS.Internal.Xml.XPath.Function+FunctionType ftype, System.Int32 minargs, System.Int32 maxargs, System.Xml.XPath.XPathResultType[] argTypes)
+
+Disassembly:
+	0x054F0BE8 CBZ X0, 0x54F0C44
+	0x054F0BEC LDR W1, [X19 + 0x208]
+	0x054F0BF0 MOV X2, X31
+	0x054F0BF4 BL 0x4C66840
+	0x054F0BF8 MOV X1, X0
+	0x054F0BFC MOV X0, X20
+	0x054F0C00 MOV X2, X31
+	0x054F0C04 BL 0x5503BB4
+	0x054F0C08 STR W31, [X19 + 0x208]
+	0x054F0C0C LDP X20, X19, [X31 + 0x10]
+	0x054F0C10 LDR X30, [X31], #0x20
+	0x054F0C14 RET
+	0x054F0C18 LDR X0, [X19 + 0xB8]
+	0x054F0C1C CBZ X0, 0x54F0C44
+	0x054F0C20 ADRP X8, 0xAC5000
+	0x054F0C24 LDR X8, [X8 + 0xA30]
+	0x054F0C28 LDP X20, X19, [X31 + 0x10]
+	0x054F0C2C MOV X2, X31
+	0x054F0C30 LDR X8, [X8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move W20, W3
+	011 Move W21, W2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+32], X19
+	015 Move [X23-16], W22
+	016 Move [X23-12], W21
+	017 Move [X23-8], W20
+	018 Move X1, X19
+	019 Move X20, [X31+32]
+	020 Move X19, [X31+40]
+	021 Move X22, [X31+16]
+	022 Move X21, [X31+24]
+	023 Move X0, X23
+	024 Move X30, [X31+48]
+	025 Move X23, [X31+56]
+	026 Call 0x25A0DBC
+	027 Return 
+

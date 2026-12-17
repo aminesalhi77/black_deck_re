@@ -1,0 +1,240 @@
+Type: System.Net.Security.SslServerAuthenticationOptions
+
+Method: System.Boolean get_ClientCertificateRequired()
+
+Disassembly:
+	0x05662F94 BL 0x259CE10
+	0x05662F98 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+29]
+	002 Return X0
+
+Method: System.Void set_ClientCertificateRequired(System.Boolean value)
+
+Disassembly:
+	0x05662F9C STRB W8, [X19 + 0x435]
+	0x05662FA0 LDR X0, [X20]
+	0x05662FA4 BL 0x259CF24
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+29], W8
+	003 Return 
+
+Method: System.Security.Cryptography.X509Certificates.X509Certificate get_ServerCertificate()
+
+Disassembly:
+	0x05662FA8 STR X30, [X31 - 0x20]!
+	0x05662FAC STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_ServerCertificate(System.Security.Cryptography.X509Certificates.X509Certificate value)
+
+Disassembly:
+	0x05662FB0 ADRP X19, 0xDCE000
+	0x05662FB4 ADRP X20, 0x9E1000
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Security.Authentication.SslProtocols get_EnabledSslProtocols()
+
+Disassembly:
+	0x05662FB8 LDRB W8, [X19 + 0x436]
+	0x05662FBC LDR X20, [X20 + 0x918]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_EnabledSslProtocols(System.Security.Authentication.SslProtocols value)
+
+Disassembly:
+	0x05662FC0 TBNZ X8, 0x0, 0x5662FD8
+	0x05662FC4 ADRP X0, 0x9E1000
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Void set_CertificateRevocationCheckMode(System.Security.Cryptography.X509Certificates.X509RevocationMode value)
+
+Disassembly:
+	0x05662FC8 LDR X0, [X0 + 0x918]
+	0x05662FCC BL 0x259CE10
+	0x05662FD0 MOVZ W8, 0x1
+	0x05662FD4 STRB W8, [X19 + 0x436]
+	0x05662FD8 LDR X0, [X20]
+	0x05662FDC BL 0x259CF24
+	0x05662FE0 STR X30, [X31 - 0x20]!
+	0x05662FE4 STP X20, X19, [X31 + 0x10]
+	0x05662FE8 ADRP X19, 0xDCE000
+	0x05662FEC ADRP X20, 0x9E1000
+	0x05662FF0 LDRB W8, [X19 + 0x437]
+	0x05662FF4 LDR X20, [X20 + 0x920]
+	0x05662FF8 TBNZ X8, 0x0, 0x5663010
+	0x05662FFC ADRP X0, 0x9E1000
+	0x05663000 LDR X0, [X0 + 0x920]
+	0x05663004 BL 0x259CE10
+	0x05663008 MOVZ W8, 0x1
+	0x0566300C STRB W8, [X19 + 0x437]
+	0x05663010 LDR X0, [X20]
+	0x05663014 BL 0x259CF24
+	0x05663018 STR X30, [X31 - 0x20]!
+	0x0566301C STP X20, X19, [X31 + 0x10]
+	0x05663020 ADRP X19, 0xDCD000
+	0x05663024 ADRP X20, 0x9E0000
+	0x05663028 LDRB W8, [X19 + 0x438]
+	0x0566302C LDR X20, [X20 + 0x928]
+	0x05663030 TBNZ X8, 0x0, 0x5663048
+	0x05663034 ADRP X0, 0x9E0000
+	0x05663038 LDR X0, [X0 + 0x928]
+	0x0566303C BL 0x259CE10
+	0x05663040 MOVZ W8, 0x1
+	0x05663044 STRB W8, [X19 + 0x438]
+	0x05663048 LDR X0, [X20]
+	0x0566304C BL 0x259CF24
+	0x05663050 STR X30, [X31 - 0x20]!
+	0x05663054 STP X20, X19, [X31 + 0x10]
+	0x05663058 ADRP X19, 0xDCD000
+	0x0566305C ADRP X20, 0x9E0000
+	0x05663060 LDRB W8, [X19 + 0x439]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Move X20, [X31+16]
+	006 Move X19, [X31+24]
+	007 Move [X0+16], W1
+	008 Move X30, [X31+32]
+	009 Return 
+	010 Move X0, [0x9E5290]
+	011 Call 0x25A0E24
+	012 Move X19, X0
+	013 Move X0, [0x9E5298]
+	014 Call 0x25A0E24
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Move X2, X31
+	018 Call SR.Format, X0, X1
+	019 Move X19, X0
+	020 Move X0, [0x957790]
+	021 Call 0x25A0E24
+	022 Call 0x25A1098
+	023 Move X20, X0
+	024 Move X0, [0x9581D8]
+	025 Call 0x25A0E24
+	026 Move X2, X0
+	027 Move X0, X20
+	028 Move X1, X19
+	029 Move X3, X31
+	030 Call ArgumentException..ctor, X0, X1, X2
+	031 Move X0, [0x9E42B8]
+	032 Call 0x25A0E24
+	033 Move X1, X0
+	034 Move X0, X20
+	035 Call 0x25A0F74
+
+Method: System.Void set_EncryptionPolicy(System.Net.Security.EncryptionPolicy value)
+
+Disassembly:
+	0x05663064 LDR X20, [X20 + 0x930]
+	0x05663068 TBNZ X8, 0x0, 0x5663080
+	0x0566306C ADRP X0, 0x9E0000
+	0x05663070 LDR X0, [X0 + 0x930]
+	0x05663074 BL 0x259CE10
+	0x05663078 MOVZ W8, 0x1
+	0x0566307C STRB W8, [X19 + 0x439]
+	0x05663080 LDR X0, [X20]
+	0x05663084 BL 0x259CF24
+	0x05663088 STR X30, [X31 - 0x20]!
+	0x0566308C STP X20, X19, [X31 + 0x10]
+	0x05663090 ADRP X19, 0xDCD000
+	0x05663094 ADRP X20, 0x9E0000
+	0x05663098 LDRB W8, [X19 + 0x43A]
+	0x0566309C LDR X20, [X20 + 0x938]
+	0x056630A0 TBNZ X8, 0x0, 0x56630B8
+	0x056630A4 ADRP X0, 0x9E0000
+	0x056630A8 LDR X0, [X0 + 0x938]
+	0x056630AC BL 0x259CE10
+	0x056630B0 MOVZ W8, 0x1
+	0x056630B4 STRB W8, [X19 + 0x43A]
+	0x056630B8 LDR X0, [X20]
+	0x056630BC BL 0x259CF24
+	0x056630C0 STR X30, [X31 - 0x20]!
+	0x056630C4 STP X20, X19, [X31 + 0x10]
+	0x056630C8 ADRP X19, 0xDCD000
+	0x056630CC ADRP X20, 0x9E0000
+	0x056630D0 LDRB W8, [X19 + 0x43B]
+	0x056630D4 LDR X20, [X20 + 0x940]
+	0x056630D8 TBNZ X8, 0x0, 0x56630F0
+	0x056630DC ADRP X0, 0x9E0000
+	0x056630E0 LDR X0, [X0 + 0x940]
+	0x056630E4 BL 0x259CE10
+	0x056630E8 MOVZ W8, 0x1
+	0x056630EC STRB W8, [X19 + 0x43B]
+	0x056630F0 LDR X0, [X20]
+	0x056630F4 BL 0x259CF24
+	0x056630F8 STR X30, [X31 - 0x20]!
+	0x056630FC STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Move X20, [X31+16]
+	006 Move X19, [X31+24]
+	007 Move [X0+24], W1
+	008 Move X30, [X31+32]
+	009 Return 
+	010 Move X0, [0x9E4290]
+	011 Call 0x25A0E24
+	012 Move X19, X0
+	013 Move X0, [0x9E42A8]
+	014 Call 0x25A0E24
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Move X2, X31
+	018 Call SR.Format, X0, X1
+	019 Move X19, X0
+	020 Move X0, [0x957790]
+	021 Call 0x25A0E24
+	022 Call 0x25A1098
+	023 Move X20, X0
+	024 Move X0, [0x9581D8]
+	025 Call 0x25A0E24
+	026 Move X2, X0
+	027 Move X0, X20
+	028 Move X1, X19
+	029 Move X3, X31
+	030 Call ArgumentException..ctor, X0, X1, X2
+	031 Move X0, [0x9E42C0]
+	032 Call 0x25A0E24
+	033 Move X1, X0
+	034 Move X0, X20
+	035 Call 0x25A0F74
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05663100 ADRP X19, 0xDCD000
+	0x05663104 ADRP X20, 0x9E0000
+	0x05663108 LDRB W8, [X19 + 0x43C]
+	0x0566310C LDR X20, [X20 + 0x948]
+
+ISIL:
+	001 Move W8, 1
+	002 Move X1, X31
+	003 Move [X0+28], W8
+	004 Call Object..ctor, X0
+	005 Return 
+

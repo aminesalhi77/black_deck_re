@@ -1,0 +1,77 @@
+Type: System.Linq.Expressions.CoalesceConversionBinaryExpression
+
+Method: System.Void .ctor(System.Linq.Expressions.Expression left, System.Linq.Expressions.Expression right, System.Linq.Expressions.LambdaExpression conversion)
+
+Disassembly:
+	0x05253C44 LDP X22, X21, [X31 + 0x20]
+	0x05253C48 LDP X24, X23, [X31 + 0x10]
+	0x05253C4C MOVZ W0, 0x2
+	0x05253C50 MOVZ W4, 0x1
+	0x05253C54 LDR X30, [X31], #0x40
+	0x05253C58 B 0x5251344
+	0x05253C5C BL 0x259D0A4
+	0x05253C60 STR X30, [X31 - 0x40]!
+	0x05253C64 STP X24, X23, [X31 + 0x10]
+	0x05253C68 STP X22, X21, [X31 + 0x20]
+	0x05253C6C STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X3
+	005 Move X20, X0
+	006 Call BinaryExpression..ctor, X0, X1, X2
+	007 Move [X20+32], X19
+	008 Move X0, X20
+	009 Move X1, X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Call 0x25A0DBC
+	014 Return 
+
+Method: System.Linq.Expressions.LambdaExpression GetConversion()
+
+Disassembly:
+	0x05253C70 ADRP X23, 0x11DB000
+	0x05253C74 ADRP X24, 0xDAB000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Linq.Expressions.ExpressionType get_NodeType()
+
+Disassembly:
+	0x05253C78 ADRP X22, 0xDAB000
+	0x05253C7C LDRB W8, [X23 + 0xBE]
+
+ISIL:
+	001 Move W0, 7
+	002 Return X0
+
+Method: System.Type get_Type()
+
+Disassembly:
+	0x05253C80 LDR X24, [X24 + 0xC50]
+	0x05253C84 LDR X22, [X22 + 0xC58]
+	0x05253C88 MOV X21, X2
+	0x05253C8C MOV X19, X1
+	0x05253C90 MOV X20, X0
+	0x05253C94 TBNZ X8, 0x0, 0x5253D24
+	0x05253C98 ADRP X0, 0xD62000
+	0x05253C9C LDR X0, [X0 + 0xB30]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X2, [X8+392]
+	007 Move X1, [X8+400]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X2
+	010 Call 0x25A10A4
+

@@ -1,0 +1,45 @@
+Type: BlackDeck.UI.TowerRewardWindowData
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> get_Rewards()
+
+Disassembly:
+	0x0309ECB0 LDR X0, [X0 + 0x970]
+	0x0309ECB4 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> rewards)
+
+Disassembly:
+	0x0309ECB8 ADRP X0, 0x2F33000
+	0x0309ECBC LDR X0, [X0 + 0x6B0]
+	0x0309ECC0 BL 0x259CE10
+	0x0309ECC4 MOVZ W8, 0x1
+	0x0309ECC8 STRB W8, [X20 + 0x643]
+	0x0309ECCC MOV X0, X19
+	0x0309ECD0 MOV X1, X31
+	0x0309ECD4 BL 0x59D4B40
+	0x0309ECD8 CBZ X0, 0x309EE24
+	0x0309ECDC ADRP X20, 0x2F4E000
+	0x0309ECE0 ADRP X21, 0x2F17000
+	0x0309ECE4 LDR X20, [X20 + 0xA30]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call WindowData..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

@@ -1,0 +1,35 @@
+Type: SayPromo+<>c__DisplayClass15_1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05052D5C ADD X8, X8, X9, 0x4, LSL
+	0x05052D60 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <DownloadCrossPromoCreatives>b__1()
+
+Disassembly:
+	0x05052D64 LDP X8, X1, [X0]
+	0x05052D68 MOV X0, X20
+	0x05052D6C BLR X8
+	0x05052D70 MOV X20, X0
+	0x05052D74 CBZ X0, 0x50530EC
+	0x05052D78 ADRP X24, 0xF64000
+	0x05052D7C ADRP X25, 0xF65000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Task.get_IsCompleted, X0
+	008 Return X0
+	009 Call 0x25A10A4
+

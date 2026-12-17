@@ -1,0 +1,67 @@
+Type: BlackDeck.Data.DataEventGuildQuestRewardCollected
+
+Method: System.String get_QuestId()
+
+Disassembly:
+	0x00000000 INVALID
+	0x029E418C MOV X1, X20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> get_Rewards()
+
+Disassembly:
+	0x029E4190 MOV X2, X31
+	0x029E4194 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.String questId, System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> rewards)
+
+Disassembly:
+	0x029E4198 BL 0x2984C40
+	0x029E419C LDR X8, [X21 + 0x28]
+	0x029E41A0 LDR X9, [X31 + 0x48]
+	0x029E41A4 CMP X8, X9
+	0x029E41A8 B.NE 0x29E4214
+	0x029E41AC MOV X0, X19
+	0x029E41B0 LDP X20, X19, [X31 + 0x70]
+	0x029E41B4 LDP X22, X21, [X31 + 0x60]
+	0x029E41B8 LDR X30, [X31 + 0x58]
+	0x029E41BC LDR D8, [X31 + 0x50]
+	0x029E41C0 ADD X31, X31, 0x80
+	0x029E41C4 RET
+	0x029E41C8 BL 0x259D0A4
+	0x029E41CC ADRP X0, 0x35E0000
+	0x029E41D0 LDR X0, [X0 + 0xA30]
+	0x029E41D4 BL 0x259CE24
+	0x029E41D8 BL 0x259D098
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move X0, X21
+	011 Move [X0+16], X20
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+24], X19
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X0, X21
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call 0x25A0DBC
+	022 Return 
+

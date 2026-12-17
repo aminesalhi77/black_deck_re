@@ -1,0 +1,97 @@
+Type: BlackDeck.UI.TransformImage
+
+Method: System.Single get_StartScaleX()
+
+Disassembly:
+	0x0329B658 LDR X0, [X0 + 0xC90]
+	0x0329B65C BL 0x259CE10
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Return V0
+
+Method: System.Void set_StartScaleX(System.Single value)
+
+Disassembly:
+	0x0329B660 ADRP X0, 0x2D1E000
+	0x0329B664 LDR X0, [X0 + 0x510]
+
+ISIL:
+	001 Move [X0+32], S0
+	002 Return 
+
+Method: System.Single get_StartScaleY()
+
+Disassembly:
+	0x0329B668 BL 0x259CE10
+	0x0329B66C ADRP X0, 0x2D1E000
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Return V0
+
+Method: System.Void set_StartScaleY(System.Single value)
+
+Disassembly:
+	0x0329B670 LDR X0, [X0 + 0x528]
+	0x0329B674 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+36], S0
+	002 Return 
+
+Method: UnityEngine.RectTransform get_Rect()
+
+Disassembly:
+	0x0329B678 ADRP X0, 0x2D1E000
+	0x0329B67C LDR X0, [X0 + 0x530]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_ScaleX()
+
+Disassembly:
+	0x0329B680 BL 0x259CE10
+	0x0329B684 ADRP X0, 0x2D1B000
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_ScaleY()
+
+Disassembly:
+	0x0329B688 LDR X0, [X0 + 0xB60]
+	0x0329B68C BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+25]
+	002 Return X0
+
+Method: System.Single get_Coefficient()
+
+Disassembly:
+	0x0329B690 MOVZ W8, 0x1
+	0x0329B694 STRB W8, [X20 + 0x1C9]
+
+ISIL:
+	001 Move S0, [X0+28]
+	002 Return V0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0329B698 LDRB W8, [X19 + 0x118]
+	0x0329B69C CBNZ W8, 0x329BEA0
+	0x0329B6A0 ADRP X22, 0x2D1B000
+	0x0329B6A4 LDR X22, [X22 + 0xB60]
+
+ISIL:
+	001 Move W8, 0x3F800000
+	002 Move X1, X31
+	003 Move [X0+28], W8
+	004 Call Object..ctor, X0
+	005 Return 
+

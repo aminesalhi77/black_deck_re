@@ -1,0 +1,34 @@
+Type: Facebook.Unity.AbortDialogResult
+
+Method: System.Void .ctor(Facebook.Unity.ResultContainer resultContainer)
+
+Disassembly:
+	0x0340B1E0 BL 0x259CE10
+	0x0340B1E4 MOVZ W8, 0x1
+	0x0340B1E8 STRB W8, [X21 + 0xFA8]
+	0x0340B1EC LDR X0, [X22]
+	0x0340B1F0 BL 0x259D098
+	0x0340B1F4 MOV X1, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call ResultBase..ctor, X0, X1
+	005 Move [X19+80], W31
+	006 Move X30, [X31+16]
+	007 Move X19, [X31+24]
+	008 Return 
+
+Method: System.Void set_Success(System.Boolean value)
+
+Disassembly:
+	0x0340B1F8 MOV X21, X0
+	0x0340B1FC BL 0x33FDC6C
+	0x0340B200 LDR X0, [X19 + 0x20]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+80], W8
+	003 Return 
+

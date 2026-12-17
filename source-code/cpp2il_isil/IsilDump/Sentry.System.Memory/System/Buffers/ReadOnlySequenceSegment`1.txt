@@ -1,0 +1,35 @@
+Type: System.Buffers.ReadOnlySequenceSegment`1
+
+Method: System.ReadOnlyMemory`1<T> get_Memory()
+
+Disassembly:
+	0x03D74FD4 STR X31, [X31]
+	0x03D74FD8 BL 0x4E32860
+	0x03D74FDC LDP X0, X1, [X31]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Move X1, [X0+24]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Buffers.ReadOnlySequenceSegment`1<T> get_Next()
+
+Disassembly:
+	0x03D74FE0 LDR X30, [X31 + 0x10]
+	0x03D74FE4 ADD X31, X31, 0x20
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Int64 get_RunningIndex()
+
+Disassembly:
+	0x03D74FE8 RET
+	0x03D74FEC STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+

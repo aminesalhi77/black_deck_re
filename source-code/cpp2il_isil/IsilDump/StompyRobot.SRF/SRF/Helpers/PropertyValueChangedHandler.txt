@@ -1,0 +1,150 @@
+Type: SRF.Helpers.PropertyValueChangedHandler
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x05247364 CMP W27, W13
+	0x05247368 B.CS 0x5247B24
+	0x0524736C UBFM W28, W25, 0x8, 0xF
+	0x05247370 CMP W28, W14
+	0x05247374 B.CS 0x5247B24
+	0x05247378 AND W23, W24, 0xFF
+	0x0524737C CMP W23, W15
+	0x05247380 B.CS 0x5247B24
+	0x05247384 CMP W16, 0x32
+	0x05247388 B.LS 0x5247B24
+	0x0524738C UBFM W26, W26, 0x18, 0x1F
+	0x05247390 CMP W26, W12
+	0x05247394 B.CS 0x5247B24
+	0x05247398 UBFM W25, W25, 0x10, 0x17
+	0x0524739C CMP W25, W13
+	0x052473A0 B.CS 0x5247B24
+	0x052473A4 UBFM W0, W24, 0x8, 0xF
+	0x052473A8 CMP W0, W14
+	0x052473AC B.CS 0x5247B24
+	0x052473B0 AND W22, W22, 0xFF
+	0x052473B4 CMP W22, W15
+	0x052473B8 B.CS 0x5247B24
+	0x052473BC CMP W16, 0x33
+	0x052473C0 B.LS 0x5247B24
+	0x052473C4 ADD X17, X8, W17, 0x2, UXTW
+	0x052473C8 ADD X1, X10, W1, 0x2, UXTW
+	0x052473CC ADD X2, X11, W2, 0x2, UXTW
+	0x052473D0 LDR W17, [X17 + 0x20]
+	0x052473D4 LDR W1, [X1 + 0x20]
+	0x052473D8 LDR W2, [X2 + 0x20]
+	0x052473DC ADD X4, X9, W4, 0x2, UXTW
+	0x052473E0 LDR W4, [X4 + 0x20]
+	0x052473E4 LDR W19, [X20 + 0xE0]
+	0x052473E8 EOR W17, W1, W17, 0x0
+	0x052473EC EOR W17, W17, W2, 0x0
+	0x052473F0 EOR W17, W17, W4, 0x0
+	0x052473F4 EOR W2, W17, W19, 0x0
+	0x052473F8 UBFM W17, W2, 0x18, 0x1F
+	0x052473FC CMP W17, W12
+	0x05247400 B.CS 0x5247B24
+	0x05247404 ADD X1, X8, W3, 0x2, UXTW
+	0x05247408 ADD X3, X10, W5, 0x2, UXTW
+	0x0524740C ADD X4, X11, W6, 0x2, UXTW
+	0x05247410 LDR W1, [X1 + 0x20]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X2+8]
+	007 Move X19, X0
+	008 Move [X0+40], X2
+	009 Move X21, X2
+	010 Move [X0+16], X8
+	011 Move [X0+32], X1
+	012 Move X20, X1
+	013 Call 0x25A0DBC
+	014 Move W22, [X21+82]
+	015 Move X0, X21
+	016 Move [X19+64], X19
+	017 Call 0x25A0F0C
+	018 Move TEMP, X0
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfNotEqual {24}
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Add X8, X8, 2740
+	024 Compare W22, 0
+	025 Invalid "Jump target not found in method."
+	026 Compare X20, 0
+	027 Invalid "Jump target not found in method."
+	028 Move X8, [X19+16]
+	029 Move X9, [X19+32]
+	030 Move [X19+24], X8
+	031 Move [X19+64], X9
+	032 Add X8, X8, 2708
+	033 Move [X19+24], X8
+	034 Add X8, X8, 2636
+	035 Move [X19+56], X8
+	036 Move X20, [X31+32]
+	037 Move X19, [X31+40]
+	038 Move X22, [X31+16]
+	039 Move X21, [X31+24]
+	040 Move X30, [X31+48]
+	041 Return 
+	042 Add X1, X1, 3928
+	043 Move X0, X31
+	044 Call 0x25A10C0
+	045 Move X1, X31
+	046 Call 0x25A0F74
+
+Method: System.Void Invoke(SRF.Helpers.PropertyReference property)
+
+Disassembly:
+	0x05247414 LDR W3, [X3 + 0x20]
+	0x05247418 LDR W4, [X4 + 0x20]
+	0x0524741C ADD X5, X9, W21, 0x2, UXTW
+	0x05247420 LDR W5, [X5 + 0x20]
+	0x05247424 LDR W6, [X20 + 0xE4]
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X3, [X0+24]
+	003 Move X2, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X3
+
+Method: System.IAsyncResult BeginInvoke(SRF.Helpers.PropertyReference property, System.AsyncCallback callback, System.Object object)
+
+Disassembly:
+	0x05247428 EOR W1, W3, W1, 0x0
+	0x0524742C EOR W1, W1, W4, 0x0
+	0x05247430 EOR W1, W1, W5, 0x0
+	0x05247434 EOR W3, W1, W6, 0x0
+	0x05247438 UBFM W1, W3, 0x10, 0x17
+	0x0524743C CMP W1, W13
+	0x05247440 B.CS 0x5247B24
+	0x05247444 ADD X4, X8, W7, 0x2, UXTW
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move [X31], X1
+	005 Add X1, X31, 0
+	006 Call 0x25A0DCC
+	007 Move X30, [X31+16]
+	008 Add X31, X31, 32
+	009 Return X0
+
+Method: System.Void EndInvoke(System.IAsyncResult result)
+
+Disassembly:
+	0x05247448 ADD X5, X10, W27, 0x2, UXTW
+	0x0524744C ADD X6, X11, W28, 0x2, UXTW
+	0x05247450 LDR W4, [X4 + 0x20]
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call 0x25A0DD0
+	004 Return 
+

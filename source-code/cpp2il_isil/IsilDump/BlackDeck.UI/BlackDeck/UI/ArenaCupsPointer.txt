@@ -1,0 +1,58 @@
+Type: BlackDeck.UI.ArenaCupsPointer
+
+Method: System.Void SetCups(System.Int32 cups)
+
+Disassembly:
+	0x0322883C B 0x3228850
+	0x03228840 LDR W9, [X10]
+	0x03228844 ADD W9, W9, 0x7
+	0x03228848 ADD X8, X8, W9, 0x4, SXTW
+	0x0322884C ADD X0, X8, 0x138
+	0x03228850 LDP X8, X1, [X0]
+	0x03228854 ADRP X23, 0x2D8D000
+	0x03228858 LDR X23, [X23 + 0x970]
+	0x0322885C MOV X0, X22
+	0x03228860 BLR X8
+	0x03228864 LDR X8, [X20]
+	0x03228868 LDR X1, [X25]
+	0x0322886C MOV W22, W0
+	0x03228870 LDRH W9, [X8 + 0x12E]
+	0x03228874 CBZ X9, 0x3228898
+	0x03228878 LDR X10, [X8 + 0xB0]
+	0x0322887C ADD X10, X10, 0x8
+	0x03228880 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move [X31+12], W1
+	005 Move X19, [X0+48]
+	006 Add X0, X31, 12
+	007 Move X1, X31
+	008 Call Int32.ToString, X0
+	009 Compare X19, 0
+	010 JumpIfEqual {21}
+	011 Move X8, [X19]
+	012 Move X1, X0
+	013 Move X0, X19
+	014 Move X9, [X8+1368]
+	015 Move X2, [X8+1376]
+	016 NotImplemented "Instruction BLR not yet implemented."
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Add X31, X31, 32
+	020 Return 
+	021 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03228884 CMP X11, X1
+	0x03228888 B.EQ 0x32288A8
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseElement..ctor, X0
+	003 Return 
+

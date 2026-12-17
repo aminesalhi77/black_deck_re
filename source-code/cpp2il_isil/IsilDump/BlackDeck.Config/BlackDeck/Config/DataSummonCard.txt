@@ -1,0 +1,61 @@
+Type: BlackDeck.Config.DataSummonCard
+
+Method: BlackDeck.ConfigEnums+SummonRarityType get_Rarity()
+
+Disassembly:
+	0x0289E984 BL 0x59DEFC0
+	0x0289E988 LDR X8, [X22]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCard> get_Cards()
+
+Disassembly:
+	0x0289E98C ADRP X21, 0x3717000
+	0x0289E990 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.ConfigEnums+SummonRarityType rarity, System.Collections.Generic.List`1<BlackDeck.Config.CardConfig> cards)
+
+Disassembly:
+	0x0289E994 LDR X21, [X21 + 0xF50]
+	0x0289E998 LDR X20, [X19 + 0x18]
+	0x0289E99C LDR S1, [X8 + 0x8]
+	0x0289E9A0 LDR X0, [X21]
+	0x0289E9A4 FSUB S0, S0, S1
+	0x0289E9A8 LDR W8, [X0 + 0xE0]
+	0x0289E9AC FMOV S1, 0.125
+	0x0289E9B0 FCMP S0, S1
+	0x0289E9B4 B.GE 0x289EA8C
+	0x0289E9B8 CBNZ W8, 0x289E9C0
+	0x0289E9BC BL 0x259CF84
+	0x0289E9C0 MOV X0, X20
+	0x0289E9C4 MOV W1, W31
+	0x0289E9C8 MOV X2, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+24], X19
+	011 Move [X21-8], W20
+	012 Move X1, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X0, X21
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Call 0x25A0DBC
+	019 Return 
+

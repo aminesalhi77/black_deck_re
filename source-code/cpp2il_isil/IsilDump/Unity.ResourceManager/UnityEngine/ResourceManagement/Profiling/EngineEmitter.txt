@@ -1,0 +1,86 @@
+Type: UnityEngine.ResourceManagement.Profiling.EngineEmitter
+
+Method: System.Boolean get_IsEnabled()
+
+Disassembly:
+	0x05905950 MOV X0, X19
+	0x05905954 BL 0x25F4600
+
+ISIL:
+	001 Move X0, X31
+	002 Call Profiler.get_enabled
+	003 Return X0
+
+Method: System.Void EmitFrameMetaData(System.Guid id, System.Int32 tag, System.Array data)
+
+Disassembly:
+	0x05905958 B 0x590596C
+
+ISIL:
+	001 Return 
+
+Method: System.Void InitialiseCallbacks(System.Action`1<System.Single> d)
+
+Disassembly:
+	0x0590595C LDR W9, [X10]
+	0x05905960 ADD W9, W9, 0x9
+	0x05905964 ADD X8, X8, W9, 0x4, SXTW
+	0x05905968 ADD X0, X8, 0x138
+	0x0590596C LDP X2, X1, [X0]
+	0x05905970 MOV X0, X19
+	0x05905974 LDP X20, X19, [X31 + 0x10]
+	0x05905978 LDR X30, [X31], #0x20
+	0x0590597C BR X2
+	0x05905980 BL 0x259D0A4
+	0x05905984 STR X30, [X31 - 0x20]!
+	0x05905988 STP X20, X19, [X31 + 0x10]
+	0x0590598C ADRP X20, 0xB2C000
+	0x05905990 LDRB W8, [X20 + 0xE97]
+	0x05905994 MOV X19, X0
+	0x05905998 TBNZ X8, 0x0, 0x59059B0
+	0x0590599C ADRP X0, 0x6F8000
+	0x059059A0 LDR X0, [X0 + 0xF48]
+	0x059059A4 BL 0x259CE10
+	0x059059A8 MOVZ W8, 0x1
+	0x059059AC STRB W8, [X20 + 0xE97]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xB30E60]
+	006 Move X21, [0x752A78]
+	007 Move X19, X1
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x752A78]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3680], W8
+	016 Move X0, [X21]
+	017 Call 0x446F91C
+	018 Compare X0, 0
+	019 JumpIfEqual {27}
+	020 Move X1, X19
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Move X21, [X31+40]
+	025 Call MonoBehaviourCallbackHooks.add_OnLateUpdateDelegate, X0, X1
+	026 Return 
+	027 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x059059B0 MOV X0, X19
+	0x059059B4 BL 0x5904B3C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,39 @@
+Type: System.Reflection.Metadata.Ecma335.ParamPtrTableReader
+
+Method: System.Void .ctor(System.Int32 numberOfRows, System.Int32 paramTableRowRefSize, System.Reflection.Internal.MemoryBlock containingBlock, System.Int32 containingBlockOffset)
+
+Disassembly:
+	0x050D0D30 LDRH W9, [X8 + 0x12E]
+	0x050D0D34 LDR X1, [X10]
+	0x050D0D38 CBZ X9, 0x50D0D5C
+	0x050D0D3C LDR X10, [X8 + 0xB0]
+	0x050D0D40 ADD X10, X10, 0x8
+	0x050D0D44 LDUR X11, [X10 - 0x8]
+	0x050D0D48 CMP X11, X1
+	0x050D0D4C B.EQ 0x50D0D78
+	0x050D0D50 SUBS X9, X9, 0x1
+	0x050D0D54 ADD X10, X10, 0x10
+	0x050D0D58 B.NE 0x50D0D44
+	0x050D0D5C MOV X0, X19
+	0x050D0D60 MOV W2, W31
+	0x050D0D64 BL 0x25F4600
+	0x050D0D68 B 0x50D0D84
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Multiply W8, W2, W1
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Add X10, X8, W5
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Move [X0], W1
+	008 Move [X0+4], W9
+	009 Move [X0+8], W31
+	010 Move [X0+12], W2
+	011 Add X9, X3, W5
+	012 Move [X0+16], X9
+	013 Move [X0+24], X8
+	014 Move X30, [X31+16]
+	015 Return 
+	016 Call Throw.OutOfBounds
+

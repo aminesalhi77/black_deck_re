@@ -1,0 +1,213 @@
+Type: System.Reflection.Metadata.SequencePointCollection
+
+Method: System.Void .ctor(System.Reflection.Internal.MemoryBlock block, System.Reflection.Metadata.DocumentHandle document)
+
+Disassembly:
+	0x050D2864 LDRB W22, [X21 + 0x52]
+	0x050D2868 MOV X0, X21
+	0x050D286C STR X19, [X19 + 0x40]
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], X2
+	003 Move [X0+16], W3
+	004 Return 
+
+Method: System.Reflection.Metadata.SequencePointCollection+Enumerator GetEnumerator()
+
+Disassembly:
+	0x050D2A44 MOV X19, X0
+	0x050D2A48 TBNZ X8, 0x0, 0x50D2A60
+	0x050D2A4C ADRP X0, 0xEE4000
+	0x050D2A50 LDR X0, [X0 + 0xE0]
+	0x050D2A54 BL 0x259CE10
+	0x050D2A58 MOVZ W8, 0x1
+	0x050D2A5C STRB W8, [X20 + 0x25D]
+	0x050D2A60 CBZ X19, 0x50D2AE0
+	0x050D2A64 ADRP X9, 0xEE4000
+	0x050D2A68 LDR X9, [X9 + 0xE0]
+	0x050D2A6C LDR X8, [X19]
+	0x050D2A70 LDR X1, [X9]
+	0x050D2A74 LDRB W10, [X8 + 0x130]
+	0x050D2A78 LDRB W9, [X1 + 0x130]
+	0x050D2A7C CMP W10, W9
+	0x050D2A80 B.CC 0x50D2AD8
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Move X9, [X0]
+	003 Move X10, [X0+8]
+	004 Move W11, [X0+16]
+	005 Move [X8], V0
+	006 Move [X8+8], V0
+	007 Move [X8+32], V0
+	008 Move [X8+40], V0
+	009 NotImplemented "Instruction MOVI not yet implemented."
+	010 Move [X8+52], D0
+	011 Move V0, [68177918]
+	012 Add X12, X9, W10
+	013 Move [X8], X9
+	014 Move [X8+8], X10
+	015 Move [X8+32], W11
+	016 Move [X8+16], X12
+	017 Move [X8+24], X9
+	018 Move [X8+36], V0
+	019 NotImplemented "Instruction STRH not yet implemented."
+	020 Return X0
+
+Method: System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+
+Disassembly:
+	0x050D2ABC BLR X9
+	0x050D2AC0 TBZ X0, 0x0, 0x50D2AC8
+	0x050D2AC4 MOV X19, X31
+	0x050D2AC8 MOV X0, X19
+	0x050D2ACC LDP X20, X19, [X31 + 0x10]
+	0x050D2AD0 LDR X30, [X31], #0x20
+	0x050D2AD4 RET
+	0x050D2AD8 MOV X0, X19
+	0x050D2ADC BL 0x259D440
+	0x050D2AE0 BL 0x259D0A4
+	0x050D2AE4 B 0x50D2AE8
+	0x050D2AE8 MOV X19, X0
+	0x050D2AEC CMP W1, 0x1
+	0x050D2AF0 B.NE 0x50D2B4C
+	0x050D2AF4 MOV X0, X19
+	0x050D2AF8 BL 0x5C702E0
+	0x050D2AFC MOV X19, X0
+	0x050D2B00 ADRP X0, 0xEE6000
+	0x050D2B04 LDR X0, [X0 + 0xC70]
+	0x050D2B08 BL 0x259CE24
+	0x050D2B0C LDR X8, [X19]
+	0x050D2B10 LDR X1, [X8]
+	0x050D2B14 BL 0x259D4D0
+	0x050D2B18 TBZ X0, 0x0, 0x50D2B24
+	0x050D2B1C BL 0x5C702F0
+	0x050D2B20 B 0x50D2AC4
+	0x050D2B24 MOVZ W0, 0x8
+	0x050D2B28 BL 0x5C70300
+	0x050D2B2C LDR X8, [X19]
+	0x050D2B30 STR X8, [X0]
+	0x050D2B34 ADRP X1, 0xBA4000
+	0x050D2B38 ADD X1, X1, 0x6E8
+	0x050D2B3C MOV X2, X31
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+64], X30
+	003 Move [X31+72], X21
+	004 Move [X31+80], X20
+	005 Move [X31+88], X19
+	006 Move W8, [0x135F22B]
+	007 Move X20, [0xF59670]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0xF59670]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+555], W8
+	017 Move X8, [X19]
+	018 Move X9, [X19+8]
+	019 NotImplemented "Instruction MOVI not yet implemented."
+	020 Move W10, [X19+16]
+	021 Move X0, [X20]
+	022 Move [X31+52], D0
+	023 Move V0, [68177918]
+	024 Add X11, X8, W9
+	025 Add X1, X31, 0
+	026 Move [X31], X8
+	027 Move [X31+8], X9
+	028 Move [X31+32], W10
+	029 Move [X31+16], X11
+	030 Move [X31+24], X8
+	031 Move [X31+36], V0
+	032 Move [X31+60], W31
+	033 Call 0x25A0F8C
+	034 Move X20, [X31+80]
+	035 Move X19, [X31+88]
+	036 Move X30, [X31+64]
+	037 Move X21, [X31+72]
+	038 Add X31, X31, 96
+	039 Return X0
+
+Method: System.Collections.Generic.IEnumerator`1<System.Reflection.Metadata.SequencePoint> System.Collections.Generic.IEnumerable<System.Reflection.Metadata.SequencePoint>.GetEnumerator()
+
+Disassembly:
+	0x050D2B40 BL 0x5C70310
+	0x050D2B44 MOV X19, X0
+	0x050D2B48 BL 0x5C702F0
+	0x050D2B4C MOV X0, X19
+	0x050D2B50 BL 0x2682F48
+	0x050D2B54 BL 0x22DA5F4
+	0x050D2B58 STR X30, [X31 - 0x20]!
+	0x050D2B5C STP X20, X19, [X31 + 0x10]
+	0x050D2B60 ADRP X20, 0x135B000
+	0x050D2B64 ADRP X19, 0xEE3000
+	0x050D2B68 LDRB W8, [X20 + 0x25F]
+	0x050D2B6C LDR X19, [X19 + 0xFF8]
+	0x050D2B70 TBNZ X8, 0x0, 0x50D2B94
+	0x050D2B74 ADRP X0, 0xF55000
+	0x050D2B78 LDR X0, [X0 + 0x240]
+	0x050D2B7C BL 0x259CE10
+	0x050D2B80 ADRP X0, 0xEE3000
+	0x050D2B84 LDR X0, [X0 + 0xFF8]
+	0x050D2B88 BL 0x259CE10
+	0x050D2B8C MOVZ W8, 0x1
+	0x050D2B90 STRB W8, [X20 + 0x25F]
+	0x050D2B94 LDR X0, [X19]
+	0x050D2B98 ADRP X20, 0xF55000
+	0x050D2B9C LDR W8, [X0 + 0xE0]
+	0x050D2BA0 LDR X20, [X20 + 0x240]
+	0x050D2BA4 CBNZ W8, 0x50D2BB0
+	0x050D2BA8 BL 0x259CF84
+	0x050D2BAC LDR X0, [X19]
+	0x050D2BB0 LDR X8, [X0 + 0xB8]
+	0x050D2BB4 LDR X9, [X20]
+	0x050D2BB8 LDP X20, X19, [X31 + 0x10]
+	0x050D2BBC LDRH W8, [X8 + 0xA]
+	0x050D2BC0 LDR X9, [X9 + 0xB8]
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+64], X30
+	003 Move [X31+72], X21
+	004 Move [X31+80], X20
+	005 Move [X31+88], X19
+	006 Move W8, [0x135F22C]
+	007 Move X20, [0xF59670]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0xF59670]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+556], W8
+	017 Move X8, [X19]
+	018 Move X9, [X19+8]
+	019 NotImplemented "Instruction MOVI not yet implemented."
+	020 Move W10, [X19+16]
+	021 Move X0, [X20]
+	022 Move [X31+52], D0
+	023 Move V0, [68177918]
+	024 Add X11, X8, W9
+	025 Add X1, X31, 0
+	026 Move [X31], X8
+	027 Move [X31+8], X9
+	028 Move [X31+32], W10
+	029 Move [X31+16], X11
+	030 Move [X31+24], X8
+	031 Move [X31+36], V0
+	032 Move [X31+60], W31
+	033 Call 0x25A0F8C
+	034 Move X20, [X31+80]
+	035 Move X19, [X31+88]
+	036 Move X30, [X31+64]
+	037 Move X21, [X31+72]
+	038 Add X31, X31, 96
+	039 Return X0
+

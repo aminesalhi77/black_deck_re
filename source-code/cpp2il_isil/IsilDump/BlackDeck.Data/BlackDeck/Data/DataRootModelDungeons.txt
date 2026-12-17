@@ -1,0 +1,391 @@
+Type: BlackDeck.Data.DataRootModelDungeons
+
+Method: System.Collections.Generic.Dictionary`2<System.String, BlackDeck.Data.DataModelProgressDungeon> get_ProgressProto()
+
+Disassembly:
+	0x029924B4 BL 0x36ABD6C
+	0x029924B8 LDR X1, [X22]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_ProgressProto(System.Collections.Generic.Dictionary`2<System.String, BlackDeck.Data.DataModelProgressDungeon> value)
+
+Disassembly:
+	0x029924BC BL 0x36A97BC
+	0x029924C0 CBZ X0, 0x29925DC
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_LastDungeonsEpisodeEnteredProto()
+
+Disassembly:
+	0x029924C4 LDR W8, [X0 + 0x18]
+	0x029924C8 MOV X19, X0
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_LastDungeonsEpisodeEnteredProto(System.Int32 value)
+
+Disassembly:
+	0x029924CC CBZ W8, 0x29925C8
+	0x029924D0 ADRP X23, 0x3636000
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Int32 get_LastDungeonsLevelEnteredProto()
+
+Disassembly:
+	0x029924D4 LDR X23, [X23 + 0x748]
+	0x029924D8 LDR X0, [X23]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_LastDungeonsLevelEnteredProto(System.Int32 value)
+
+Disassembly:
+	0x029924DC LDR W8, [X0 + 0xE0]
+	0x029924E0 CBNZ W8, 0x29924EC
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: System.Boolean get_IsAlertDungeonsAllEnergyProto()
+
+Disassembly:
+	0x029924E4 BL 0x259CF84
+	0x029924E8 LDR X0, [X23]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_IsAlertDungeonsAllEnergyProto(System.Boolean value)
+
+Disassembly:
+	0x029924EC LDR X8, [X0 + 0xB8]
+	0x029924F0 ADRP X24, 0x3636000
+	0x029924F4 LDR X20, [X8 + 0x10]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+32], W8
+	003 Return 
+
+Method: System.Boolean get_IsAlertDungeonsFactionEnergyProto()
+
+Disassembly:
+	0x029924F8 LDR X24, [X24 + 0x700]
+	0x029924FC CBNZ X20, 0x2992558
+
+ISIL:
+	001 Move W0, [X0+33]
+	002 Return X0
+
+Method: System.Void set_IsAlertDungeonsFactionEnergyProto(System.Boolean value)
+
+Disassembly:
+	0x02992500 LDR W8, [X0 + 0xE0]
+	0x02992504 CBNZ W8, 0x2992510
+	0x02992508 BL 0x259CF84
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+33], W8
+	003 Return 
+
+Method: System.Int32 BlackDeck.IDataModelDungeons.get_LastDungeonsEpisodeEntered()
+
+Disassembly:
+	0x0299250C LDR X0, [X23]
+	0x02992510 ADRP X9, 0x3636000
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IDataModelDungeons.get_LastDungeonsLevelEntered()
+
+Disassembly:
+	0x02992514 LDR X8, [X0 + 0xB8]
+	0x02992518 LDR X9, [X9 + 0x720]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelDungeons.get_IsAlertDungeonsAllEnergy()
+
+Disassembly:
+	0x0299251C LDR X21, [X8]
+	0x02992520 LDR X0, [X9]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelDungeons.get_IsAlertDungeonsFactionEnergy()
+
+Disassembly:
+	0x02992524 BL 0x259D098
+	0x02992528 ADRP X8, 0x3636000
+
+ISIL:
+	001 Move W0, [X0+33]
+	002 Return X0
+
+Method: BlackDeck.IDataModelProgressDungeon BlackDeck.IDataModelDungeons.GetProgress(System.String id)
+
+Disassembly:
+	0x0299252C LDR X8, [X8 + 0x758]
+	0x02992530 MOV X1, X21
+	0x02992534 MOV X3, X31
+	0x02992538 MOV X20, X0
+	0x0299253C LDR X2, [X8]
+	0x02992540 BL 0x4972D48
+	0x02992544 LDR X8, [X23]
+	0x02992548 MOV X1, X20
+	0x0299254C LDR X0, [X8 + 0xB8]
+	0x02992550 STR X20, [X0 + 0x10]!
+	0x02992554 BL 0x259CDBC
+	0x02992558 LDR X2, [X24]
+	0x0299255C MOV X0, X19
+	0x02992560 MOV X1, X20
+	0x02992564 BL 0x36909EC
+	0x02992568 LDR X1, [X22]
+	0x0299256C BL 0x36A97BC
+	0x02992570 CBZ X0, 0x29925DC
+	0x02992574 ADRP X20, 0x3636000
+	0x02992578 LDR X20, [X20 + 0x730]
+	0x0299257C MOV W1, W31
+	0x02992580 MOV X19, X0
+	0x02992584 LDR X2, [X20]
+	0x02992588 BL 0x3A1055C
+	0x0299258C CBZ X0, 0x29925DC
+	0x02992590 MOVZ W8, 0x1
+	0x02992594 STRB W8, [X0 + 0x38]
+	0x02992598 LDR X2, [X20]
+	0x0299259C MOV X0, X19
+	0x029925A0 MOV W1, W31
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3A9298C]
+	007 Move X19, X1
+	008 Move X20, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x363A5B0]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+2444], W8
+	017 Move [X31+8], X31
+	018 Move X0, [X20+16]
+	019 Compare X0, 0
+	020 JumpIfEqual {35}
+	021 Move X8, [0x363A5B0]
+	022 Add X2, X31, 8
+	023 Move X1, X19
+	024 Move X3, [X8]
+	025 Call Dictionary`2<Object, Object>.TryGetValue, X0, X1, X2
+	026 Move X8, [X31+8]
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X30, [X31+16]
+	030 Move X21, [X31+24]
+	031 And W31, W0, 1
+	032 NotImplemented "Instruction CSEL not yet implemented."
+	033 Add X31, X31, 48
+	034 Return X0
+	035 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029925A4 BL 0x3A1055C
+	0x029925A8 CBZ X0, 0x29925DC
+	0x029925AC LDP X20, X19, [X31 + 0x30]
+	0x029925B0 LDP X22, X21, [X31 + 0x20]
+	0x029925B4 LDP X24, X23, [X31 + 0x10]
+	0x029925B8 STR X31, [X0 + 0x30]!
+	0x029925BC MOV X1, X31
+	0x029925C0 LDP X30, X25, [X31], #0x40
+	0x029925C4 B 0x259CDBC
+	0x029925C8 LDP X20, X19, [X31 + 0x30]
+	0x029925CC LDP X22, X21, [X31 + 0x20]
+	0x029925D0 LDP X24, X23, [X31 + 0x10]
+	0x029925D4 LDP X30, X25, [X31], #0x40
+	0x029925D8 RET
+	0x029925DC BL 0x259D0A4
+	0x029925E0 MOV X1, X31
+	0x029925E4 B 0x4E560C0
+	0x029925E8 STR X30, [X31 - 0x30]!
+	0x029925EC STP X22, X21, [X31 + 0x10]
+	0x029925F0 STP X20, X19, [X31 + 0x20]
+	0x029925F4 ADRP X21, 0x3A8E000
+	0x029925F8 ADRP X22, 0x3636000
+	0x029925FC ADRP X20, 0x3636000
+	0x02992600 LDRB W8, [X21 + 0x9CB]
+	0x02992604 LDR X22, [X22 + 0x768]
+	0x02992608 LDR X20, [X20 + 0x770]
+	0x0299260C MOV X19, X0
+	0x02992610 TBNZ X8, 0x0, 0x2992634
+	0x02992614 ADRP X0, 0x3636000
+	0x02992618 LDR X0, [X0 + 0x770]
+	0x0299261C BL 0x259CE10
+	0x02992620 ADRP X0, 0x3636000
+	0x02992624 LDR X0, [X0 + 0x768]
+	0x02992628 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3A9298D]
+	007 Move X22, [0x363A2E0]
+	008 Move X20, [0x363A2E8]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x363A2E8]
+	015 Call 0x25A0E10
+	016 Move X0, [0x363A2E0]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X21+2445], W8
+	020 Move X0, [X22]
+	021 Call 0x25A1098
+	022 Move X1, [X20]
+	023 Move X20, X0
+	024 Call Dictionary`2<Object, Object>..ctor, X0
+	025 Move X0, X19
+	026 Move [X0+16], X20
+	027 Move X1, X20
+	028 Call 0x25A0DBC
+	029 Move X0, X19
+	030 Move X20, [X31+32]
+	031 Move X19, [X31+40]
+	032 Move X22, [X31+16]
+	033 Move X21, [X31+24]
+	034 Move X1, X31
+	035 Move X30, [X31+48]
+	036 Call DataModelBase..ctor, X0
+	037 Return 
+
+Method: System.Void .ctor(System.Boolean isAlertDungeonsAllEnergy, System.Boolean isAlertDungeonsFactionEnergy)
+
+Disassembly:
+	0x0299262C MOVZ W8, 0x1
+	0x02992630 STRB W8, [X21 + 0x9CB]
+	0x02992634 LDR X0, [X22]
+	0x02992638 BL 0x259D098
+	0x0299263C LDR X1, [X20]
+	0x02992640 MOV X20, X0
+	0x02992644 BL 0x3A0FFF8
+	0x02992648 MOV X0, X19
+	0x0299264C STR X20, [X0 + 0x10]!
+	0x02992650 MOV X1, X20
+	0x02992654 BL 0x259CDBC
+	0x02992658 MOV X0, X19
+	0x0299265C LDP X20, X19, [X31 + 0x20]
+	0x02992660 LDP X22, X21, [X31 + 0x10]
+	0x02992664 MOV X1, X31
+	0x02992668 LDR X30, [X31], #0x30
+	0x0299266C B 0x2914124
+	0x02992670 STR X30, [X31 - 0x20]!
+	0x02992674 STP X20, X19, [X31 + 0x10]
+	0x02992678 ADRP X19, 0x3A8E000
+	0x0299267C ADRP X20, 0x3636000
+	0x02992680 LDRB W8, [X19 + 0x9CC]
+	0x02992684 LDR X20, [X20 + 0x748]
+	0x02992688 TBNZ X8, 0x0, 0x29926A0
+	0x0299268C ADRP X0, 0x3636000
+	0x02992690 LDR X0, [X0 + 0x748]
+	0x02992694 BL 0x259CE10
+	0x02992698 MOVZ W8, 0x1
+	0x0299269C STRB W8, [X19 + 0x9CC]
+	0x029926A0 LDR X0, [X20]
+	0x029926A4 BL 0x259D098
+	0x029926A8 MOV X1, X31
+	0x029926AC MOV X19, X0
+	0x029926B0 BL 0x4E560C0
+	0x029926B4 LDR X8, [X20]
+	0x029926B8 MOV X1, X19
+	0x029926BC LDR X8, [X8 + 0xB8]
+	0x029926C0 STR X19, [X8]
+	0x029926C4 LDR X8, [X20]
+	0x029926C8 LDP X20, X19, [X31 + 0x10]
+	0x029926CC LDR X0, [X8 + 0xB8]
+	0x029926D0 LDR X30, [X31], #0x20
+	0x029926D4 B 0x259CDBC
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0x3A9298E]
+	009 Move X23, [0x363A2E0]
+	010 Move X22, [0x363A2E8]
+	011 Move W20, W2
+	012 Move W21, W1
+	013 Move X19, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {24}
+	018 Move X0, [0x363A2E8]
+	019 Call 0x25A0E10
+	020 Move X0, [0x363A2E0]
+	021 Call 0x25A0E10
+	022 Move W8, 1
+	023 Move [X24+2446], W8
+	024 Move X0, [X23]
+	025 And W23, W20, 1
+	026 And W21, W21, 1
+	027 Call 0x25A1098
+	028 Move X1, [X22]
+	029 Move X20, X0
+	030 Call Dictionary`2<Object, Object>..ctor, X0
+	031 Move X0, X19
+	032 Move [X0+16], X20
+	033 Move X1, X20
+	034 Call 0x25A0DBC
+	035 Move X0, X19
+	036 Move X1, X31
+	037 Call DataModelBase..ctor, X0
+	038 Move [X19+32], W21
+	039 Move [X19+33], W23
+	040 Move X20, [X31+48]
+	041 Move X19, [X31+56]
+	042 Move X22, [X31+32]
+	043 Move X21, [X31+40]
+	044 Move X24, [X31+16]
+	045 Move X23, [X31+24]
+	046 Move X30, [X31+64]
+	047 Return 
+

@@ -1,0 +1,98 @@
+Type: UnityEngine.Rendering.NoInterpMaxFloatParameter
+
+Method: System.Single get_value()
+
+Disassembly:
+	0x058DE400 LDR X0, [X0 + 0x3F0]
+	0x058DE404 BL 0x259CE10
+
+ISIL:
+	001 Move S0, [X0+20]
+	002 Return V0
+
+Method: System.Void set_value(System.Single value)
+
+Disassembly:
+	0x058DE408 ADRP X0, 0x775000
+	0x058DE40C LDR X0, [X0 + 0x3F8]
+	0x058DE410 BL 0x259CE10
+	0x058DE414 ADRP X0, 0x775000
+	0x058DE418 LDR X0, [X0 + 0x400]
+
+ISIL:
+	001 Move S1, [X0+24]
+	002 NotImplemented "Instruction FCMP not yet implemented."
+	003 NotImplemented "Instruction FCSEL not yet implemented."
+	004 Move [X0+20], S0
+	005 Return 
+
+Method: System.Void .ctor(System.Single value, System.Single max, System.Boolean overrideState = False)
+
+Disassembly:
+	0x058DE41C BL 0x259CE10
+	0x058DE420 ADRP X0, 0x775000
+	0x058DE424 LDR X0, [X0 + 0x408]
+	0x058DE428 BL 0x259CE10
+	0x058DE42C ADRP X0, 0x775000
+	0x058DE430 LDR X0, [X0 + 0x410]
+	0x058DE434 BL 0x259CE10
+	0x058DE438 ADRP X0, 0x775000
+	0x058DE43C LDR X0, [X0 + 0x418]
+	0x058DE440 BL 0x259CE10
+	0x058DE444 ADRP X0, 0x775000
+	0x058DE448 LDR X0, [X0 + 0x420]
+	0x058DE44C BL 0x259CE10
+	0x058DE450 ADRP X0, 0x6D8000
+	0x058DE454 LDR X0, [X0 + 0xC98]
+	0x058DE458 BL 0x259CE10
+	0x058DE45C ADRP X0, 0x6D8000
+	0x058DE460 LDR X0, [X0 + 0x88]
+	0x058DE464 BL 0x259CE10
+	0x058DE468 ADRP X0, 0x775000
+	0x058DE46C LDR X0, [X0 + 0x428]
+	0x058DE470 BL 0x259CE10
+	0x058DE474 ADRP X0, 0x6D8000
+	0x058DE478 LDR X0, [X0 + 0x9D8]
+	0x058DE47C BL 0x259CE10
+	0x058DE480 ADRP X0, 0x775000
+	0x058DE484 LDR X0, [X0 + 0x430]
+	0x058DE488 BL 0x259CE10
+	0x058DE48C ADRP X0, 0x775000
+
+ISIL:
+	001 Move [X31-64], D9
+	002 Move [X31-56], D8
+	003 Move [X31+16], X30
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0xB57C8D]
+	009 Move X22, [0x779228]
+	010 Move W20, W1
+	011 Move V8, V1
+	012 Move V9, V0
+	013 Move X19, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0x779228]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X21+3213], W8
+	022 Move X2, [X22]
+	023 And W1, W20, 1
+	024 Move X0, X19
+	025 Move V0, V9
+	026 Call VolumeParameter`1<Single>..ctor, X0, V0, X1
+	027 Move [X19+24], S8
+	028 Move X20, [X31+48]
+	029 Move X19, [X31+56]
+	030 Move X22, [X31+32]
+	031 Move X21, [X31+40]
+	032 Move X30, [X31+16]
+	033 Move D9, [X31+64]
+	034 Move D8, [X31+72]
+	035 Return 
+

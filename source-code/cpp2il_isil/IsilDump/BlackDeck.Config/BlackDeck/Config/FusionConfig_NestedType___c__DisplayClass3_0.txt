@@ -1,0 +1,39 @@
+Type: BlackDeck.Config.FusionConfig+<>c__DisplayClass3_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028755D0 MOV X0, X19
+	0x028755D4 STR X20, [X0 + 0xB0]!
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <Get>b__0(BlackDeck.Config.FuseCardConfig x)
+
+Disassembly:
+	0x02875D58 LDR X0, [X8]
+	0x02875D5C BL 0x259D098
+	0x02875D60 MOV X19, X0
+	0x02875D64 MOV X1, X31
+	0x02875D68 BL 0x4E560C0
+	0x02875D6C LDR X0, [X31 + 0x18]
+	0x02875D70 STR X19, [X0 + 0x48]!
+	0x02875D74 MOV X1, X19
+	0x02875D78 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+16]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

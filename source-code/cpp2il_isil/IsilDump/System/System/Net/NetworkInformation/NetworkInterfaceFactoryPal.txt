@@ -1,0 +1,45 @@
+Type: System.Net.NetworkInformation.NetworkInterfaceFactoryPal
+
+Method: System.Net.NetworkInformation.NetworkInterfaceFactory Create()
+
+Disassembly:
+	0x0563A210 LDR X0, [X0 + 0xF68]
+	0x0563A214 BL 0x259CE10
+	0x0563A218 ADRP X0, 0x9D5000
+	0x0563A21C LDR X0, [X0 + 0xFE8]
+	0x0563A220 BL 0x259CE10
+	0x0563A224 MOVZ W8, 0x1
+	0x0563A228 STRB W8, [X24 + 0x23B]
+	0x0563A22C STP X31, X31, [X31 + 0x10]
+	0x0563A230 LDR X8, [X23]
+	0x0563A234 MOV X0, X23
+	0x0563A238 LDP X9, X1, [X8 + 0x1B8]
+	0x0563A23C BLR X9
+	0x0563A240 LDRB W25, [X23 + 0x38]
+	0x0563A244 MOV W24, W0
+	0x0563A248 BL 0x259CEA8
+	0x0563A24C CBNZ W25, 0x563A2FC
+	0x0563A250 TBZ X24, 0x0, 0x563A360
+	0x0563A254 CBZ X22, 0x563A394
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Call UnixNetworkInterfaceFactoryPal.Create
+	004 Compare X0, 0
+	005 Invalid "Jump target not found in method."
+	006 Move X30, [X31+16]
+	007 Move X19, [X31+24]
+	008 Return X0
+	009 Move X0, [0x980720]
+	010 Call 0x25A0E24
+	011 Call 0x25A1098
+	012 Move X1, X31
+	013 Move X19, X0
+	014 Call NotImplementedException..ctor, X0
+	015 Move X0, [0xA0C268]
+	016 Call 0x25A0E24
+	017 Move X1, X0
+	018 Move X0, X19
+	019 Call 0x25A0F74
+

@@ -1,0 +1,94 @@
+Type: ProtoBuf.Meta.BasicList+NodeEnumerator
+
+Method: System.Void .ctor(ProtoBuf.Meta.BasicList+Node node)
+
+Disassembly:
+	0x0503DB5C BL 0x259CE10
+	0x0503DB60 ADRP X0, 0xF78000
+	0x0503DB64 LDR X0, [X0 + 0xB58]
+	0x0503DB68 BL 0x259CE10
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move [X0], W8
+	005 Move [X0+8], X1
+	006 Call 0x25A0DBC
+	007 Return 
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x0503DE30 MOV X0, X19
+	0x0503DE34 MOV X1, X20
+	0x0503DE38 MOV X2, X23
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move [X0], W8
+	005 Return 
+
+Method: System.Object get_Current()
+
+Disassembly:
+	0x0503DC94 MOV X1, X31
+	0x0503DC98 BL 0x4E2C8CC
+	0x0503DC9C CBZ X0, 0x503E194
+	0x0503DCA0 LDR W8, [X0 + 0x18]
+	0x0503DCA4 MOV X22, X0
+	0x0503DCA8 CMP W8, 0x1
+	0x0503DCAC B.LT 0x503DD6C
+	0x0503DCB0 ADRP X26, 0xFE6000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+8]
+	003 Compare X8, 0
+	004 JumpIfEqual {10}
+	005 Move W1, [X0]
+	006 Move X0, X8
+	007 Move X30, [X31+16]
+	008 Call Node.get_Item, X0, X1
+	009 Return X0
+	010 Call 0x25A10A4
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x0503DCB4 LDR X26, [X26 + 0xD8]
+	0x0503DCB8 MOV W24, W31
+	0x0503DCBC CMP W24, W8
+	0x0503DCC0 B.CS 0x503E198
+	0x0503DCC4 ADD X8, X22, W24, 0x3, SXTW
+	0x0503DCC8 LDR X23, [X8 + 0x20]
+	0x0503DCCC CBZ X23, 0x503E194
+	0x0503DCD0 MOV X0, X23
+	0x0503DCD4 MOV X1, X31
+	0x0503DCD8 BL 0x4D2C198
+	0x0503DCDC TBNZ X0, 0x0, 0x503DD5C
+	0x0503DCE0 LDR X8, [X23]
+	0x0503DCE4 MOV X0, X23
+	0x0503DCE8 LDP X9, X1, [X8 + 0x1B8]
+	0x0503DCEC BLR X9
+	0x0503DCF0 LDR X1, [X26]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+8]
+	003 Compare X8, 0
+	004 JumpIfEqual {15}
+	005 Move W8, [X8+24]
+	006 Move W9, [X0]
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move W0, W31
+	009 Add W9, W9, 1
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move [X0], W9
+	012 NotImplemented "Instruction CSET not yet implemented."
+	013 Move X30, [X31+16]
+	014 Return X0
+	015 Call 0x25A10A4
+

@@ -1,0 +1,70 @@
+Type: UnityEngine.UI.Extensions.AutoCompleteComboBox+<>c__DisplayClass69_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05C1AE98 LDRB W0, [X0 + 0x78]
+	0x05C1AE9C RET
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <PruneItemsLinq>b__0(System.String x)
+
+Disassembly:
+	0x05C1AFDC STUR V1, [X31 + 0x2C]
+	0x05C1AFE0 BL 0x59928B4
+	0x05C1AFE4 MOV V8.16B, V0.16B
+	0x05C1AFE8 STR S8, [X19 + 0x44]
+	0x05C1AFEC LDP X20, X19, [X31 + 0x50]
+	0x05C1AFF0 LDR X30, [X31 + 0x48]
+	0x05C1AFF4 LDR D8, [X31 + 0x40]
+	0x05C1AFF8 ADD X31, X31, 0x60
+	0x05C1AFFC RET
+	0x05C1B000 BL 0x259D0A4
+	0x05C1B004 STR D10, [X31 - 0x30]!
+	0x05C1B008 STP D9, D8, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move X8, [X0+16]
+	005 Move X0, X1
+	006 Move X2, X31
+	007 Move X1, X8
+	008 Call String.Contains, X0, X1
+	009 NotImplemented "Instruction ORN not yet implemented."
+	010 And W0, W8, 1
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Boolean <PruneItemsLinq>b__1(System.String x)
+
+Disassembly:
+	0x05C1B00C STP X30, X19, [X31 + 0x20]
+	0x05C1B010 LDRB W8, [X0 + 0x20]
+	0x05C1B014 MOV X19, X0
+	0x05C1B018 CBZ W8, 0x5C1B060
+	0x05C1B01C MOV X0, X19
+	0x05C1B020 BL 0x5C1B180
+	0x05C1B024 LDRB W8, [X19 + 0x22]
+	0x05C1B028 STR S0, [X19 + 0x34]
+	0x05C1B02C CBNZ W8, 0x5C1B060
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X0+16]
+	005 Move X0, X1
+	006 Move X2, X31
+	007 Move X1, X8
+	008 Move X30, [X31+16]
+	009 Call String.Contains, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

@@ -1,0 +1,150 @@
+Type: System.IO.Enumeration.FileSystemEnumerable`1+DelegateEnumerator
+
+Method: System.Void .ctor(System.IO.Enumeration.FileSystemEnumerable`1<TResult> enumerable)
+
+Disassembly:
+	0x045059E0 LDR X8, [X8 + 0xC0]
+	0x045059E4 MOV X21, X2
+	0x045059E8 MOV X22, X0
+	0x045059EC LDR X1, [X8 + 0x8]
+	0x045059F0 LDR X8, [X1]
+	0x045059F4 BLR X8
+	0x045059F8 MOV X0, X22
+	0x045059FC STR X23, [X0 + 0x28]!
+	0x04505A00 MOV X1, X23
+	0x04505A04 BL 0x259CDBC
+	0x04505A08 CMP X21, 0x0
+	0x04505A0C CSEL X0, X31, X22, EQ
+	0x04505A10 CBZ X21, 0x4505A40
+	0x04505A14 CBZ X0, 0x4505A7C
+	0x04505A18 STR X21, [X0 + 0x18]!
+	0x04505A1C MOV X1, X21
+	0x04505A20 BL 0x259CDBC
+	0x04505A24 STR X20, [X22 + 0x20]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {22}
+	006 Move X8, [X2+32]
+	007 Move X19, X1
+	008 Move X1, [X1+40]
+	009 Move X2, [X19+32]
+	010 Move X8, [X8+192]
+	011 Move X20, X0
+	012 Move X3, [X8+8]
+	013 Call 0x494D434, X0, X1, X2
+	014 Move [X20+120], X19
+	015 Move X0, X20
+	016 Move X1, X19
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X30, [X31+32]
+	020 Call 0x25A0DBC
+	021 Return 
+	022 Call 0x25A10A4
+
+Method: TResult TransformEntry(ref System.IO.Enumeration.FileSystemEntry entry)
+
+Disassembly:
+	0x04505A28 MOV X0, X22
+	0x04505A2C MOV X1, X20
+	0x04505A30 LDP X20, X19, [X31 + 0x20]
+	0x04505A34 LDP X22, X21, [X31 + 0x10]
+	0x04505A38 LDP X30, X23, [X31], #0x30
+	0x04505A3C B 0x259CDBC
+	0x04505A40 ADRP X0, 0x1AB1000
+	0x04505A44 LDR X0, [X0 + 0x790]
+	0x04505A48 BL 0x259CE24
+	0x04505A4C BL 0x259D098
+	0x04505A50 MOV X20, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+120]
+	003 Compare X8, 0
+	004 JumpIfEqual {13}
+	005 Move X8, [X8+24]
+	006 Compare X8, 0
+	007 JumpIfEqual {13}
+	008 Move X3, [X8+24]
+	009 Move X0, [X8+64]
+	010 Move X2, [X8+40]
+	011 Move X30, [X31+16]
+	012 CallNoReturn X3
+	013 Call 0x25A10A4
+
+Method: System.Boolean ShouldRecurseIntoEntry(ref System.IO.Enumeration.FileSystemEntry entry)
+
+Disassembly:
+	0x04505A54 ADRP X0, 0x1AFB000
+	0x04505A58 LDR X0, [X0 + 0x730]
+	0x04505A5C BL 0x259CE24
+	0x04505A60 MOV X1, X0
+	0x04505A64 MOV X0, X20
+	0x04505A68 MOV X2, X31
+	0x04505A6C BL 0x4D59810
+	0x04505A70 MOV X0, X20
+	0x04505A74 MOV X1, X19
+	0x04505A78 BL 0x259CF74
+	0x04505A7C BL 0x259D0A4
+	0x04505A80 RET
+	0x04505A84 STP X29, X30, [X31 - 0x40]!
+	0x04505A88 STR X23, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+120]
+	003 Compare X8, 0
+	004 JumpIfEqual {16}
+	005 Move X8, [X8+56]
+	006 Compare X8, 0
+	007 JumpIfEqual {13}
+	008 Move X3, [X8+24]
+	009 Move X0, [X8+64]
+	010 Move X2, [X8+40]
+	011 Move X30, [X31+16]
+	012 CallNoReturn X3
+	013 Move W0, 1
+	014 Move X30, [X31+16]
+	015 Return X0
+	016 Call 0x25A10A4
+
+Method: System.Boolean ShouldIncludeEntry(ref System.IO.Enumeration.FileSystemEntry entry)
+
+Disassembly:
+	0x04505A8C STP X22, X21, [X31 + 0x20]
+	0x04505A90 STP X20, X19, [X31 + 0x30]
+	0x04505A94 ADD X29, X31, 0x0
+	0x04505A98 SUB X31, X31, 0x10
+	0x04505A9C MRS X23, 0xC000
+	0x04505AA0 LDR X8, [X23 + 0x28]
+	0x04505AA4 MOV X19, X1
+	0x04505AA8 STUR X8, [X29 - 0x8]
+	0x04505AAC LDR X8, [X2 + 0x20]
+	0x04505AB0 LDR X8, [X8 + 0xC0]
+	0x04505AB4 LDR X1, [X8 + 0x8]
+	0x04505AB8 ADD X8, X31, 0x0
+	0x04505ABC LDR W20, [X1 + 0xFC]
+	0x04505AC0 ADD X9, X20, 0xF
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+120]
+	003 Compare X8, 0
+	004 JumpIfEqual {16}
+	005 Move X8, [X8+48]
+	006 Compare X8, 0
+	007 JumpIfEqual {13}
+	008 Move X3, [X8+24]
+	009 Move X0, [X8+64]
+	010 Move X2, [X8+40]
+	011 Move X30, [X31+16]
+	012 CallNoReturn X3
+	013 Move W0, 1
+	014 Move X30, [X31+16]
+	015 Return X0
+	016 Call 0x25A10A4
+

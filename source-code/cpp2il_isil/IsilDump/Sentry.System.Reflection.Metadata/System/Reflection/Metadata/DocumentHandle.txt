@@ -1,0 +1,163 @@
+Type: System.Reflection.Metadata.DocumentHandle
+
+Method: System.Void .ctor(System.Int32 rowId)
+
+Disassembly:
+	0x050D2524 BL 0x5C702F0
+	0x050D2528 MOV X0, X19
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Reflection.Metadata.DocumentHandle FromRowId(System.Int32 rowId)
+
+Disassembly:
+	0x050D2414 LDR X20, [X0]
+	0x050D2418 BL 0x5C702F0
+
+ISIL:
+	001 Move W0, W0
+	002 Return X0
+
+Method: System.Boolean get_IsNil()
+
+Disassembly:
+	0x050D252C BL 0x2682F48
+	0x050D2530 BL 0x22DA5F4
+	0x050D2534 MOV X1, X31
+	0x050D2538 B 0x4E560C0
+
+ISIL:
+	001 Move W8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Int32 get_RowId()
+
+Disassembly:
+	0x050D253C STR X30, [X31 - 0x30]!
+	0x050D2540 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Boolean op_Equality(System.Reflection.Metadata.DocumentHandle left, System.Reflection.Metadata.DocumentHandle right)
+
+Disassembly:
+	0x050D2544 STP X20, X19, [X31 + 0x20]
+	0x050D2548 LDR X8, [X2 + 0x8]
+	0x050D254C MOV X19, X0
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x050D2550 STR X2, [X0 + 0x28]
+	0x050D2554 MOV X20, X2
+	0x050D2558 STR X8, [X0 + 0x10]
+	0x050D255C STR X1, [X0 + 0x20]!
+	0x050D2560 MOV X21, X1
+	0x050D2564 BL 0x259CDBC
+	0x050D2568 LDRB W22, [X20 + 0x52]
+	0x050D256C MOV X0, X20
+	0x050D2570 STR X19, [X19 + 0x40]
+	0x050D2574 BL 0x259CF0C
+	0x050D2578 TBZ X0, 0x0, 0x50D2590
+	0x050D257C CMP W22, 0x3
+	0x050D2580 B.NE 0x50D25CC
+	0x050D2584 ADRP X8, 0xFFFFFFFFFD459000
+	0x050D2588 ADD X8, X8, 0x350
+	0x050D258C B 0x50D2610
+	0x050D2590 CMP W22, 0x2
+	0x050D2594 B.NE 0x50D25C8
+	0x050D2598 LDRB W8, [X19 + 0x70]
+	0x050D259C CBZ W8, 0x50D25E0
+	0x050D25A0 MOV X0, X20
+	0x050D25A4 BL 0x259CF04
+	0x050D25A8 MOV W21, W0
+	0x050D25AC MOV X0, X20
+	0x050D25B0 BL 0x259D498
+	0x050D25B4 TBZ X21, 0x0, 0x50D25EC
+	0x050D25B8 TBZ X0, 0x0, 0x50D25FC
+	0x050D25BC ADRP X8, 0xFFFFFFFFFD459000
+	0x050D25C0 ADD X8, X8, 0x48C
+	0x050D25C4 B 0x50D2610
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x135F226]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xF59658]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+550], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0xF59658]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X0, X20
+	024 Call 0x25A0F90
+	025 Move W8, [X0]
+	026 Move W9, [X19]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+
+Method: System.Boolean Equals(System.Reflection.Metadata.DocumentHandle other)
+
+Disassembly:
+	0x050D25C8 CBZ X21, 0x50D2630
+	0x050D25CC LDR X8, [X19 + 0x10]
+	0x050D25D0 LDR X9, [X19 + 0x20]
+	0x050D25D4 STR X8, [X19 + 0x18]
+
+ISIL:
+	001 Move W8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x050D25D8 STR X9, [X19 + 0x40]
+	0x050D25DC B 0x50D2614
+	0x050D25E0 ADRP X8, 0xFFFFFFFFFD459000
+	0x050D25E4 ADD X8, X8, 0x328
+	0x050D25E8 B 0x50D2610
+	0x050D25EC TBZ X0, 0x0, 0x50D2608
+	0x050D25F0 ADRP X8, 0xFFFFFFFFFD459000
+	0x050D25F4 ADD X8, X8, 0x39C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0]
+	003 Add X0, X31, 12
+	004 Move X1, X31
+	005 Move [X31+12], W8
+	006 Call Int32.GetHashCode, X0
+	007 Move X30, [X31+16]
+	008 Return X0
+

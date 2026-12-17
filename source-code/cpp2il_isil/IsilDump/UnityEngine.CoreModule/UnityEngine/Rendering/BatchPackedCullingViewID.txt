@@ -1,0 +1,96 @@
+Type: UnityEngine.Rendering.BatchPackedCullingViewID
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x05A01AD8 LDP X20, X19, [X31 + 0x10]
+	0x05A01ADC LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move X1, X31
+	002 Call UInt64.GetHashCode, X0
+	003 Return X0
+
+Method: System.Boolean Equals(UnityEngine.Rendering.BatchPackedCullingViewID other)
+
+Disassembly:
+	0x05A01AE0 BR X1
+	0x05A01AE4 STR X30, [X31 - 0x30]!
+	0x05A01AE8 STP X22, X21, [X31 + 0x10]
+	0x05A01AEC STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x05A01AF0 ADRP X21, 0xA35000
+	0x05A01AF4 ADRP X22, 0x651000
+	0x05A01AF8 LDRB W8, [X21 + 0x4E8]
+	0x05A01AFC LDR X22, [X22 + 0x958]
+	0x05A01B00 MOV W20, W1
+	0x05A01B04 MOV W19, W0
+	0x05A01B08 TBNZ X8, 0x0, 0x5A01B20
+	0x05A01B0C ADRP X0, 0x651000
+	0x05A01B10 LDR X0, [X0 + 0x958]
+	0x05A01B14 BL 0x259CE10
+	0x05A01B18 MOVZ W8, 0x1
+	0x05A01B1C STRB W8, [X21 + 0x4E8]
+	0x05A01B20 LDR X0, [X22]
+	0x05A01B24 LDR W8, [X0 + 0xE0]
+	0x05A01B28 CBNZ W8, 0x5A01B30
+	0x05A01B2C BL 0x259CF84
+	0x05A01B30 ADRP X21, 0xA35000
+	0x05A01B34 LDR X2, [X21 + 0x4F0]
+	0x05A01B38 CBNZ X2, 0x5A01B50
+	0x05A01B3C ADRP X0, 0xFFFFFFFFFB5D7000
+	0x05A01B40 ADD X0, X0, 0x80B
+	0x05A01B44 BL 0x259CDD4
+	0x05A01B48 MOV X2, X0
+	0x05A01B4C STR X0, [X21 + 0x4F0]
+	0x05A01B50 AND W1, W20, 0x1
+	0x05A01B54 MOV W0, W19
+	0x05A01B58 LDP X20, X19, [X31 + 0x20]
+	0x05A01B5C LDP X22, X21, [X31 + 0x10]
+	0x05A01B60 LDR X30, [X31], #0x30
+	0x05A01B64 BR X2
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xA393BD]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x65B530]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+957], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x65B530]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X0, X20
+	024 Call 0x25A0F90
+	025 Move X8, [X0]
+	026 Move X9, [X19]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+

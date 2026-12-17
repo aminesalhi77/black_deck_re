@@ -1,0 +1,60 @@
+Type: BlackDeck.Features.FeatureGuildWar+<>c__DisplayClass80_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02B781EC BL 0x25F4600
+	0x02B781F0 B 0x2B78200
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <IsLockMapLocation>b__1(BlackDeck.NetworkGuildWarAction a)
+
+Disassembly:
+	0x02B781F4 LDRSW X9, [X10]
+	0x02B781F8 ADD X8, X8, X9, 0x4, LSL
+	0x02B781FC ADD X0, X8, 0x138
+	0x02B78200 LDP X8, X1, [X0]
+	0x02B78204 MOV X0, X23
+	0x02B78208 BLR X8
+	0x02B7820C MOV X22, X0
+	0x02B78210 LDR X0, [X28]
+	0x02B78214 BL 0x259D098
+	0x02B78218 LDR X1, [X29]
+	0x02B7821C MOV X21, X0
+	0x02B78220 BL 0x3A0FFF8
+	0x02B78224 CBZ X22, 0x2B792DC
+	0x02B78228 CBZ X21, 0x2B792E0
+	0x02B7822C LDR W10, [X21 + 0x1C]
+	0x02B78230 LDR X1, [X22 + 0x70]
+	0x02B78234 LDR X8, [X21 + 0x10]
+	0x02B78238 LDR X9, [X26]
+	0x02B7823C ADD W10, W10, 0x1
+	0x02B78240 STR W10, [X21 + 0x1C]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {21}
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move X0, X1
+	009 Move X1, X31
+	010 Call NetworkGuildWarAction.get_DefenderPosition, X0
+	011 Move W8, [X20+16]
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 Move W8, [X19+128]
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 NotImplemented "Instruction CSET not yet implemented."
+	016 Move W0, W31
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X30, [X31+32]
+	020 Return X0
+	021 Call 0x25A10A4
+

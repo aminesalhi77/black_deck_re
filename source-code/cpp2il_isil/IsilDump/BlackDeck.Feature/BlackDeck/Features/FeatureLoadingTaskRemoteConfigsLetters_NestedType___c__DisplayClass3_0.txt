@@ -1,0 +1,35 @@
+Type: BlackDeck.Features.FeatureLoadingTaskRemoteConfigsLetters+<>c__DisplayClass3_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02C69B84 CBZ X9, 0x2C69BA8
+	0x02C69B88 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <CheckSayKitMailConfigLoading>b__2()
+
+Disassembly:
+	0x02C69B8C ADD X10, X10, 0x8
+	0x02C69B90 LDUR X11, [X10 - 0x8]
+	0x02C69B94 CMP X11, X1
+	0x02C69B98 B.EQ 0x2C69BB8
+	0x02C69B9C SUBS X9, X9, 0x1
+	0x02C69BA0 ADD X10, X10, 0x10
+	0x02C69BA4 B.NE 0x2C69B90
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call GameObject.get_activeInHierarchy, X0
+	008 Return X0
+	009 Call 0x25A10A4
+

@@ -1,0 +1,89 @@
+Type: BlackDeck.UI.GodBigIconPopUp
+
+Method: System.Void SetImage(BlackDeck.IDeckCard deckCard)
+
+Disassembly:
+	0x03309298 ADD W9, W9, 0x26
+	0x0330929C ADD X8, X8, W9, 0x4, SXTW
+	0x033092A0 ADD X0, X8, 0x138
+	0x033092A4 LDP X8, X1, [X0]
+	0x033092A8 MOV X0, X19
+	0x033092AC BLR X8
+	0x033092B0 CBZ X20, 0x33092F0
+	0x033092B4 MOV V3.16B, V0.16B
+	0x033092B8 MOV X0, X20
+	0x033092BC MOV X1, X21
+	0x033092C0 MOV X2, X22
+	0x033092C4 MOV V0.16B, V8.16B
+	0x033092C8 MOV V1.16B, V9.16B
+	0x033092CC LDP X20, X19, [X31 + 0x40]
+	0x033092D0 LDP X22, X21, [X31 + 0x30]
+	0x033092D4 LDP X24, X23, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+384]
+	005 Compare X0, 0
+	006 JumpIfEqual {21}
+	007 Move X8, [X0]
+	008 Move W2, W31
+	009 Move W3, W31
+	010 Move X9, [X8+776]
+	011 Move X4, [X8+784]
+	012 NotImplemented "Instruction BLR not yet implemented."
+	013 Move X0, [X19+384]
+	014 Compare X0, 0
+	015 JumpIfEqual {21}
+	016 Move X1, X31
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Call GodCard.SetGodsBigCardInfoState, X0
+	020 Return 
+	021 Call 0x25A10A4
+
+Method: System.Void ResetWindow()
+
+Disassembly:
+	0x033092D8 LDR X30, [X31 + 0x18]
+	0x033092DC LDP D9, D8, [X31 + 0x8]
+	0x033092E0 MOVZ W3, 0x1
+	0x033092E4 MOV V2.16B, V10.16B
+	0x033092E8 LDR V10, [X31], #0x50
+	0x033092EC B 0x3307470
+	0x033092F0 BL 0x259D0A4
+	0x033092F4 STR X30, [X31 - 0x30]!
+	0x033092F8 STP X22, X21, [X31 + 0x10]
+	0x033092FC STP X20, X19, [X31 + 0x20]
+	0x03309300 ADRP X19, 0x311B000
+	0x03309304 ADRP X22, 0x2CAD000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call CardBigIconPopUp.ResetWindow, X0
+	006 Move X0, [X19+384]
+	007 Compare X0, 0
+	008 JumpIfEqual {15}
+	009 Move X8, [X0]
+	010 Move X2, [X8+520]
+	011 Move X1, [X8+528]
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 CallNoReturn X2
+	015 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03309308 ADRP X20, 0x2CEC000
+	0x0330930C LDRB W8, [X19 + 0x43C]
+
+ISIL:
+	001 Move X1, X31
+	002 Call CardBigIconPopUp..ctor, X0
+	003 Return 
+

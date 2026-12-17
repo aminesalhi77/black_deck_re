@@ -1,0 +1,79 @@
+Type: BlackDeck.UI.MapDotStage
+
+Method: UnityEngine.Vector2 get_Position()
+
+Disassembly:
+	0x030E4710 ADRP X22, 0x2ED2000
+	0x030E4714 LDRB W8, [X20 + 0x7BD]
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Move S1, [X0+20]
+	003 Return X0
+
+Method: System.Int32 get_Index()
+
+Disassembly:
+	0x030E4718 LDR X22, [X22 + 0xB60]
+	0x030E471C MOV X19, X0
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+GameMode get_Mode()
+
+Disassembly:
+	0x030E4720 TBNZ X8, 0x0, 0x30E475C
+	0x030E4724 ADRP X0, 0x2ED5000
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void .ctor(UnityEngine.Vector2 position, System.Int32 index, BlackDeck.ConfigEnums+GameMode mode)
+
+Disassembly:
+	0x030E4728 LDR X0, [X0 + 0x448]
+	0x030E472C BL 0x259CE10
+	0x030E4730 ADRP X0, 0x2ED5000
+	0x030E4734 LDR X0, [X0 + 0x498]
+	0x030E4738 BL 0x259CE10
+	0x030E473C ADRP X0, 0x2ED5000
+	0x030E4740 LDR X0, [X0 + 0x508]
+	0x030E4744 BL 0x259CE10
+	0x030E4748 ADRP X0, 0x2ED2000
+	0x030E474C LDR X0, [X0 + 0xB60]
+	0x030E4750 BL 0x259CE10
+	0x030E4754 MOVZ W8, 0x1
+	0x030E4758 STRB W8, [X20 + 0x7BD]
+	0x030E475C LDR X0, [X22]
+	0x030E4760 LDR W8, [X0 + 0xE0]
+	0x030E4764 CBNZ W8, 0x30E476C
+
+ISIL:
+	001 Move [X31-48], D9
+	002 Move [X31-40], D8
+	003 Move [X31+16], X30
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W20, W1
+	008 Move X1, X31
+	009 Move W19, W2
+	010 Move V8, V1
+	011 Move V9, V0
+	012 Move X21, X0
+	013 Call Object..ctor, X0
+	014 Move [X21+16], S9
+	015 Move [X21+24], S8
+	016 Move [X21+24], W20
+	017 Move [X21+28], W19
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X30, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move D9, [X31+48]
+	023 Move D8, [X31+56]
+	024 Return 
+

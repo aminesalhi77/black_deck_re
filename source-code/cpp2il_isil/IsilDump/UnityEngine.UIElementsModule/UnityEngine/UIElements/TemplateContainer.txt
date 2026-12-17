@@ -1,0 +1,117 @@
+Type: UnityEngine.UIElements.TemplateContainer
+
+Method: System.String get_templateId()
+
+Disassembly:
+	0x05BCD6F0 MOVZ W9, 0xAFB9
+	0x05BCD6F4 MOVK W9, 0x260000
+
+ISIL:
+	001 Move X0, [X0+984]
+	002 Return X0
+
+Method: System.Void set_templateId(System.String value)
+
+Disassembly:
+	0x05BCD6F8 STP V0, V1, [X31]
+	0x05BCD6FC LDR W8, [X31]
+	0x05BCD700 STR V2, [X31 + 0x2]
+	0x05BCD704 CMP W8, W9
+
+ISIL:
+	001 Add X8, X0, 984
+	002 Move [X0+984], X1
+	003 Move X0, X8
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Void set_templateSource(UnityEngine.UIElements.VisualTreeAsset value)
+
+Disassembly:
+	0x05BCD708 B.EQ 0x5BCD818
+	0x05BCD70C LDR X8, [X31 + 0x18]
+	0x05BCD710 CBZ X8, 0x5BCD818
+	0x05BCD714 LDR W8, [X31 + 0x8]
+
+ISIL:
+	001 Add X8, X0, 1000
+	002 Move [X0+1000], X1
+	003 Move X0, X8
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05BCD718 CMP W8, 0x1
+	0x05BCD71C B.LT 0x5BCD818
+
+ISIL:
+	001 Move X1, X31
+
+Method: System.Void .ctor(System.String templateId)
+
+Disassembly:
+	0x05BCD720 ADD X0, X31, 0x0
+	0x05BCD724 MOV X1, X31
+	0x05BCD728 BL 0x5A47518
+	0x05BCD72C MOV X21, X0
+	0x05BCD730 MOV X0, X20
+	0x05BCD734 MOV X1, X31
+	0x05BCD738 BL 0x5A696B4
+	0x05BCD73C MOV X1, X0
+	0x05BCD740 ADD X0, X31, 0x0
+	0x05BCD744 MOV X2, X31
+	0x05BCD748 BL 0x5A4740C
+	0x05BCD74C ADRP X8, 0x492000
+	0x05BCD750 LDR X8, [X8 + 0x880]
+	0x05BCD754 MOV X22, X0
+	0x05BCD758 LDR X8, [X8]
+	0x05BCD75C LDR W9, [X8 + 0xE0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call BindableElement..ctor, X0
+	008 Add X0, X20, 984
+	009 Move X1, X19
+	010 Move [X20+984], X19
+	011 Call 0x25A0DBC
+	012 Add X0, X20, 992
+	013 Move [X20+992], X20
+	014 Move X1, X20
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Call 0x25A0DBC
+	019 Return 
+
+Method: UnityEngine.UIElements.VisualElement get_contentContainer()
+
+Disassembly:
+	0x05BCD760 CBNZ W9, 0x5BCD76C
+	0x05BCD764 MOV X0, X8
+
+ISIL:
+	001 Move X0, [X0+992]
+	002 Return X0
+
+Method: System.Void SetContentContainer(UnityEngine.UIElements.VisualElement content)
+
+Disassembly:
+	0x05BCD768 BL 0x259CF84
+	0x05BCD76C MOV X0, X19
+	0x05BCD770 MOV X1, X21
+	0x05BCD774 MOV X2, X22
+
+ISIL:
+	001 Add X8, X0, 992
+	002 Move [X0+992], X1
+	003 Move X0, X8
+	004 Call 0x25A0DBC
+	005 Return 
+

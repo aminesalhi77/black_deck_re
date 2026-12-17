@@ -1,0 +1,57 @@
+Type: DG.Tweening.DOTweenModuleAudio+<>c__DisplayClass1_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AE7A3C LDR X24, [X24 + 0x4C0]
+	0x02AE7A40 MOV X21, X22
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Single <DOPitch>b__0()
+
+Disassembly:
+	0x02AE8090 LDR X21, [X21 + 0xDC0]
+	0x02AE8094 MOV V8.16B, V1.16B
+	0x02AE8098 MOV V9.16B, V0.16B
+	0x02AE809C MOV X19, X0
+	0x02AE80A0 TBNZ X8, 0x0, 0x2AE8100
+	0x02AE80A4 ADRP X0, 0x34DA000
+	0x02AE80A8 LDR X0, [X0 + 0x3A0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call AudioSource.get_pitch, X0
+	008 Return V0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOPitch>b__1(System.Single x)
+
+Disassembly:
+	0x02AE80AC BL 0x259CE10
+	0x02AE80B0 ADRP X0, 0x34DA000
+	0x02AE80B4 LDR X0, [X0 + 0x3A8]
+	0x02AE80B8 BL 0x259CE10
+	0x02AE80BC ADRP X0, 0x34D1000
+	0x02AE80C0 LDR X0, [X0 + 0x2E0]
+	0x02AE80C4 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call AudioSource.set_pitch, X0, V0
+	008 Return 
+	009 Call 0x25A10A4
+

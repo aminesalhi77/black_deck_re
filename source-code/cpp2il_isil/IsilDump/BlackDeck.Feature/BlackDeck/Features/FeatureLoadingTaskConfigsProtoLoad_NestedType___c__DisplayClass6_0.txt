@@ -1,0 +1,38 @@
+Type: BlackDeck.Features.FeatureLoadingTaskConfigsProtoLoad+<>c__DisplayClass6_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02C5AE8C LDR X8, [X0 + 0xB8]
+	0x02C5AE90 LDR X20, [X8 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <LoadFromServer>b__0()
+
+Disassembly:
+	0x02C5AE94 CBZ X20, 0x2C5AF30
+	0x02C5AE98 ADRP X10, 0x335F000
+	0x02C5AE9C LDR X8, [X20]
+	0x02C5AEA0 LDR X10, [X10 + 0x5B8]
+	0x02C5AEA4 LDRH W9, [X8 + 0x12E]
+	0x02C5AEA8 LDR X1, [X10]
+	0x02C5AEAC CBZ X9, 0x2C5AED0
+	0x02C5AEB0 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Move X2, [X0+24]
+	006 Move X1, [X0+32]
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call FeatureLoadingTaskConfigsProtoLoad.SavePackToCache, X0, X1, X2
+	010 Return 
+	011 Call 0x25A10A4
+

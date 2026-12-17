@@ -1,0 +1,45 @@
+Type: System.Configuration.SettingsDescriptionAttribute
+
+Method: System.Void .ctor(System.String description)
+
+Disassembly:
+	0x0566B708 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Return 
+
+Method: System.String get_Description()
+
+Disassembly:
+	0x0566B70C LDR X1, [X8]
+	0x0566B710 LDR W8, [X20 + 0x18]
+	0x0566B714 CMP W8, 0x5
+	0x0566B718 B.LS 0x566B830
+	0x0566B71C MOV X0, X20
+	0x0566B720 STR X1, [X0 + 0x48]!
+	0x0566B724 BL 0x259CDBC
+	0x0566B728 LDR X8, [X19 + 0x20]
+	0x0566B72C CBZ X8, 0x566B82C
+	0x0566B730 LDR W8, [X8 + 0x10]
+	0x0566B734 MOVZ W9, 0x6
+	0x0566B738 CMP W8, 0x1
+	0x0566B73C CSEL X21, X31, X20, LT
+	0x0566B740 CSEL W22, W31, W9, LT
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xDC957C]
+	005 Move X20, [0x9DD348]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x9DD348]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1404], W8
+	014 Move X0, [X20]
+	015 Call 0x25A0F24
+

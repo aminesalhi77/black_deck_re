@@ -1,0 +1,111 @@
+Type: BlackDeck.Data.DataEventTimeReduced
+
+Method: System.Int32 get_ReduceTime()
+
+Disassembly:
+	0x029E49A8 ADRP X0, 0x35E6000
+	0x029E49AC LDR X0, [X0 + 0x6E0]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_LeftTimeAfterReduce()
+
+Disassembly:
+	0x029E49B0 BL 0x259CE10
+	0x029E49B4 ADRP X0, 0x35E6000
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.String get_Placement()
+
+Disassembly:
+	0x029E49B8 LDR X0, [X0 + 0x6E8]
+	0x029E49BC BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.SourceData get_Source()
+
+Disassembly:
+	0x029E49C0 ADRP X0, 0x35E6000
+	0x029E49C4 LDR X0, [X0 + 0x6F0]
+	0x029E49C8 BL 0x259CE10
+
+ISIL:
+	001 Move X8, [X0+32]
+	002 Move X1, [X0+40]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void .ctor(System.Int32 reduceTime, System.Int32 leftTimeAdterReduce, System.String placement, BlackDeck.SourceData source)
+
+Disassembly:
+	0x029E49CC ADRP X0, 0x35E6000
+	0x029E49D0 LDR X0, [X0 + 0x6F8]
+	0x029E49D4 BL 0x259CE10
+	0x029E49D8 ADRP X0, 0x35E6000
+	0x029E49DC LDR X0, [X0 + 0x700]
+	0x029E49E0 BL 0x259CE10
+	0x029E49E4 ADRP X0, 0x35E6000
+	0x029E49E8 LDR X0, [X0 + 0x708]
+	0x029E49EC BL 0x259CE10
+	0x029E49F0 ADRP X0, 0x35E6000
+	0x029E49F4 LDR X0, [X0 + 0x710]
+	0x029E49F8 BL 0x259CE10
+	0x029E49FC ADRP X0, 0x35E6000
+	0x029E4A00 LDR X0, [X0 + 0x718]
+	0x029E4A04 BL 0x259CE10
+	0x029E4A08 ADRP X0, 0x35E6000
+	0x029E4A0C LDR X0, [X0 + 0x720]
+	0x029E4A10 BL 0x259CE10
+	0x029E4A14 ADRP X0, 0x35E6000
+	0x029E4A18 LDR X0, [X0 + 0x728]
+	0x029E4A1C BL 0x259CE10
+	0x029E4A20 ADRP X0, 0x35E6000
+	0x029E4A24 LDR X0, [X0 + 0x730]
+	0x029E4A28 BL 0x259CE10
+	0x029E4A2C ADRP X0, 0x35E6000
+	0x029E4A30 LDR X0, [X0 + 0x738]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W23, W1
+	009 Move X1, X31
+	010 Move X19, X5
+	011 Move X20, X4
+	012 Move X21, X3
+	013 Move W22, W2
+	014 Move X24, X0
+	015 Call Object..ctor, X0
+	016 Move X0, X24
+	017 Move [X24+16], W23
+	018 Move [X24+20], W22
+	019 Move [X0+24], X21
+	020 Move X1, X21
+	021 Call 0x25A0DBC
+	022 Move [X24+32], X20
+	023 Move [X24+8], X19
+	024 Move X0, X24
+	025 Move X20, [X31+48]
+	026 Move X19, [X31+56]
+	027 Move X22, [X31+32]
+	028 Move X21, [X31+40]
+	029 Move X24, [X31+16]
+	030 Move X23, [X31+24]
+	031 Move X1, X31
+	032 Move X30, [X31+64]
+	033 Call 0x25A0DBC
+	034 Return 
+

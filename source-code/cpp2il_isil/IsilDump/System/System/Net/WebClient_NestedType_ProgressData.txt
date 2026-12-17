@@ -1,0 +1,37 @@
+Type: System.Net.WebClient+ProgressData
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x055BBE30 TBNZ X8, 0x0, 0x55BBE84
+	0x055BBE34 ADRP X0, 0xA84000
+	0x055BBE38 LDR X0, [X0 + 0x730]
+	0x055BBE3C BL 0x259CE10
+	0x055BBE40 ADRP X0, 0xA84000
+
+ISIL:
+	001 Move V0, [73330453]
+	002 Move [X0+48], W31
+	003 Move [X0+16], V0
+	004 Move [X0+24], V0
+	005 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x055BBE44 LDR X0, [X0 + 0x738]
+	0x055BBE48 BL 0x259CE10
+	0x055BBE4C ADRP X0, 0xA84000
+	0x055BBE50 LDR X0, [X0 + 0x740]
+	0x055BBE54 BL 0x259CE10
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move X8, TEMP
+	004 Move X1, X31
+	005 Move [X0+24], X8
+	006 Move [X0+40], X8
+	007 Call Object..ctor, X0
+	008 Return 
+

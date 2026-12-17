@@ -1,0 +1,41 @@
+Type: BlackDeck.UI.LevelSelectWindow+<>c__DisplayClass48_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0306A10C ADD X3, X31, 0x118
+	0x0306A110 ADD X4, X31, 0x110
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <UpdateCampaign>b__2(BlackDeck.UI.LevelSelectLoot l)
+
+Disassembly:
+	0x0306A114 MOV X0, X23
+	0x0306A118 MOV X1, X25
+	0x0306A11C MOV W2, W24
+	0x0306A120 BLR X8
+	0x0306A124 MOV X1, X0
+	0x0306A128 MOV X0, X22
+	0x0306A12C BL 0x306BDDC
+	0x0306A130 LDR W8, [X19 + 0x78]
+	0x0306A134 CMP W8, 0x1
+	0x0306A138 B.LT 0x306A198
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {12}
+	004 Move X8, [X0+16]
+	005 Move X0, X1
+	006 Move X2, X31
+	007 Move X3, X31
+	008 Move X1, X8
+	009 Move X30, [X31+16]
+	010 Call LevelSelectLoot.SetupGameItem, X0, X1, X2
+	011 Return 
+	012 Call 0x25A10A4
+

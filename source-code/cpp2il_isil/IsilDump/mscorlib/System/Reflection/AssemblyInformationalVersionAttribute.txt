@@ -1,0 +1,45 @@
+Type: System.Reflection.AssemblyInformationalVersionAttribute
+
+Method: System.Void .ctor(System.String informationalVersion)
+
+Disassembly:
+	0x04D2DEA8 ADRP X8, 0x12E1000
+	0x04D2DEAC LDR X8, [X8 + 0x888]
+	0x04D2DEB0 ADRP X21, 0x12E1000
+	0x04D2DEB4 ADRP X22, 0x12E1000
+	0x04D2DEB8 MOV X3, X0
+	0x04D2DEBC LDR X1, [X8]
+	0x04D2DEC0 LDR X21, [X21 + 0x878]
+	0x04D2DEC4 LDR X22, [X22 + 0x880]
+	0x04D2DEC8 MOV X0, X19
+	0x04D2DECC MOV X2, X31
+	0x04D2DED0 MOV X4, X31
+	0x04D2DED4 BL 0x4CFCA14
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.String get_InformationalVersion()
+
+Disassembly:
+	0x04D2DED8 LDR X0, [X21]
+	0x04D2DEDC LDR X20, [X20 + 0x98]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+

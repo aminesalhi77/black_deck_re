@@ -1,0 +1,80 @@
+Type: UnityEngine.Bindings.FreeFunctionAttribute
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05A3DA38 STP X28, X27, [X31 + 0x10]
+	0x05A3DA3C STP X26, X25, [X31 + 0x20]
+	0x05A3DA40 STP X24, X23, [X31 + 0x30]
+	0x05A3DA44 STP X22, X21, [X31 + 0x40]
+	0x05A3DA48 STP X20, X19, [X31 + 0x50]
+	0x05A3DA4C ADRP X28, 0x9FA000
+	0x05A3DA50 ADRP X29, 0x618000
+	0x05A3DA54 LDRB W8, [X28 + 0x5CC]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Attribute..ctor, X0
+	006 Move W8, 1
+	007 Move [X19+25], W8
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x05A3DA58 LDRB W27, [X31 + 0x60]
+	0x05A3DA5C LDR X29, [X29 + 0x218]
+	0x05A3DA60 MOV W20, W7
+	0x05A3DA64 MOV W21, W6
+	0x05A3DA68 MOV W22, W5
+	0x05A3DA6C MOV W23, W4
+	0x05A3DA70 MOV W24, W3
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call NativeMethodAttribute..ctor, X0, X1
+	005 Move W8, 1
+	006 Move [X19+25], W8
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+
+Method: System.Void .ctor(System.String name, System.Boolean isThreadSafe)
+
+Disassembly:
+	0x05A3DA74 MOV W26, W2
+	0x05A3DA78 MOV W25, W1
+	0x05A3DA7C MOV X19, X0
+	0x05A3DA80 TBNZ X8, 0x0, 0x5A3DAEC
+	0x05A3DA84 ADRP X0, 0x578000
+	0x05A3DA88 LDR X0, [X0 + 0x928]
+	0x05A3DA8C BL 0x259CE10
+	0x05A3DA90 ADRP X0, 0x61C000
+	0x05A3DA94 LDR X0, [X0 + 0xA38]
+	0x05A3DA98 BL 0x259CE10
+	0x05A3DA9C ADRP X0, 0x618000
+	0x05A3DAA0 LDR X0, [X0 + 0x218]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W2
+	005 Move X20, X0
+	006 Call NativeMethodAttribute..ctor, X0, X1
+	007 Move W8, 1
+	008 And W9, W19, 1
+	009 Move [X20+25], W8
+	010 Move [X20+24], W9
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Return 
+

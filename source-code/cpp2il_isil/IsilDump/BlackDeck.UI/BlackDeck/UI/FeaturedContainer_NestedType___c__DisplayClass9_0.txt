@@ -1,0 +1,35 @@
+Type: BlackDeck.UI.FeaturedContainer+<>c__DisplayClass9_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x031C1894 STR X20, [X19 + 0x10]!
+	0x031C1898 MOV X0, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <Setup>b__0()
+
+Disassembly:
+	0x031C1D78 LDR W8, [X0 + 0xE0]
+	0x031C1D7C CBNZ W8, 0x31C1D88
+	0x031C1D80 BL 0x259CF84
+	0x031C1D84 LDR X0, [X20]
+	0x031C1D88 LDR X8, [X0 + 0xB8]
+	0x031C1D8C LDP S11, S10, [X8 + 0x48]
+	0x031C1D90 LDP S9, S8, [X8 + 0x50]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+24]
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move X1, [X0+16]
+	006 Move X30, [X31+16]
+	007 Call FeaturedContainer.OnCardTap, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

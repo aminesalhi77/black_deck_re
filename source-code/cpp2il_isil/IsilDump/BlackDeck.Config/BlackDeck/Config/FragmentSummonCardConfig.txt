@@ -1,0 +1,193 @@
+Type: BlackDeck.Config.FragmentSummonCardConfig
+
+Method: System.String BlackDeck.IFragmentSummonCardConfig.get_CardId()
+
+Disassembly:
+	0x02881568 STR X8, [X19 + 0xD8]
+	0x0288156C LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IFragmentSummonCardConfig.get_Rank()
+
+Disassembly:
+	0x02881570 LDP X30, X21, [X31], #0x20
+	0x02881574 B 0x284E2C0
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IFragmentSummonCardConfig.get_ShardPrice()
+
+Disassembly:
+	0x02881578 LDR X0, [X0 + 0x18]
+	0x0288157C RET
+	0x02881580 SUB X31, X31, 0xA0
+	0x02881584 STP X29, X30, [X31 + 0x40]
+	0x02881588 STP X28, X27, [X31 + 0x50]
+	0x0288158C STP X26, X25, [X31 + 0x60]
+	0x02881590 STP X24, X23, [X31 + 0x70]
+	0x02881594 STP X22, X21, [X31 + 0x80]
+	0x02881598 STP X20, X19, [X31 + 0x90]
+	0x0288159C ADRP X19, 0x3B9F000
+	0x028815A0 LDRB W8, [X19 + 0x3B6]
+	0x028815A4 MOV W22, W1
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+72]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.String BlackDeck.IFragmentSummonCardConfig.get_ShardSources()
+
+Disassembly:
+	0x028815A8 MOV X21, X0
+	0x028815AC TBNZ X8, 0x0, 0x2881660
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IFragmentSummonCardConfig.get_IsEmptyShardSources()
+
+Disassembly:
+	0x028815B0 ADRP X0, 0x373F000
+	0x028815B4 LDR X0, [X0 + 0xD98]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IFragmentSummonCardConfig.get_Limit()
+
+Disassembly:
+	0x028815B8 BL 0x259CE10
+	0x028815BC ADRP X0, 0x373F000
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IFragmentSummonCardConfig.get_InRarityPool()
+
+Disassembly:
+	0x028815C0 LDR X0, [X0 + 0xDA0]
+	0x028815C4 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IFragmentSummonCardConfig.get_Tradable()
+
+Disassembly:
+	0x028815C8 ADRP X0, 0x373F000
+	0x028815CC LDR X0, [X0 + 0xDA8]
+
+ISIL:
+	001 Move W0, [X0+52]
+	002 Return X0
+
+Method: System.Void OnBeforeSerialize()
+
+Disassembly:
+	0x028815D0 BL 0x259CE10
+	0x028815D4 ADRP X0, 0x373F000
+	0x028815D8 LDR X0, [X0 + 0xDB0]
+	0x028815DC BL 0x259CE10
+	0x028815E0 ADRP X0, 0x373F000
+	0x028815E4 LDR X0, [X0 + 0xDB8]
+	0x028815E8 BL 0x259CE10
+	0x028815EC ADRP X0, 0x373F000
+	0x028815F0 LDR X0, [X0 + 0xDC0]
+	0x028815F4 BL 0x259CE10
+	0x028815F8 ADRP X0, 0x373F000
+	0x028815FC LDR X0, [X0 + 0xDC8]
+	0x02881600 BL 0x259CE10
+	0x02881604 ADRP X0, 0x373F000
+	0x02881608 LDR X0, [X0 + 0xDD0]
+	0x0288160C BL 0x259CE10
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move [X31+72], X19
+	004 Move X19, X0
+	005 Move W0, [X0+28]
+	006 Add X8, X31, 8
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+24]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+48], W8
+	012 Move [X31+2], V0
+	013 Move [X19+72], W8
+	014 Move [X19+56], V0
+	015 Move X30, [X31+64]
+	016 Move X19, [X31+72]
+	017 Add X31, X31, 80
+	018 Return 
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x02881610 ADRP X0, 0x373F000
+	0x02881614 LDR X0, [X0 + 0xDD8]
+	0x02881618 BL 0x259CE10
+	0x0288161C ADRP X0, 0x373F000
+	0x02881620 LDR X0, [X0 + 0xDE0]
+	0x02881624 BL 0x259CE10
+	0x02881628 ADRP X0, 0x373F000
+	0x0288162C LDR X0, [X0 + 0xDE8]
+	0x02881630 BL 0x259CE10
+	0x02881634 ADRP X0, 0x373F000
+	0x02881638 LDR X0, [X0 + 0xDF0]
+	0x0288163C BL 0x259CE10
+	0x02881640 ADRP X0, 0x373F000
+	0x02881644 LDR X0, [X0 + 0xDF8]
+	0x02881648 BL 0x259CE10
+	0x0288164C ADRP X0, 0x373F000
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move [X31+72], X19
+	004 Move X19, X0
+	005 Move W0, [X0+28]
+	006 Add X8, X31, 8
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+24]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+48], W8
+	012 Move [X31+2], V0
+	013 Move [X19+72], W8
+	014 Move [X19+56], V0
+	015 Move X30, [X31+64]
+	016 Move X19, [X31+72]
+	017 Add X31, X31, 80
+	018 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02881650 LDR X0, [X0 + 0xE00]
+	0x02881654 BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

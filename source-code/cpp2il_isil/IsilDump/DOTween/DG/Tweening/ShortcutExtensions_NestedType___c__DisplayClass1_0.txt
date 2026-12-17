@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass1_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033C8C54 LDP X30, X27, [X31 + 0x20]
+	0x033C8C58 LDP D9, D8, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Color <DOColor>b__0()
+
+Disassembly:
+	0x033D2AEC LDR X8, [X19 + 0x150]
+	0x033D2AF0 ANDS W31, W20, 0x1
+	0x033D2AF4 CSEL X9, X0, X31, NE
+	0x033D2AF8 ADD X1, X9, X21
+	0x033D2AFC STP X1, X0, [X19 + 0x128]
+	0x033D2B00 CBZ X8, 0x33D2B1C
+	0x033D2B04 LDR X3, [X8 + 0x18]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Camera.get_backgroundColor, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOColor>b__1(UnityEngine.Color x)
+
+Disassembly:
+	0x033D2B08 LDR X0, [X8 + 0x40]
+	0x033D2B0C LDR X2, [X8 + 0x28]
+	0x033D2B10 LDP X20, X19, [X31 + 0x10]
+	0x033D2B14 LDP X30, X21, [X31], #0x20
+	0x033D2B18 BR X3
+	0x033D2B1C BL 0x259D0A4
+	0x033D2B20 STP X30, X21, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Camera.set_backgroundColor, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

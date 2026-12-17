@@ -1,0 +1,100 @@
+Type: System.Net.UploadStringCompletedEventArgs
+
+Method: System.Void .ctor(System.String result, System.Exception exception, System.Boolean cancelled, System.Object userToken)
+
+Disassembly:
+	0x055C1890 ADRP X23, 0x9F4000
+	0x055C1894 LDR X23, [X23 + 0xAF0]
+	0x055C1898 LDR X1, [X23]
+	0x055C189C BL 0x39B2388
+	0x055C18A0 MOV X1, X0
+	0x055C18A4 CBZ X21, 0x55C1994
+	0x055C18A8 LDR X8, [X21]
+	0x055C18AC LDR X9, [X8 + 0x388]
+	0x055C18B0 LDR X2, [X8 + 0x390]
+	0x055C18B4 MOV X0, X21
+	0x055C18B8 BLR X9
+	0x055C18BC ADRP X24, 0xA7E000
+	0x055C18C0 LDR X24, [X24 + 0x988]
+	0x055C18C4 MOV X20, X0
+	0x055C18C8 LDR X8, [X24]
+	0x055C18CC LDR W9, [X8 + 0xE0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, X2
+	005 Move X19, X1
+	006 And W2, W3, 1
+	007 Move X1, X8
+	008 Move X3, X4
+	009 Move X4, X31
+	010 Move X20, X0
+	011 Call AsyncCompletedEventArgs..ctor, X0, X1, X2, X3
+	012 Move [X20+40], X19
+	013 Move X0, X20
+	014 Move X1, X19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Call 0x25A0DBC
+	019 Return 
+
+Method: System.String get_Result()
+
+Disassembly:
+	0x055BF898 ADRP X8, 0xA80000
+	0x055BF89C LDR X8, [X8 + 0x910]
+	0x055BF8A0 MOV X21, X20
+	0x055BF8A4 LDR X1, [X8]
+	0x055BF8A8 STR X1, [X21 + 0x30]!
+	0x055BF8AC MOV X0, X21
+	0x055BF8B0 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call AsyncCompletedEventArgs.RaiseExceptionIfNecessary, X0
+	006 Move X0, [X19+40]
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x055C18D0 CBNZ W9, 0x55C18E0
+	0x055C18D4 MOV X0, X8
+	0x055C18D8 BL 0x259CF84
+	0x055C18DC LDR X8, [X24]
+	0x055C18E0 LDR X9, [X8 + 0xB8]
+	0x055C18E4 LDR X22, [X19 + 0x38]
+	0x055C18E8 LDR X10, [X9 + 0x8]
+	0x055C18EC CMP X21, X10
+	0x055C18F0 B.EQ 0x55C1938
+	0x055C18F4 LDR W10, [X8 + 0xE0]
+	0x055C18F8 CBNZ W10, 0x55C190C
+	0x055C18FC MOV X0, X8
+	0x055C1900 BL 0x259CF84
+	0x055C1904 LDR X8, [X24]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xE72DDB]
+	005 Move X20, [0xA82840]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xA82840]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+3547], W8
+	014 Move X0, [X20]
+	015 Call 0x25A0F24
+

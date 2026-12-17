@@ -1,0 +1,99 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass66_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033D0E98 MOV X0, X19
+	0x033D0E9C LDP X30, X19, [X31], #0x10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Color <DOBlendableColor>b__0()
+
+Disassembly:
+	0x033D3DFC LDRB W8, [X19 + 0x180]
+	0x033D3E00 CBZ W8, 0x33D3E24
+	0x033D3E04 CBZ X20, 0x33D410C
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Move S1, [X0+20]
+	003 Move S2, [X0+24]
+	004 Move S3, [X0+28]
+	005 Return X0
+
+Method: System.Void <DOBlendableColor>b__1(UnityEngine.Color x)
+
+Disassembly:
+	0x033D3E08 MOV X0, X20
+	0x033D3E0C MOV X1, X31
+	0x033D3E10 BL 0x59E3A9C
+	0x033D3E14 MOV X1, X0
+	0x033D3E18 ADD X0, X19, 0x188
+	0x033D3E1C STR X1, [X19 + 0x188]
+	0x033D3E20 BL 0x259CDBC
+	0x033D3E24 LDR X1, [X19 + 0x130]
+	0x033D3E28 CBZ X1, 0x33D410C
+	0x033D3E2C LDRB W8, [X1 + 0x3C]
+	0x033D3E30 CBNZ W8, 0x33D40E0
+	0x033D3E34 LDR X8, [X19 + 0x1B0]
+	0x033D3E38 CBZ X8, 0x33D410C
+	0x033D3E3C LDR X9, [X8 + 0x18]
+	0x033D3E40 LDR X0, [X8 + 0x40]
+	0x033D3E44 LDR X1, [X8 + 0x28]
+	0x033D3E48 BLR X9
+	0x033D3E4C LDR X21, [X19 + 0x130]
+	0x033D3E50 CBZ X21, 0x33D410C
+	0x033D3E54 MOV X22, X21
+	0x033D3E58 LDR X8, [X22 + 0x18]!
+	0x033D3E5C CBZ X8, 0x33D410C
+	0x033D3E60 LDR X25, [X8 + 0x18]
+	0x033D3E64 CBZ W25, 0x33D4110
+	0x033D3E68 ADRP X9, 0x2C27000
+	0x033D3E6C LDR X9, [X9 + 0x8]
+	0x033D3E70 LDP S13, S11, [X8 + 0x20]
+
+ISIL:
+	001 Move [X31-48], D11
+	002 Move [X31-40], D10
+	003 Move [X31+16], D9
+	004 Move [X31+24], D8
+	005 Move [X31+32], X30
+	006 Move [X31+40], X19
+	007 Move S4, [X0+16]
+	008 Move S5, [X0+20]
+	009 Move S6, [X0+24]
+	010 Move S7, [X0+28]
+	011 Move X19, [X0+32]
+	012 Move [X0+16], S0
+	013 Move [X0+24], S1
+	014 Move [X0+24], S2
+	015 Move [X0+32], S3
+	016 Compare X19, 0
+	017 JumpIfEqual {39}
+	018 Move X0, X19
+	019 Move X1, X31
+	020 Subtract S8, S3, S7
+	021 Subtract S9, S2, S6
+	022 Subtract S10, S1, S5
+	023 Subtract S11, S0, S4
+	024 Call Light.get_color, X0
+	025 Add S2, S9, S2
+	026 Add S3, S8, S3
+	027 Move X0, X19
+	028 Move X30, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move D9, [X31+16]
+	031 Move D8, [X31+24]
+	032 Add S0, S11, S0
+	033 Add S1, S10, S1
+	034 Move X1, X31
+	035 Move D11, [X31+48]
+	036 Move D10, [X31+56]
+	037 Call Light.set_color, X0, X1
+	038 Return 
+	039 Call 0x25A10A4
+

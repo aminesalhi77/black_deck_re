@@ -1,0 +1,102 @@
+Type: BlackDeck.GuildWarDay
+
+Method: BlackDeck.ConfigEnums+DayOfWeek get_DayOfWeek()
+
+Disassembly:
+	0x03377474 RET
+	0x03377478 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.String get_GuildWarId()
+
+Disassembly:
+	0x0337747C STP X30, X23, [X31 - 0x30]!
+	0x03377480 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String get_EmptyGuildWarId()
+
+Disassembly:
+	0x03377484 STP X20, X19, [X31 + 0x20]
+	0x03377488 ADRP X20, 0x30AD000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Boolean get_IsWarPossible()
+
+Disassembly:
+	0x0337748C LDRB W8, [X20 + 0x801]
+	0x03377490 MOV X19, X1
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.ConfigEnums+DayOfWeek dayOfWeek, System.String guildWarId, System.String emptyGuildWarId, System.Boolean isWarPossible)
+
+Disassembly:
+	0x03377494 MOV X21, X0
+	0x03377498 TBNZ X8, 0x0, 0x33774F8
+	0x0337749C ADRP X0, 0x2C80000
+	0x033774A0 LDR X0, [X0 + 0xE08]
+	0x033774A4 BL 0x259CE10
+	0x033774A8 ADRP X0, 0x2C80000
+	0x033774AC LDR X0, [X0 + 0xE10]
+	0x033774B0 BL 0x259CE10
+	0x033774B4 ADRP X0, 0x2C80000
+	0x033774B8 LDR X0, [X0 + 0xE18]
+	0x033774BC BL 0x259CE10
+	0x033774C0 ADRP X0, 0x2C80000
+	0x033774C4 LDR X0, [X0 + 0xE28]
+	0x033774C8 BL 0x259CE10
+	0x033774CC ADRP X0, 0x2C80000
+	0x033774D0 LDR X0, [X0 + 0xE30]
+	0x033774D4 BL 0x259CE10
+	0x033774D8 ADRP X0, 0x2C80000
+	0x033774DC LDR X0, [X0 + 0xE48]
+	0x033774E0 BL 0x259CE10
+	0x033774E4 ADRP X0, 0x2C80000
+	0x033774E8 LDR X0, [X0 + 0xE40]
+	0x033774EC BL 0x259CE10
+	0x033774F0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W21, W1
+	008 Move X1, X31
+	009 Move X19, X3
+	010 Move X20, X2
+	011 Move X22, X0
+	012 And W23, W4, 1
+	013 Call Object..ctor, X0
+	014 Move X0, X22
+	015 Move [X22+16], W21
+	016 Move [X0+24], X20
+	017 Move X1, X20
+	018 Call 0x25A0DBC
+	019 Move [X22+32], X19
+	020 Move X0, X22
+	021 Move X1, X19
+	022 Call 0x25A0DBC
+	023 Move [X22+8], W23
+	024 Move X20, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move X22, [X31+16]
+	027 Move X21, [X31+24]
+	028 Move X30, [X31+48]
+	029 Move X23, [X31+56]
+	030 Return 
+

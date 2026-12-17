@@ -1,0 +1,101 @@
+Type: System.Runtime.CompilerServices.TaskAwaiter`1
+
+Method: System.Void .ctor(System.Threading.Tasks.Task`1<TResult> task)
+
+Disassembly:
+	0x03E0E61C LDR X30, [X31], #0x50
+	0x03E0E620 B 0x3E1DB58
+
+ISIL:
+	001 Move [X0], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_IsCompleted()
+
+Disassembly:
+	0x03E0E624 SUB X31, X31, 0xA0
+	0x03E0E628 STP X30, X23, [X31 + 0x70]
+	0x03E0E62C STP X22, X21, [X31 + 0x80]
+	0x03E0E630 STP X20, X19, [X31 + 0x90]
+	0x03E0E634 ADRP X23, 0x2617000
+	0x03E0E638 LDRB W8, [X23 + 0xC6B]
+	0x03E0E63C MOV X22, X5
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Task.get_IsCompleted, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void UnsafeOnCompleted(System.Action continuation)
+
+Disassembly:
+	0x03E0E640 MOV X21, X2
+	0x03E0E644 MOV X20, X1
+	0x03E0E648 MOV X19, X0
+	0x03E0E64C AND W9, W4, 0x1
+	0x03E0E650 STR X3, [X31 + 0x68]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Move W2, 1
+	003 Move W3, W31
+	004 Move X4, X31
+	005 Call TaskAwaiter.OnCompletedInternal, X0, X1, X2, X3
+	006 Return 
+
+Method: TResult GetResult()
+
+Disassembly:
+	0x03E0E654 STRB W9, [X31 + 0x64]
+	0x03E0E658 STR X5, [X31 + 0x58]
+	0x03E0E65C TBNZ X8, 0x0, 0x3E0E674
+	0x03E0E660 ADRP X0, 0x21EE000
+	0x03E0E664 LDR X0, [X0 + 0xE40]
+	0x03E0E668 BL 0x259CE10
+	0x03E0E66C MOVZ W8, 0x1
+	0x03E0E670 STRB W8, [X23 + 0xC6B]
+	0x03E0E674 ADD X8, X31, 0x48
+	0x03E0E678 ADD X9, X31, 0x68
+	0x03E0E67C ADD X10, X31, 0x50
+	0x03E0E680 STP X31, X8, [X31]
+	0x03E0E684 ADD X8, X31, 0x64
+	0x03E0E688 STP X9, X10, [X31 + 0x10]
+	0x03E0E68C ADD X9, X31, 0x38
+	0x03E0E690 STP X8, X9, [X31 + 0x20]
+	0x03E0E694 ADD X8, X31, 0x58
+	0x03E0E698 STP X31, X31, [X31 + 0x48]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X0, [X0]
+	006 Move X19, X1
+	007 Move X1, X31
+	008 Call TaskAwaiter.ValidateEnd, X0
+	009 Move X20, [X20]
+	010 Compare X20, 0
+	011 JumpIfEqual {25}
+	012 Move X0, [X19+32]
+	013 Move W8, [X0+309]
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {19}
+	018 Call 0x25F84FC
+	019 Move X0, [X20+80]
+	020 Move X1, [X20+88]
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Return X0
+	025 Call 0x25A10A4
+

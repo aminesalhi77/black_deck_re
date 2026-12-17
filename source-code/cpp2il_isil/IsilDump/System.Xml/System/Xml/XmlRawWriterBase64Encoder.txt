@@ -1,0 +1,58 @@
+Type: System.Xml.XmlRawWriterBase64Encoder
+
+Method: System.Void .ctor(System.Xml.XmlRawWriter rawWriter)
+
+Disassembly:
+	0x05419AF0 LDP X22, X21, [X31 + 0x50]
+	0x05419AF4 LDP X24, X23, [X31 + 0x40]
+	0x05419AF8 LDP X26, X25, [X31 + 0x30]
+	0x05419AFC LDP X28, X27, [X31 + 0x20]
+	0x05419B00 LDP X29, X30, [X31 + 0x10]
+	0x05419B04 ADD X31, X31, 0x70
+	0x05419B08 RET
+	0x05419B0C LDP X20, X19, [X31 + 0x60]
+	0x05419B10 LDP X22, X21, [X31 + 0x50]
+	0x05419B14 LDP X24, X23, [X31 + 0x40]
+	0x05419B18 LDP X26, X25, [X31 + 0x30]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X20, X0
+	006 Call Base64Encoder..ctor, X0
+	007 Move [X20+40], X19
+	008 Move X0, X20
+	009 Move X1, X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Call 0x25A0DBC
+	014 Return 
+
+Method: System.Void WriteChars(System.Char[] chars, System.Int32 index, System.Int32 count)
+
+Disassembly:
+	0x05419B1C LDP X28, X27, [X31 + 0x20]
+	0x05419B20 LDP X29, X30, [X31 + 0x10]
+	0x05419B24 ADD X31, X31, 0x70
+	0x05419B28 B 0x5419D60
+	0x05419B2C BL 0x259D0A4
+	0x05419B30 STR X30, [X31 - 0x30]!
+	0x05419B34 STP X22, X21, [X31 + 0x10]
+	0x05419B38 STP X20, X19, [X31 + 0x20]
+	0x05419B3C ADRP X21, 0x1016000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+40]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X5, [X8+680]
+	007 Move X4, [X8+688]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X5
+	010 Call 0x25A10A4
+

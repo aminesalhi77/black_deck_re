@@ -1,0 +1,40 @@
+Type: Cysharp.Threading.Tasks.UniTaskCancellationExtensions
+
+Method: System.Threading.CancellationToken GetCancellationTokenOnDestroy(UnityEngine.MonoBehaviour monoBehaviour)
+
+Disassembly:
+	0x057D23B4 LDR W0, [X8 + 0x4]
+	0x057D23B8 LDR X30, [X31], #0x20
+	0x057D23BC RET
+	0x057D23C0 STR X30, [X31 - 0x20]!
+	0x057D23C4 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {6}
+	003 Move X1, X31
+	004 Call MonoBehaviour.get_destroyCancellationToken, X0
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0x25A10A4
+
+Method: System.Threading.CancellationToken GetCancellationTokenOnDestroy(UnityEngine.GameObject gameObject)
+
+Disassembly:
+	0x057D23C8 ADRP X20, 0xC5F000
+	0x057D23CC LDRB W8, [X20 + 0x9F]
+	0x057D23D0 MOV X19, X1
+	0x057D23D4 TBNZ X8, 0x0, 0x57D23F8
+	0x057D23D8 ADRP X0, 0x879000
+	0x057D23DC LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call AsyncTriggerExtensions.GetAsyncDestroyTrigger, X0
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X30, [X31+16]
+	006 Call AsyncDestroyTrigger.get_CancellationToken, X0
+	007 Return X0
+	008 Call 0x25A10A4
+

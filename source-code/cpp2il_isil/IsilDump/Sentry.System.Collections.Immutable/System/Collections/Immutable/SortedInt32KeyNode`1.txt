@@ -1,0 +1,339 @@
+Type: System.Collections.Immutable.SortedInt32KeyNode`1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03DC9790 LDP X20, X19, [X31 + 0x20]
+	0x03DC9794 LDP X22, X21, [X31 + 0x10]
+	0x03DC9798 LDR X30, [X31], #0x30
+	0x03DC979C RET
+	0x03DC97A0 BL 0x259D0A4
+	0x03DC97A4 BL 0x259D0AC
+	0x03DC97A8 STR X30, [X31 - 0x30]!
+	0x03DC97AC STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Object..ctor, X0
+	006 Move W8, 1
+	007 Move [X19+48], W8
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Boolean get_IsEmpty()
+
+Disassembly:
+	0x03DC97B0 STP X20, X19, [X31 + 0x20]
+	0x03DC97B4 LDR X8, [X3 + 0x20]
+	0x03DC97B8 MOV X22, X2
+	0x03DC97BC MOV X19, X3
+
+ISIL:
+	001 Move X8, [X0+56]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Int32 get_Height()
+
+Disassembly:
+	0x03DC97C0 MOV X20, X0
+	0x03DC97C4 LDR X8, [X8 + 0xC0]
+
+ISIL:
+	001 Move W0, [X0+49]
+	002 Return X0
+
+Method: System.Collections.Immutable.SortedInt32KeyNode`1<TValue> get_Left()
+
+Disassembly:
+	0x03DC97C8 LDR X2, [X8 + 0x98]
+	0x03DC97CC BL 0x3DCAEF0
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Collections.Immutable.SortedInt32KeyNode`1<TValue> get_Right()
+
+Disassembly:
+	0x03DC97D0 TBNZ X0, 0x1F, 0x3DC983C
+	0x03DC97D4 LDR X8, [X19 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Collections.Generic.KeyValuePair`2<System.Int32, TValue> get_Value()
+
+Disassembly:
+	0x03DC97D8 MOV W21, W0
+	0x03DC97DC LDR X8, [X8 + 0xC0]
+	0x03DC97E0 LDR X0, [X8 + 0xA0]
+	0x03DC97E4 BL 0x3596240
+	0x03DC97E8 LDR X8, [X20 + 0x18]
+	0x03DC97EC CBZ X8, 0x3DC9850
+	0x03DC97F0 LDR W9, [X8 + 0x18]
+	0x03DC97F4 CMP W21, W9
+	0x03DC97F8 B.CS 0x3DC9854
+	0x03DC97FC CBZ X0, 0x3DC9850
+	0x03DC9800 LDR X9, [X0]
+	0x03DC9804 ADD X8, X8, W21, 0x3, UXTW
+	0x03DC9808 LDR X1, [X8 + 0x20]
+	0x03DC980C MOV X2, X22
+	0x03DC9810 LDP X8, X3, [X9 + 0x1B8]
+	0x03DC9814 BLR X8
+	0x03DC9818 TBZ X0, 0x0, 0x3DC983C
+	0x03DC981C LDR X8, [X19 + 0x20]
+	0x03DC9820 MOV X0, X20
+	0x03DC9824 MOV W1, W21
+	0x03DC9828 LDR X8, [X8 + 0xC0]
+	0x03DC982C LDR X2, [X8 + 0xC0]
+	0x03DC9830 BL 0x3DCB114
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 NotImplemented "Instruction LDUR not yet implemented."
+	004 Move X10, [X0+40]
+	005 Move W9, [X0+16]
+	006 Add X2, X31, 32
+	007 Move [X31], V0
+	008 NotImplemented "Instruction MOVI not yet implemented."
+	009 Move [X31+16], X10
+	010 Move [X8], V0
+	011 Move [X8+8], V0
+	012 Move X10, [X1+32]
+	013 Move V0, [X31]
+	014 Move X11, [X31+16]
+	015 Move X0, X8
+	016 Move X10, [X10+192]
+	017 Move W1, W9
+	018 Move X3, [X10+24]
+	019 Move [X31+2], V0
+	020 Move [X31+48], X11
+	021 Call KeyValuePair`2<Int32, HashBucket<Object, Object>>..ctor, X0, X1, X2
+	022 Move X30, [X31+64]
+	023 Add X31, X31, 80
+	024 Return X0
+
+Method: System.Collections.Immutable.SortedInt32KeyNode`1+Enumerator<TValue> GetEnumerator()
+
+Disassembly:
+	0x03DC9834 MOVZ W0, 0x1
+	0x03DC9838 B 0x3DC9840
+	0x03DC983C MOV W0, W31
+	0x03DC9840 LDP X20, X19, [X31 + 0x20]
+	0x03DC9844 LDP X22, X21, [X31 + 0x10]
+	0x03DC9848 LDR X30, [X31], #0x30
+	0x03DC984C RET
+	0x03DC9850 BL 0x259D0A4
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Move [X8], V0
+	003 Move [X8+8], V0
+	004 Move X9, [X1+32]
+	005 Move X1, X0
+	006 Move X0, X8
+	007 Move X9, [X9+192]
+	008 Move X2, [X9+40]
+	009 Call 0x47A654C, X0, X1
+	010 Return X0
+
+Method: System.Boolean TryGetValue(System.Int32 key, out TValue value)
+
+Disassembly:
+	0x03DC9854 BL 0x259D0AC
+	0x03DC9858 STR X30, [X31 - 0x30]!
+	0x03DC985C STP X22, X21, [X31 + 0x10]
+	0x03DC9860 STP X20, X19, [X31 + 0x20]
+	0x03DC9864 MOV X20, X0
+	0x03DC9868 LDR X8, [X20 + 0x10]!
+	0x03DC986C CBZ X8, 0x3DC9A2C
+	0x03DC9870 LDR W8, [X8 + 0x18]
+	0x03DC9874 MOV W22, W1
+	0x03DC9878 CMP W8, W1
+	0x03DC987C B.NE 0x3DC9890
+	0x03DC9880 LDP X20, X19, [X31 + 0x20]
+	0x03DC9884 LDP X22, X21, [X31 + 0x10]
+	0x03DC9888 LDR X30, [X31], #0x30
+	0x03DC988C RET
+	0x03DC9890 LDR W8, [X0 + 0x20]
+	0x03DC9894 MOV X21, X2
+	0x03DC9898 MOV X19, X0
+	0x03DC989C CMP W8, W22
+	0x03DC98A0 B.GT 0x3DC9A30
+	0x03DC98A4 LDR X8, [X21 + 0x20]
+	0x03DC98A8 CMP W22, 0x1
+	0x03DC98AC LDR X8, [X8 + 0xC0]
+	0x03DC98B0 B.LT 0x3DC9960
+	0x03DC98B4 LDR X0, [X8 + 0xC8]
+	0x03DC98B8 LDRB W8, [X0 + 0x135]
+	0x03DC98BC TBNZ X8, 0x0, 0x3DC98C4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X0, 0
+	004 JumpIfEqual {16}
+	005 Move W8, 56
+	006 Move W9, 64
+	007 Move X19, [X0+56]
+	008 Compare X19, 0
+	009 JumpIfEqual {17}
+	010 Move W10, [X0+16]
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 NotImplemented "Instruction CSEL not yet implemented."
+	013 Move X0, [X0]
+	014 Compare X0, 0
+	015 JumpIfNotEqual {7}
+	016 Call 0x25A10A4
+	017 Move [X2], X31
+	018 Move [X2+8], X31
+	019 Move [X2+16], X31
+	020 Move X8, [X0+40]
+	021 NotImplemented "Instruction LDUR not yet implemented."
+	022 Move X0, X2
+	023 Move X1, X31
+	024 Move [X2+16], X8
+	025 Move [X2], V0
+	026 Call 0x25A0DBC
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X30, [X31+16]
+	030 Move X19, [X31+24]
+	031 Return X0
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x03DC98C0 BL 0x25F44FC
+	0x03DC98C4 MOV W1, W22
+	0x03DC98C8 BL 0x259CEF4
+	0x03DC98CC LDR X8, [X21 + 0x20]
+	0x03DC98D0 MOV X21, X0
+	0x03DC98D4 LDR X8, [X8 + 0xC0]
+	0x03DC98D8 LDR X8, [X8 + 0xD0]
+	0x03DC98DC LDRB W9, [X8 + 0x135]
+	0x03DC98E0 TBNZ X9, 0x0, 0x3DC98F0
+	0x03DC98E4 MOV X0, X8
+	0x03DC98E8 BL 0x25F44FC
+	0x03DC98EC MOV X8, X0
+	0x03DC98F0 MOV X0, X8
+	0x03DC98F4 MOV W1, W22
+	0x03DC98F8 BL 0x259CEF4
+	0x03DC98FC LDR W4, [X19 + 0x20]
+	0x03DC9900 MOV X22, X0
+	0x03DC9904 CMP W4, 0x1
+	0x03DC9908 B.LT 0x3DC9940
+	0x03DC990C LDR X0, [X19 + 0x10]
+	0x03DC9910 MOV W1, W31
+	0x03DC9914 MOV X2, X21
+	0x03DC9918 MOV W3, W31
+	0x03DC991C MOV X5, X31
+	0x03DC9920 BL 0x4E356CC
+	0x03DC9924 LDR X0, [X19 + 0x18]
+	0x03DC9928 LDR W4, [X19 + 0x20]
+	0x03DC992C MOV W1, W31
+	0x03DC9930 MOV X2, X22
+	0x03DC9934 MOV W3, W31
+	0x03DC9938 MOV X5, X31
+	0x03DC993C BL 0x4E356CC
+	0x03DC9940 MOV X0, X20
+	0x03DC9944 MOV X1, X21
+	0x03DC9948 STR X21, [X19 + 0x10]
+	0x03DC994C BL 0x259CDBC
+	0x03DC9950 STR X22, [X19 + 0x18]!
+	0x03DC9954 MOV X0, X19
+	0x03DC9958 MOV X1, X22
+	0x03DC995C B 0x3DC9A1C
+	0x03DC9960 LDR X22, [X8]
+	0x03DC9964 LDR X8, [X22 + 0x38]
+	0x03DC9968 CBNZ X8, 0x3DC9978
+	0x03DC996C MOV X0, X22
+	0x03DC9970 BL 0x25F4558
+	0x03DC9974 LDR X8, [X22 + 0x38]
+	0x03DC9978 LDR X0, [X8 + 0x10]
+	0x03DC997C LDRB W8, [X0 + 0x135]
+	0x03DC9980 TBNZ X8, 0x0, 0x3DC9988
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+32]
+	006 Move W8, [X0+309]
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {12}
+	011 Call 0x25F84FC
+	012 Move X8, [X0+192]
+	013 Move X0, [X8]
+	014 Move W8, [X0+309]
+	015 Move TEMP, X8
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfEqual {20}
+	019 Call 0x25F84FC
+	020 Call 0x25A1098
+	021 Move X8, [X19+32]
+	022 Move X20, X0
+	023 Move W9, [X8+309]
+	024 Move TEMP, X9
+	025 And TEMP, TEMP, 1
+	026 Compare TEMP, 1
+	027 JumpIfEqual {30}
+	028 Move X0, X8
+	029 Call 0x25F84FC
+	030 Move X0, X20
+	031 Move X1, X31
+	032 Call Object..ctor, X0
+	033 Move W8, 1
+	034 Move [X20+48], W8
+	035 Move X0, [X19+32]
+	036 Move W8, [X0+309]
+	037 Move TEMP, X8
+	038 And TEMP, TEMP, 1
+	039 Compare TEMP, 1
+	040 JumpIfEqual {42}
+	041 Call 0x25F84FC
+	042 Move X8, [X0+192]
+	043 Move X0, [X8+72]
+	044 Move W8, [X0+309]
+	045 Move TEMP, X8
+	046 And TEMP, TEMP, 1
+	047 Compare TEMP, 1
+	048 JumpIfEqual {50}
+	049 Call 0x25F84FC
+	050 Move X8, [X0+184]
+	051 Move [X8], X20
+	052 Move X0, [X19+32]
+	053 Move W8, [X0+309]
+	054 Move TEMP, X8
+	055 And TEMP, TEMP, 1
+	056 Compare TEMP, 1
+	057 JumpIfEqual {59}
+	058 Call 0x25F84FC
+	059 Move X8, [X0+192]
+	060 Move X0, [X8+72]
+	061 Move W8, [X0+309]
+	062 Move TEMP, X8
+	063 And TEMP, TEMP, 1
+	064 Compare TEMP, 1
+	065 JumpIfEqual {67}
+	066 Call 0x25F84FC
+	067 Move X0, [X0+184]
+	068 Move X1, X20
+	069 Move X20, [X31+16]
+	070 Move X19, [X31+24]
+	071 Move X30, [X31+32]
+	072 Call 0x25A0DBC
+	073 Return 
+

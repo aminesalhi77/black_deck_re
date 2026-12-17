@@ -1,0 +1,43 @@
+Type: System.Linq.Expressions.TypedConstantExpression
+
+Method: System.Void .ctor(System.Object value, System.Type type)
+
+Disassembly:
+	0x0526C3D0 ADRP X0, 0xDC5000
+	0x0526C3D4 LDR X0, [X0 + 0x250]
+	0x0526C3D8 BL 0x259CE10
+	0x0526C3DC MOVZ W8, 0x1
+	0x0526C3E0 STRB W8, [X19 + 0x2B0]
+	0x0526C3E4 LDR X0, [X20]
+	0x0526C3E8 LDP X20, X19, [X31 + 0x10]
+	0x0526C3EC LDR X30, [X31], #0x20
+	0x0526C3F0 RET
+	0x0526C3F4 STR X30, [X31 - 0x30]!
+	0x0526C3F8 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X2
+	005 Move X20, X0
+	006 Call ConstantExpression..ctor, X0, X1
+	007 Move [X20+24], X19
+	008 Move X0, X20
+	009 Move X1, X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Call 0x25A0DBC
+	014 Return 
+
+Method: System.Type get_Type()
+
+Disassembly:
+	0x0526C3FC STP X20, X19, [X31 + 0x20]
+	0x0526C400 ADRP X20, 0x11C2000
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

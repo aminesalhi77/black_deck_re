@@ -1,0 +1,66 @@
+Type: Google.Protobuf.Reflection.OneofDescriptor+<>c__DisplayClass3_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04BD648C LDR X0, [X0 + 0x9A8]
+	0x04BD6490 BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <.ctor>b__0(Google.Protobuf.Reflection.FieldDescriptorProto fieldProto)
+
+Disassembly:
+	0x04BD6700 MOV X0, X19
+	0x04BD6704 MOV X2, X31
+	0x04BD6708 BL 0x4C5D7BC
+	0x04BD670C AND W8, W0, 0xFFFF
+	0x04BD6710 CMP W8, 0x6E
+	0x04BD6714 B.NE 0x4BD6720
+	0x04BD6718 MOVZ W0, 0x1
+	0x04BD671C B 0x4BD6724
+	0x04BD6720 MOV W0, W31
+	0x04BD6724 LDP X20, X19, [X31 + 0x10]
+	0x04BD6728 LDR X30, [X31], #0x20
+	0x04BD672C RET
+	0x04BD6730 BL 0x259D0A4
+	0x04BD6734 TBZ X0, 0x0, 0x4BD673C
+	0x04BD6738 RET
+	0x04BD673C STR X30, [X31 - 0x10]!
+	0x04BD6740 MOV X0, X1
+	0x04BD6744 BL 0x4BD73DC
+	0x04BD6748 LDR X0, [X0 + 0x10]
+	0x04BD674C RET
+	0x04BD6750 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {26}
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move X0, X1
+	009 Move X1, X31
+	010 Call FieldDescriptorProto.get_HasOneofIndex, X0
+	011 Move TEMP, X0
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfNotEqual {21}
+	015 Move X0, X20
+	016 Move X1, X31
+	017 Call FieldDescriptorProto.get_OneofIndex, X0
+	018 Move W8, [X19+16]
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 NotImplemented "Instruction CSET not yet implemented."
+	021 Move W0, W31
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Return X0
+	026 Call 0x25A10A4
+

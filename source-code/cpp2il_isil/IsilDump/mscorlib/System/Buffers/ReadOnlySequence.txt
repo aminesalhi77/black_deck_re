@@ -1,0 +1,36 @@
+Type: System.Buffers.ReadOnlySequence
+
+Method: System.Int32 SegmentToSequenceStart(System.Int32 startIndex)
+
+Disassembly:
+	0x04DEA6F0 MOV X1, X21
+
+ISIL:
+	001 Return X0
+
+Method: System.Int32 SegmentToSequenceEnd(System.Int32 endIndex)
+
+Disassembly:
+	0x04DEA6F4 MOV X2, X20
+
+ISIL:
+	001 Return X0
+
+Method: System.Int32 ArrayToSequenceStart(System.Int32 startIndex)
+
+Disassembly:
+	0x04DEA6F8 MOV X3, X19
+
+ISIL:
+	001 Return X0
+
+Method: System.Int32 ArrayToSequenceEnd(System.Int32 endIndex)
+
+Disassembly:
+	0x04DEA6FC LDP X20, X19, [X31 + 0x20]
+	0x04DEA700 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Or W0, W0, 0x80000000
+	002 Return X0
+

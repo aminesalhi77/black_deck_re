@@ -1,0 +1,193 @@
+Type: Nakama.UserPresence
+
+Method: System.Boolean get_Persistence()
+
+Disassembly:
+	0x04EC2454 ADRP X0, 0x1156000
+	0x04EC2458 LDR X0, [X0 + 0x518]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Persistence(System.Boolean value)
+
+Disassembly:
+	0x04EC245C BL 0x259CE10
+	0x04EC2460 MOVZ W8, 0x1
+	0x04EC2464 STRB W8, [X22 + 0xD27]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.String get_SessionId()
+
+Disassembly:
+	0x04EC2468 LDR X0, [X21]
+	0x04EC246C MOVI V0.2D, 0x0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_SessionId(System.String value)
+
+Disassembly:
+	0x04EC2470 STR X31, [X31 + 0x40]
+	0x04EC2474 STP V0, V0, [X31 + 0x20]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Status()
+
+Disassembly:
+	0x04EC2478 STP V0, V0, [X31]
+	0x04EC247C ADRP X21, 0x1156000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_Status(System.String value)
+
+Disassembly:
+	0x04EC2480 ADRP X23, 0x1156000
+	0x04EC2484 ADRP X22, 0x1156000
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Username()
+
+Disassembly:
+	0x04EC2488 LDR W8, [X0 + 0xE0]
+	0x04EC248C LDR X21, [X21 + 0x520]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_Username(System.String value)
+
+Disassembly:
+	0x04EC2490 LDR X23, [X23 + 0x528]
+	0x04EC2494 LDR X22, [X22 + 0x530]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_UserId()
+
+Disassembly:
+	0x04EC2498 CBNZ W8, 0x4EC24A0
+	0x04EC249C BL 0x259CF84
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_UserId(System.String value)
+
+Disassembly:
+	0x04EC24A0 LDR X0, [X21]
+	0x04EC24A4 ADD X24, X31, 0x0
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x04EC24A8 ORR X21, X24, 0xF
+	0x04EC24AC MOV X8, X21
+	0x04EC24B0 BL 0x40DB38C
+	0x04EC24B4 MOV X0, X21
+	0x04EC24B8 MOV X1, X31
+	0x04EC24BC BL 0x259CDBC
+	0x04EC24C0 ADD X0, X24, 0x20
+	0x04EC24C4 MOV X1, X20
+	0x04EC24C8 STR X20, [X31 + 0x20]
+	0x04EC24CC BL 0x259CDBC
+	0x04EC24D0 ADD X0, X24, 0x28
+	0x04EC24D4 MOV X1, X19
+	0x04EC24D8 STR X19, [X31 + 0x28]
+	0x04EC24DC BL 0x259CDBC
+	0x04EC24E0 LDR X2, [X23]
+	0x04EC24E4 MOVN W8, 0x0
+	0x04EC24E8 ADD X1, X31, 0x0
+	0x04EC24EC MOV X0, X21
+	0x04EC24F0 STR W8, [X31]
+	0x04EC24F4 BL 0x343C468
+	0x04EC24F8 LDR X1, [X22]
+	0x04EC24FC MOV X0, X21
+	0x04EC2500 BL 0x40DB3A0
+	0x04EC2504 LDP X20, X19, [X31 + 0x80]
+	0x04EC2508 LDP X22, X21, [X31 + 0x70]
+	0x04EC250C LDP X24, X23, [X31 + 0x60]
+	0x04EC2510 LDR X30, [X31 + 0x50]
+	0x04EC2514 ADD X31, X31, 0x90
+	0x04EC2518 RET
+	0x04EC251C LDR X8, [X0 + 0x20]
+	0x04EC2520 CBZ X8, 0x4EC2534
+	0x04EC2524 LDR X2, [X8 + 0x18]
+	0x04EC2528 LDR X0, [X8 + 0x40]
+	0x04EC252C LDR X1, [X8 + 0x28]
+	0x04EC2530 BR X2
+	0x04EC2534 RET
+	0x04EC2538 SUB X31, X31, 0xA0
+	0x04EC253C STP X30, X25, [X31 + 0x60]
+	0x04EC2540 STP X24, X23, [X31 + 0x70]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x156DD02]
+	007 Move X22, [0x115A3A0]
+	008 Move X19, [0x115A398]
+	009 Move X20, [0x115A390]
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {22}
+	014 Move X0, [0x115A398]
+	015 Call 0x25A0E10
+	016 Move X0, [0x115A3A0]
+	017 Call 0x25A0E10
+	018 Move X0, [0x115A390]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X21+3330], W8
+	022 Move X0, [X22]
+	023 Call 0x25A1098
+	024 Move X2, [X19]
+	025 Move W1, W31
+	026 Move X19, X0
+	027 Call List`1<Object>..ctor, X0, X1
+	028 Move X8, [X20]
+	029 Move X1, X19
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X8, [X8+184]
+	033 Move [X8], X19
+	034 Move X8, [X20]
+	035 Move X20, [X31+32]
+	036 Move X19, [X31+40]
+	037 Move X0, [X8+184]
+	038 Move X30, [X31+48]
+	039 Call 0x25A0DBC
+	040 Return 
+

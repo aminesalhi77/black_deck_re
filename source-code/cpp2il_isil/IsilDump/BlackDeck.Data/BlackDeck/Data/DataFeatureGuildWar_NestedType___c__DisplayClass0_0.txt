@@ -1,0 +1,150 @@
+Type: BlackDeck.Data.DataFeatureGuildWar+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A17144 LDP X24, X23, [X31 + 0x10]
+	0x02A17148 LDR X30, [X31], #0x40
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GenerateDailyReward>b__0(BlackDeck.NetworkGuildWarInfo w)
+
+Disassembly:
+	0x02A18FDC ADD X0, X8, 0x138
+	0x02A18FE0 LDP X8, X1, [X0]
+	0x02A18FE4 MOV X0, X20
+	0x02A18FE8 BLR X8
+	0x02A18FEC LDR W8, [X19 + 0x10]
+	0x02A18FF0 LDP X20, X19, [X31 + 0x10]
+	0x02A18FF4 CMP W0, W8
+	0x02A18FF8 CSET W0, EQ
+	0x02A18FFC LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+16]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+
+Method: System.Boolean <GenerateDailyReward>b__1(BlackDeck.NetworkGuildWarChampion c)
+
+Disassembly:
+	0x02A19000 RET
+	0x02A19004 BL 0x259D0A4
+	0x02A19008 STP X30, X21, [X31 - 0x20]!
+	0x02A1900C STP X20, X19, [X31 + 0x10]
+	0x02A19010 ADRP X21, 0x3A07000
+	0x02A19014 LDRB W8, [X21 + 0xD30]
+	0x02A19018 MOV X20, X1
+	0x02A1901C MOV X19, X0
+	0x02A19020 TBNZ X8, 0x0, 0x2A19038
+	0x02A19024 ADRP X0, 0x35A1000
+	0x02A19028 LDR X0, [X0 + 0xA00]
+	0x02A1902C BL 0x259CE10
+	0x02A19030 MOVZ W8, 0x1
+	0x02A19034 STRB W8, [X21 + 0xD30]
+	0x02A19038 CBZ X20, 0x2A190B8
+	0x02A1903C ADRP X10, 0x35A1000
+	0x02A19040 LDR X8, [X20]
+	0x02A19044 LDR X10, [X10 + 0xA00]
+	0x02A19048 LDRH W9, [X8 + 0x12E]
+	0x02A1904C LDR X1, [X10]
+	0x02A19050 CBZ X9, 0x2A19074
+	0x02A19054 LDR X10, [X8 + 0xB0]
+	0x02A19058 ADD X10, X10, 0x8
+	0x02A1905C LDUR X11, [X10 - 0x8]
+	0x02A19060 CMP X11, X1
+	0x02A19064 B.EQ 0x2A19084
+	0x02A19068 SUBS X9, X9, 0x1
+	0x02A1906C ADD X10, X10, 0x10
+	0x02A19070 B.NE 0x2A1905C
+	0x02A19074 MOVZ W2, 0x2
+	0x02A19078 MOV X0, X20
+	0x02A1907C BL 0x25F4600
+	0x02A19080 B 0x2A19094
+	0x02A19084 LDR W9, [X10]
+	0x02A19088 ADD W9, W9, 0x2
+	0x02A1908C ADD X8, X8, W9, 0x4, SXTW
+	0x02A19090 ADD X0, X8, 0x138
+	0x02A19094 LDP X8, X1, [X0]
+	0x02A19098 MOV X0, X20
+	0x02A1909C BLR X8
+	0x02A190A0 LDR W8, [X19 + 0x10]
+	0x02A190A4 LDP X20, X19, [X31 + 0x10]
+	0x02A190A8 CMP W0, W8
+	0x02A190AC CSET W0, EQ
+	0x02A190B0 LDP X30, X21, [X31], #0x20
+	0x02A190B4 RET
+	0x02A190B8 BL 0x259D0A4
+	0x02A190BC STP X30, X21, [X31 - 0x20]!
+	0x02A190C0 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3A0BD15]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x35ADE60]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+3349], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {56}
+	018 Move X8, [X19+24]
+	019 Compare X8, 0
+	020 JumpIfEqual {56}
+	021 Move X19, [X8+24]
+	022 Compare X19, 0
+	023 JumpIfEqual {56}
+	024 Move X8, [X19]
+	025 Move X10, [0x35ADE60]
+	026 Move X20, [X20+24]
+	027 NotImplemented "Instruction LDRH not yet implemented."
+	028 Move X1, [X10]
+	029 Compare X9, 0
+	030 JumpIfEqual {37}
+	031 Move X10, [X8+176]
+	032 Add X10, X10, 8
+	033 NotImplemented "Instruction LDUR not yet implemented."
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 Subtract X9, X9, 1
+	036 Add X10, X10, 16
+	037 Move X0, X19
+	038 Move W2, W31
+	039 Call 0x25F8600
+	040 NotImplemented "Instruction LDRSW not yet implemented."
+	041 Add X8, X8, X9
+	042 Add X0, X8, 312
+	043 Move X8, [X0]
+	044 Move X1, [X0+8]
+	045 Move X0, X19
+	046 NotImplemented "Instruction BLR not yet implemented."
+	047 Move X1, X0
+	048 Move X0, X20
+	049 Move X20, [X31+16]
+	050 Move X19, [X31+24]
+	051 Move X2, X31
+	052 Move X30, [X31+32]
+	053 Move X21, [X31+40]
+	054 Call String.op_Equality, X0, X1
+	055 Return X0
+	056 Call 0x25A10A4
+

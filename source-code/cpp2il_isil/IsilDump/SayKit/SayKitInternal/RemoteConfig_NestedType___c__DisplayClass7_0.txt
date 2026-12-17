@@ -1,0 +1,39 @@
+Type: SayKitInternal.RemoteConfig+<>c__DisplayClass7_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x050548A4 MOV X20, X0
+	0x050548A8 TBNZ X8, 0x0, 0x50548E4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <findAdsGroup>b__0(SayKitInternal.RCAdsGroupDTO item)
+
+Disassembly:
+	0x05055124 STR X1, [X0 + 0x20]!
+	0x05055128 BL 0x259CDBC
+	0x0505512C LDR X8, [X20]
+	0x05055130 MOV X1, X19
+	0x05055134 LDR X8, [X8 + 0xB8]
+	0x05055138 STR X19, [X8]
+	0x0505513C LDR X8, [X20]
+	0x05055140 LDP X20, X19, [X31 + 0x10]
+	0x05055144 LDR X0, [X8 + 0xB8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+16]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

@@ -1,0 +1,212 @@
+Type: Crosstales.BWF.Filter.PunctuationFilter+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x026ED384 LDR X10, [X8 + 0xB0]
+	0x026ED388 ADD X10, X10, 0x8
+	0x026ED38C LDUR X11, [X10 - 0x8]
+	0x026ED390 CMP X11, X1
+	0x026ED394 B.EQ 0x26ED3B4
+	0x026ED398 SUBS X9, X9, 0x1
+	0x026ED39C ADD X10, X10, 0x10
+	0x026ED3A0 B.NE 0x26ED38C
+	0x026ED3A4 MOVZ W2, 0x20
+	0x026ED3A8 MOV X0, X24
+	0x026ED3AC BL 0x25F4600
+	0x026ED3B0 B 0x26ED3C4
+	0x026ED3B4 LDR W9, [X10]
+	0x026ED3B8 ADD W9, W9, 0x20
+	0x026ED3BC ADD X8, X8, W9, 0x4, SXTW
+	0x026ED3C0 ADD X0, X8, 0x138
+	0x026ED3C4 LDP X8, X1, [X0]
+	0x026ED3C8 MOV X0, X24
+	0x026ED3CC BLR X8
+	0x026ED3D0 LDR X1, [X19]
+	0x026ED3D4 BL 0x368C65C
+	0x026ED3D8 LDRB W8, [X26 + 0xEA4]
+	0x026ED3DC MOV X24, X0
+	0x026ED3E0 CBNZ W8, 0x26ED3F8
+	0x026ED3E4 ADRP X0, 0x38C9000
+	0x026ED3E8 LDR X0, [X0 + 0xB60]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x3D36D1C]
+	005 Move X20, [0x38D01E0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x38D01E0]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+3356], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026ED3EC BL 0x259CE10
+	0x026ED3F0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<System.Text.RegularExpressions.Capture> <GetAll>b__12_1(System.Text.RegularExpressions.Match match)
+
+Disassembly:
+	0x026ED3F4 STRB W8, [X26 + 0xEA4]
+	0x026ED3F8 LDR X0, [X29]
+	0x026ED3FC ADRP X19, 0x38CC000
+	0x026ED400 LDR W8, [X0 + 0xE0]
+	0x026ED404 LDR X19, [X19 + 0x5C0]
+	0x026ED408 CBNZ W8, 0x26ED414
+	0x026ED40C BL 0x259CF84
+	0x026ED410 LDR X0, [X29]
+	0x026ED414 LDR X8, [X0 + 0xB8]
+	0x026ED418 LDR X26, [X8 + 0x18]
+	0x026ED41C CBZ X26, 0x26EE050
+	0x026ED420 LDR X8, [X26]
+	0x026ED424 LDR X1, [X28]
+	0x026ED428 LDRH W9, [X8 + 0x12E]
+	0x026ED42C CBZ X9, 0x26ED450
+	0x026ED430 LDR X10, [X8 + 0xB0]
+	0x026ED434 ADD X10, X10, 0x8
+	0x026ED438 LDUR X11, [X10 - 0x8]
+	0x026ED43C CMP X11, X1
+	0x026ED440 B.EQ 0x26ED460
+	0x026ED444 SUBS X9, X9, 0x1
+	0x026ED448 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x3D36D1D]
+	005 Move X19, X1
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x38CF5B8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+3357], W8
+	014 Compare X19, 0
+	015 JumpIfEqual {26}
+	016 Move X20, [0x38CF5B8]
+	017 Move X0, X19
+	018 Move X1, X31
+	019 Call Group.get_Captures, X0
+	020 Move X1, [X20]
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Call Enumerable.Cast, X0
+	025 Return X0
+	026 Call 0x25A10A4
+
+Method: System.Text.RegularExpressions.Capture <GetAll>b__12_2(System.Text.RegularExpressions.Match match, System.Text.RegularExpressions.Capture capture)
+
+Disassembly:
+	0x026ED44C B.NE 0x26ED438
+	0x026ED450 MOVZ W2, 0x13
+
+ISIL:
+	001 Move X0, X2
+	002 Return X0
+
+Method: System.String <GetAll>b__12_0(System.String x)
+
+Disassembly:
+	0x026ED454 MOV X0, X26
+	0x026ED458 BL 0x25F4600
+
+ISIL:
+	001 Move X0, X1
+	002 Return X0
+
+Method: System.Collections.Generic.IEnumerable`1<System.Text.RegularExpressions.Capture> <ReplaceAll>b__13_0(System.Text.RegularExpressions.Match match)
+
+Disassembly:
+	0x026ED45C B 0x26ED470
+	0x026ED460 LDR W9, [X10]
+	0x026ED464 ADD W9, W9, 0x13
+	0x026ED468 ADD X8, X8, W9, 0x4, SXTW
+	0x026ED46C ADD X0, X8, 0x138
+	0x026ED470 LDP X8, X1, [X0]
+	0x026ED474 MOV X0, X26
+	0x026ED478 BLR X8
+	0x026ED47C LDR X8, [X23]
+	0x026ED480 LDR X1, [X19]
+	0x026ED484 MOV X26, X0
+	0x026ED488 LDRH W9, [X8 + 0x12E]
+	0x026ED48C CBZ X9, 0x26ED4B0
+	0x026ED490 LDR X10, [X8 + 0xB0]
+	0x026ED494 ADD X10, X10, 0x8
+	0x026ED498 LDUR X11, [X10 - 0x8]
+	0x026ED49C CMP X11, X1
+	0x026ED4A0 B.EQ 0x26ED4C0
+	0x026ED4A4 SUBS X9, X9, 0x1
+	0x026ED4A8 ADD X10, X10, 0x10
+	0x026ED4AC B.NE 0x26ED498
+	0x026ED4B0 MOV X0, X23
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x3D36D1E]
+	005 Move X19, X1
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x38CF5B8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+3358], W8
+	014 Compare X19, 0
+	015 JumpIfEqual {26}
+	016 Move X20, [0x38CF5B8]
+	017 Move X0, X19
+	018 Move X1, X31
+	019 Call Group.get_Captures, X0
+	020 Move X1, [X20]
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Call Enumerable.Cast, X0
+	025 Return X0
+	026 Call 0x25A10A4
+
+Method: System.Text.RegularExpressions.Capture <ReplaceAll>b__13_1(System.Text.RegularExpressions.Match match, System.Text.RegularExpressions.Capture capture)
+
+Disassembly:
+	0x026ED4B4 MOV W2, W31
+	0x026ED4B8 BL 0x25F4600
+
+ISIL:
+	001 Move X0, X2
+	002 Return X0
+

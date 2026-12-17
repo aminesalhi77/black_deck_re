@@ -1,0 +1,222 @@
+Type: BlackDeck.Config.ConfigMiniGame
+
+Method: BlackDeck.MiniGameMode get_Mode()
+
+Disassembly:
+	0x02893B9C CMP W8, 0x0
+	0x02893BA0 CSET W0, NE
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Boolean get_Closable()
+
+Disassembly:
+	0x02893BA4 B 0x2893BAC
+	0x02893BA8 MOV W0, W31
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.IConfigCardMiniGame get_AllyCard()
+
+Disassembly:
+	0x02893BAC LDP X20, X19, [X31 + 0x20]
+	0x02893BB0 LDP X30, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigStepMiniGame> get_Steps()
+
+Disassembly:
+	0x02893BB4 ADD X31, X31, 0x30
+	0x02893BB8 RET
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataLootConfig> get_Reward()
+
+Disassembly:
+	0x02893BBC BL 0x259D0A4
+	0x02893BC0 SUB X31, X31, 0x30
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void Initialize(BlackDeck.Config.ConfigCardMiniGame allyCard, System.Collections.Generic.List`1<BlackDeck.Config.ConfigStepMiniGame> steps, System.Collections.Generic.List`1<BlackDeck.Config.DataLootConfig> reward, System.Boolean closable, BlackDeck.MiniGameMode mode)
+
+Disassembly:
+	0x02893BC4 STP X30, X21, [X31 + 0x10]
+	0x02893BC8 STP X20, X19, [X31 + 0x20]
+	0x02893BCC ADRP X21, 0x3B8D000
+	0x02893BD0 LDRB W8, [X21 + 0x44D]
+	0x02893BD4 MOV X19, X1
+	0x02893BD8 MOV X20, X0
+	0x02893BDC TBNZ X8, 0x0, 0x2893C00
+	0x02893BE0 ADRP X0, 0x372E000
+	0x02893BE4 LDR X0, [X0 + 0xA98]
+	0x02893BE8 BL 0x259CE10
+	0x02893BEC ADRP X0, 0x372E000
+	0x02893BF0 LDR X0, [X0 + 0xAA0]
+	0x02893BF4 BL 0x259CE10
+	0x02893BF8 MOVZ W8, 0x1
+	0x02893BFC STRB W8, [X21 + 0x44D]
+	0x02893C00 MOV X0, X20
+	0x02893C04 STR X31, [X31 + 0x8]
+	0x02893C08 BL 0x28939CC
+	0x02893C0C CBZ X0, 0x2893CA4
+	0x02893C10 ADRP X8, 0x372E000
+	0x02893C14 LDR X8, [X8 + 0xA98]
+	0x02893C18 ADD X2, X31, 0x8
+	0x02893C1C MOV X1, X19
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X0
+	007 Move [X0+56], W5
+	008 Move [X0+32], X1
+	009 Move X19, X3
+	010 Move X20, X2
+	011 And W22, W4, 1
+	012 Call 0x25A0DBC
+	013 Move X0, X21
+	014 Move [X0+40], X20
+	015 Move X1, X20
+	016 Call 0x25A0DBC
+	017 Move [X21+48], X19
+	018 Move X0, X21
+	019 Move X1, X19
+	020 Call 0x25A0DBC
+	021 NotImplemented "Instruction STURB not yet implemented."
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X22, [X31+16]
+	025 Move X21, [X31+24]
+	026 Move X30, [X31+48]
+	027 Return 
+
+Method: System.Void OnBeforeSerialize()
+
+Disassembly:
+	0x02893C20 LDR X3, [X8]
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x02893C24 BL 0x4674CBC
+	0x02893C28 TBZ X0, 0x0, 0x2893C3C
+	0x02893C2C LDR X8, [X31 + 0x8]
+	0x02893C30 CBZ X8, 0x2893CA4
+	0x02893C34 ADD X8, X8, 0x20
+	0x02893C38 B 0x2893C90
+	0x02893C3C ADRP X8, 0x372E000
+	0x02893C40 LDR X8, [X8 + 0xAA0]
+	0x02893C44 LDR X19, [X8]
+	0x02893C48 LDR X8, [X19 + 0x38]
+	0x02893C4C CBNZ X8, 0x2893C5C
+	0x02893C50 MOV X0, X19
+	0x02893C54 BL 0x25F4558
+	0x02893C58 LDR X8, [X19 + 0x38]
+	0x02893C5C LDR X0, [X8 + 0x10]
+	0x02893C60 LDRB W8, [X0 + 0x135]
+	0x02893C64 TBNZ X8, 0x0, 0x2893C6C
+	0x02893C68 BL 0x25F44FC
+	0x02893C6C LDR W8, [X0 + 0xE0]
+	0x02893C70 CBNZ W8, 0x2893C78
+	0x02893C74 BL 0x259CF84
+	0x02893C78 LDR X8, [X19 + 0x38]
+	0x02893C7C LDR X0, [X8 + 0x10]
+	0x02893C80 LDRB W8, [X0 + 0x135]
+	0x02893C84 TBNZ X8, 0x0, 0x2893C8C
+	0x02893C88 BL 0x25F44FC
+	0x02893C8C LDR X8, [X0 + 0xB8]
+	0x02893C90 LDR X0, [X8]
+	0x02893C94 LDP X20, X19, [X31 + 0x20]
+	0x02893C98 LDP X30, X21, [X31 + 0x10]
+	0x02893C9C ADD X31, X31, 0x30
+	0x02893CA0 RET
+	0x02893CA4 BL 0x259D0A4
+	0x02893CA8 SUB X31, X31, 0x40
+	0x02893CAC STP X30, X2, [X31 + 0x10]
+	0x02893CB0 STP X22, X21, [X31 + 0x20]
+	0x02893CB4 STP X20, X19, [X31 + 0x30]
+	0x02893CB8 ADRP X22, 0x3B8D000
+	0x02893CBC LDRB W8, [X22 + 0x44E]
+	0x02893CC0 MOV X19, X3
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x3B9142B]
+	005 Move X20, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x3732788]
+	011 Call 0x25A0E10
+	012 Move X0, [0x3727640]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X19+1067], W8
+	016 Move X0, [X20+64]
+	017 Compare X0, 0
+	018 JumpIfEqual {49}
+	019 Move W8, [X0+24]
+	020 Compare W8, 0
+	021 JumpIfEqual {30}
+	022 Move X19, X20
+	023 Add X19, X19, 40
+	024 Move X8, [X19]
+	025 Compare X8, 0
+	026 JumpIfEqual {49}
+	027 Move W8, [X8+24]
+	028 Compare W8, 0
+	029 JumpIfEqual {34}
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X30, [X31+32]
+	033 Return 
+	034 Move W8, [X20+56]
+	035 Move TEMP, 2
+	036 Not TEMP
+	037 Move W1, TEMP
+	038 NotImplemented "Instruction CMP not yet implemented."
+	039 Call ConfigMiniGames.ReadClassicSteps, X0, X1
+	040 Call ConfigMiniGames.ReadMahjongSteps, X0, X1
+	041 Move X1, X0
+	042 Move [X19], X0
+	043 Move X0, X19
+	044 Move X20, [X31+16]
+	045 Move X19, [X31+24]
+	046 Move X30, [X31+32]
+	047 Call 0x25A0DBC
+	048 Return 
+	049 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02893CC4 MOV X20, X1
+	0x02893CC8 MOV X21, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseConfig..ctor, X0
+	003 Return 
+

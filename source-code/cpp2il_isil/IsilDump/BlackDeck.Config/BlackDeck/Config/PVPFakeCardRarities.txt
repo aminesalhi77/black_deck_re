@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.PVPFakeCardRarities
+
+Method: System.Int32 get_DeckPower()
+
+Disassembly:
+	0x028A1D04 BL 0x3A1082C
+	0x028A1D08 LDR X8, [X21]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IPVPFakeCardRarity> get_Rarities()
+
+Disassembly:
+	0x028A1D0C LDR W9, [X24]
+	0x028A1D10 LDR X10, [X8 + 0xB8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028A1D14 ADD W9, W9, 0x1
+	0x028A1D18 LDR X8, [X23]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

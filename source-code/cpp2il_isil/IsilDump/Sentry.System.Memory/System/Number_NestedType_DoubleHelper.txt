@@ -1,0 +1,42 @@
+Type: System.Number+DoubleHelper
+
+Method: System.UInt32 Exponent(System.Double d)
+
+Disassembly:
+	0x050B2688 MOVZ W9, 0x1
+	0x050B268C B 0x50B26D0
+	0x050B2690 MOV W3, W31
+	0x050B2694 ADD X1, X31, 0x0
+	0x050B2698 B 0x50B2738
+
+ISIL:
+	001 Subtract X31, X31, 16
+	002 Move W8, [X31+12]
+	003 Move W0, W8
+	004 ShiftRight W0, 20
+	005 And W0, W0, 0x3FFFFFFF
+	006 Add X31, X31, 16
+	007 Return X0
+
+Method: System.UInt64 Mantissa(System.Double d)
+
+Disassembly:
+	0x050B269C ADD X1, X31, 0x0
+	0x050B26A0 MOVZ W3, 0x1
+	0x050B26A4 B 0x50B2738
+	0x050B26A8 MOVZ W10, 0x851F
+	0x050B26AC AND W9, W8, 0xFF
+	0x050B26B0 MOVK W10, 0x51EB0000
+	0x050B26B4 UMADDL X9, X9, X10, X31
+	0x050B26B8 MOVZ W11, 0x64
+
+ISIL:
+	001 Subtract X31, X31, 16
+	002 Move W8, [X31+12]
+	003 Move X9, D0
+	004 And X0, X9, 0
+	005 And W8, W8, 0xFFFFF
+	006 NotImplemented "Instruction BFM not yet implemented."
+	007 Add X31, X31, 16
+	008 Return X0
+

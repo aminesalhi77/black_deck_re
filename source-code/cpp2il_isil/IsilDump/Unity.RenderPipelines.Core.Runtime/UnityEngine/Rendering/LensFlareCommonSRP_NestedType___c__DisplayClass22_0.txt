@@ -1,0 +1,82 @@
+Type: UnityEngine.Rendering.LensFlareCommonSRP+<>c__DisplayClass22_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x058B5E34 FADD S1, S2, S1
+	0x058B5E38 FADD S0, S3, S0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <RemoveData>b__0(UnityEngine.Rendering.LensFlareCommonSRP+LensFlareCompInfo x)
+
+Disassembly:
+	0x058BAAD4 TBNZ X8, 0x0, 0x58BAAEC
+	0x058BAAD8 ADRP X0, 0x796000
+	0x058BAADC LDR X0, [X0 + 0x348]
+	0x058BAAE0 BL 0x259CE10
+	0x058BAAE4 MOVZ W8, 0x1
+	0x058BAAE8 STRB W8, [X21 + 0xB44]
+	0x058BAAEC LDR X0, [X20]
+	0x058BAAF0 LDR W8, [X0 + 0xE0]
+	0x058BAAF4 CBNZ W8, 0x58BAB00
+	0x058BAAF8 BL 0x259CF84
+	0x058BAAFC LDR X0, [X20]
+	0x058BAB00 LDR X8, [X0 + 0xB8]
+	0x058BAB04 LDR X9, [X19 + 0x20]
+	0x058BAB08 LDP V0, V1, [X19]
+	0x058BAB0C LDR X0, [X8]
+	0x058BAB10 STR X9, [X31 + 0x50]
+	0x058BAB14 STP V0, V1, [X31 + 0x30]
+	0x058BAB18 CBZ X0, 0x58BAB44
+	0x058BAB1C LDP V0, V1, [X31 + 0x30]
+	0x058BAB20 LDR X8, [X31 + 0x50]
+	0x058BAB24 ADD X1, X31, 0x0
+	0x058BAB28 STP V0, V1, [X31]
+	0x058BAB2C STR X8, [X31 + 0x20]
+	0x058BAB30 BL 0x58BCF8C
+	0x058BAB34 LDP X20, X19, [X31 + 0x70]
+	0x058BAB38 LDP X30, X21, [X31 + 0x60]
+	0x058BAB3C ADD X31, X31, 0x80
+	0x058BAB40 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xB7BB15]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x6FF970]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2837], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {35}
+	018 Move X8, [0x6FF970]
+	019 Move X19, [X19+24]
+	020 Move X20, [X20+16]
+	021 Move X0, [X8]
+	022 Move W8, [X0+224]
+	023 Compare W8, 0
+	024 JumpIfNotEqual {26}
+	025 Call 0x25A0F84
+	026 Move X0, X19
+	027 Move X1, X20
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X2, X31
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Call Object.op_Equality, X0, X1
+	034 Return X0
+	035 Call 0x25A10A4
+

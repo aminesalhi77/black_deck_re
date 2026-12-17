@@ -1,0 +1,139 @@
+Type: BlackDeck.Assets.ConfigDownloadGroup
+
+Method: System.String get_Tag()
+
+Disassembly:
+	0x02793480 LDR X10, [X8 + 0xB0]
+	0x02793484 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_IsNotDownload()
+
+Disassembly:
+	0x02793488 LDUR X11, [X10 - 0x8]
+	0x0279348C CMP X11, X1
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_Priority()
+
+Disassembly:
+	0x02793490 B.EQ 0x27934B0
+	0x02793494 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Int32 get_OpenRank()
+
+Disassembly:
+	0x02793498 ADD X10, X10, 0x10
+	0x0279349C B.NE 0x2793488
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.String get_Language()
+
+Disassembly:
+	0x027934A0 MOV X0, X20
+	0x027934A4 MOV W2, W31
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Boolean get_IsDynamic()
+
+Disassembly:
+	0x027934A8 BL 0x25F4600
+	0x027934AC B 0x27934BC
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<UnityEngine.AddressableAssets.AssetReferenceT`1<UnityEngine.U2D.SpriteAtlas>> get_Atlases()
+
+Disassembly:
+	0x027934B0 LDRSW X9, [X10]
+	0x027934B4 ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: UnityEngine.AddressableAssets.AssetReferenceT`1<TMPro.TMP_SpriteAsset> get_FontSprite()
+
+Disassembly:
+	0x027934B8 ADD X0, X8, 0x138
+	0x027934BC LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: UnityEngine.AddressableAssets.AssetReferenceT`1<TMPro.TMP_FontAsset> get_Font()
+
+Disassembly:
+	0x027934C0 MOV X0, X20
+	0x027934C4 BLR X8
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void .ctor(System.String tag, System.Int32 priority, System.Int32 openRank)
+
+Disassembly:
+	0x027934C8 MOV X21, X0
+	0x027934CC LDR X0, [X19 + 0x20]
+	0x027934D0 CBZ X0, 0x2793598
+	0x027934D4 LDR X2, [X26]
+	0x027934D8 MOV X1, X21
+	0x027934DC BL 0x467337C
+	0x027934E0 TBNZ X0, 0x0, 0x2793414
+	0x027934E4 LDR X22, [X19 + 0x20]
+	0x027934E8 LDR X0, [X27]
+	0x027934EC BL 0x259D098
+	0x027934F0 MOV X23, X0
+	0x027934F4 BL 0x2792BA4
+	0x027934F8 CBZ X22, 0x27935A4
+	0x027934FC LDR X3, [X28]
+	0x02793500 MOV X0, X22
+	0x02793504 MOV X1, X21
+	0x02793508 MOV X2, X23
+	0x0279350C BL 0x4673188
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move X0, X22
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+12], W20
+	017 Move [X22+16], W19
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Return 
+

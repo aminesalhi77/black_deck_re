@@ -1,0 +1,82 @@
+Type: BlackDeck.UI.GuildChatWindow+<>c__DisplayClass51_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02FC454C MOV X20, X0
+	0x02FC4550 LDR X19, [X19 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <OnCloseAnnouncementTap>b__0(BlackDeck.DataRequestGuildChatSetCloseAnnouncementRevision _)
+
+Disassembly:
+	0x02FC83D0 LDR W9, [X10]
+	0x02FC83D4 ADD W9, W9, 0x14
+	0x02FC83D8 ADD X8, X8, W9, 0x4, SXTW
+	0x02FC83DC ADD X0, X8, 0x138
+	0x02FC83E0 LDP X8, X2, [X0]
+	0x02FC83E4 MOV X0, X21
+	0x02FC83E8 MOV X1, X20
+	0x02FC83EC BLR X8
+	0x02FC83F0 MOV W21, W0
+	0x02FC83F4 LDR X0, [X23 + 0x1B0]
+	0x02FC83F8 CBZ X0, 0x2FC84B4
+	0x02FC83FC CMP W21, 0x0
+	0x02FC8400 CSET W1, GT
+	0x02FC8404 MOV X2, X31
+	0x02FC8408 BL 0x59D84B4
+	0x02FC840C CMP W21, 0x0
+	0x02FC8410 B.LE 0x2FC847C
+	0x02FC8414 LDR X20, [X23 + 0x170]
+	0x02FC8418 CMP W21, 0x64
+	0x02FC841C B.GE 0x2FC8458
+	0x02FC8420 ADRP X8, 0x2FEE000
+	0x02FC8424 LDR X8, [X8 + 0x580]
+	0x02FC8428 STR W21, [X31 + 0x10]
+	0x02FC842C LDR X0, [X8]
+	0x02FC8430 ADD X1, X31, 0x10
+	0x02FC8434 BL 0x259CF8C
+	0x02FC8438 MOV X1, X0
+	0x02FC843C ADRP X8, 0x2FFA000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+16]
+	006 Compare X0, 0
+	007 JumpIfEqual {35}
+	008 Call GuildChatWindow.UpdateAnnouncementPanel, X0
+	009 Move X20, [X19+16]
+	010 Compare X20, 0
+	011 JumpIfEqual {35}
+	012 Move X0, [X20+392]
+	013 Compare X0, 0
+	014 JumpIfEqual {35}
+	015 Move X1, X31
+	016 Call RectTransform.get_rect, X0
+	017 Move V0, V3
+	018 Move W1, 1
+	019 Move X0, X20
+	020 Call GuildChatWindow.SetScrollShift, X0, V0, X1
+	021 Move X0, [X19+16]
+	022 Compare X0, 0
+	023 JumpIfEqual {35}
+	024 Move X1, [X19+24]
+	025 Call GuildChatWindow.EnableUpdateNewCountAsync, X0, X1
+	026 Move X2, [X19+24]
+	027 Move X3, X31
+	028 Call UniTaskExtensions.AttachExternalCancellation, X0, X1
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X2, X31
+	032 Move X30, [X31+32]
+	033 Call UniTaskExtensions.Forget, X0
+	034 Return 
+	035 Call 0x25A10A4
+

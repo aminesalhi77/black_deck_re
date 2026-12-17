@@ -1,0 +1,155 @@
+Type: Newtonsoft.Json.Linq.JProperty+JPropertyList+<GetEnumerator>d__1
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x04F3F4C0 B 0x4F3F4FC
+	0x04F3F4C4 STR X31, [X31 + 0x8]
+	0x04F3F4C8 B 0x4F3F518
+	0x04F3F4CC MOV X0, X19
+	0x04F3F4D0 BL 0x259CF90
+	0x04F3F4D4 MOV X8, X0
+	0x04F3F4D8 LDR X0, [X20]
+	0x04F3F4DC LDP X20, X19, [X8]
+	0x04F3F4E0 LDR W9, [X0 + 0xE0]
+	0x04F3F4E4 CBNZ W9, 0x4F3F4EC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x04F3F690 B.EQ 0x4F3F6F0
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x04F3F694 ADRP X8, 0x1077000
+	0x04F3F698 LDR X8, [X8 + 0x48]
+	0x04F3F69C LDR X0, [X8]
+	0x04F3F6A0 LDR W8, [X0 + 0xE0]
+	0x04F3F6A4 CBNZ W8, 0x4F3F6AC
+	0x04F3F6A8 BL 0x259CF84
+	0x04F3F6AC MOV X0, X31
+	0x04F3F6B0 BL 0x4DCA7DC
+	0x04F3F6B4 ADRP X8, 0x1076000
+	0x04F3F6B8 LDR X8, [X8 + 0x8B0]
+	0x04F3F6BC MOV X20, X0
+	0x04F3F6C0 LDR X8, [X8]
+	0x04F3F6C4 LDR W9, [X8 + 0xE0]
+	0x04F3F6C8 CBNZ W9, 0x4F3F6D4
+	0x04F3F6CC MOV X0, X8
+	0x04F3F6D0 BL 0x259CF84
+	0x04F3F6D4 MOV X0, X19
+	0x04F3F6D8 MOV X1, X20
+	0x04F3F6DC MOV X2, X31
+	0x04F3F6E0 BL 0x4D64C44
+	0x04F3F6E4 B 0x4F3F720
+	0x04F3F6E8 STR W31, [X31 + 0xC]
+	0x04F3F6EC B 0x4F3F73C
+	0x04F3F6F0 MOV X0, X19
+	0x04F3F6F4 BL 0x259CF90
+	0x04F3F6F8 MOV X8, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+16]
+	004 Move X19, X0
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Compare W8, 0
+	007 JumpIfNotEqual {23}
+	008 Move X8, [X19+32]
+	009 Move TEMP, 0
+	010 Not TEMP
+	011 Move W9, TEMP
+	012 Move [X19+16], W9
+	013 Compare X8, 0
+	014 JumpIfEqual {32}
+	015 Move X1, [X8+16]
+	016 Compare X1, 0
+	017 JumpIfEqual {23}
+	018 Move [X19+24], X1
+	019 Move X0, X19
+	020 Call 0x25A0DBC
+	021 Move W0, 1
+	022 Move [X19-8], W0
+	023 Move W0, W31
+	024 Move W0, W31
+	025 Move TEMP, 0
+	026 Not TEMP
+	027 Move W8, TEMP
+	028 Move [X19+16], W8
+	029 Move X30, [X31+16]
+	030 Move X19, [X31+24]
+	031 Return X0
+	032 Call 0x25A10A4
+
+Method: Newtonsoft.Json.Linq.JToken System.Collections.Generic.IEnumerator<Newtonsoft.Json.Linq.JToken>.get_Current()
+
+Disassembly:
+	0x04F3F6FC LDR X0, [X20]
+	0x04F3F700 LDP X20, X19, [X8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x04F3F704 LDR W9, [X0 + 0xE0]
+	0x04F3F708 CBNZ W9, 0x4F3F710
+	0x04F3F70C BL 0x259CF84
+	0x04F3F710 MOV X0, X20
+	0x04F3F714 MOV X1, X19
+	0x04F3F718 MOV X2, X31
+	0x04F3F71C BL 0x540AD90
+	0x04F3F720 ADRP X8, 0x10DA000
+	0x04F3F724 LDR X8, [X8 + 0x8C0]
+	0x04F3F728 MOV W1, W0
+	0x04F3F72C ADD X0, X31, 0xC
+	0x04F3F730 STR W31, [X31 + 0xC]
+	0x04F3F734 LDR X2, [X8]
+	0x04F3F738 BL 0x3BE5330
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x107B400]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0x10E04D0]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x04F3F73C LDR W0, [X31 + 0xC]
+	0x04F3F740 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

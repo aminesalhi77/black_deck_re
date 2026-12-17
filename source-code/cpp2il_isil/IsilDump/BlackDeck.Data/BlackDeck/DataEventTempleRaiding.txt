@@ -1,0 +1,570 @@
+Type: BlackDeck.DataEventTempleRaiding
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x028C9790 ADD X31, X31, 0x130
+	0x028C9794 RET
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Stage()
+
+Disassembly:
+	0x028C9798 BL 0x259D0A4
+	0x028C979C LDR X24, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.IDataEventTempleRaiding+EventType get_Type()
+
+Disassembly:
+	0x028C97A0 BL 0x259D0A4
+	0x028C97A4 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: BlackDeck.IDataEventTempleRaiding+TileContent get_Content()
+
+Disassembly:
+	0x028C97A8 MOV X0, X27
+	0x028C97AC BL 0x259D09C
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: BlackDeck.IConfigTempleRaiding get_Config()
+
+Disassembly:
+	0x028C97B0 LDR X24, [X31 + 0x10]
+	0x028C97B4 BL 0x259D0A4
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Collections.Generic.IEnumerable`1<UnityEngine.RectInt> get_Items()
+
+Disassembly:
+	0x028C97B8 BL 0x259D0A4
+	0x028C97BC LDR X24, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: UnityEngine.Vector2Int get_Cell()
+
+Disassembly:
+	0x028C97C0 BL 0x259D0A4
+	0x028C97C4 LDR X24, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> get_Loot()
+
+Disassembly:
+	0x028C97C8 BL 0x259D0A4
+	0x028C97CC LDR X24, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Int32 get_ClosedTilesCounter()
+
+Disassembly:
+	0x028C97D0 BL 0x259D0A4
+	0x028C97D4 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+
+Method: System.Int32 get_EmptyTilesCounter()
+
+Disassembly:
+	0x028C97D8 BL 0x259D0A4
+	0x028C97DC BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+76]
+	002 Return X0
+
+Method: System.Int32 get_StoneTilesCounter()
+
+Disassembly:
+	0x028C97E0 LDR X24, [X31 + 0x10]
+	0x028C97E4 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+80]
+	002 Return X0
+
+Method: System.Int32 get_RewardTilesCounter()
+
+Disassembly:
+	0x028C97E8 MOV X0, X28
+	0x028C97EC BL 0x259D09C
+
+ISIL:
+	001 Move W0, [X0+84]
+	002 Return X0
+
+Method: System.Int32 get_UnlockedStones()
+
+Disassembly:
+	0x028C97F0 BL 0x259D0A4
+	0x028C97F4 MOV X0, X26
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: System.Void .ctor(System.String eventId, System.Int32 stage, BlackDeck.IDataEventTempleRaiding+EventType type, BlackDeck.IConfigTempleRaiding config, System.Collections.Generic.IEnumerable`1<UnityEngine.RectInt> items)
+
+Disassembly:
+	0x028C97F8 BL 0x259D09C
+	0x028C97FC MOV X19, X0
+	0x028C9800 MOV X27, X31
+	0x028C9804 B 0x28C980C
+	0x028C9808 MOV X19, X0
+	0x028C980C CBZ X26, 0x28C9870
+	0x028C9810 LDR X8, [X26]
+	0x028C9814 ADRP X10, 0x36ED000
+	0x028C9818 LDRH W9, [X8 + 0x12E]
+	0x028C981C LDR X10, [X10 + 0x88]
+	0x028C9820 LDR X1, [X10]
+	0x028C9824 CBZ X9, 0x28C9848
+	0x028C9828 LDR X10, [X8 + 0xB0]
+	0x028C982C ADD X10, X10, 0x8
+	0x028C9830 LDUR X11, [X10 - 0x8]
+	0x028C9834 CMP X11, X1
+	0x028C9838 B.EQ 0x28C9858
+	0x028C983C SUBS X9, X9, 0x1
+	0x028C9840 ADD X10, X10, 0x10
+	0x028C9844 B.NE 0x28C9830
+	0x028C9848 MOV X0, X26
+	0x028C984C MOV W2, W31
+	0x028C9850 BL 0x25F4600
+	0x028C9854 B 0x28C9864
+	0x028C9858 LDRSW X9, [X10]
+	0x028C985C ADD X8, X8, X9, 0x4, LSL
+	0x028C9860 ADD X0, X8, 0x138
+	0x028C9864 LDP X8, X1, [X0]
+	0x028C9868 MOV X0, X26
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X23, X1
+	009 Move X1, X31
+	010 Move X19, X5
+	011 Move X20, X4
+	012 Move W21, W3
+	013 Move W22, W2
+	014 Move X24, X0
+	015 Call Object..ctor, X0
+	016 Move X0, X24
+	017 Move [X0+16], X23
+	018 Move X1, X23
+	019 Call 0x25A0DBC
+	020 Move X0, X24
+	021 Move [X24+24], W22
+	022 Move [X24+28], W21
+	023 Move [X0+40], X20
+	024 Move X1, X20
+	025 Call 0x25A0DBC
+	026 Move [X24+48], X19
+	027 Move X0, X24
+	028 Move X1, X19
+	029 Move X20, [X31+48]
+	030 Move X19, [X31+56]
+	031 Move X22, [X31+32]
+	032 Move X21, [X31+40]
+	033 Move X24, [X31+16]
+	034 Move X23, [X31+24]
+	035 Move X30, [X31+64]
+	036 Call 0x25A0DBC
+	037 Return 
+
+Method: System.Void .ctor(System.String eventId, System.Int32 stage, BlackDeck.IDataEventTempleRaiding+EventType type, BlackDeck.IConfigTempleRaiding config, System.Collections.Generic.IEnumerable`1<UnityEngine.RectInt> items, BlackDeck.IDataModelTempleRaiding dataModel, System.Int32 unlockedStones)
+
+Disassembly:
+	0x028C986C BLR X8
+	0x028C9870 CBZ X27, 0x28C9AB8
+	0x028C9874 MOV X0, X27
+	0x028C9878 BL 0x259D09C
+	0x028C987C B 0x28C9974
+	0x028C9880 B 0x28C9974
+	0x028C9884 B 0x28C9A20
+	0x028C9888 B 0x28C9974
+	0x028C988C B 0x28C9A1C
+	0x028C9890 MOV X19, X26
+	0x028C9894 B 0x28C9974
+	0x028C9898 B 0x28C9974
+	0x028C989C B 0x28C9974
+	0x028C98A0 B 0x28C9974
+	0x028C98A4 B 0x28C9A1C
+	0x028C98A8 B 0x28C9974
+	0x028C98AC B 0x28C98F0
+	0x028C98B0 B 0x28C9A1C
+	0x028C98B4 B 0x28C9A20
+	0x028C98B8 B 0x28C9A1C
+	0x028C98BC B 0x28C9A1C
+	0x028C98C0 B 0x28C9974
+	0x028C98C4 B 0x28C9974
+	0x028C98C8 B 0x28C9974
+	0x028C98CC B 0x28C9A1C
+	0x028C98D0 B 0x28C9974
+	0x028C98D4 B 0x28C9A1C
+	0x028C98D8 B 0x28C9A20
+	0x028C98DC B 0x28C9A20
+	0x028C98E0 B 0x28C98F0
+	0x028C98E4 B 0x28C98F0
+	0x028C98E8 B 0x28C98F0
+	0x028C98EC B 0x28C9A1C
+	0x028C98F0 MOV X24, X28
+	0x028C98F4 MOV X19, X0
+	0x028C98F8 CMP W1, 0x1
+	0x028C98FC B.NE 0x28C9930
+	0x028C9900 MOV X0, X19
+	0x028C9904 BL 0x5C702E0
+	0x028C9908 LDR X20, [X0]
+	0x028C990C BL 0x5C702F0
+	0x028C9910 ADRP X8, 0x36F9000
+	0x028C9914 LDR X8, [X8 + 0xF40]
+	0x028C9918 ADD X0, X31, 0x80
+	0x028C991C LDR X1, [X8]
+	0x028C9920 BL 0x47B9804
+	0x028C9924 CBZ X20, 0x28C976C
+	0x028C9928 MOV X0, X20
+	0x028C992C BL 0x259D09C
+	0x028C9930 MOV X20, X31
+	0x028C9934 B 0x28C993C
+	0x028C9938 MOV X19, X0
+	0x028C993C ADRP X8, 0x36F9000
+	0x028C9940 LDR X8, [X8 + 0xF40]
+	0x028C9944 LDR X1, [X8]
+	0x028C9948 ADD X0, X31, 0x80
+	0x028C994C BL 0x47B9804
+	0x028C9950 CBZ X20, 0x28C9AB8
+	0x028C9954 MOV X0, X20
+	0x028C9958 BL 0x259D09C
+	0x028C995C B 0x28C9974
+	0x028C9960 B 0x28C9974
+	0x028C9964 B 0x28C9A1C
+	0x028C9968 B 0x28C9A20
+	0x028C996C B 0x28C9974
+	0x028C9970 B 0x28C9974
+	0x028C9974 CMP W1, 0x1
+	0x028C9978 B.NE 0x28C9994
+	0x028C997C BL 0x5C702E0
+	0x028C9980 LDR X26, [X0]
+	0x028C9984 BL 0x5C702F0
+	0x028C9988 MOV W20, W31
+	0x028C998C CBNZ X27, 0x28C886C
+	0x028C9990 B 0x28C88CC
+	0x028C9994 MOV X19, X0
+	0x028C9998 MOV X26, X31
+	0x028C999C B 0x28C99A4
+	0x028C99A0 MOV X19, X0
+	0x028C99A4 CBZ X27, 0x28C9A08
+	0x028C99A8 LDR X8, [X27]
+	0x028C99AC ADRP X10, 0x36ED000
+	0x028C99B0 LDRH W9, [X8 + 0x12E]
+	0x028C99B4 LDR X10, [X10 + 0x88]
+	0x028C99B8 LDR X1, [X10]
+	0x028C99BC CBZ X9, 0x28C99E0
+	0x028C99C0 LDR X10, [X8 + 0xB0]
+	0x028C99C4 ADD X10, X10, 0x8
+	0x028C99C8 LDUR X11, [X10 - 0x8]
+	0x028C99CC CMP X11, X1
+	0x028C99D0 B.EQ 0x28C99F0
+	0x028C99D4 SUBS X9, X9, 0x1
+	0x028C99D8 ADD X10, X10, 0x10
+	0x028C99DC B.NE 0x28C99C8
+	0x028C99E0 MOV X0, X27
+	0x028C99E4 MOV W2, W31
+	0x028C99E8 BL 0x25F4600
+	0x028C99EC B 0x28C99FC
+	0x028C99F0 LDRSW X9, [X10]
+	0x028C99F4 ADD X8, X8, X9, 0x4, LSL
+	0x028C99F8 ADD X0, X8, 0x138
+	0x028C99FC LDP X8, X1, [X0]
+	0x028C9A00 MOV X0, X27
+	0x028C9A04 BLR X8
+	0x028C9A08 CBZ X26, 0x28C9AB8
+	0x028C9A0C MOV X0, X26
+	0x028C9A10 BL 0x259D09C
+	0x028C9A14 B 0x28C9A1C
+	0x028C9A18 B 0x28C9A1C
+	0x028C9A1C LDR X24, [X31 + 0x10]
+	0x028C9A20 CMP W1, 0x1
+	0x028C9A24 B.NE 0x28C9A40
+	0x028C9A28 BL 0x5C702E0
+	0x028C9A2C LDR X28, [X0]
+	0x028C9A30 BL 0x5C702F0
+	0x028C9A34 MOV W20, W31
+	0x028C9A38 CBNZ X27, 0x28C8270
+	0x028C9A3C B 0x28C82D0
+	0x028C9A40 MOV X19, X0
+	0x028C9A44 MOV X28, X31
+	0x028C9A48 B 0x28C9A50
+	0x028C9A4C MOV X19, X0
+	0x028C9A50 CBZ X27, 0x28C9AB4
+	0x028C9A54 LDR X8, [X27]
+	0x028C9A58 ADRP X10, 0x36ED000
+	0x028C9A5C LDRH W9, [X8 + 0x12E]
+	0x028C9A60 LDR X10, [X10 + 0x88]
+	0x028C9A64 LDR X1, [X10]
+	0x028C9A68 CBZ X9, 0x28C9A8C
+	0x028C9A6C LDR X10, [X8 + 0xB0]
+	0x028C9A70 ADD X10, X10, 0x8
+	0x028C9A74 LDUR X11, [X10 - 0x8]
+	0x028C9A78 CMP X11, X1
+	0x028C9A7C B.EQ 0x28C9A9C
+	0x028C9A80 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X31-80], X30
+	002 Move [X31-72], X27
+	003 Move [X31+16], X26
+	004 Move [X31+24], X25
+	005 Move [X31+32], X24
+	006 Move [X31+40], X23
+	007 Move [X31+48], X22
+	008 Move [X31+56], X21
+	009 Move [X31+64], X20
+	010 Move [X31+72], X19
+	011 Move W8, [0x3B5B634]
+	012 Move W19, W7
+	013 Move X20, X6
+	014 Move X22, X5
+	015 Move X23, X4
+	016 Move W24, W3
+	017 Move W25, W2
+	018 Move X26, X1
+	019 Move X21, X0
+	020 Move TEMP, X8
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 JumpIfEqual {28}
+	024 Move X0, [0x36FDE58]
+	025 Call 0x25A0E10
+	026 Move W8, 1
+	027 Move [X27+1588], W8
+	028 Move X0, X21
+	029 Move X1, X26
+	030 Move W2, W25
+	031 Move W3, W24
+	032 Move X4, X23
+	033 Move X5, X22
+	034 Call DataEventTempleRaiding..ctor, X0, X1, X2, X3, X4, X5
+	035 Compare X20, 0
+	036 JumpIfEqual {142}
+	037 Move X8, [X20]
+	038 Move X22, [0x36FDE58]
+	039 NotImplemented "Instruction LDRH not yet implemented."
+	040 Move X1, [X22]
+	041 Compare X9, 0
+	042 JumpIfEqual {49}
+	043 Move X10, [X8+176]
+	044 Add X10, X10, 8
+	045 NotImplemented "Instruction LDUR not yet implemented."
+	046 NotImplemented "Instruction CMP not yet implemented."
+	047 Subtract X9, X9, 1
+	048 Add X10, X10, 16
+	049 Move W2, 4
+	050 Move X0, X20
+	051 Call 0x25F8600
+	052 Move W9, [X10]
+	053 Add W9, W9, 4
+	054 Add X8, X8, W9
+	055 Add X0, X8, 312
+	056 Move X8, [X0]
+	057 Move X1, [X0+8]
+	058 Move X0, X20
+	059 NotImplemented "Instruction BLR not yet implemented."
+	060 Move [X21+72], W0
+	061 Move X8, [X20]
+	062 Move X1, [X22]
+	063 NotImplemented "Instruction LDRH not yet implemented."
+	064 Compare X9, 0
+	065 JumpIfEqual {72}
+	066 Move X10, [X8+176]
+	067 Add X10, X10, 8
+	068 NotImplemented "Instruction LDUR not yet implemented."
+	069 NotImplemented "Instruction CMP not yet implemented."
+	070 Subtract X9, X9, 1
+	071 Add X10, X10, 16
+	072 Move W2, 5
+	073 Move X0, X20
+	074 Call 0x25F8600
+	075 Move W9, [X10]
+	076 Add W9, W9, 5
+	077 Add X8, X8, W9
+	078 Add X0, X8, 312
+	079 Move X8, [X0]
+	080 Move X1, [X0+8]
+	081 Move X0, X20
+	082 NotImplemented "Instruction BLR not yet implemented."
+	083 Move [X21+76], W0
+	084 Move X8, [X20]
+	085 Move X1, [X22]
+	086 NotImplemented "Instruction LDRH not yet implemented."
+	087 Compare X9, 0
+	088 JumpIfEqual {95}
+	089 Move X10, [X8+176]
+	090 Add X10, X10, 8
+	091 NotImplemented "Instruction LDUR not yet implemented."
+	092 NotImplemented "Instruction CMP not yet implemented."
+	093 Subtract X9, X9, 1
+	094 Add X10, X10, 16
+	095 Move W2, 6
+	096 Move X0, X20
+	097 Call 0x25F8600
+	098 Move W9, [X10]
+	099 Add W9, W9, 6
+	100 Add X8, X8, W9
+	101 Add X0, X8, 312
+	102 Move X8, [X0]
+	103 Move X1, [X0+8]
+	104 Move X0, X20
+	105 NotImplemented "Instruction BLR not yet implemented."
+	106 Move [X21+80], W0
+	107 Move X8, [X20]
+	108 Move X1, [X22]
+	109 NotImplemented "Instruction LDRH not yet implemented."
+	110 Compare X9, 0
+	111 JumpIfEqual {118}
+	112 Move X10, [X8+176]
+	113 Add X10, X10, 8
+	114 NotImplemented "Instruction LDUR not yet implemented."
+	115 NotImplemented "Instruction CMP not yet implemented."
+	116 Subtract X9, X9, 1
+	117 Add X10, X10, 16
+	118 Move W2, 7
+	119 Move X0, X20
+	120 Call 0x25F8600
+	121 Move W9, [X10]
+	122 Add W9, W9, 7
+	123 Add X8, X8, W9
+	124 Add X0, X8, 312
+	125 Move X8, [X0]
+	126 Move X1, [X0+8]
+	127 Move X0, X20
+	128 NotImplemented "Instruction BLR not yet implemented."
+	129 Move [X21+84], W0
+	130 Move [X21+88], W19
+	131 Move X20, [X31+64]
+	132 Move X19, [X31+72]
+	133 Move X22, [X31+48]
+	134 Move X21, [X31+56]
+	135 Move X24, [X31+32]
+	136 Move X23, [X31+40]
+	137 Move X26, [X31+16]
+	138 Move X25, [X31+24]
+	139 Move X30, [X31+80]
+	140 Move X27, [X31+88]
+	141 Return 
+	142 Call 0x25A10A4
+
+Method: System.Void .ctor(System.String eventId, System.Int32 stage, BlackDeck.IDataEventTempleRaiding+EventType type, BlackDeck.IConfigTempleRaiding config, System.Collections.Generic.IEnumerable`1<UnityEngine.RectInt> items, BlackDeck.IDataModelTempleRaiding dataModel, System.Int32 unlockedStones, System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> randomLoot = null)
+
+Disassembly:
+	0x028C9A84 ADD X10, X10, 0x10
+	0x028C9A88 B.NE 0x28C9A74
+	0x028C9A8C MOV X0, X27
+	0x028C9A90 MOV W2, W31
+	0x028C9A94 BL 0x25F4600
+	0x028C9A98 B 0x28C9AA8
+	0x028C9A9C LDRSW X9, [X10]
+	0x028C9AA0 ADD X8, X8, X9, 0x4, LSL
+	0x028C9AA4 ADD X0, X8, 0x138
+	0x028C9AA8 LDP X8, X1, [X0]
+	0x028C9AAC MOV X0, X27
+	0x028C9AB0 BLR X8
+	0x028C9AB4 CBNZ X28, 0x28C9AC0
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+32], X20
+	004 Move [X31+40], X19
+	005 Move X19, [X31+48]
+	006 Move X20, X0
+	007 Call DataEventTempleRaiding..ctor, X0, X1, X2, X3, X4, X5, X6, X7
+	008 Move [X20+64], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+32]
+	012 Move X19, [X31+40]
+	013 Move X30, [X31+16]
+	014 Add X31, X31, 48
+	015 Call 0x25A0DBC
+	016 Return 
+
+Method: System.Void .ctor(System.String eventId, System.Int32 stage, BlackDeck.IDataEventTempleRaiding+EventType type, BlackDeck.IConfigTempleRaiding config, System.Collections.Generic.IEnumerable`1<UnityEngine.RectInt> items, BlackDeck.IDataModelTempleRaiding dataModel, System.Int32 unlockedStones, BlackDeck.IDataEventTempleRaiding+TileContent tileContent, UnityEngine.Vector2Int cell, System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> randomLoot = null)
+
+Disassembly:
+	0x028C9AB8 MOV X0, X19
+	0x028C9ABC BL 0x2682F48
+	0x028C9AC0 MOV X0, X28
+	0x028C9AC4 BL 0x259D09C
+	0x028C9AC8 BL 0x22DA5F4
+	0x028C9ACC STP X30, X21, [X31 - 0x20]!
+	0x028C9AD0 STP X20, X19, [X31 + 0x10]
+	0x028C9AD4 ADRP X21, 0x3B57000
+	0x028C9AD8 ADRP X20, 0x36F1000
+	0x028C9ADC LDRB W8, [X21 + 0x638]
+	0x028C9AE0 LDR X20, [X20 + 0x758]
+	0x028C9AE4 MOV X19, X0
+	0x028C9AE8 TBNZ X8, 0x0, 0x28C9B0C
+	0x028C9AEC ADRP X0, 0x36F9000
+	0x028C9AF0 LDR X0, [X0 + 0xFD8]
+	0x028C9AF4 BL 0x259CE10
+	0x028C9AF8 ADRP X0, 0x36F1000
+	0x028C9AFC LDR X0, [X0 + 0x758]
+	0x028C9B00 BL 0x259CE10
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+32], X22
+	004 Move [X31+40], X21
+	005 Move [X31+48], X20
+	006 Move [X31+56], X19
+	007 Move W21, [X31+64]
+	008 Move X22, [X31+72]
+	009 Move X19, [X31+80]
+	010 Move X20, X0
+	011 Call DataEventTempleRaiding..ctor, X0, X1, X2, X3, X4, X5, X6, X7
+	012 Move [X20+64], X19
+	013 Move X0, X20
+	014 Move X1, X19
+	015 Call 0x25A0DBC
+	016 Move [X20-32], W21
+	017 Move [X20-8], X22
+	018 Move X20, [X31+48]
+	019 Move X19, [X31+56]
+	020 Move X22, [X31+32]
+	021 Move X21, [X31+40]
+	022 Move X30, [X31+16]
+	023 Add X31, X31, 64
+	024 Return 
+

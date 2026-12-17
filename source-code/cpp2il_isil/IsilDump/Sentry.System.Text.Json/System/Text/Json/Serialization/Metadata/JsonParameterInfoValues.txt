@@ -1,0 +1,108 @@
+Type: System.Text.Json.Serialization.Metadata.JsonParameterInfoValues
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x051284C0 ADRP X9, 0xF00000
+	0x051284C4 LDR X8, [X22]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Name(System.String value)
+
+Disassembly:
+	0x051284C8 LDR X9, [X9 + 0xDD0]
+	0x051284CC MOV X21, X0
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Type get_ParameterType()
+
+Disassembly:
+	0x051284D0 LDR W10, [X8 + 0xE0]
+	0x051284D4 LDR X20, [X9]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_ParameterType(System.Type value)
+
+Disassembly:
+	0x051284D8 CBNZ W10, 0x51284E4
+	0x051284DC MOV X0, X8
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void set_Position(System.Int32 value)
+
+Disassembly:
+	0x051284E0 BL 0x259CF84
+	0x051284E4 MOV X0, X20
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Boolean get_HasDefaultValue()
+
+Disassembly:
+	0x051284E8 MOV X1, X31
+	0x051284EC BL 0x4E209DC
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Void set_HasDefaultValue(System.Boolean value)
+
+Disassembly:
+	0x051284F0 CBZ X21, 0x5128EC0
+	0x051284F4 LDR W8, [X21 + 0x18]
+	0x051284F8 CMP W8, 0x1
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+36], W8
+	003 Return 
+
+Method: System.Object get_DefaultValue()
+
+Disassembly:
+	0x051284FC B.EQ 0x5128E84
+	0x05128500 CBZ W8, 0x5128E84
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_DefaultValue(System.Object value)
+
+Disassembly:
+	0x05128504 LDP X22, X21, [X21 + 0x20]
+	0x05128508 MOV X20, X0
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0512850C CBZ X20, 0x5128EC0
+	0x05128510 LDR X8, [X20]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

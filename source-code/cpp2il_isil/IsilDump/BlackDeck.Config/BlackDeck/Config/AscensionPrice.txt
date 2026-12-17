@@ -1,0 +1,163 @@
+Type: BlackDeck.Config.AscensionPrice
+
+Method: BlackDeck.ConfigEnums+AttackTypes BlackDeck.IAscensionPrice.get_AttackType()
+
+Disassembly:
+	0x02873278 LDR X1, [X27]
+	0x0287327C LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IAscensionPrice.get_IsHero()
+
+Disassembly:
+	0x02873280 CBZ X9, 0x28732A4
+	0x02873284 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+RarityType BlackDeck.IAscensionPrice.get_Rarity()
+
+Disassembly:
+	0x02873288 ADD X10, X10, 0x8
+	0x0287328C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IAscensionPrice.get_Ascension()
+
+Disassembly:
+	0x02873290 CMP X11, X1
+	0x02873294 B.EQ 0x28732B4
+	0x02873298 SUBS X9, X9, 0x1
+	0x0287329C ADD X10, X10, 0x10
+	0x028732A0 B.NE 0x287328C
+	0x028732A4 MOV X0, X24
+	0x028732A8 MOV W2, W31
+	0x028732AC BL 0x25F4600
+	0x028732B0 B 0x28732C0
+	0x028732B4 LDRSW X9, [X10]
+	0x028732B8 ADD X8, X8, X9, 0x4, LSL
+	0x028732BC ADD X0, X8, 0x138
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+56]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IResourcePrice> BlackDeck.IAscensionPrice.get_PriceItems()
+
+Disassembly:
+	0x028732C0 LDP X8, X1, [X0]
+	0x028732C4 MOV X0, X24
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void OnBeforeSerialize()
+
+Disassembly:
+	0x028732C8 BLR X8
+	0x028732CC MOV X1, X0
+	0x028732D0 CBZ X22, 0x2873900
+	0x028732D4 ADRP X8, 0x374D000
+	0x028732D8 LDR X8, [X8 + 0x190]
+	0x028732DC LDR X2, [X8]
+	0x028732E0 MOV X0, X22
+	0x028732E4 BL 0x46690A4
+	0x028732E8 TBZ X0, 0x0, 0x28733C4
+	0x028732EC LDR X8, [X24]
+	0x028732F0 LDR X1, [X27]
+	0x028732F4 LDRH W9, [X8 + 0x12E]
+	0x028732F8 CBZ X9, 0x287331C
+	0x028732FC LDR X10, [X8 + 0xB0]
+	0x02873300 ADD X10, X10, 0x8
+	0x02873304 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move [X31+72], X19
+	004 Move X19, X0
+	005 Move W0, [X0+28]
+	006 Add X8, X31, 8
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+24]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+48], W8
+	012 Move [X31+2], V0
+	013 Move [X19+56], W8
+	014 Move [X19+40], V0
+	015 Move X30, [X31+64]
+	016 Move X19, [X31+72]
+	017 Add X31, X31, 80
+	018 Return 
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x02873308 CMP X11, X1
+	0x0287330C B.EQ 0x287332C
+	0x02873310 SUBS X9, X9, 0x1
+	0x02873314 ADD X10, X10, 0x10
+	0x02873318 B.NE 0x2873304
+	0x0287331C MOV X0, X24
+	0x02873320 MOV W2, W31
+	0x02873324 BL 0x25F4600
+	0x02873328 B 0x2873338
+	0x0287332C LDRSW X9, [X10]
+	0x02873330 ADD X8, X8, X9, 0x4, LSL
+	0x02873334 ADD X0, X8, 0x138
+	0x02873338 LDP X8, X1, [X0]
+	0x0287333C MOV X0, X24
+	0x02873340 BLR X8
+	0x02873344 MOV X1, X0
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move [X31+72], X19
+	004 Move X19, X0
+	005 Move W0, [X0+28]
+	006 Add X8, X31, 8
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+24]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+48], W8
+	012 Move [X31+2], V0
+	013 Move [X19+56], W8
+	014 Move [X19+40], V0
+	015 Move X30, [X31+64]
+	016 Move X19, [X31+72]
+	017 Add X31, X31, 80
+	018 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02872C68 MOV X21, X0
+	0x02872C6C ADRP X8, 0x374E000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

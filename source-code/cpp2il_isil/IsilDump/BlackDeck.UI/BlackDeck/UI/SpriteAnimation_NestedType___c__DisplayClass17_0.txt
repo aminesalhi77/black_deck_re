@@ -1,0 +1,39 @@
+Type: BlackDeck.UI.SpriteAnimation+<>c__DisplayClass17_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F11978 BL 0x259CE10
+	0x02F1197C MOVZ W8, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <set_IsPremiumFX>b__0(UnityEngine.GameObject fx)
+
+Disassembly:
+	0x02F121B4 ADRP X10, 0x30A8000
+	0x02F121B8 LDR X8, [X20]
+	0x02F121BC LDR X10, [X10 + 0x548]
+	0x02F121C0 LDRH W9, [X8 + 0x12E]
+	0x02F121C4 LDR X1, [X10]
+	0x02F121C8 CBZ X9, 0x2F121EC
+	0x02F121CC LDR X10, [X8 + 0xB0]
+	0x02F121D0 ADD X10, X10, 0x8
+	0x02F121D4 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move W8, [X0+16]
+	005 Move X0, X1
+	006 Move X2, X31
+	007 Move W1, W8
+	008 Move X30, [X31+16]
+	009 Call GameObject.SetActive, X0, X1
+	010 Return 
+	011 Call 0x25A10A4
+

@@ -1,0 +1,20 @@
+Type: System.Buffers.ReadOnlySequence
+
+Method: System.Int32 ArrayToSequenceStart(System.Int32 startIndex)
+
+Disassembly:
+	0x050B64C4 LDR X8, [X20]
+
+ISIL:
+	001 Return X0
+
+Method: System.Int32 ArrayToSequenceEnd(System.Int32 endIndex)
+
+Disassembly:
+	0x050B64C8 ADD W22, W19, 0x1
+	0x050B64CC CBZ X8, 0x50B64E0
+
+ISIL:
+	001 Or W0, W0, 0x80000000
+	002 Return X0
+

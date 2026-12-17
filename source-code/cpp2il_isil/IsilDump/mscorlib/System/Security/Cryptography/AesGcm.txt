@@ -1,0 +1,282 @@
+Type: System.Security.Cryptography.AesGcm
+
+Method: System.Void .ctor(System.Byte[] key)
+
+Disassembly:
+	0x04CC0F70 LDR X1, [X21 + 0x40]
+	0x04CC0F74 CBZ X1, 0x4CC0FD4
+	0x04CC0F78 CMP X1, X20
+	0x04CC0F7C B.EQ 0x4CC11BC
+	0x04CC0F80 MOV X8, X1
+	0x04CC0F84 LDR X8, [X8 + 0x40]
+	0x04CC0F88 CBZ X8, 0x4CC0F94
+	0x04CC0F8C CMP X8, X20
+	0x04CC0F90 B.NE 0x4CC0F84
+	0x04CC0F94 CBNZ X8, 0x4CC11BC
+	0x04CC0F98 ADRP X8, 0x134C000
+	0x04CC0F9C LDR X8, [X8 + 0x218]
+	0x04CC0FA0 LDR X8, [X8]
+	0x04CC0FA4 LDR X8, [X8 + 0xB8]
+	0x04CC0FA8 LDRB W8, [X8]
+	0x04CC0FAC CBNZ W8, 0x4CC0FC8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Call Object..ctor, X0
+	005 Move X0, [0x133D1D0]
+	006 Call 0x25A0E24
+	007 Call 0x25A1098
+	008 Move X1, X31
+	009 Move X19, X0
+	010 Call PlatformNotSupportedException..ctor, X0
+	011 Move X0, [0x134FFD0]
+	012 Call 0x25A0E24
+	013 Move X1, X0
+	014 Move X0, X19
+	015 Call 0x25A0F74
+
+Method: System.Void .ctor(System.ReadOnlySpan`1<System.Byte> key)
+
+Disassembly:
+	0x04CC0FB0 LDR X8, [X1]
+	0x04CC0FB4 MOV X0, X1
+	0x04CC0FB8 LDP X9, X8, [X8 + 0x1C8]
+	0x04CC0FBC MOV X1, X8
+	0x04CC0FC0 BLR X9
+	0x04CC0FC4 MOV X1, X0
+	0x04CC0FC8 MOV X0, X20
+	0x04CC0FCC STR X1, [X0 + 0x40]!
+	0x04CC0FD0 BL 0x259CDBC
+	0x04CC0FD4 ADRP X9, 0x134C000
+	0x04CC0FD8 LDR X9, [X9 + 0x180]
+	0x04CC0FDC LDR X8, [X21]
+	0x04CC0FE0 LDR X9, [X9]
+	0x04CC0FE4 LDRB W11, [X8 + 0x130]
+	0x04CC0FE8 LDRB W10, [X9 + 0x130]
+	0x04CC0FEC CMP W11, W10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Call Object..ctor, X0
+	005 Move X0, [0x133D1D0]
+	006 Call 0x25A0E24
+	007 Call 0x25A1098
+	008 Move X1, X31
+	009 Move X19, X0
+	010 Call PlatformNotSupportedException..ctor, X0
+	011 Move X0, [0x134FFD8]
+	012 Call 0x25A0E24
+	013 Move X1, X0
+	014 Move X0, X19
+	015 Call 0x25A0F74
+
+Method: System.Security.Cryptography.KeySizes get_NonceByteSizes()
+
+Disassembly:
+	0x04CC0FF0 B.CC 0x4CC1008
+	0x04CC0FF4 LDR X12, [X8 + 0xC8]
+	0x04CC0FF8 SUB X11, X10, 0x1
+	0x04CC0FFC LDR X12, [X12, X11, LSL #3]
+	0x04CC1000 CMP X12, X9
+	0x04CC1004 B.EQ 0x4CC1158
+	0x04CC1008 LDR X1, [X21 + 0x18]
+	0x04CC100C MOV X0, X20
+	0x04CC1010 BL 0x4CC12C4
+	0x04CC1014 LDR X0, [X21 + 0x10]
+	0x04CC1018 CBZ X0, 0x4CC10D0
+	0x04CC101C MOV X1, X31
+	0x04CC1020 BL 0x4E35BD4
+	0x04CC1024 ADRP X19, 0x12F4000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x133D1D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0x134EFE0]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Security.Cryptography.KeySizes get_TagByteSizes()
+
+Disassembly:
+	0x04CC1028 LDR X19, [X19 + 0x898]
+	0x04CC102C MOV X21, X0
+	0x04CC1030 LDR X1, [X19]
+	0x04CC1034 BL 0x259CF88
+	0x04CC1038 MOV X22, X20
+	0x04CC103C STR X0, [X22 + 0x10]!
+	0x04CC1040 LDR X1, [X19]
+	0x04CC1044 MOV X0, X21
+	0x04CC1048 BL 0x259CF88
+	0x04CC104C MOV X1, X0
+	0x04CC1050 MOV X0, X22
+	0x04CC1054 BL 0x259CDBC
+	0x04CC1058 B 0x4CC10D0
+	0x04CC105C LDRSW X9, [X10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x133C1D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0x134EFE8]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Void Decrypt(System.Byte[] nonce, System.Byte[] ciphertext, System.Byte[] tag, System.Byte[] plaintext, System.Byte[] associatedData = null)
+
+Disassembly:
+	0x04CC1060 ADD X8, X8, X9, 0x4, LSL
+	0x04CC1064 ADD X0, X8, 0x138
+	0x04CC1068 LDP X8, X1, [X0]
+	0x04CC106C MOV X0, X21
+	0x04CC1070 BLR X8
+	0x04CC1074 ADRP X8, 0x134B000
+	0x04CC1078 LDR X8, [X8 + 0xE8]
+	0x04CC107C MOV X21, X0
+	0x04CC1080 LDR X8, [X8]
+	0x04CC1084 MOV X0, X8
+	0x04CC1088 BL 0x259D098
+	0x04CC108C ADRP X8, 0x134B000
+	0x04CC1090 ADRP X9, 0x134B000
+	0x04CC1094 LDR X8, [X8 + 0xF8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x133C1D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0x134EFF0]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Void Decrypt(System.ReadOnlySpan`1<System.Byte> nonce, System.ReadOnlySpan`1<System.Byte> ciphertext, System.ReadOnlySpan`1<System.Byte> tag, System.Span`1<System.Byte> plaintext, System.ReadOnlySpan`1<System.Byte> associatedData = null)
+
+Disassembly:
+	0x04CC1098 LDR X9, [X9 + 0xF0]
+	0x04CC109C MOV X1, X22
+	0x04CC10A0 MOV X2, X21
+	0x04CC10A4 LDR X3, [X8]
+	0x04CC10A8 LDR X4, [X9]
+	0x04CC10AC MOV X6, X20
+	0x04CC10B0 MOV X7, X31
+	0x04CC10B4 MOV X23, X0
+	0x04CC10B8 MOV X5, X4
+	0x04CC10BC STR X31, [X31]
+	0x04CC10C0 BL 0x4CC02C4
+	0x04CC10C4 MOV X0, X20
+	0x04CC10C8 MOV X1, X23
+	0x04CC10CC BL 0x4CC16B8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x133C1D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0x134EFF8]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x04CC10D0 LDR X1, [X31 + 0x10]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Encrypt(System.Byte[] nonce, System.Byte[] plaintext, System.Byte[] ciphertext, System.Byte[] tag, System.Byte[] associatedData = null)
+
+Disassembly:
+	0x04CC10D4 CBZ X1, 0x4CC10FC
+	0x04CC10D8 MOV X0, X20
+	0x04CC10DC LDP X20, X19, [X31 + 0x70]
+	0x04CC10E0 LDP X22, X21, [X31 + 0x60]
+	0x04CC10E4 LDP X24, X23, [X31 + 0x50]
+	0x04CC10E8 LDP X26, X25, [X31 + 0x40]
+	0x04CC10EC LDP X28, X27, [X31 + 0x30]
+	0x04CC10F0 LDP X29, X30, [X31 + 0x20]
+	0x04CC10F4 ADD X31, X31, 0x80
+	0x04CC10F8 B 0x4CC12C4
+	0x04CC10FC LDP X20, X19, [X31 + 0x70]
+	0x04CC1100 LDP X22, X21, [X31 + 0x60]
+	0x04CC1104 LDP X24, X23, [X31 + 0x50]
+	0x04CC1108 LDP X26, X25, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x133C1D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [X0]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Void Encrypt(System.ReadOnlySpan`1<System.Byte> nonce, System.ReadOnlySpan`1<System.Byte> plaintext, System.Span`1<System.Byte> ciphertext, System.Span`1<System.Byte> tag, System.ReadOnlySpan`1<System.Byte> associatedData = null)
+
+Disassembly:
+	0x04CC110C LDP X28, X27, [X31 + 0x30]
+	0x04CC1110 LDP X29, X30, [X31 + 0x20]
+	0x04CC1114 ADD X31, X31, 0x80
+	0x04CC1118 RET
+	0x04CC111C LDRH W9, [X8 + 0x12E]
+	0x04CC1120 LDR X1, [X22]
+	0x04CC1124 CBZ X9, 0x4CC1148
+	0x04CC1128 LDR X10, [X8 + 0xB0]
+	0x04CC112C ADD X10, X10, 0x8
+	0x04CC1130 LDUR X11, [X10 - 0x8]
+	0x04CC1134 CMP X11, X1
+	0x04CC1138 B.EQ 0x4CC118C
+	0x04CC113C SUBS X9, X9, 0x1
+	0x04CC1140 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x133C1D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0x134F008]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+

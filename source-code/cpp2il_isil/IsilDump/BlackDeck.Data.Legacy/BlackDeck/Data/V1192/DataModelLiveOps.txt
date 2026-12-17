@@ -1,0 +1,344 @@
+Type: BlackDeck.Data.V1192.DataModelLiveOps
+
+Method: BlackDeck.Data.V1192.LiveOpsStatus get_Status()
+
+Disassembly:
+	0x028F0F9C STRB W8, [X20 + 0x74A]
+	0x028F0FA0 STP X31, X31, [X31 + 0x60]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Status(BlackDeck.Data.V1192.LiveOpsStatus value)
+
+Disassembly:
+	0x028F0FA4 STR X31, [X31 + 0x70]
+	0x028F0FA8 LDR X8, [X19 + 0x18]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_Points()
+
+Disassembly:
+	0x028F0FAC CBZ X8, 0x28F1118
+	0x028F0FB0 LDR X0, [X8 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_Points(System.Int32 value)
+
+Disassembly:
+	0x028F0FB4 CBZ X0, 0x28F111C
+	0x028F0FB8 ADRP X8, 0x36D4000
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Boolean get_IsNew()
+
+Disassembly:
+	0x028F0FBC LDR X8, [X8 + 0x9F8]
+	0x028F0FC0 LDR W20, [X19]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_IsNew(System.Boolean value)
+
+Disassembly:
+	0x028F0FC4 LDR X21, [X19 + 0x20]
+	0x028F0FC8 LDR X1, [X8]
+	0x028F0FCC ADD X8, X31, 0x30
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Boolean get_IsAnnounced()
+
+Disassembly:
+	0x028F0FD0 BL 0x3A11228
+	0x028F0FD4 LDR V0, [X31 + 0x3]
+
+ISIL:
+	001 Move W0, [X0+25]
+	002 Return X0
+
+Method: System.Void set_IsAnnounced(System.Boolean value)
+
+Disassembly:
+	0x028F0FD8 LDR X8, [X31 + 0x40]
+	0x028F0FDC ADRP X22, 0x36D4000
+	0x028F0FE0 LDR X22, [X22 + 0x9E8]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+25], W8
+	003 Return 
+
+Method: System.Boolean get_IsClaimed()
+
+Disassembly:
+	0x028F0FE4 STR V0, [X31 + 0x6]
+	0x028F0FE8 STR X8, [X31 + 0x70]
+
+ISIL:
+	001 Move W0, [X0+26]
+	002 Return X0
+
+Method: System.Void set_IsClaimed(System.Boolean value)
+
+Disassembly:
+	0x028F0FEC LDR X1, [X22]
+	0x028F0FF0 ADD X0, X31, 0x60
+	0x028F0FF4 BL 0x47B9808
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+26], W8
+	003 Return 
+
+Method: System.Boolean get_IsNeedStartedPopup()
+
+Disassembly:
+	0x028F0FF8 TBZ X0, 0x0, 0x28F1048
+	0x028F0FFC CBZ X21, 0x28F1110
+
+ISIL:
+	001 Move W0, [X0+27]
+	002 Return X0
+
+Method: System.Void set_IsNeedStartedPopup(System.Boolean value)
+
+Disassembly:
+	0x028F1000 LDR X8, [X21 + 0x10]
+	0x028F1004 LDR X23, [X31 + 0x70]
+	0x028F1008 ADD X0, X8, 0x1
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+27], W8
+	003 Return 
+
+Method: System.Boolean get_IsNeedEndedPopup()
+
+Disassembly:
+	0x028F100C STR X0, [X21 + 0x10]
+	0x028F1010 ADD X8, X31, 0x8
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_IsNeedEndedPopup(System.Boolean value)
+
+Disassembly:
+	0x028F1014 MOV X1, X31
+	0x028F1018 BL 0x2695B28
+	0x028F101C LDUR V0, [X31 + 0x8]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+28], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028F1020 LDUR V1, [X31 + 0x18]
+	0x028F1024 LDR X8, [X31 + 0x28]
+	0x028F1028 STP V0, V1, [X31 + 0x30]
+	0x028F102C STR X8, [X31 + 0x50]
+	0x028F1030 CBZ X23, 0x28F1114
+	0x028F1034 LDR X8, [X31 + 0x50]
+	0x028F1038 LDP V1, V0, [X31 + 0x30]
+	0x028F103C STR X8, [X23 + 0x80]
+	0x028F1040 STP V1, V0, [X23 + 0x60]
+	0x028F1044 B 0x28F0FEC
+	0x028F1048 MOV X21, X31
+	0x028F104C TBZ X20, 0x1F, 0x28F1064
+	0x028F1050 ADRP X8, 0x36D3000
+	0x028F1054 LDR X8, [X8 + 0x9E0]
+	0x028F1058 LDR X1, [X8]
+	0x028F105C ADD X0, X31, 0x60
+	0x028F1060 BL 0x47B9804
+	0x028F1064 CBNZ X21, 0x28F1120
+	0x028F1068 MOVN W8, 0x1
+	0x028F106C STR W8, [X19]
+	0x028F1070 ADRP X20, 0x3B2E000
+	0x028F1074 LDRB W8, [X20 + 0xF34]
+	0x028F1078 CBNZ W8, 0x28F1090
+	0x028F107C ADRP X0, 0x36CB000
+	0x028F1080 LDR X0, [X0 + 0x5F8]
+	0x028F1084 BL 0x259CE10
+	0x028F1088 MOVZ W8, 0x1
+	0x028F108C STRB W8, [X20 + 0xF34]
+	0x028F1090 LDR X19, [X19 + 0x8]
+	0x028F1094 CBZ X19, 0x28F10FC
+	0x028F1098 ADRP X10, 0x36CB000
+	0x028F109C LDR X8, [X19]
+	0x028F10A0 LDR X10, [X10 + 0x5F8]
+	0x028F10A4 LDRH W9, [X8 + 0x12E]
+	0x028F10A8 LDR X1, [X10]
+	0x028F10AC CBZ X9, 0x28F10D0
+	0x028F10B0 LDR X10, [X8 + 0xB0]
+	0x028F10B4 ADD X10, X10, 0x8
+	0x028F10B8 LDUR X11, [X10 - 0x8]
+	0x028F10BC CMP X11, X1
+	0x028F10C0 B.EQ 0x28F10E0
+	0x028F10C4 SUBS X9, X9, 0x1
+	0x028F10C8 ADD X10, X10, 0x10
+	0x028F10CC B.NE 0x28F10B8
+	0x028F10D0 MOVZ W2, 0x2
+	0x028F10D4 MOV X0, X19
+	0x028F10D8 BL 0x25F4600
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x3B3372C]
+	008 Move X22, [0x36D7AE8]
+	009 Move X20, [0x36D7AF8]
+	010 Move X21, [0x36D7DF0]
+	011 Move X19, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {24}
+	016 Move X0, [0x36D7DF0]
+	017 Call 0x25A0E10
+	018 Move X0, [0x36D7AF8]
+	019 Call 0x25A0E10
+	020 Move X0, [0x36D7AE8]
+	021 Call 0x25A0E10
+	022 Move W8, 1
+	023 Move [X23+1836], W8
+	024 Move X0, X19
+	025 Move X1, X31
+	026 Call Object..ctor, X0
+	027 Move X0, [X22]
+	028 Call 0x25A1098
+	029 Move X1, [X20]
+	030 Move X20, X0
+	031 Call List`1<Object>..ctor, X0
+	032 Move X0, X19
+	033 Move [X0+32], X20
+	034 Move X1, X20
+	035 Call 0x25A0DBC
+	036 Move X0, [X21]
+	037 Call 0x25A1098
+	038 Move X20, X0
+	039 Call DataModelIndexSummon..ctor, X0
+	040 Move [X19+40], X20
+	041 Move X0, X19
+	042 Move X1, X20
+	043 Move X20, [X31+32]
+	044 Move X19, [X31+40]
+	045 Move X22, [X31+16]
+	046 Move X21, [X31+24]
+	047 Move X30, [X31+48]
+	048 Move X23, [X31+56]
+	049 Call 0x25A0DBC
+	050 Return 
+
+Method: System.Void .ctor(BlackDeck.Data.V1192.DataModelIndexSummon summonIndex)
+
+Disassembly:
+	0x028F10DC B 0x28F10F0
+	0x028F10E0 LDR W9, [X10]
+	0x028F10E4 ADD W9, W9, 0x2
+	0x028F10E8 ADD X8, X8, W9, 0x4, SXTW
+	0x028F10EC ADD X0, X8, 0x138
+	0x028F10F0 LDP X8, X1, [X0]
+	0x028F10F4 MOV X0, X19
+	0x028F10F8 BLR X8
+	0x028F10FC LDP X20, X19, [X31 + 0xA0]
+	0x028F1100 LDP X22, X21, [X31 + 0x90]
+	0x028F1104 LDP X30, X23, [X31 + 0x80]
+	0x028F1108 ADD X31, X31, 0xB0
+	0x028F110C RET
+	0x028F1110 BL 0x259D0A4
+	0x028F1114 BL 0x259D0A4
+	0x028F1118 BL 0x259D0A4
+	0x028F111C BL 0x259D0A4
+	0x028F1120 MOV X0, X21
+	0x028F1124 BL 0x259D09C
+	0x028F1128 B 0x28F1134
+	0x028F112C B 0x28F1134
+	0x028F1130 B 0x28F1134
+	0x028F1134 MOV X22, X1
+	0x028F1138 MOV X23, X0
+	0x028F113C B 0x28F1190
+	0x028F1140 B 0x28F114C
+	0x028F1144 B 0x28F114C
+	0x028F1148 B 0x28F114C
+	0x028F114C MOV X23, X0
+	0x028F1150 CMP W1, 0x1
+	0x028F1154 B.NE 0x28F116C
+	0x028F1158 MOV X0, X23
+	0x028F115C BL 0x5C702E0
+	0x028F1160 LDR X21, [X0]
+	0x028F1164 BL 0x5C702F0
+	0x028F1168 B 0x28F104C
+	0x028F116C MOV X22, X1
+	0x028F1170 MOV X21, X31
+	0x028F1174 TBZ X20, 0x1F, 0x28F118C
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x3B3372D]
+	008 Move X22, [0x36D7AE8]
+	009 Move X21, [0x36D7AF8]
+	010 Move X19, X1
+	011 Move X20, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {22}
+	016 Move X0, [0x36D7AF8]
+	017 Call 0x25A0E10
+	018 Move X0, [0x36D7AE8]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X23+1837], W8
+	022 Move X0, X20
+	023 Move X1, X31
+	024 Call Object..ctor, X0
+	025 Move X0, [X22]
+	026 Call 0x25A1098
+	027 Move X1, [X21]
+	028 Move X21, X0
+	029 Call List`1<Object>..ctor, X0
+	030 Move X0, X20
+	031 Move [X0+32], X21
+	032 Move X1, X21
+	033 Call 0x25A0DBC
+	034 Move [X20+40], X19
+	035 Move X0, X20
+	036 Move X1, X19
+	037 Move X20, [X31+32]
+	038 Move X19, [X31+40]
+	039 Move X22, [X31+16]
+	040 Move X21, [X31+24]
+	041 Move X30, [X31+48]
+	042 Move X23, [X31+56]
+	043 Call 0x25A0DBC
+	044 Return 
+

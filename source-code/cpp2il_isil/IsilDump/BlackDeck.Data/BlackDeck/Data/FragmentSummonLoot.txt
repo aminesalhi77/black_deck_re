@@ -1,0 +1,96 @@
+Type: BlackDeck.Data.FragmentSummonLoot
+
+Method: System.Boolean get_IsIncome()
+
+Disassembly:
+	0x029E3514 MOV X0, X19
+	0x029E3518 LDR X9, [X8 + 0x2E8]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_IsIncome(System.Boolean value)
+
+Disassembly:
+	0x029E351C LDR X2, [X8 + 0x2F0]
+	0x029E3520 BLR X9
+	0x029E3524 LDR X8, [X19]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Int32 get_Count()
+
+Disassembly:
+	0x029E3528 MOV X0, X19
+	0x029E352C LDP X9, X1, [X8 + 0x1E8]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_Count(System.Int32 value)
+
+Disassembly:
+	0x029E3530 BLR X9
+	0x029E3534 LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Int32 get_All()
+
+Disassembly:
+	0x029E3538 LDR X30, [X31 + 0x20]
+	0x029E353C ADD X31, X31, 0x40
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_All(System.Int32 value)
+
+Disassembly:
+	0x029E3540 RET
+	0x029E3544 BL 0x259D0A4
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.String get_CardId()
+
+Disassembly:
+	0x029E3548 SUB X31, X31, 0x30
+	0x029E354C STP X30, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_CardId(System.String value)
+
+Disassembly:
+	0x029E3550 STP X20, X19, [X31 + 0x20]
+	0x029E3554 ADRP X20, 0x3A3D000
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029E3558 LDRB W8, [X20 + 0xC00]
+	0x029E355C MOV X19, X1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

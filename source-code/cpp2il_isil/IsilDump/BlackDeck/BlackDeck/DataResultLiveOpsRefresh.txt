@@ -1,0 +1,33 @@
+Type: BlackDeck.DataResultLiveOpsRefresh
+
+Method: System.Boolean get_IsRefresh()
+
+Disassembly:
+	0x03374E9C LDR X30, [X31], #0x40
+	0x03374EA0 BR X5
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_IsRefresh(System.Boolean value)
+
+Disassembly:
+	0x03374EA4 STP X30, X27, [X31 - 0x50]!
+	0x03374EA8 STP X26, X25, [X31 + 0x10]
+	0x03374EAC STP X24, X23, [X31 + 0x20]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03374EB0 STP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Call BaseResult..ctor, X0
+	002 Return 
+

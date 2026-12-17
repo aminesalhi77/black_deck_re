@@ -1,0 +1,39 @@
+Type: BlackDeck.Data.DataLogicUtils+<>c__DisplayClass36_1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0299DB78 LDRB W10, [X26 + 0xA40]
+	0x0299DB7C STP X8, X9, [X31]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GenerateStartDeck>b__1(BlackDeck.Data.DataModelCard card)
+
+Disassembly:
+	0x0299DB80 CBNZ W10, 0x299DB98
+	0x0299DB84 ADRP X0, 0x3618000
+	0x0299DB88 LDR X0, [X0 + 0xF50]
+	0x0299DB8C BL 0x259CE10
+	0x0299DB90 MOVZ W8, 0x1
+	0x0299DB94 STRB W8, [X26 + 0xA40]
+	0x0299DB98 LDR X0, [X23]
+	0x0299DB9C LDR W8, [X0 + 0xE0]
+	0x0299DBA0 CBNZ W8, 0x299DBA8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+24]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

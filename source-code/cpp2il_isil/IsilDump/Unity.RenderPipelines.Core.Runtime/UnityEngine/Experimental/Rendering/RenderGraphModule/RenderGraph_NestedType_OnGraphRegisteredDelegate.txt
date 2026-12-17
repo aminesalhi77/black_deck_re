@@ -1,0 +1,196 @@
+Type: UnityEngine.Experimental.Rendering.RenderGraphModule.RenderGraph+OnGraphRegisteredDelegate
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x0587FF68 TBNZ X8, 0x0, 0x587FF70
+	0x0587FF6C BL 0x25F44FC
+	0x0587FF70 CBZ X20, 0x587FFA8
+	0x0587FF74 LDR X8, [X0 + 0xB8]
+	0x0587FF78 LDR X1, [X23]
+	0x0587FF7C MOV X0, X20
+	0x0587FF80 LDR X2, [X8]
+	0x0587FF84 BL 0x5875D70
+	0x0587FF88 MOV W9, W31
+	0x0587FF8C MOVZ W8, 0x1
+	0x0587FF90 TBNZ X24, 0x0, 0x587FEE8
+	0x0587FF94 LDP X20, X19, [X31 + 0x30]
+	0x0587FF98 LDP X22, X21, [X31 + 0x20]
+	0x0587FF9C LDP X24, X23, [X31 + 0x10]
+	0x0587FFA0 LDR X30, [X31], #0x40
+	0x0587FFA4 RET
+	0x0587FFA8 BL 0x259D0A4
+	0x0587FFAC BL 0x259D0AC
+	0x0587FFB0 STR X30, [X31 - 0x30]!
+	0x0587FFB4 STP X22, X21, [X31 + 0x10]
+	0x0587FFB8 STP X20, X19, [X31 + 0x20]
+	0x0587FFBC ADRP X22, 0xBB2000
+	0x0587FFC0 LDRB W8, [X22 + 0x924]
+	0x0587FFC4 MOV W19, W2
+	0x0587FFC8 MOV W20, W1
+	0x0587FFCC MOV X21, X0
+	0x0587FFD0 TBNZ X8, 0x0, 0x587FFE8
+	0x0587FFD4 ADRP X0, 0x77F000
+	0x0587FFD8 LDR X0, [X0 + 0x628]
+	0x0587FFDC BL 0x259CE10
+	0x0587FFE0 MOVZ W8, 0x1
+	0x0587FFE4 STRB W8, [X22 + 0x924]
+	0x0587FFE8 LDR X0, [X21 + 0x10]
+	0x0587FFEC CBZ X0, 0x5880030
+	0x0587FFF0 ADRP X8, 0x77F000
+	0x0587FFF4 LDR X8, [X8 + 0x628]
+	0x0587FFF8 LDR W1, [X21 + 0x18]
+	0x0587FFFC MOV W2, W31
+	0x05880000 LDR X3, [X8]
+	0x05880004 BL 0x472ED08
+	0x05880008 LDR X0, [X21 + 0x20]
+	0x0588000C CBZ X0, 0x5880030
+	0x05880010 LDR X8, [X0]
+	0x05880014 AND W1, W20, 0x1
+	0x05880018 MOV W2, W19
+	0x0588001C LDP X20, X19, [X31 + 0x20]
+	0x05880020 LDP X4, X3, [X8 + 0x198]
+	0x05880024 LDP X22, X21, [X31 + 0x10]
+	0x05880028 LDR X30, [X31], #0x30
+	0x0588002C BR X4
+	0x05880030 BL 0x259D0A4
+	0x05880034 STR X30, [X31 - 0x10]!
+	0x05880038 LDR X0, [X0 + 0x20]
+	0x0588003C CBZ X0, 0x5880050
+	0x05880040 LDR X8, [X0]
+	0x05880044 LDP X3, X2, [X8 + 0x178]
+	0x05880048 LDR X30, [X31], #0x10
+	0x0588004C BR X3
+	0x05880050 BL 0x259D0A4
+	0x05880054 STP X30, X21, [X31 - 0x20]!
+	0x05880058 STP X20, X19, [X31 + 0x10]
+	0x0588005C ADRP X20, 0xBB1000
+	0x05880060 LDRB W8, [X20 + 0x925]
+	0x05880064 MOV X19, X0
+	0x05880068 TBNZ X8, 0x0, 0x5880080
+	0x0588006C ADRP X0, 0x77E000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X2+8]
+	007 Move X19, X0
+	008 Move [X0+40], X2
+	009 Move X20, X2
+	010 Move [X0+16], X8
+	011 Move [X0+32], X1
+	012 Move X21, X1
+	013 Call 0x25A0DBC
+	014 Move W22, [X20+82]
+	015 Move X0, X20
+	016 Move [X19+64], X19
+	017 Call 0x25A0F0C
+	018 Move TEMP, X0
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfNotEqual {24}
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Add X8, X8, 3676
+	024 Compare W22, 0
+	025 JumpIfEqual {32}
+	026 Compare X21, 0
+	027 Invalid "Jump target not found in method."
+	028 Move X8, [X19+16]
+	029 Move X9, [X19+32]
+	030 Move [X19+24], X8
+	031 Move [X19+64], X9
+	032 Move W8, [X19+112]
+	033 Compare W8, 0
+	034 Invalid "Jump target not found in method."
+	035 Move X0, X20
+	036 Call 0x25A0F04
+	037 Move W21, W0
+	038 Move X0, X20
+	039 Call 0x25A1498
+	040 Move TEMP, X21
+	041 And TEMP, TEMP, 1
+	042 Compare TEMP, 1
+	043 JumpIfNotEqual {50}
+	044 Move TEMP, X0
+	045 And TEMP, TEMP, 1
+	046 Compare TEMP, 1
+	047 Invalid "Jump target not found in method."
+	048 Add X8, X8, 3928
+	049 Add X8, X8, 3644
+	050 Move TEMP, X0
+	051 And TEMP, TEMP, 1
+	052 Compare TEMP, 1
+	053 Invalid "Jump target not found in method."
+	054 Add X8, X8, 3736
+	055 Add X8, X8, 3868
+	056 Add X8, X8, 3692
+	057 Move [X19+24], X8
+	058 Add X8, X8, 3572
+	059 Move [X19+56], X8
+	060 Move X20, [X31+32]
+	061 Move X19, [X31+40]
+	062 Move X22, [X31+16]
+	063 Move X21, [X31+24]
+	064 Move X30, [X31+48]
+	065 Return 
+	066 Add X1, X1, 3928
+	067 Move X0, X31
+	068 Call 0x25A10C0
+	069 Move X1, X31
+	070 Call 0x25A0F74
+
+Method: System.Void Invoke(UnityEngine.Experimental.Rendering.RenderGraphModule.RenderGraph graph)
+
+Disassembly:
+	0x05880070 LDR X0, [X0 + 0x630]
+	0x05880074 BL 0x259CE10
+	0x05880078 MOVZ W8, 0x1
+	0x0588007C STRB W8, [X20 + 0x925]
+	0x05880080 LDR W8, [X19 + 0x18]
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X3, [X0+24]
+	003 Move X2, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X3
+
+Method: System.IAsyncResult BeginInvoke(UnityEngine.Experimental.Rendering.RenderGraphModule.RenderGraph graph, System.AsyncCallback callback, System.Object object)
+
+Disassembly:
+	0x05880084 CMP W8, 0x1
+	0x05880088 B.LT 0x58800D0
+	0x0588008C ADRP X21, 0x77E000
+	0x05880090 LDR X21, [X21 + 0x630]
+	0x05880094 MOV W20, W31
+	0x05880098 LDR X0, [X19 + 0x10]
+	0x0588009C CBZ X0, 0x58800EC
+	0x058800A0 LDR X2, [X21]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move [X31], X1
+	005 Add X1, X31, 0
+	006 Call 0x25A0DCC
+	007 Move X30, [X31+16]
+	008 Add X31, X31, 32
+	009 Return X0
+
+Method: System.Void EndInvoke(System.IAsyncResult result)
+
+Disassembly:
+	0x058800A4 MOV W1, W20
+	0x058800A8 BL 0x472EDCC
+	0x058800AC LDR X0, [X0]
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call 0x25A0DD0
+	004 Return 
+

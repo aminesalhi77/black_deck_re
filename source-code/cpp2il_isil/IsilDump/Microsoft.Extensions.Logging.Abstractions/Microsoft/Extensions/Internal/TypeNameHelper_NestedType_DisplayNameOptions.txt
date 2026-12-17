@@ -1,0 +1,64 @@
+Type: Microsoft.Extensions.Internal.TypeNameHelper+DisplayNameOptions
+
+Method: System.Void .ctor(System.Boolean fullName, System.Boolean includeGenericParameterNames, System.Boolean includeGenericParameters, System.Char nestedTypeDelimiter)
+
+Disassembly:
+	0x04C0D25C ADRP X8, 0x13FB000
+	0x04C0D260 LDR X8, [X8 + 0x5C8]
+	0x04C0D264 ADD X0, X31, 0x0
+	0x04C0D268 MOV X3, X31
+	0x04C0D26C LDR X1, [X8]
+	0x04C0D270 BL 0x4DF2DFC
+	0x04C0D274 ADRP X8, 0x13FB000
+	0x04C0D278 LDR X8, [X8 + 0x5D0]
+
+ISIL:
+	001 And W8, W1, 1
+	002 And W9, W2, 1
+	003 And W10, W3, 1
+	004 Move [X0], W8
+	005 Move [X0+1], W10
+	006 Move [X0+2], W9
+	007 NotImplemented "Instruction STRH not yet implemented."
+	008 Return 
+
+Method: System.Boolean get_FullName()
+
+Disassembly:
+	0x04C0DE04 LDR X8, [X20]
+	0x04C0DE08 MOV X0, X21
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Boolean get_IncludeGenericParameters()
+
+Disassembly:
+	0x04C0DE0C LDR X1, [X8 + 0x40]
+	0x04C0DE10 BL 0x259CF88
+
+ISIL:
+	001 Move W0, [X0+1]
+	002 Return X0
+
+Method: System.Boolean get_IncludeGenericParameterNames()
+
+Disassembly:
+	0x04C0DE14 CBZ X0, 0x4C0DFCC
+	0x04C0DE18 LDR W8, [X20 + 0x18]
+
+ISIL:
+	001 Move W0, [X0+2]
+	002 Return X0
+
+Method: System.Char get_NestedTypeDelimiter()
+
+Disassembly:
+	0x04C0DE1C CMP W8, 0x4
+	0x04C0DE20 B.LS 0x4C0DF80
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+

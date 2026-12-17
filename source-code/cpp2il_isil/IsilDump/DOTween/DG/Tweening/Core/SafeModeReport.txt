@@ -1,0 +1,127 @@
+Type: DG.Tweening.Core.SafeModeReport
+
+Method: System.Int32 get_totMissingTargetOrFieldErrors()
+
+Disassembly:
+	0x033E65D0 CBNZ W8, 0x33E65E8
+	0x033E65D4 ADRP X0, 0x2BCF000
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void set_totMissingTargetOrFieldErrors(System.Int32 value)
+
+Disassembly:
+	0x033E65D8 LDR X0, [X0 + 0xA60]
+	0x033E65DC BL 0x259CE10
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Int32 get_totCallbackErrors()
+
+Disassembly:
+	0x033E65E0 MOVZ W8, 0x1
+	0x033E65E4 STRB W8, [X19 + 0xE32]
+
+ISIL:
+	001 Move W0, [X0+4]
+	002 Return X0
+
+Method: System.Void set_totCallbackErrors(System.Int32 value)
+
+Disassembly:
+	0x033E65E8 ADRP X8, 0x2BCF000
+	0x033E65EC LDR X8, [X8 + 0xA60]
+
+ISIL:
+	001 Move [X0+4], W1
+	002 Return 
+
+Method: System.Int32 get_totStartupErrors()
+
+Disassembly:
+	0x033E65F0 ADRP X19, 0x303C000
+	0x033E65F4 LDRB W9, [X19 + 0xE18]
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Void set_totStartupErrors(System.Int32 value)
+
+Disassembly:
+	0x033E65F8 FSUB S9, S9, S11
+	0x033E65FC LDR X8, [X8]
+
+ISIL:
+	001 Move [X0+8], W1
+	002 Return 
+
+Method: System.Int32 get_totUnsetErrors()
+
+Disassembly:
+	0x033E6600 FSUB S8, S8, S10
+	0x033E6604 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move W0, [X0+12]
+	002 Return X0
+
+Method: System.Void set_totUnsetErrors(System.Int32 value)
+
+Disassembly:
+	0x033E6608 LDP S13, S12, [X8 + 0x28]
+	0x033E660C CBNZ W9, 0x33E6624
+
+ISIL:
+	001 Move [X0+12], W1
+	002 Return 
+
+Method: System.Void Add(DG.Tweening.Core.SafeModeReport+SafeModeReportType type)
+
+Disassembly:
+	0x033E6610 ADRP X0, 0x2BCF000
+	0x033E6614 LDR X0, [X0 + 0xC20]
+	0x033E6618 BL 0x259CE10
+	0x033E661C MOVZ W8, 0x1
+	0x033E6620 STRB W8, [X19 + 0xE18]
+	0x033E6624 ADRP X19, 0x2BCF000
+	0x033E6628 LDR X19, [X19 + 0xC20]
+	0x033E662C FMUL S0, S13, S13
+	0x033E6630 FMUL S1, S12, S12
+	0x033E6634 FADD S10, S0, S1
+	0x033E6638 LDR X0, [X19]
+	0x033E663C FMUL S0, S9, S9
+	0x033E6640 FMUL S1, S8, S8
+	0x033E6644 FADD S11, S0, S1
+	0x033E6648 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Add X0, X0, 12
+	005 Add X0, X0, 8
+	006 Add X0, X0, 4
+	007 Move W8, [X0]
+	008 Add W8, W8, 1
+	009 Move [X0], W8
+	010 Return 
+
+Method: System.Int32 GetTotErrors()
+
+Disassembly:
+	0x033E5730 TBZ X8, 0x0, 0x33E574C
+	0x033E5734 TBNZ X20, 0x0, 0x33E574C
+	0x033E5738 LDR X0, [X19 + 0x60]
+	0x033E573C CBZ X0, 0x33E574C
+
+ISIL:
+	001 Move V0, [X0]
+	002 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	003 Move W0, S0
+	004 Return X0
+

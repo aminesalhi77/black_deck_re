@@ -1,0 +1,55 @@
+Type: BlackDeck.DataEventMarketLootRefresh
+
+Method: System.Boolean get_IsBuy()
+
+Disassembly:
+	0x028C9554 CBZ X0, 0x28C9798
+	0x028C9558 LDR X8, [X0]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_IsBuy(System.Boolean value)
+
+Disassembly:
+	0x028C955C ADRP X24, 0x36F2000
+	0x028C9560 LDR X1, [X27]
+	0x028C9564 MOV X20, X0
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Int32 get_TimeToFree()
+
+Disassembly:
+	0x028C9568 LDRH W9, [X8 + 0x12E]
+	0x028C956C LDR X24, [X24 + 0xA8]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_TimeToFree(System.Int32 value)
+
+Disassembly:
+	0x028C9570 CBZ X9, 0x28C9594
+	0x028C9574 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028C9578 ADD X10, X10, 0x8
+	0x028C957C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

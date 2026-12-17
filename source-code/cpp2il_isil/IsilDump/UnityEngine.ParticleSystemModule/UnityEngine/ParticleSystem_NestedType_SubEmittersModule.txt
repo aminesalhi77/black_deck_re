@@ -1,0 +1,87 @@
+Type: UnityEngine.ParticleSystem+SubEmittersModule
+
+Method: System.Void .ctor(UnityEngine.ParticleSystem particleSystem)
+
+Disassembly:
+	0x05A2E4A0 STR W31, [X31 + 0x18]
+	0x05A2E4A4 STR X31, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_enabled()
+
+Disassembly:
+	0x05A2EFD4 STP X20, X19, [X31 + 0x60]
+	0x05A2EFD8 ADRP X22, 0xA09000
+	0x05A2EFDC ADRP X21, 0x600000
+	0x05A2EFE0 LDRB W8, [X22 + 0x26D]
+	0x05A2EFE4 LDR X21, [X21 + 0xF0]
+	0x05A2EFE8 MOV X19, X1
+	0x05A2EFEC MOV X20, X0
+	0x05A2EFF0 MOV V8.16B, V3.16B
+	0x05A2EFF4 MOV V9.16B, V2.16B
+	0x05A2EFF8 MOV V10.16B, V1.16B
+	0x05A2EFFC MOV V11.16B, V0.16B
+	0x05A2F000 TBNZ X8, 0x0, 0x5A2F018
+	0x05A2F004 ADRP X0, 0x5FF000
+	0x05A2F008 LDR X0, [X0 + 0xF0]
+	0x05A2F00C BL 0x259CE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X1, [0xA0CFA0]
+	005 Move X19, X0
+	006 Compare X1, 0
+	007 JumpIfNotEqual {12}
+	008 Add X0, X0, 959
+	009 Call 0x25A0DD4
+	010 Move X1, X0
+	011 Move [X20+4000], X0
+	012 Move X0, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 CallNoReturn X1
+
+Method: System.Boolean get_enabled_Injected(ref UnityEngine.ParticleSystem+SubEmittersModule _unity_self)
+
+Disassembly:
+	0x05A2F010 MOVZ W8, 0x1
+	0x05A2F014 STRB W8, [X22 + 0x26D]
+	0x05A2F018 LDR X0, [X21]
+	0x05A2F01C LDR W8, [X0 + 0xE0]
+	0x05A2F020 CBNZ W8, 0x5A2F028
+	0x05A2F024 BL 0x259CF84
+	0x05A2F028 LDUR V0, [X20 + 0xC]
+	0x05A2F02C LDR V1, [X20]
+	0x05A2F030 MOVZ W8, 0x7F800000
+	0x05A2F034 ADD X1, X31, 0x0
+	0x05A2F038 STUR V0, [X31 + 0xC]
+	0x05A2F03C STR V1, [X31]
+	0x05A2F040 FMOV S4, W8
+	0x05A2F044 MOV X0, X31
+	0x05A2F048 MOV V0.16B, V11.16B
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X1, [0xA0BFA0]
+	005 Move X19, X0
+	006 Compare X1, 0
+	007 JumpIfNotEqual {12}
+	008 Add X0, X0, 959
+	009 Call 0x25A0DD4
+	010 Move X1, X0
+	011 Move [X20+4000], X0
+	012 Move X0, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 CallNoReturn X1
+

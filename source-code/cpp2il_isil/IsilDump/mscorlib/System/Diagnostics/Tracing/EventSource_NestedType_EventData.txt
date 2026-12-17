@@ -1,0 +1,32 @@
+Type: System.Diagnostics.Tracing.EventSource+EventData
+
+Method: System.Void set_DataPointer(System.IntPtr value)
+
+Disassembly:
+	0x04DD85D4 LDR X8, [X0]
+	0x04DD85D8 LDR X9, [X8 + 0x218]
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.Void set_Size(System.Int32 value)
+
+Disassembly:
+	0x04DD85DC LDR X3, [X8 + 0x220]
+	0x04DD85E0 MOV X1, X21
+
+ISIL:
+	001 Move [X0+8], W1
+	002 Return 
+
+Method: System.Void set_Reserved(System.Int32 value)
+
+Disassembly:
+	0x04DD85E4 MOV W2, W20
+	0x04DD85E8 BLR X9
+
+ISIL:
+	001 Move [X0+12], W1
+	002 Return 
+

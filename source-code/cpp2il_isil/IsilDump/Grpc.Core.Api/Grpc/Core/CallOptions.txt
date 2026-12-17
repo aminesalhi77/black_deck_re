@@ -1,0 +1,142 @@
+Type: Grpc.Core.CallOptions
+
+Method: System.Void .ctor(Grpc.Core.Metadata headers = null, System.Nullable`1<System.DateTime> deadline = null, System.Threading.CancellationToken cancellationToken = null, Grpc.Core.WriteOptions writeOptions = null, Grpc.Core.ContextPropagationToken propagationToken = null, Grpc.Core.CallCredentials credentials = null)
+
+Disassembly:
+	0x04BD9164 CBNZ W8, 0x4BD917C
+	0x04BD9168 ADRP X0, 0x141F000
+	0x04BD916C LDR X0, [X0 + 0xE40]
+	0x04BD9170 BL 0x259CE10
+	0x04BD9174 MOVZ W8, 0x1
+	0x04BD9178 STRB W8, [X21 + 0xA00]
+	0x04BD917C LDR X0, [X20]
+	0x04BD9180 ADRP X25, 0x142D000
+	0x04BD9184 ADRP X22, 0x142D000
+	0x04BD9188 LDR W8, [X0 + 0xE0]
+	0x04BD918C LDR X25, [X25 + 0xBE8]
+	0x04BD9190 LDR X22, [X22 + 0xBE0]
+	0x04BD9194 CBNZ W8, 0x4BD91A0
+	0x04BD9198 BL 0x259CF84
+	0x04BD919C LDR X0, [X20]
+	0x04BD91A0 LDR X8, [X0 + 0xB8]
+	0x04BD91A4 ADRP X23, 0x142D000
+	0x04BD91A8 ADRP X24, 0x142D000
+	0x04BD91AC LDR X23, [X23 + 0xBF0]
+	0x04BD91B0 LDR X24, [X24 + 0xC00]
+	0x04BD91B4 LDR X0, [X25]
+	0x04BD91B8 ADRP X25, 0x142D000
+	0x04BD91BC ADRP X26, 0x142D000
+	0x04BD91C0 ADRP X27, 0x142D000
+	0x04BD91C4 LDR X21, [X8 + 0x10]
+	0x04BD91C8 LDR X25, [X25 + 0xBF8]
+	0x04BD91CC LDR X26, [X26 + 0xBD8]
+	0x04BD91D0 LDR X27, [X27 + 0xBD0]
+	0x04BD91D4 BL 0x259D098
+	0x04BD91D8 LDR X2, [X22]
+	0x04BD91DC MOV X1, X21
+	0x04BD91E0 MOV X20, X0
+	0x04BD91E4 BL 0x46723F8
+	0x04BD91E8 MOV W21, W31
+	0x04BD91EC LDR X8, [X19]
+	0x04BD91F0 LDR X1, [X23]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move X19, X7
+	010 Move X20, X6
+	011 Move X21, X5
+	012 Move X22, X4
+	013 Move X23, X3
+	014 Move X24, X2
+	015 Move X25, X0
+	016 Move [X0], X1
+	017 Call 0x25A0DBC
+	018 Move X0, X25
+	019 Move [X25+8], X24
+	020 Move [X25+16], X23
+	021 Move [X0+24], X22
+	022 Move X1, X31
+	023 Call 0x25A0DBC
+	024 Move X0, X25
+	025 Move [X0+32], X21
+	026 Move X1, X21
+	027 Call 0x25A0DBC
+	028 Move X0, X25
+	029 Move [X0+40], X20
+	030 Move X1, X20
+	031 Call 0x25A0DBC
+	032 Move [X25+48], X19
+	033 Move X0, X25
+	034 Move X1, X19
+	035 Call 0x25A0DBC
+	036 Move X20, [X31+48]
+	037 Move X19, [X31+56]
+	038 Move X22, [X31+32]
+	039 Move X21, [X31+40]
+	040 Move X24, [X31+16]
+	041 Move X23, [X31+24]
+	042 Move [X25+8], W31
+	043 Move X30, [X31+64]
+	044 Move X25, [X31+72]
+	045 Return 
+
+Method: Grpc.Core.Metadata get_Headers()
+
+Disassembly:
+	0x04BD91F4 LDRH W9, [X8 + 0x12E]
+	0x04BD91F8 CBZ X9, 0x4BD921C
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Nullable`1<System.DateTime> get_Deadline()
+
+Disassembly:
+	0x04BD91FC LDR X10, [X8 + 0xB0]
+	0x04BD9200 ADD X10, X10, 0x8
+	0x04BD9204 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X8, [X0+8]
+	002 Move X1, [X0+16]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Threading.CancellationToken get_CancellationToken()
+
+Disassembly:
+	0x04BD9208 CMP X11, X1
+	0x04BD920C B.EQ 0x4BD922C
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: Grpc.Core.WriteOptions get_WriteOptions()
+
+Disassembly:
+	0x04BD9210 SUBS X9, X9, 0x1
+	0x04BD9214 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: Grpc.Core.CallCredentials get_Credentials()
+
+Disassembly:
+	0x04BD9218 B.NE 0x4BD9204
+	0x04BD921C MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+

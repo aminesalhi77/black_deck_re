@@ -1,0 +1,56 @@
+Type: BlackDeck.NetworkParametersProfileCheck
+
+Method: System.Void .ctor(System.Collections.Generic.IReadOnlyDictionary`2<System.String, System.UInt64> revisions, System.String bundleName, System.Int32 abGroup)
+
+Disassembly:
+	0x03379654 LDR X0, [X20 + 0x18]
+	0x03379658 CBZ X0, 0x3379674
+	0x0337965C LDR X8, [X0]
+	0x03379660 LDR X1, [X19 + 0x18]
+	0x03379664 LDP X9, X2, [X8 + 0x138]
+	0x03379668 BLR X9
+	0x0337966C TBNZ X0, 0x0, 0x337967C
+	0x03379670 B 0x3379718
+	0x03379674 LDR X8, [X19 + 0x18]
+	0x03379678 CBNZ X8, 0x3379718
+	0x0337967C LDR X0, [X20 + 0x20]
+	0x03379680 CBZ X0, 0x337969C
+	0x03379684 LDR X8, [X0]
+	0x03379688 LDR X1, [X19 + 0x20]
+	0x0337968C LDP X9, X2, [X8 + 0x138]
+	0x03379690 BLR X9
+	0x03379694 TBNZ X0, 0x0, 0x33796A4
+	0x03379698 B 0x3379718
+	0x0337969C LDR X8, [X19 + 0x20]
+	0x033796A0 CBNZ X8, 0x3379718
+	0x033796A4 LDR X0, [X20 + 0x28]
+	0x033796A8 CBZ X0, 0x33796C4
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+136], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+144], X20
+	017 Move X0, X22
+	018 Move X1, X20
+	019 Call 0x25A0DBC
+	020 Move [X22+8], W19
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X30, [X31+48]
+	026 Return 
+

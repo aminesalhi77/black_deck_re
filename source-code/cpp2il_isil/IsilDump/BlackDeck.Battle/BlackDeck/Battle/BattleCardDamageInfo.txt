@@ -1,0 +1,212 @@
+Type: BlackDeck.Battle.BattleCardDamageInfo
+
+Method: BlackDeck.BigNumber get_Value()
+
+Disassembly:
+	0x02810E54 LDR X0, [X0 + 0x8A8]
+	0x02810E58 BL 0x259CE10
+	0x02810E5C ADRP X0, 0x37A6000
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Move X1, [X0+24]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_Value(BlackDeck.BigNumber value)
+
+Disassembly:
+	0x02810E60 LDR X0, [X0 + 0x598]
+	0x02810E64 BL 0x259CE10
+	0x02810E68 ADRP X0, 0x37A6000
+	0x02810E6C LDR X0, [X0 + 0x590]
+
+ISIL:
+	001 Move [X0+24], X2
+	002 Move [X0-8], X1
+	003 Move X1, X31
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Boolean get_IsEvasion()
+
+Disassembly:
+	0x02810E70 BL 0x259CE10
+	0x02810E74 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_IsEvasion(System.Boolean value)
+
+Disassembly:
+	0x02810E78 STRB W8, [X29 + 0x11E]
+	0x02810E7C MOV X0, X20
+	0x02810E80 MOV X1, X31
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+32], W8
+	003 Return 
+
+Method: System.Boolean get_IsBlock()
+
+Disassembly:
+	0x02810E84 BL 0x4E560C0
+	0x02810E88 MOV X0, X31
+
+ISIL:
+	001 Move W0, [X0+33]
+	002 Return X0
+
+Method: System.Void set_IsBlock(System.Boolean value)
+
+Disassembly:
+	0x02810E8C STR W26, [X20 + 0x10]
+	0x02810E90 BL 0x4E09BD8
+	0x02810E94 STP X0, X1, [X20 + 0x18]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+33], W8
+	003 Return 
+
+Method: System.Boolean get_IsParry()
+
+Disassembly:
+	0x02810E98 LDR X0, [X28]
+	0x02810E9C BL 0x259D098
+
+ISIL:
+	001 Move W0, [X0+34]
+	002 Return X0
+
+Method: System.Void set_IsParry(System.Boolean value)
+
+Disassembly:
+	0x02810EA0 LDR X1, [X27]
+	0x02810EA4 MOV X26, X0
+	0x02810EA8 BL 0x3A0FFF8
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+34], W8
+	003 Return 
+
+Method: System.Boolean get_IsCritical()
+
+Disassembly:
+	0x02810EAC MOV X0, X20
+	0x02810EB0 STR X26, [X0 + 0x28]!
+
+ISIL:
+	001 Move W0, [X0+35]
+	002 Return X0
+
+Method: System.Void set_IsCritical(System.Boolean value)
+
+Disassembly:
+	0x02810EB4 MOV X1, X26
+	0x02810EB8 BL 0x259CDBC
+	0x02810EBC MOV X0, X20
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+35], W8
+	003 Return 
+
+Method: System.Boolean get_IsTankArmor()
+
+Disassembly:
+	0x02810EC0 STR X25, [X0 + 0x30]!
+	0x02810EC4 MOV X1, X25
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Void set_IsTankArmor(System.Boolean value)
+
+Disassembly:
+	0x02810EC8 BL 0x259CDBC
+	0x02810ECC MOV X25, X20
+	0x02810ED0 STR X24, [X25 + 0x38]!
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+36], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02810ED4 MOV X0, X25
+	0x02810ED8 MOV X1, X24
+	0x02810EDC BL 0x259CDBC
+	0x02810EE0 MOV X0, X20
+	0x02810EE4 STR X23, [X0 + 0x40]!
+	0x02810EE8 MOV X1, X23
+	0x02810EEC BL 0x259CDBC
+	0x02810EF0 LDR X23, [X25]
+	0x02810EF4 CBZ X23, 0x281103C
+	0x02810EF8 ADRP X24, 0x37AC000
+	0x02810EFC LDR X8, [X23]
+	0x02810F00 LDR X24, [X24 + 0x8A8]
+	0x02810F04 LDRH W9, [X8 + 0x12E]
+	0x02810F08 LDR X1, [X24]
+	0x02810F0C CBZ X9, 0x2810F30
+	0x02810F10 LDR X10, [X8 + 0xB0]
+	0x02810F14 ADD X10, X10, 0x8
+	0x02810F18 LDUR X11, [X10 - 0x8]
+	0x02810F1C CMP X11, X1
+	0x02810F20 B.EQ 0x2810F40
+	0x02810F24 SUBS X9, X9, 0x1
+	0x02810F28 ADD X10, X10, 0x10
+	0x02810F2C B.NE 0x2810F18
+	0x02810F30 MOV X0, X23
+	0x02810F34 MOV W2, W31
+	0x02810F38 BL 0x25F4600
+	0x02810F3C B 0x2810F4C
+	0x02810F40 LDRSW X9, [X10]
+	0x02810F44 ADD X8, X8, X9, 0x4, LSL
+	0x02810F48 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3C14110]
+	006 Move X21, [0x37AD7D0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x37AD7D0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+272], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+224]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0x25A0F84
+	021 Move W0, W31
+	022 Move X1, X31
+	023 Call BigNumber.op_Implicit, X0
+	024 Move [X19+16], X0
+	025 Move X0, X19
+	026 Move [X0+24], X1
+	027 Move X1, X31
+	028 Call 0x25A0DBC
+	029 Move X0, X19
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X1, X31
+	033 Move X30, [X31+32]
+	034 Move X21, [X31+40]
+	035 Call Object..ctor, X0
+	036 Return 
+

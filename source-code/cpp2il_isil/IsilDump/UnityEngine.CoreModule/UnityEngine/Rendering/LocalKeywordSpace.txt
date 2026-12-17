@@ -1,0 +1,112 @@
+Type: UnityEngine.Rendering.LocalKeywordSpace
+
+Method: System.Boolean Equals(System.Object o)
+
+Disassembly:
+	0x05A02340 CBNZ X1, 0x5A02358
+	0x05A02344 ADRP X0, 0xFFFFFFFFFB5E6000
+	0x05A02348 ADD X0, X0, 0x821
+	0x05A0234C BL 0x259CDD4
+	0x05A02350 MOV X1, X0
+	0x05A02354 STR X0, [X20 + 0x590]
+	0x05A02358 MOV W0, W19
+	0x05A0235C LDP X20, X19, [X31 + 0x10]
+	0x05A02360 LDR X30, [X31], #0x20
+	0x05A02364 BR X1
+	0x05A02368 STR X30, [X31 - 0x20]!
+	0x05A0236C STP X20, X19, [X31 + 0x10]
+	0x05A02370 ADRP X20, 0xA34000
+	0x05A02374 LDR X1, [X20 + 0x598]
+	0x05A02378 MOV W19, W0
+	0x05A0237C CBNZ X1, 0x5A02394
+	0x05A02380 ADRP X0, 0xFFFFFFFFFB5E0000
+	0x05A02384 ADD X0, X0, 0xE98
+	0x05A02388 BL 0x259CDD4
+	0x05A0238C MOV X1, X0
+	0x05A02390 STR X0, [X20 + 0x598]
+	0x05A02394 MOV W0, W19
+	0x05A02398 LDP X20, X19, [X31 + 0x10]
+	0x05A0239C LDR X30, [X31], #0x20
+	0x05A023A0 BR X1
+	0x05A023A4 STR X30, [X31 - 0x20]!
+	0x05A023A8 STP X20, X19, [X31 + 0x10]
+	0x05A023AC ADRP X20, 0xA34000
+	0x05A023B0 LDR X1, [X20 + 0x5A0]
+	0x05A023B4 MOV W19, W0
+	0x05A023B8 CBNZ X1, 0x5A023D0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xA383DA]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x65A568]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+986], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x65A568]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move W0, W31
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return X0
+	028 Move X0, X20
+	029 Call 0x25A0F90
+	030 Move X1, [X0]
+	031 Move X0, [X19]
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X2, X31
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Call IntPtr.op_Equality, X0, X1
+	038 Return X0
+
+Method: System.Boolean Equals(UnityEngine.Rendering.LocalKeywordSpace rhs)
+
+Disassembly:
+	0x05A023BC ADRP X0, 0xFFFFFFFFFB5F6000
+	0x05A023C0 ADD X0, X0, 0x339
+	0x05A023C4 BL 0x259CDD4
+
+ISIL:
+	001 Move X0, [X0]
+	002 Move X2, X31
+	003 Call IntPtr.op_Equality, X0, X1
+	004 Return X0
+
+Method: System.Boolean op_Equality(UnityEngine.Rendering.LocalKeywordSpace lhs, UnityEngine.Rendering.LocalKeywordSpace rhs)
+
+Disassembly:
+	0x05A022F8 ADRP X20, 0xA34000
+	0x05A022FC LDR X1, [X20 + 0x588]
+
+ISIL:
+	001 Move X2, X31
+	002 Call IntPtr.op_Equality, X0, X1
+	003 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x05A02338 LDR X1, [X20 + 0x590]
+	0x05A0233C MOV W19, W0
+
+ISIL:
+	001 Move X1, X31
+	002 Call IntPtr.GetHashCode, X0
+	003 Return X0
+

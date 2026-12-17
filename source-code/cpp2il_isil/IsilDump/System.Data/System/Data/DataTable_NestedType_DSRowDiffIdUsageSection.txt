@@ -1,0 +1,79 @@
+Type: System.Data.DataTable+DSRowDiffIdUsageSection
+
+Method: System.Void Prepare(System.Data.DataSet ds)
+
+Disassembly:
+	0x0530E508 MOV X23, X0
+	0x0530E50C BL 0x533BCFC
+	0x0530E510 CBZ X23, 0x530E528
+	0x0530E514 LDR X8, [X25]
+	0x0530E518 MOV X0, X23
+	0x0530E51C LDR X1, [X8 + 0x40]
+	0x0530E520 BL 0x259CF88
+	0x0530E524 CBZ X0, 0x530E61C
+	0x0530E528 LDR W8, [X25 + 0x18]
+	0x0530E52C CMP W8, 0x1
+	0x0530E530 B.LS 0x530E5EC
+	0x0530E534 MOV X0, X22
+	0x0530E538 MOV X1, X23
+	0x0530E53C STR X23, [X22]
+	0x0530E540 BL 0x259CDBC
+	0x0530E544 LDR X8, [X21 + 0x28]
+	0x0530E548 CBZ X8, 0x530E5E8
+	0x0530E54C LDR W9, [X8 + 0x18]
+	0x0530E550 CMP W9, 0x1
+	0x0530E554 B.LS 0x530E5EC
+	0x0530E558 LDR X0, [X8 + 0x28]
+	0x0530E55C CBZ X0, 0x530E5E8
+	0x0530E560 LDR X8, [X0]
+	0x0530E564 MOV X1, X20
+	0x0530E568 MOV X2, X19
+	0x0530E56C LDP X20, X19, [X31 + 0x30]
+	0x0530E570 LDP X4, X3, [X8 + 0x188]
+	0x0530E574 LDP X22, X21, [X31 + 0x20]
+	0x0530E578 LDP X24, X23, [X31 + 0x10]
+	0x0530E57C LDP X30, X25, [X31], #0x40
+	0x0530E580 BR X4
+	0x0530E584 CMP W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move [X0], X1
+	006 Call 0x25A0DBC
+	007 Compare X19, 0
+	008 JumpIfEqual {35}
+	009 Move X0, [X19+40]
+	010 Compare X0, 0
+	011 JumpIfEqual {35}
+	012 Move W20, W31
+	013 Move X8, [X0]
+	014 Move X9, [X8+456]
+	015 Move X1, [X8+464]
+	016 NotImplemented "Instruction BLR not yet implemented."
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 Move X0, [X19+40]
+	019 Compare X0, 0
+	020 JumpIfEqual {35}
+	021 Move W1, W20
+	022 Move X2, X31
+	023 Call DataTableCollection.get_Item, X0, X1
+	024 Compare X0, 0
+	025 JumpIfEqual {35}
+	026 Add X8, X0, 528
+	027 Move [X0+528], X31
+	028 Move X0, X8
+	029 Move X1, X31
+	030 Call 0x25A0DBC
+	031 Move X0, [X19+40]
+	032 Add W20, W20, 1
+	033 Compare X0, 0
+	034 JumpIfNotEqual {13}
+	035 Call 0x25A10A4
+	036 Move X20, [X31+16]
+	037 Move X19, [X31+24]
+	038 Move X30, [X31+32]
+	039 Return 
+

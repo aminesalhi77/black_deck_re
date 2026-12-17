@@ -1,0 +1,38 @@
+Type: BlackDeck.UI.TownHallFactionsPanel+<>c__DisplayClass33_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0320B044 ADD X8, X8, X9, 0x4, LSL
+	0x0320B048 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <Upgraded>b__0(BlackDeck.UI.FractionElement element)
+
+Disassembly:
+	0x0320B978 LDRB W8, [X21 + 0xEA7]
+	0x0320B97C CBNZ W8, 0x320B994
+	0x0320B980 ADRP X0, 0x2DAB000
+	0x0320B984 LDR X0, [X0 + 0xB60]
+	0x0320B988 BL 0x259CE10
+	0x0320B98C MOVZ W8, 0x1
+	0x0320B990 STRB W8, [X21 + 0xEA7]
+	0x0320B994 LDR X0, [X24]
+	0x0320B998 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {10}
+	004 Move W8, [X1+216]
+	005 Move W9, [X0+16]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Move X30, [X31+16]
+	009 Return X0
+	010 Call 0x25A10A4
+

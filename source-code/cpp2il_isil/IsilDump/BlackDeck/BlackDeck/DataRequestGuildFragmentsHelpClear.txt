@@ -1,0 +1,88 @@
+Type: BlackDeck.DataRequestGuildFragmentsHelpClear
+
+Method: System.Boolean get_IsTimeOutReset()
+
+Disassembly:
+	0x03373594 LDP X20, X19, [X31 + 0x20]
+	0x03373598 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+
+Method: System.Boolean get_IsResetCooldown()
+
+Disassembly:
+	0x0337359C LDP X30, X23, [X31], #0x30
+	0x033735A0 RET
+
+ISIL:
+	001 Move W0, [X0+73]
+	002 Return X0
+
+Method: System.Void .ctor(System.Boolean isTimeOutReset = False, System.Boolean isResetCooldown = False)
+
+Disassembly:
+	0x033735A4 LDRB W0, [X0 + 0x18]
+	0x033735A8 RET
+	0x033735AC AND W8, W1, 0x1
+	0x033735B0 STRB W8, [X0 + 0x18]
+	0x033735B4 RET
+	0x033735B8 MOV X1, X31
+	0x033735BC B 0x4E560C0
+	0x033735C0 LDR X0, [X0 + 0x10]
+	0x033735C4 RET
+	0x033735C8 LDR W0, [X0 + 0x18]
+	0x033735CC RET
+	0x033735D0 LDR W0, [X0 + 0x1C]
+	0x033735D4 RET
+	0x033735D8 LDR X0, [X0 + 0x20]
+	0x033735DC RET
+	0x033735E0 LDR X0, [X0 + 0x28]
+	0x033735E4 RET
+	0x033735E8 LDR W0, [X0 + 0x30]
+	0x033735EC RET
+	0x033735F0 LDRB W0, [X0 + 0x34]
+	0x033735F4 RET
+	0x033735F8 SUB X31, X31, 0x40
+	0x033735FC STR X30, [X31 + 0x30]
+	0x03373600 LDR X8, [X0 + 0x58]
+	0x03373604 LDUR V0, [X0 + 0x48]
+	0x03373608 LDUR V1, [X0 + 0x38]
+	0x0337360C ADD X0, X31, 0x0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x30B5738]
+	008 Move X22, [0x2C888C8]
+	009 Move W20, W2
+	010 Move W21, W1
+	011 Move X19, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x2C888C8]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X23+1848], W8
+	020 Move X1, [X22]
+	021 Move X0, X19
+	022 And W20, W20, 1
+	023 And W21, W21, 1
+	024 Call 0x439F6D0, X0
+	025 Move [X19+72], W21
+	026 Move [X19+73], W20
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X22, [X31+16]
+	030 Move X21, [X31+24]
+	031 Move X30, [X31+48]
+	032 Move X23, [X31+56]
+	033 Return 
+

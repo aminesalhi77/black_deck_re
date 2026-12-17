@@ -1,0 +1,146 @@
+Type: System.Net.Logging
+
+Method: System.Boolean get_On()
+
+Disassembly:
+	0x055F19BC STR X30, [X31 - 0x20]!
+	0x055F19C0 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Net.TraceSource get_Web()
+
+Disassembly:
+	0x055F7AD4 LDR X0, [X0 + 0x798]
+	0x055F7AD8 BL 0x259CE10
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Net.TraceSource get_HttpListener()
+
+Disassembly:
+	0x055F7ADC ADRP X0, 0xA49000
+	0x055F7AE0 LDR X0, [X0 + 0x7A0]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Net.TraceSource get_Sockets()
+
+Disassembly:
+	0x055F7AE4 BL 0x259CE10
+	0x055F7AE8 ADRP X0, 0xA14000
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Void Enter(System.Net.TraceSource traceSource, System.Object obj, System.String method, System.Object paramObject)
+
+Disassembly:
+	0x055F7AEC LDR X0, [X0 + 0xE08]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Enter(System.Net.TraceSource traceSource, System.String msg)
+
+Disassembly:
+	0x055F7AF0 BL 0x259CE10
+
+ISIL:
+	001 Return 
+
+Method: System.Void Enter(System.Net.TraceSource traceSource, System.String msg, System.String parameters)
+
+Disassembly:
+	0x055F7AF4 ADRP X0, 0xA49000
+
+ISIL:
+	001 Return 
+
+Method: System.Void Exception(System.Net.TraceSource traceSource, System.Object obj, System.String method, System.Exception e)
+
+Disassembly:
+	0x055F7AF8 LDR X0, [X0 + 0x7A8]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Exit(System.Net.TraceSource traceSource, System.Object obj, System.String method, System.Object retObject)
+
+Disassembly:
+	0x055F7AFC BL 0x259CE10
+
+ISIL:
+	001 Return 
+
+Method: System.Void Exit(System.Net.TraceSource traceSource, System.String msg)
+
+Disassembly:
+	0x055F7B00 MOVZ W8, 0x1
+
+ISIL:
+	001 Return 
+
+Method: System.Void Exit(System.Net.TraceSource traceSource, System.String msg, System.String parameters)
+
+Disassembly:
+	0x055F7B04 STRB W8, [X19 + 0xFB4]
+
+ISIL:
+	001 Return 
+
+Method: System.Void PrintInfo(System.Net.TraceSource traceSource, System.Object obj, System.String method, System.String msg)
+
+Disassembly:
+	0x055F7B08 LDR X0, [X20]
+
+ISIL:
+	001 Return 
+
+Method: System.Void PrintInfo(System.Net.TraceSource traceSource, System.Object obj, System.String msg)
+
+Disassembly:
+	0x055F7B0C MOVZ W1, 0x5
+
+ISIL:
+	001 Return 
+
+Method: System.Void PrintInfo(System.Net.TraceSource traceSource, System.String msg)
+
+Disassembly:
+	0x055F7B10 BL 0x259CEF4
+
+ISIL:
+	001 Return 
+
+Method: System.Void PrintWarning(System.Net.TraceSource traceSource, System.Object obj, System.String method, System.String msg)
+
+Disassembly:
+	0x055F7B14 CBZ X0, 0x55F7C0C
+
+ISIL:
+	001 Return 
+
+Method: System.Void PrintWarning(System.Net.TraceSource traceSource, System.String msg)
+
+Disassembly:
+	0x055F7B18 LDR W8, [X0 + 0x18]
+
+ISIL:
+	001 Return 
+
+Method: System.Void PrintError(System.Net.TraceSource traceSource, System.String msg)
+
+Disassembly:
+	0x055F7B1C MOV X19, X0
+
+ISIL:
+	001 Return 
+

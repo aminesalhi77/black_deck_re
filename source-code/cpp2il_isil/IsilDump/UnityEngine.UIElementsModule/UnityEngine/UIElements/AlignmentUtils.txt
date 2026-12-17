@@ -1,0 +1,80 @@
+Type: UnityEngine.UIElements.AlignmentUtils
+
+Method: System.Single RoundToPixelGrid(System.Single v, System.Single pixelsPerPoint, System.Single offset = 0.02)
+
+Disassembly:
+	0x05A8D758 ADRP X0, 0x529000
+	0x05A8D75C LDR X0, [X0 + 0x88]
+	0x05A8D760 BL 0x259CE10
+	0x05A8D764 ADRP X0, 0x571000
+	0x05A8D768 LDR X0, [X0 + 0xBC0]
+	0x05A8D76C BL 0x259CE10
+	0x05A8D770 ADRP X0, 0x5CE000
+
+ISIL:
+	001 Multiply S0, S0, S1
+	002 Move S3, 0.5
+	003 Add S0, S0, S3
+	004 Add S0, S0, S2
+	005 NotImplemented "Instruction FRINTM not yet implemented."
+	006 NotImplemented "Instruction FDIV not yet implemented."
+	007 Return V0
+
+Method: System.Single CeilToPixelGrid(System.Single v, System.Single pixelsPerPoint, System.Single offset = -0.02)
+
+Disassembly:
+	0x05A8D774 LDR X0, [X0 + 0x128]
+	0x05A8D778 BL 0x259CE10
+	0x05A8D77C ADRP X0, 0x570000
+	0x05A8D780 LDR X0, [X0 + 0x118]
+	0x05A8D784 BL 0x259CE10
+
+ISIL:
+	001 Multiply S0, S0, S1
+	002 Add S0, S0, S2
+	003 NotImplemented "Instruction FRINTP not yet implemented."
+	004 NotImplemented "Instruction FDIV not yet implemented."
+	005 Return V0
+
+Method: System.Single RoundToPanelPixelSize(UnityEngine.UIElements.VisualElement ve, System.Single v)
+
+Disassembly:
+	0x05A8D788 ADRP X0, 0x56F000
+	0x05A8D78C LDR X0, [X0 + 0xF98]
+	0x05A8D790 BL 0x259CE10
+	0x05A8D794 MOVZ W8, 0x1
+	0x05A8D798 STRB W8, [X21 + 0xAC4]
+	0x05A8D79C LDR X1, [X23]
+	0x05A8D7A0 MOV X0, X19
+	0x05A8D7A4 BL 0x259CF88
+	0x05A8D7A8 CBZ X0, 0x5A8DA4C
+	0x05A8D7AC LDR X8, [X0]
+	0x05A8D7B0 LDR X20, [X20 + 0x10]
+	0x05A8D7B4 LDR X1, [X23]
+	0x05A8D7B8 MOV X21, X0
+	0x05A8D7BC LDRH W9, [X8 + 0x12E]
+	0x05A8D7C0 CBZ X9, 0x5A8D7E4
+	0x05A8D7C4 LDR X10, [X8 + 0xB0]
+	0x05A8D7C8 ADD X10, X10, 0x8
+	0x05A8D7CC LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-16], D8
+	002 Move [X31+8], X30
+	003 Compare X0, 0
+	004 JumpIfEqual {18}
+	005 Move X1, X31
+	006 Move V8, V0
+	007 Call VisualElement.get_scaledPixelsPerPoint, X0
+	008 Move S1, [78383272]
+	009 Multiply S2, S0, S8
+	010 Move S3, 0.5
+	011 Add S2, S2, S3
+	012 Move X30, [X31+8]
+	013 Add S1, S2, S1
+	014 NotImplemented "Instruction FRINTM not yet implemented."
+	015 NotImplemented "Instruction FDIV not yet implemented."
+	016 Move V8, [X31+16]
+	017 Return V0
+	018 Call 0x25A10A4
+

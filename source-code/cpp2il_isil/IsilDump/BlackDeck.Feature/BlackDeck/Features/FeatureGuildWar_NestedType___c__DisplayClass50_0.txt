@@ -1,0 +1,173 @@
+Type: BlackDeck.Features.FeatureGuildWar+<>c__DisplayClass50_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02B77C04 B 0x2B771AC
+	0x02B77C08 MOV X24, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetGuildWarBastionScore>b__0(BlackDeck.NetworkGuildWarAction a)
+
+Disassembly:
+	0x02B77C0C LDR W8, [X31 + 0xC]
+	0x02B77C10 TBZ X8, 0x1F, 0x2B77C78
+	0x02B77C14 CBZ X21, 0x2B77C78
+	0x02B77C18 ADRP X10, 0x343F000
+	0x02B77C1C LDR X8, [X21]
+	0x02B77C20 LDR X10, [X10 + 0x88]
+	0x02B77C24 LDRH W9, [X8 + 0x12E]
+	0x02B77C28 LDR X1, [X10]
+	0x02B77C2C CBZ X9, 0x2B77C50
+	0x02B77C30 LDR X10, [X8 + 0xB0]
+	0x02B77C34 ADD X10, X10, 0x8
+	0x02B77C38 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {15}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call NetworkGuildWarAction.get_DefenderPosition, X0
+	009 Move W8, [X19+16]
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 NotImplemented "Instruction CSET not yet implemented."
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return X0
+	015 Call 0x25A10A4
+
+Method: System.Boolean <GetGuildWarBastionScore>b__1(BlackDeck.NetworkGuildWarAction a)
+
+Disassembly:
+	0x02B77C3C CMP X11, X1
+	0x02B77C40 B.EQ 0x2B77C60
+	0x02B77C44 SUBS X9, X9, 0x1
+	0x02B77C48 ADD X10, X10, 0x10
+	0x02B77C4C B.NE 0x2B77C38
+	0x02B77C50 MOV X0, X21
+	0x02B77C54 MOV W2, W31
+	0x02B77C58 BL 0x25F4600
+	0x02B77C5C B 0x2B77C6C
+	0x02B77C60 LDRSW X9, [X10]
+	0x02B77C64 ADD X8, X8, X9, 0x4, LSL
+	0x02B77C68 ADD X0, X8, 0x138
+	0x02B77C6C LDP X8, X1, [X0]
+	0x02B77C70 MOV X0, X21
+	0x02B77C74 BLR X8
+	0x02B77C78 CBZ X24, 0x2B77D28
+	0x02B77C7C MOV X0, X24
+	0x02B77C80 BL 0x259D09C
+	0x02B77C84 MOV X22, X1
+	0x02B77C88 MOV X23, X0
+	0x02B77C8C B 0x2B77C0C
+	0x02B77C90 LDR W24, [X31 + 0xC]
+	0x02B77C94 MOV X22, X1
+	0x02B77C98 MOV X23, X0
+	0x02B77C9C CMP W22, 0x1
+	0x02B77CA0 B.NE 0x2B77CB8
+	0x02B77CA4 MOV X0, X23
+	0x02B77CA8 BL 0x5C702E0
+	0x02B77CAC LDR X21, [X0]
+	0x02B77CB0 BL 0x5C702F0
+	0x02B77CB4 B 0x2B77638
+	0x02B77CB8 MOV X21, X31
+	0x02B77CBC TBZ X24, 0x1F, 0x2B77D24
+	0x02B77CC0 CBZ X20, 0x2B77D24
+	0x02B77CC4 ADRP X10, 0x343F000
+	0x02B77CC8 LDR X8, [X20]
+	0x02B77CCC LDR X10, [X10 + 0x88]
+	0x02B77CD0 LDRH W9, [X8 + 0x12E]
+	0x02B77CD4 LDR X1, [X10]
+	0x02B77CD8 CBZ X9, 0x2B77CFC
+	0x02B77CDC LDR X10, [X8 + 0xB0]
+	0x02B77CE0 ADD X10, X10, 0x8
+	0x02B77CE4 LDUR X11, [X10 - 0x8]
+	0x02B77CE8 CMP X11, X1
+	0x02B77CEC B.EQ 0x2B77D0C
+	0x02B77CF0 SUBS X9, X9, 0x1
+	0x02B77CF4 ADD X10, X10, 0x10
+	0x02B77CF8 B.NE 0x2B77CE4
+	0x02B77CFC MOV X0, X20
+	0x02B77D00 MOV W2, W31
+	0x02B77D04 BL 0x25F4600
+	0x02B77D08 B 0x2B77D18
+	0x02B77D0C LDRSW X9, [X10]
+	0x02B77D10 ADD X8, X8, X9, 0x4, LSL
+	0x02B77D14 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x38AE3B7]
+	006 Move X19, X1
+	007 Move X21, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3446D70]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+951], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {66}
+	018 Move X8, [X21+24]
+	019 Compare X8, 0
+	020 JumpIfEqual {66}
+	021 Move X20, [X8+48]
+	022 Compare X20, 0
+	023 JumpIfEqual {66}
+	024 Move X8, [X20]
+	025 Move X10, [0x3446D70]
+	026 Move W21, [X21+20]
+	027 Move X19, [X19+112]
+	028 NotImplemented "Instruction LDRH not yet implemented."
+	029 Move X1, [X10]
+	030 Compare X9, 0
+	031 JumpIfEqual {38}
+	032 Move X10, [X8+176]
+	033 Add X10, X10, 8
+	034 NotImplemented "Instruction LDUR not yet implemented."
+	035 NotImplemented "Instruction CMP not yet implemented."
+	036 Subtract X9, X9, 1
+	037 Add X10, X10, 16
+	038 Move W2, 36
+	039 Move X0, X20
+	040 Call 0x25F8600
+	041 Move W9, [X10]
+	042 Add W9, W9, 36
+	043 Add X8, X8, W9
+	044 Add X0, X8, 312
+	045 Move X8, [X0]
+	046 Move X1, [X0+8]
+	047 Move X0, X20
+	048 NotImplemented "Instruction BLR not yet implemented."
+	049 Move X1, X0
+	050 Move X0, X19
+	051 Move X2, X31
+	052 Compare W21, 0
+	053 JumpIfEqual {60}
+	054 Move X20, [X31+16]
+	055 Move X19, [X31+24]
+	056 Move X30, [X31+32]
+	057 Move X21, [X31+40]
+	058 Call String.op_Equality, X0, X1
+	059 Return X0
+	060 Move X20, [X31+16]
+	061 Move X19, [X31+24]
+	062 Move X30, [X31+32]
+	063 Move X21, [X31+40]
+	064 Call String.op_Inequality, X0, X1
+	065 Return X0
+	066 Call 0x25A10A4
+

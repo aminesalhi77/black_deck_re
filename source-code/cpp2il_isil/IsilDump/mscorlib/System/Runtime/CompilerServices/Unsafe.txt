@@ -1,0 +1,187 @@
+Type: System.Runtime.CompilerServices.Unsafe
+
+Method: T Add(ref T source, System.Int32 elementOffset)
+
+Disassembly:
+	0x037C5520 LDR X8, [X26]
+	0x037C5524 LDR X0, [X8 + 0x18]
+
+ISIL:
+	001 Add X0, X0, W1
+	002 Return X0
+
+Method: T Add(ref T source, System.IntPtr elementOffset)
+
+Disassembly:
+	0x037C571C TBNZ X8, 0x0, 0x37C5728
+	0x037C5720 BL 0x25F44FC
+
+ISIL:
+	001 Add X0, X0, X1
+	002 Return X0
+
+Method: System.Void* Add(System.Void* source, System.Int32 elementOffset)
+
+Disassembly:
+	0x037C5724 LDR X20, [X26]
+	0x037C5728 LDR X8, [X20 + 0x8]
+
+ISIL:
+	001 Add X0, X0, W1
+	002 Return X0
+
+Method: T AddByteOffset(ref T source, System.IntPtr byteOffset)
+
+Disassembly:
+	0x037C5DA4 BL 0x4C5D7BC
+	0x037C5DA8 AND W8, W0, 0xFFFF
+
+ISIL:
+	001 Add X0, X0, X1
+	002 Return X0
+
+Method: System.Boolean AreSame(ref T left, ref T right)
+
+Disassembly:
+	0x037C5F3C CBNZ W8, 0x37C5F44
+	0x037C5F40 BL 0x259CF84
+	0x037C5F44 MOV X0, X21
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: T As(System.Object o)
+
+Disassembly:
+	0x037C5F60 LDP X22, X21, [X31 + 0x60]
+
+ISIL:
+	001 Return X0
+
+Method: TTo As(ref TFrom source)
+
+Disassembly:
+	0x037C5F64 LDP X24, X23, [X31 + 0x50]
+
+ISIL:
+	001 Return X0
+
+Method: System.Void* AsPointer(ref T value)
+
+Disassembly:
+	0x037C6308 LDP X22, X21, [X31 + 0x40]
+
+ISIL:
+	001 Return X0
+
+Method: T AsRef(System.Void* source)
+
+Disassembly:
+	0x037C6320 ADRP X0, 0x27F2000
+
+ISIL:
+	001 Return X0
+
+Method: T AsRef(in T source)
+
+Disassembly:
+	0x037C631C RET
+
+ISIL:
+	001 Return X0
+
+Method: System.Void InitBlockUnaligned(ref System.Byte startAddress, System.Byte value, System.UInt32 byteCount)
+
+Disassembly:
+	0x04D219A4 LDR X8, [X21]
+	0x04D219A8 STR X8, [X0]
+
+ISIL:
+	001 Move W2, W2
+	002 Call 0x5C74350
+	003 Return 
+
+Method: T Read(System.Void* source)
+
+Disassembly:
+	0x037C6C6C BL 0x259CF84
+	0x037C6C70 MOV X0, X21
+	0x037C6C74 MOV X1, X20
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X1, [X0+8]
+	003 Move X0, X8
+	004 Return X0
+
+Method: T ReadUnaligned(ref System.Byte source)
+
+Disassembly:
+	0x037C6D24 ADRP X23, 0x2C5F000
+	0x037C6D28 LDRB W8, [X23 + 0x185]
+	0x037C6D2C MOV W20, W3
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X1, [X0+8]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Int32 SizeOf()
+
+Disassembly:
+	0x037C6E1C LDR X0, [X0 + 0x1D8]
+	0x037C6E20 BL 0x259CE24
+
+ISIL:
+	001 Move W0, 16
+	002 Return X0
+
+Method: System.Void WriteUnaligned(ref System.Byte destination, T value)
+
+Disassembly:
+	0x037C6E94 BL 0x4C5D7BC
+	0x037C6E98 SUB W8, W0, 0x30
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Boolean IsAddressLessThan(ref T left, ref T right)
+
+Disassembly:
+	0x037C6348 MOV X2, X31
+	0x037C634C BL 0x4DFA464
+	0x037C6350 MOV X0, X20
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: T AddByteOffset(ref T source, System.UInt64 byteOffset)
+
+Disassembly:
+	0x037C5DAC CMP W8, 0x7D
+	0x037C5DB0 B.EQ 0x37C5E60
+	0x037C5DB4 CMP W8, 0x7B
+	0x037C5DB8 B.NE 0x37C5ED8
+	0x037C5DBC LDR W8, [X20 + 0x10]
+	0x037C5DC0 SUB W9, W8, 0x1
+	0x037C5DC4 CMP W25, W9
+	0x037C5DC8 B.EQ 0x37C5F7C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call IntPtr.op_Explicit, X0
+	007 Add X0, X19, X0
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return X0
+

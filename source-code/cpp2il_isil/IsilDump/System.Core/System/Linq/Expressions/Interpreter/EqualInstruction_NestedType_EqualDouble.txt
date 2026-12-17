@@ -1,0 +1,140 @@
+Type: System.Linq.Expressions.Interpreter.EqualInstruction+EqualDouble
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x05286658 LDR X19, [X8 + 0x40]
+	0x0528665C CBNZ X19, 0x52867B4
+	0x05286660 ADRP X19, 0xD7A000
+	0x05286664 LDR X19, [X19 + 0x300]
+	0x05286668 LDR X0, [X19]
+	0x0528666C LDR W8, [X0 + 0xE0]
+	0x05286670 CBNZ W8, 0x528667C
+	0x05286674 BL 0x259CF84
+	0x05286678 LDR X0, [X19]
+	0x0528667C ADRP X9, 0xDAB000
+	0x05286680 LDR X8, [X0 + 0xB8]
+	0x05286684 LDR X9, [X9 + 0xE88]
+	0x05286688 LDR X20, [X8]
+	0x0528668C LDR X0, [X9]
+	0x05286690 BL 0x259D098
+	0x05286694 MOV X1, X31
+	0x05286698 MOV X19, X0
+	0x0528669C BL 0x4E560C0
+	0x052866A0 MOV X0, X19
+	0x052866A4 STR X20, [X0 + 0x10]!
+	0x052866A8 MOV X1, X20
+	0x052866AC BL 0x259CDBC
+	0x052866B0 LDR X8, [X21]
+	0x052866B4 LDR X0, [X8 + 0xB8]
+	0x052866B8 STR X19, [X0 + 0x40]!
+	0x052866BC B 0x52867AC
+	0x052866C0 ADRP X21, 0xDAB000
+	0x052866C4 LDR X21, [X21 + 0xE48]
+	0x052866C8 LDR X8, [X21]
+	0x052866CC LDR X8, [X8 + 0xB8]
+	0x052866D0 LDR X19, [X8 + 0x48]
+	0x052866D4 CBNZ X19, 0x52867B4
+	0x052866D8 ADRP X19, 0xD7A000
+	0x052866DC LDR X19, [X19 + 0x300]
+	0x052866E0 LDR X0, [X19]
+	0x052866E4 LDR W8, [X0 + 0xE0]
+	0x052866E8 CBNZ W8, 0x52866F4
+	0x052866EC BL 0x259CF84
+	0x052866F0 LDR X0, [X19]
+	0x052866F4 ADRP X9, 0xDAB000
+	0x052866F8 LDR X8, [X0 + 0xB8]
+	0x052866FC LDR X9, [X9 + 0xE70]
+	0x05286700 LDR X20, [X8]
+	0x05286704 LDR X0, [X9]
+	0x05286708 BL 0x259D098
+	0x0528670C MOV X1, X31
+	0x05286710 MOV X19, X0
+	0x05286714 BL 0x4E560C0
+	0x05286718 MOV X0, X19
+	0x0528671C STR X20, [X0 + 0x10]!
+	0x05286720 MOV X1, X20
+	0x05286724 BL 0x259CDBC
+	0x05286728 LDR X8, [X21]
+	0x0528672C LDR X0, [X8 + 0xB8]
+	0x05286730 STR X19, [X0 + 0x48]!
+	0x05286734 B 0x52867AC
+	0x05286738 ADRP X21, 0xDAB000
+	0x0528673C LDR X21, [X21 + 0xE48]
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x11AC37C]
+	007 Move X19, X1
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xD37AC8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+892], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {60}
+	018 Move X0, X19
+	019 Move X1, X31
+	020 Call InterpretedFrame.Pop, X0
+	021 Move X20, X0
+	022 Move X0, X19
+	023 Move X1, X31
+	024 Call InterpretedFrame.Pop, X0
+	025 Or X8, X0, X20
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 NotImplemented "Instruction CSET not yet implemented."
+	028 Compare X0, 0
+	029 JumpIfEqual {50}
+	030 Compare X20, 0
+	031 JumpIfEqual {50}
+	032 Move X21, [0xD37AC8]
+	033 Move X8, [X0]
+	034 Move X1, [X21]
+	035 Move X8, [X8+64]
+	036 Move X9, [X1+64]
+	037 NotImplemented "Instruction CMP not yet implemented."
+	038 Call 0x25A0F90
+	039 Move X8, [X20]
+	040 Move X1, [X21]
+	041 Move X8, [X8+64]
+	042 Move X9, [X1+64]
+	043 NotImplemented "Instruction CMP not yet implemented."
+	044 Move D8, [X0]
+	045 Move X0, X20
+	046 Call 0x25A0F90
+	047 Move D0, [X0]
+	048 NotImplemented "Instruction FCMP not yet implemented."
+	049 NotImplemented "Instruction CSET not yet implemented."
+	050 Move X0, X19
+	051 Move X2, X31
+	052 Call InterpretedFrame.Push, X0, X1
+	053 Move X20, [X31+32]
+	054 Move X19, [X31+40]
+	055 Move X30, [X31+16]
+	056 Move X21, [X31+24]
+	057 Move W0, 1
+	058 Move V8, [X31+48]
+	059 Return X0
+	060 Call 0x25A10A4
+	061 Call 0x25A1440
+	062 Move X0, X20
+	063 Call 0x25A1440
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05285CA0 LDR D8, [X0]
+	0x05285CA4 MOV X0, X20
+
+ISIL:
+	001 Move X1, X31
+	002 Call Instruction..ctor, X0
+	003 Return 
+

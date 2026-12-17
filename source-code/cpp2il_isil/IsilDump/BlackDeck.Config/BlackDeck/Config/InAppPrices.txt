@@ -1,0 +1,173 @@
+Type: BlackDeck.Config.InAppPrices
+
+Method: System.String BlackDeck.IInAppPrices.get_Id()
+
+Disassembly:
+	0x02875EF0 MOV W8, W0
+	0x02875EF4 LDR X0, [X31 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Single BlackDeck.IInAppPrices.get_Price()
+
+Disassembly:
+	0x02875EF8 TBZ X8, 0x0, 0x2875F4C
+	0x02875EFC LDR X19, [X0 + 0x50]
+	0x02875F00 CBZ X19, 0x2876134
+	0x02875F04 ADRP X10, 0x374B000
+	0x02875F08 LDR X8, [X19]
+	0x02875F0C LDR X10, [X10 + 0x440]
+	0x02875F10 LDRH W9, [X8 + 0x12E]
+	0x02875F14 LDR X1, [X10]
+	0x02875F18 CBZ X9, 0x2875F3C
+	0x02875F1C LDR X10, [X8 + 0xB0]
+	0x02875F20 ADD X10, X10, 0x8
+	0x02875F24 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction LDUR not yet implemented."
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], X8
+	008 Move [X31], V0
+	009 Call ObscuredFloat.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return V0
+
+Method: System.Void OnBeforeSerialize()
+
+Disassembly:
+	0x02875F28 CMP X11, X1
+	0x02875F2C B.EQ 0x2875F68
+	0x02875F30 SUBS X9, X9, 0x1
+	0x02875F34 ADD X10, X10, 0x10
+	0x02875F38 B.NE 0x2875F24
+	0x02875F3C MOV X0, X19
+	0x02875F40 MOV W2, W31
+	0x02875F44 BL 0x25F4600
+	0x02875F48 B 0x2875F74
+	0x02875F4C BL 0x28761E8
+	0x02875F50 LDR X0, [X31 + 0x18]
+	0x02875F54 STR X31, [X0 + 0x50]!
+	0x02875F58 MOV X1, X31
+	0x02875F5C BL 0x259CDBC
+	0x02875F60 MOV W0, W31
+	0x02875F64 B 0x287610C
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move [X31+72], X19
+	004 Move S0, [X0+24]
+	005 Move X19, X0
+	006 Add X8, X31, 8
+	007 Move X0, X31
+	008 Call ObscuredFloat.op_Implicit, V0
+	009 Move X8, [X31+24]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+48], X8
+	012 Move [X31+2], V0
+	013 Move [X19+44], X8
+	014 Move [X19+28], V0
+	015 Move X30, [X31+64]
+	016 Move X19, [X31+72]
+	017 Add X31, X31, 80
+	018 Return 
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x02875F68 LDRSW X9, [X10]
+	0x02875F6C ADD X8, X8, X9, 0x4, LSL
+	0x02875F70 ADD X0, X8, 0x138
+	0x02875F74 LDP X8, X1, [X0]
+	0x02875F78 MOV X0, X19
+	0x02875F7C BLR X8
+	0x02875F80 MOV X19, X0
+	0x02875F84 CBZ X0, 0x2876138
+	0x02875F88 ADRP X24, 0x374B000
+	0x02875F8C LDR X8, [X19]
+	0x02875F90 LDR X24, [X24 + 0x428]
+	0x02875F94 LDRH W9, [X8 + 0x12E]
+	0x02875F98 LDR X1, [X24]
+	0x02875F9C CBZ X9, 0x2875FC0
+	0x02875FA0 LDR X10, [X8 + 0xB0]
+	0x02875FA4 ADD X10, X10, 0x8
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move [X31+72], X19
+	004 Move S0, [X0+24]
+	005 Move X19, X0
+	006 Add X8, X31, 8
+	007 Move X0, X31
+	008 Call ObscuredFloat.op_Implicit, V0
+	009 Move X8, [X31+24]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+48], X8
+	012 Move [X31+2], V0
+	013 Move [X19+44], X8
+	014 Move [X19+28], V0
+	015 Move X30, [X31+64]
+	016 Move X19, [X31+72]
+	017 Add X31, X31, 80
+	018 Return 
+
+Method: System.Void OnAfterDeserialize(System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x02875FA8 LDUR X11, [X10 - 0x8]
+	0x02875FAC CMP X11, X1
+	0x02875FB0 B.EQ 0x2875FD0
+	0x02875FB4 SUBS X9, X9, 0x1
+	0x02875FB8 ADD X10, X10, 0x10
+	0x02875FBC B.NE 0x2875FA8
+	0x02875FC0 MOVZ W2, 0x4
+	0x02875FC4 MOV X0, X19
+	0x02875FC8 BL 0x25F4600
+	0x02875FCC B 0x2875FE0
+	0x02875FD0 LDR W9, [X10]
+	0x02875FD4 ADD W9, W9, 0x4
+	0x02875FD8 ADD X8, X8, W9, 0x4, SXTW
+	0x02875FDC ADD X0, X8, 0x138
+	0x02875FE0 LDP X8, X1, [X0]
+	0x02875FE4 MOV X0, X19
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move [X31+72], X19
+	004 Move S0, [X0+24]
+	005 Move X19, X0
+	006 Add X8, X31, 8
+	007 Move X0, X31
+	008 Call ObscuredFloat.op_Implicit, V0
+	009 Move X8, [X31+24]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+48], X8
+	012 Move [X31+2], V0
+	013 Move [X19+44], X8
+	014 Move [X19+28], V0
+	015 Move X30, [X31+64]
+	016 Move X19, [X31+72]
+	017 Add X31, X31, 80
+	018 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02875FE8 BLR X8
+	0x02875FEC LDR X8, [X31 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

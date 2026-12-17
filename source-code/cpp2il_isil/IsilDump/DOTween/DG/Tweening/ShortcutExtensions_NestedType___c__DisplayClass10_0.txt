@@ -1,0 +1,106 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass10_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033C9D0C LDR X0, [X26]
+	0x033C9D10 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Vector3 <DOShakeRotation>b__0()
+
+Disassembly:
+	0x033D2D64 MOV X1, X0
+	0x033D2D68 LDR X3, [X19 + 0x18]
+	0x033D2D6C LDR X0, [X19 + 0x40]
+	0x033D2D70 LDR X2, [X19 + 0x28]
+	0x033D2D74 LDP X20, X19, [X31 + 0x30]
+	0x033D2D78 LDP X22, X21, [X31 + 0x20]
+	0x033D2D7C LDP X30, X23, [X31 + 0x10]
+	0x033D2D80 LDP D9, D8, [X31], #0x40
+	0x033D2D84 BR X3
+	0x033D2D88 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {13}
+	005 Move X1, X31
+	006 Call Component.get_transform, X0
+	007 Compare X0, 0
+	008 JumpIfEqual {13}
+	009 Move X1, X31
+	010 Move X30, [X31+16]
+	011 Call Transform.get_localEulerAngles, X0
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Void <DOShakeRotation>b__1(UnityEngine.Vector3 x)
+
+Disassembly:
+	0x033D2D8C STP X30, X21, [X31 - 0x20]!
+	0x033D2D90 STP X20, X19, [X31 + 0x10]
+	0x033D2D94 ADRP X20, 0x3052000
+	0x033D2D98 ADRP X21, 0x2C28000
+	0x033D2D9C LDRB W8, [X20 + 0xD84]
+	0x033D2DA0 LDR X21, [X21 + 0x9B8]
+	0x033D2DA4 MOV X19, X0
+	0x033D2DA8 TBNZ X8, 0x0, 0x33D2DC0
+	0x033D2DAC ADRP X0, 0x2C28000
+	0x033D2DB0 LDR X0, [X0 + 0x9B8]
+	0x033D2DB4 BL 0x259CE10
+	0x033D2DB8 MOVZ W8, 0x1
+	0x033D2DBC STRB W8, [X20 + 0xD84]
+	0x033D2DC0 LDR X1, [X21]
+	0x033D2DC4 MOV X0, X19
+	0x033D2DC8 LDP X20, X19, [X31 + 0x10]
+	0x033D2DCC LDP X30, X21, [X31], #0x20
+	0x033D2DD0 B 0x4724C1C
+	0x033D2DD4 STP X30, X19, [X31 - 0x10]!
+	0x033D2DD8 CBZ X1, 0x33D2E14
+	0x033D2DDC MOV X19, X1
+	0x033D2DE0 ADD X0, X1, 0x138
+	0x033D2DE4 STR X31, [X1 + 0x138]
+	0x033D2DE8 MOV X1, X31
+	0x033D2DEC BL 0x259CDBC
+	0x033D2DF0 ADD X0, X19, 0x130
+
+ISIL:
+	001 Move [X31-48], D10
+	002 Move [X31+16], D9
+	003 Move [X31+24], D8
+	004 Move [X31+32], X30
+	005 Move [X31+40], X19
+	006 Move X0, [X0+16]
+	007 Compare X0, 0
+	008 JumpIfEqual {32}
+	009 Move X1, X31
+	010 Move V8, V2
+	011 Move V9, V1
+	012 Move V10, V0
+	013 Call Component.get_transform, X0
+	014 Move S2, [37771600]
+	015 Move X19, X0
+	016 Move X0, X31
+	017 Multiply S0, S10, S2
+	018 Multiply S1, S9, S2
+	019 Multiply S2, S8, S2
+	020 Call Quaternion.Internal_FromEulerRad, X0
+	021 Compare X19, 0
+	022 JumpIfEqual {32}
+	023 Move X0, X19
+	024 Move X30, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move D9, [X31+16]
+	027 Move D8, [X31+24]
+	028 Move X1, X31
+	029 Move V10, [X31+48]
+	030 Call Transform.set_localRotation, X0, X1
+	031 Return 
+	032 Call 0x25A10A4
+

@@ -1,0 +1,57 @@
+Type: DG.Tweening.DOTweenModuleUI+<>c__DisplayClass24_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AEAACC MOVZ W8, 0x1
+	0x02AEAAD0 STRB W8, [X21 + 0xB6]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Vector2 <DOPivotY>b__0()
+
+Disassembly:
+	0x02AECF60 ADD X10, X10, 0x8
+	0x02AECF64 LDUR X11, [X10 - 0x8]
+	0x02AECF68 CMP X11, X1
+	0x02AECF6C B.EQ 0x2AECF8C
+	0x02AECF70 SUBS X9, X9, 0x1
+	0x02AECF74 ADD X10, X10, 0x10
+	0x02AECF78 B.NE 0x2AECF64
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call RectTransform.get_pivot, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOPivotY>b__1(UnityEngine.Vector2 x)
+
+Disassembly:
+	0x02AECF7C MOVZ W2, 0x22
+	0x02AECF80 MOV X0, X21
+	0x02AECF84 BL 0x25F4600
+	0x02AECF88 B 0x2AECF9C
+	0x02AECF8C LDR W9, [X10]
+	0x02AECF90 ADD W9, W9, 0x22
+	0x02AECF94 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call RectTransform.set_pivot, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

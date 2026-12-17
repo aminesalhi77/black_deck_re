@@ -1,0 +1,88 @@
+Type: BlackDeck.MoneyBoxProgressData
+
+Method: System.Int32 get_StartValue()
+
+Disassembly:
+	0x03377544 LDR X0, [X23]
+	0x03377548 LDR X8, [X0 + 0xB8]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_EndValue()
+
+Disassembly:
+	0x0337754C LDR X21, [X8 + 0x10]
+	0x03377550 CBNZ X21, 0x33775AC
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 get_CurrentValue()
+
+Disassembly:
+	0x03377554 LDR W8, [X0 + 0xE0]
+	0x03377558 CBNZ W8, 0x3377564
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_Increment()
+
+Disassembly:
+	0x0337755C BL 0x259CF84
+	0x03377560 LDR X0, [X23]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void .ctor(System.Int32 startValue, System.Int32 endValue, System.Int32 currentValue, System.Int32 increment)
+
+Disassembly:
+	0x03377564 ADRP X9, 0x2C80000
+	0x03377568 LDR X8, [X0 + 0xB8]
+	0x0337756C LDR X9, [X9 + 0xE08]
+	0x03377570 LDR X22, [X8]
+	0x03377574 LDR X0, [X9]
+	0x03377578 BL 0x259D098
+	0x0337757C ADRP X8, 0x2C80000
+	0x03377580 LDR X8, [X8 + 0xE48]
+	0x03377584 MOV X1, X22
+	0x03377588 MOV X3, X31
+	0x0337758C MOV X21, X0
+	0x03377590 LDR X2, [X8]
+	0x03377594 BL 0x4464F54
+	0x03377598 LDR X8, [X23]
+	0x0337759C MOV X1, X21
+	0x033775A0 LDR X0, [X8 + 0xB8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move W19, W4
+	010 Move W20, W3
+	011 Move W21, W2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move [X23+16], W22
+	015 Move [X23+20], W21
+	016 Move [X23+24], W20
+	017 Move [X23+28], W19
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Move X23, [X31+56]
+	024 Return 
+

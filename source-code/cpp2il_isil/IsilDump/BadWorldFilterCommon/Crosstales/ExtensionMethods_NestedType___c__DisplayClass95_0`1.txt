@@ -1,0 +1,45 @@
+Type: Crosstales.ExtensionMethods+<>c__DisplayClass95_0`1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04220C3C BL 0x259CF88
+	0x04220C40 CBZ X0, 0x4220E7C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <CTFindAll>b__0(T child)
+
+Disassembly:
+	0x04220C44 LDR W8, [X19 + 0x18]
+	0x04220C48 CMP W8, 0x2
+	0x04220C4C B.LS 0x4220E78
+	0x04220C50 ADRP X24, 0x1D95000
+	0x04220C54 LDR X24, [X24 + 0x8E0]
+	0x04220C58 MOV X0, X19
+	0x04220C5C STR X23, [X0 + 0x30]!
+	0x04220C60 MOV X1, X23
+	0x04220C64 BL 0x259CDBC
+	0x04220C68 LDR X8, [X21 + 0x28]
+	0x04220C6C LDR X0, [X24]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {15}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call Object.get_name, X0
+	009 Move X1, [X19+16]
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call String.op_Equality, X0, X1
+	014 Return X0
+	015 Call 0x25A10A4
+

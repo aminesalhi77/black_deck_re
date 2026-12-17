@@ -1,0 +1,140 @@
+Type: System.Net.Http.Headers.HeaderInfo+CollectionHeaderTypeInfo`2
+
+Method: System.Void .ctor(System.String name, System.Net.Http.Headers.TryParseListDelegate`1<T> parser, System.Net.Http.Headers.HttpHeaderKind headerKind, System.Int32 minimalCount, System.String separator)
+
+Disassembly:
+	0x043F8AE8 ADRP X10, 0x1BC6000
+	0x043F8AEC LDR X8, [X19]
+	0x043F8AF0 LDR X10, [X10 + 0xFC8]
+	0x043F8AF4 LDRH W9, [X8 + 0x12E]
+	0x043F8AF8 LDR X1, [X10]
+	0x043F8AFC CBZ X9, 0x43F8B20
+	0x043F8B00 LDR X10, [X8 + 0xB0]
+	0x043F8B04 ADD X10, X10, 0x8
+	0x043F8B08 LDUR X11, [X10 - 0x8]
+	0x043F8B0C CMP X11, X1
+	0x043F8B10 B.EQ 0x43F8B3C
+	0x043F8B14 SUBS X9, X9, 0x1
+	0x043F8B18 ADD X10, X10, 0x10
+	0x043F8B1C B.NE 0x43F8B08
+	0x043F8B20 MOVZ W2, 0x5
+	0x043F8B24 MOV X0, X19
+	0x043F8B28 BL 0x25F4600
+	0x043F8B2C B 0x43F8B4C
+	0x043F8B30 LDR W9, [X10]
+	0x043F8B34 ADD W9, W9, 0x1
+	0x043F8B38 B 0x43F8B44
+	0x043F8B3C LDR W9, [X10]
+	0x043F8B40 ADD W9, W9, 0x5
+	0x043F8B44 ADD X8, X8, W9, 0x4, SXTW
+	0x043F8B48 ADD X0, X8, 0x138
+	0x043F8B4C LDP X2, X1, [X0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X6+32]
+	007 Move W20, W4
+	008 Move X21, X2
+	009 Move X2, X31
+	010 Move X8, [X8+192]
+	011 Move X19, X5
+	012 Move X22, X0
+	013 Move X4, [X8]
+	014 Call HeaderTypeInfo`2<Object, Object>..ctor, X0, X1, X2, X3
+	015 Move X0, X22
+	016 Move [X0+64], X21
+	017 Move X1, X21
+	018 Call 0x25A0DBC
+	019 Move [X22+56], X19
+	020 Move W8, 1
+	021 Move [X22-8], W20
+	022 NotImplemented "Instruction STURB not yet implemented."
+	023 Move X0, X22
+	024 Move X1, X19
+	025 Move X20, [X31+32]
+	026 Move X19, [X31+40]
+	027 Move X22, [X31+16]
+	028 Move X21, [X31+24]
+	029 Move X30, [X31+48]
+	030 Call 0x25A0DBC
+	031 Return 
+
+Method: System.String get_Separator()
+
+Disassembly:
+	0x043F8B50 MOV X0, X19
+	0x043F8B54 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Boolean TryParse(System.String value, out System.Object result)
+
+Disassembly:
+	0x043F8B58 LDP X30, X21, [X31], #0x20
+	0x043F8B5C BR X2
+	0x043F8B60 BL 0x259D0A4
+	0x043F8B64 STP X29, X30, [X31 - 0x60]!
+	0x043F8B68 STR X27, [X31 + 0x10]
+	0x043F8B6C STP X26, X25, [X31 + 0x20]
+	0x043F8B70 STP X24, X23, [X31 + 0x30]
+	0x043F8B74 STP X22, X21, [X31 + 0x40]
+	0x043F8B78 STP X20, X19, [X31 + 0x50]
+	0x043F8B7C ADD X29, X31, 0x0
+	0x043F8B80 SUB X31, X31, 0x20
+	0x043F8B84 MRS X26, 0xC000
+	0x043F8B88 LDR X8, [X26 + 0x28]
+	0x043F8B8C ADRP X19, 0x2030000
+	0x043F8B90 MOV X20, X2
+	0x043F8B94 MOV X21, X1
+	0x043F8B98 STUR X8, [X29 - 0x8]
+	0x043F8B9C LDRB W8, [X19 + 0x7C0]
+	0x043F8BA0 MOV X22, X0
+	0x043F8BA4 STUR X1, [X29 - 0x20]
+	0x043F8BA8 TBNZ X8, 0x0, 0x43F8BC0
+	0x043F8BAC ADRP X0, 0x1BC6000
+	0x043F8BB0 LDR X0, [X0 + 0xFC8]
+	0x043F8BB4 BL 0x259CE10
+	0x043F8BB8 MOVZ W8, 0x1
+	0x043F8BBC STRB W8, [X19 + 0x7C0]
+	0x043F8BC0 LDR X25, [X20 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move [X31+8], X31
+	005 Move X8, [X0+64]
+	006 Compare X8, 0
+	007 JumpIfEqual {32}
+	008 Move X19, X2
+	009 Move W2, [X0+48]
+	010 Move X9, [X8+24]
+	011 Move X0, [X8+64]
+	012 Move X4, [X8+40]
+	013 Add X3, X31, 8
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move W20, W0
+	016 Move TEMP, X0
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfNotEqual {23}
+	020 Move X1, [X31+8]
+	021 Move X0, X19
+	022 Move [X19], X1
+	023 Move [X19], X31
+	024 Move X0, X19
+	025 Move X1, X31
+	026 Call 0x25A0DBC
+	027 And W0, W20, 1
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return X0
+	032 Call 0x25A10A4
+

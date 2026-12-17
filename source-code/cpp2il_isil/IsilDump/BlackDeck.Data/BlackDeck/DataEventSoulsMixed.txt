@@ -1,0 +1,55 @@
+Type: BlackDeck.DataEventSoulsMixed
+
+Method: BlackDeck.ConfigEnums+ResourceType get_TargetSoul()
+
+Disassembly:
+	0x028C9714 CSEL W22, W26, W9, EQ
+	0x028C9718 CBNZ W8, 0x28C9720
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Amount()
+
+Disassembly:
+	0x028C971C BL 0x259CF84
+	0x028C9720 ADD W8, W22, W23
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.ConfigEnums+ResourceType targetSoul, System.Int32 amount)
+
+Disassembly:
+	0x028C9724 BIC W22, W8, W8, 0x1F
+	0x028C9728 MOV X0, X20
+	0x028C972C MOV W1, W22
+	0x028C9730 MOV X2, X19
+	0x028C9734 MOV X3, X31
+	0x028C9738 BL 0x29510E8
+	0x028C973C MOV X0, X20
+	0x028C9740 MOV W1, W22
+	0x028C9744 MOV X2, X19
+	0x028C9748 MOV X3, X31
+	0x028C974C BL 0x295176C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+20], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

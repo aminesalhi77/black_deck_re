@@ -1,0 +1,114 @@
+Type: Grpc.Net.Client.Internal.RetryPolicyInfo
+
+Method: System.Int32 get_MaxAttempts()
+
+Disassembly:
+	0x04BE67F4 LDR W9, [X19 + 0x48]
+	0x04BE67F8 CMP W0, 0x0
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_MaxAttempts(System.Int32 value)
+
+Disassembly:
+	0x04BE67FC B.GT 0x4BE6644
+	0x04BE6800 LDR W8, [X19 + 0x20]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.TimeSpan get_InitialBackoff()
+
+Disassembly:
+	0x04BE6804 CMP W9, W8
+	0x04BE6808 B.LT 0x4BE6898
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_InitialBackoff(System.TimeSpan value)
+
+Disassembly:
+	0x04BE680C MOVN W8, 0x1
+	0x04BE6810 STR W8, [X19], #0x8
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.TimeSpan get_MaxBackoff()
+
+Disassembly:
+	0x04BE6814 LDR X0, [X22]
+	0x04BE6818 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_MaxBackoff(System.TimeSpan value)
+
+Disassembly:
+	0x04BE681C CBNZ W8, 0x4BE6824
+	0x04BE6820 BL 0x259CF84
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Return 
+
+Method: System.Double get_BackoffMultiplier()
+
+Disassembly:
+	0x04BE6824 MOV X0, X19
+	0x04BE6828 MOV X1, X31
+
+ISIL:
+	001 Move D0, [X0+40]
+	002 Return V0
+
+Method: System.Void set_BackoffMultiplier(System.Double value)
+
+Disassembly:
+	0x04BE682C BL 0x4D1A280
+	0x04BE6830 B 0x4BE6878
+
+ISIL:
+	001 Move [X0+40], D0
+	002 Return 
+
+Method: System.Collections.Generic.List`1<Grpc.Core.StatusCode> get_RetryableStatusCodes()
+
+Disassembly:
+	0x04BE6834 STR W31, [X19]
+	0x04BE6838 LDR V0, [X31 + 0x1]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_RetryableStatusCodes(System.Collections.Generic.List`1<Grpc.Core.StatusCode> value)
+
+Disassembly:
+	0x04BE683C ADD X0, X19, 0x50
+	0x04BE6840 STR V0, [X19 + 0x5]
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04BE664C STR W23, [X19 + 0x48]
+	0x04BE6650 CMP W23, W8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

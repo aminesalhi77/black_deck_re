@@ -1,0 +1,71 @@
+Type: System.Xml.IncrementalReadDummyDecoder
+
+Method: System.Int32 get_DecodedCount()
+
+Disassembly:
+	0x054339E4 LDR X0, [X19 + 0x18]
+	0x054339E8 CBZ X0, 0x5433A00
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W0, TEMP
+	004 Return X0
+
+Method: System.Boolean get_IsFull()
+
+Disassembly:
+	0x054339EC LDR X8, [X0]
+	0x054339F0 LDR X2, [X8 + 0x208]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void SetNextOutputBuffer(System.Array array, System.Int32 offset, System.Int32 len)
+
+Disassembly:
+	0x054339F4 LDR X1, [X8 + 0x210]
+
+ISIL:
+	001 Return 
+
+Method: System.Int32 Decode(System.Char[] chars, System.Int32 startPos, System.Int32 len)
+
+Disassembly:
+	0x054339F8 LDP X30, X19, [X31], #0x10
+	0x054339FC BR X2
+
+ISIL:
+	001 Move W0, W3
+	002 Return X0
+
+Method: System.Int32 Decode(System.String str, System.Int32 startPos, System.Int32 len)
+
+Disassembly:
+	0x05433A00 BL 0x259D0A4
+	0x05433A04 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move W0, W3
+	002 Return X0
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x05433A08 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05433A0C MOV X19, X1
+	0x05433A10 MOV X20, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

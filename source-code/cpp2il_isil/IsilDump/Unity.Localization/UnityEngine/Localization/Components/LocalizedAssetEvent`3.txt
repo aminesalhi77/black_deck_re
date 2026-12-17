@@ -1,0 +1,98 @@
+Type: UnityEngine.Localization.Components.LocalizedAssetEvent`3
+
+Method: TEvent get_OnUpdateAsset()
+
+Disassembly:
+	0x03B58018 SUBS X9, X9, 0x1
+	0x03B5801C ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_OnUpdateAsset(TEvent value)
+
+Disassembly:
+	0x03B58020 B.NE 0x3B5800C
+	0x03B58024 MOV X0, X19
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void UpdateAsset(TObject localizedAsset)
+
+Disassembly:
+	0x03B58028 MOV W2, W31
+	0x03B5802C BL 0x25F4600
+	0x03B58030 B 0x3B58050
+	0x03B58034 LDP X20, X19, [X31 + 0x20]
+	0x03B58038 LDP X22, X21, [X31 + 0x10]
+	0x03B5803C LDR X30, [X31], #0x30
+	0x03B58040 RET
+	0x03B58044 LDRSW X9, [X10]
+	0x03B58048 ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+48]
+	003 Compare X0, 0
+	004 JumpIfEqual {11}
+	005 Move X8, [X2+32]
+	006 Move X8, [X8+192]
+	007 Move X2, [X8+40]
+	008 Move X30, [X31+16]
+	009 Call UnityEvent`1<Object>.Invoke, X0, X1
+	010 Return 
+	011 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03B5804C ADD X0, X8, 0x138
+	0x03B58050 LDP X3, X2, [X0]
+	0x03B58054 MOV X0, X19
+	0x03B58058 MOV X1, X20
+	0x03B5805C LDP X20, X19, [X31 + 0x20]
+	0x03B58060 LDP X22, X21, [X31 + 0x10]
+	0x03B58064 LDR X30, [X31], #0x30
+	0x03B58068 BR X3
+	0x03B5806C BL 0x259D0A4
+	0x03B58070 LDR X8, [X1 + 0x20]
+	0x03B58074 MOV X1, X31
+	0x03B58078 LDR X8, [X8 + 0xC0]
+	0x03B5807C LDR X2, [X8 + 0x3E0]
+	0x03B58080 B 0x3B56528
+	0x03B58084 LDR X8, [X1 + 0x20]
+	0x03B58088 MOV X1, X31
+	0x03B5808C LDR X8, [X8 + 0xC0]
+	0x03B58090 LDR X2, [X8 + 0x3E0]
+	0x03B58094 B 0x3B56528
+	0x03B58098 SUB X31, X31, 0x30
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X1+32]
+	005 Move X20, X0
+	006 Move X19, X1
+	007 Move X8, [X8+192]
+	008 Move X8, [X8+48]
+	009 Move X0, X8
+	010 Call Activator.CreateInstance
+	011 Move X1, X0
+	012 Move X0, X20
+	013 Move [X0+48], X1
+	014 Call 0x25A0DBC
+	015 Move X8, [X19+32]
+	016 Move X0, X20
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X8, [X8+192]
+	020 Move X1, [X8+56]
+	021 Move X30, [X31+32]
+	022 Call 0x3B57FDC, X0
+	023 Return 
+

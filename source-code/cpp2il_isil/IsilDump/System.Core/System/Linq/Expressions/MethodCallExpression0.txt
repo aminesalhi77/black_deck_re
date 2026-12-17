@@ -1,0 +1,121 @@
+Type: System.Linq.Expressions.MethodCallExpression0
+
+Method: System.Void .ctor(System.Reflection.MethodInfo method)
+
+Disassembly:
+	0x052780E8 LDR X0, [X8]
+
+ISIL:
+	001 Call MethodCallExpression..ctor, X0, X1
+	002 Return 
+
+Method: System.Linq.Expressions.Expression GetArgument(System.Int32 index)
+
+Disassembly:
+	0x052780EC BL 0x259CF8C
+	0x052780F0 LDR X8, [X21]
+	0x052780F4 MOV X1, X0
+	0x052780F8 LDR X8, [X8 + 0xB8]
+	0x052780FC STR X0, [X8 + 0x68]!
+	0x05278100 MOV X0, X8
+	0x05278104 BL 0x259CDBC
+	0x05278108 ADRP X8, 0xD4A000
+	0x0527810C LDR X8, [X8 + 0xDB0]
+	0x05278110 ADD X1, X31, 0x18
+	0x05278114 STR X31, [X31 + 0x18]
+	0x05278118 LDR X0, [X8]
+	0x0527811C BL 0x259CF8C
+	0x05278120 LDR X8, [X21]
+	0x05278124 MOV X1, X0
+	0x05278128 LDR X8, [X8 + 0xB8]
+	0x0527812C STR X0, [X8 + 0x70]!
+	0x05278130 MOV X0, X8
+	0x05278134 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD42348]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X19, X0
+	007 Move X0, [0xD4A810]
+	008 Call 0x25A0E24
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move X2, X31
+	012 Call ArgumentOutOfRangeException..ctor, X0, X1
+	013 Move X0, [0xDBD6C8]
+	014 Call 0x25A0E24
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Call 0x25A0F74
+
+Method: System.Int32 get_ArgumentCount()
+
+Disassembly:
+	0x05278138 ADRP X8, 0xD40000
+	0x0527813C LDR X8, [X8 + 0xDB0]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Linq.Expressions.MethodCallExpression Rewrite(System.Linq.Expressions.Expression instance, System.Collections.Generic.IReadOnlyList`1<System.Linq.Expressions.Expression> args)
+
+Disassembly:
+	0x05278140 ADD X1, X31, 0x14
+	0x05278144 STR W31, [X31 + 0x14]
+	0x05278148 LDR X0, [X8]
+	0x0527814C BL 0x259CF8C
+	0x05278150 LDR X8, [X21]
+	0x05278154 MOV X1, X0
+	0x05278158 LDR X8, [X8 + 0xB8]
+	0x0527815C STR X0, [X8 + 0x78]!
+	0x05278160 MOV X0, X8
+	0x05278164 BL 0x259CDBC
+	0x05278168 ADRP X8, 0xD41000
+	0x0527816C LDR X8, [X8 + 0xAC8]
+	0x05278170 ADD X1, X31, 0x8
+	0x05278174 STR X31, [X31 + 0x8]
+	0x05278178 LDR X0, [X8]
+	0x0527817C BL 0x259CF8C
+	0x05278180 LDR X8, [X21]
+	0x05278184 MOV X1, X0
+	0x05278188 LDR X8, [X8 + 0xB8]
+	0x0527818C STR X0, [X8 + 0x80]!
+	0x05278190 MOV X0, X8
+	0x05278194 BL 0x259CDBC
+	0x05278198 ADRP X19, 0xD3D000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x11BA24E]
+	006 Move X20, [0xD88F60]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xD88F60]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+590], W8
+	016 Move X0, [X20]
+	017 Move X19, [X19+16]
+	018 Move W8, [X0+224]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0x25A0F84
+	022 Move X0, X19
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X1, X31
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call Expression.Call, X0
+	029 Return X0
+

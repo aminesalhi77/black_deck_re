@@ -1,0 +1,170 @@
+Type: System.Text.UTF7Encoding+DecoderUTF7FallbackBuffer
+
+Method: System.Void .ctor(System.Text.UTF7Encoding+DecoderUTF7Fallback fallback)
+
+Disassembly:
+	0x04C7DA98 LDR X8, [X8 + 0x2A8]
+	0x04C7DA9C LDR X9, [X9 + 0x280]
+	0x04C7DAA0 CMP W21, 0x0
+	0x04C7DAA4 CSEL X0, X9, X8, LT
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move X1, X31
+	005 Move [X0+36], W8
+	006 Call Object..ctor, X0
+	007 Return 
+
+Method: System.Boolean Fallback(System.Byte[] bytesUnknown, System.Int32 index)
+
+Disassembly:
+	0x04C7DB14 LDR X0, [X0 + 0x288]
+	0x04C7DB18 BL 0x259CE24
+	0x04C7DB1C MOV X20, X0
+	0x04C7DB20 ADRP X0, 0x138C000
+	0x04C7DB24 LDR X0, [X0 + 0xFF0]
+	0x04C7DB28 BL 0x259CE24
+	0x04C7DB2C MOV X2, X0
+	0x04C7DB30 MOV X0, X19
+	0x04C7DB34 MOV X1, X20
+	0x04C7DB38 MOV X3, X31
+	0x04C7DB3C BL 0x4D56518
+	0x04C7DB40 ADRP X0, 0x138D000
+	0x04C7DB44 LDR X0, [X0 + 0x8D8]
+	0x04C7DB48 BL 0x259CE24
+	0x04C7DB4C MOV X1, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {17}
+	004 Move W8, [X1+24]
+	005 Compare W8, 0
+	006 JumpIfEqual {18}
+	007 Move W8, [X1+32]
+	008 NotImplemented "Instruction STRH not yet implemented."
+	009 Compare W8, 0
+	010 JumpIfEqual {13}
+	011 NotImplemented "Instruction MOVI not yet implemented."
+	012 Move [X0+36], D0
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 NotImplemented "Instruction CSET not yet implemented."
+	015 Move X30, [X31+16]
+	016 Return X0
+	017 Call 0x25A10A4
+	018 Call 0x25A10AC
+
+Method: System.Char GetNextChar()
+
+Disassembly:
+	0x04C7DB50 MOV X0, X19
+	0x04C7DB54 BL 0x259CF74
+	0x04C7DB58 STR X30, [X31 - 0x20]!
+	0x04C7DB5C STP X20, X19, [X31 + 0x10]
+	0x04C7DB60 CBZ X1, 0x4C7DB8C
+	0x04C7DB64 CBZ X3, 0x4C7DB8C
+	0x04C7DB68 TBNZ X4, 0x1F, 0x4C7DBE4
+	0x04C7DB6C TBNZ X2, 0x1F, 0x4C7DBE4
+
+ISIL:
+	001 Move W8, [X0+36]
+	002 Subtract W8, W8, 1
+	003 Move [X0+36], W8
+	004 NotImplemented "Instruction LDRH not yet implemented."
+	005 Return X0
+	006 Move W0, W31
+	007 Return X0
+
+Method: System.Int32 get_Remaining()
+
+Disassembly:
+	0x04C7DB70 LDR X8, [X0]
+	0x04C7DB74 LDP X20, X19, [X31 + 0x10]
+	0x04C7DB78 MOV X5, X31
+
+ISIL:
+	001 Move W8, [X0+36]
+	002 NotImplemented "Instruction BIC not yet implemented."
+	003 Return X0
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x04C7DB7C LDR X7, [X8 + 0x288]
+	0x04C7DB80 LDR X6, [X8 + 0x290]
+	0x04C7DB84 LDR X30, [X31], #0x20
+	0x04C7DB88 BR X7
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move [X0+36], W8
+	005 Move [X0+16], X31
+	006 Return 
+
+Method: System.Int32 InternalFallback(System.Byte[] bytes, System.Byte* pBytes)
+
+Disassembly:
+	0x04C7DB8C ADRP X8, 0x138D000
+	0x04C7DB90 ADRP X9, 0x1345000
+	0x04C7DB94 LDR X8, [X8 + 0x288]
+	0x04C7DB98 LDR X9, [X9 + 0xE20]
+	0x04C7DB9C CMP X3, 0x0
+	0x04C7DBA0 CSEL X0, X9, X8, EQ
+	0x04C7DBA4 BL 0x259CE24
+	0x04C7DBA8 MOV X19, X0
+	0x04C7DBAC ADRP X0, 0x1338000
+	0x04C7DBB0 LDR X0, [X0 + 0xA80]
+	0x04C7DBB4 BL 0x259CE24
+	0x04C7DBB8 BL 0x259D098
+	0x04C7DBBC MOV X20, X0
+	0x04C7DBC0 ADRP X0, 0x138D000
+	0x04C7DBC4 LDR X0, [X0 + 0x260]
+	0x04C7DBC8 BL 0x259CE24
+	0x04C7DBCC MOV X2, X0
+	0x04C7DBD0 MOV X0, X20
+	0x04C7DBD4 MOV X1, X19
+	0x04C7DBD8 MOV X3, X31
+	0x04C7DBDC BL 0x4D5AD5C
+	0x04C7DBE0 B 0x4C7DC38
+	0x04C7DBE4 ADRP X8, 0x138D000
+	0x04C7DBE8 ADRP X9, 0x138D000
+	0x04C7DBEC LDR X8, [X8 + 0x290]
+	0x04C7DBF0 LDR X9, [X9 + 0x2A8]
+	0x04C7DBF4 CMP W2, 0x0
+	0x04C7DBF8 CSEL X0, X9, X8, LT
+	0x04C7DBFC BL 0x259CE24
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {13}
+	005 Move W8, [X1+24]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Move W8, [X1+32]
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 NotImplemented "Instruction CSET not yet implemented."
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return X0
+	013 Call 0x25A10A4
+	014 Move X0, [0x133D790]
+	015 Call 0x25A0E24
+	016 Call 0x25A1098
+	017 Move X19, X0
+	018 Move X0, [0x1391228]
+	019 Call 0x25A0E24
+	020 Move X1, X0
+	021 Move X0, X19
+	022 Move X2, X31
+	023 Call ArgumentException..ctor, X0, X1
+	024 Move X0, [0x1391800]
+	025 Call 0x25A0E24
+	026 Move X1, X0
+	027 Move X0, X19
+	028 Call 0x25A0F74
+

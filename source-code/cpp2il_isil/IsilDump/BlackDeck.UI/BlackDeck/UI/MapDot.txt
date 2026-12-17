@@ -1,0 +1,78 @@
+Type: BlackDeck.UI.MapDot
+
+Method: UnityEngine.Vector2 get_Position()
+
+Disassembly:
+	0x030E4504 MOV W20, W1
+	0x030E4508 MOV X19, X0
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Move S1, [X0+20]
+	003 Return X0
+
+Method: System.Boolean get_IsAnimation()
+
+Disassembly:
+	0x030E450C TBNZ X8, 0x0, 0x30E4530
+	0x030E4510 ADRP X0, 0x2ED2000
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_IsAnimation(System.Boolean value)
+
+Disassembly:
+	0x030E4514 LDR X0, [X0 + 0x580]
+	0x030E4518 BL 0x259CE10
+	0x030E451C ADRP X0, 0x2F09000
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Void .ctor(UnityEngine.Vector2 position, System.Boolean isAnimation)
+
+Disassembly:
+	0x030E4520 LDR X0, [X0 + 0xAA8]
+	0x030E4524 BL 0x259CE10
+	0x030E4528 MOVZ W8, 0x1
+	0x030E452C STRB W8, [X23 + 0x7BC]
+	0x030E4530 LDR X0, [X22]
+	0x030E4534 LDR X19, [X19 + 0x50]
+	0x030E4538 ADD X1, X31, 0xC
+	0x030E453C STR W20, [X31 + 0xC]
+	0x030E4540 BL 0x259CF8C
+	0x030E4544 LDR X8, [X21]
+	0x030E4548 MOV X1, X0
+	0x030E454C MOV X2, X31
+	0x030E4550 MOV X0, X8
+	0x030E4554 BL 0x4C5960C
+	0x030E4558 CBZ X19, 0x30E4584
+	0x030E455C MOV X1, X0
+
+ISIL:
+	001 Move [X31-48], D9
+	002 Move [X31-40], D8
+	003 Move [X31+16], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W19, W1
+	007 Move X1, X31
+	008 Move V8, V1
+	009 Move V9, V0
+	010 Move X20, X0
+	011 Call Object..ctor, X0
+	012 And W8, W19, 1
+	013 Move [X20+16], S9
+	014 Move [X20+24], S8
+	015 Move [X20+24], W8
+	016 Move X20, [X31+32]
+	017 Move X19, [X31+40]
+	018 Move X30, [X31+16]
+	019 Move D9, [X31+48]
+	020 Move D8, [X31+56]
+	021 Return 
+

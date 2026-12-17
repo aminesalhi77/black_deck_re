@@ -1,0 +1,169 @@
+Type: BlackDeck.Data.DataRootModelNotifications
+
+Method: System.Boolean get_IsDisableProto()
+
+Disassembly:
+	0x02997728 LDP X2, X1, [X0]
+	0x0299772C MOV X0, X19
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_IsDisableProto(System.Boolean value)
+
+Disassembly:
+	0x02997730 LDP X20, X19, [X31 + 0x10]
+	0x02997734 LDR X30, [X31], #0x20
+	0x02997738 BR X2
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Boolean get_DisabledSentProto()
+
+Disassembly:
+	0x0299773C BL 0x259D0A4
+	0x02997740 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void set_DisabledSentProto(System.Boolean value)
+
+Disassembly:
+	0x02997744 STP X20, X19, [X31 + 0x10]
+	0x02997748 ADRP X20, 0x3A89000
+	0x0299774C LDRB W8, [X20 + 0xA26]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+17], W8
+	003 Return 
+
+Method: System.Int32 get_TimezoneProto()
+
+Disassembly:
+	0x02997750 MOV X19, X1
+	0x02997754 TBNZ X8, 0x0, 0x299776C
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_TimezoneProto(System.Int32 value)
+
+Disassembly:
+	0x02997758 ADRP X0, 0x362F000
+	0x0299775C LDR X0, [X0 + 0xAA0]
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.String get_LanguageProto()
+
+Disassembly:
+	0x02997760 BL 0x259CE10
+	0x02997764 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_LanguageProto(System.String value)
+
+Disassembly:
+	0x02997768 STRB W8, [X20 + 0xA26]
+	0x0299776C CBZ X19, 0x29977E4
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_PushTokenProto()
+
+Disassembly:
+	0x02997770 ADRP X10, 0x362F000
+	0x02997774 LDR X8, [X19]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_PushTokenProto(System.String value)
+
+Disassembly:
+	0x02997778 LDR X10, [X10 + 0xAA0]
+	0x0299777C LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean BlackDeck.IDataModelNotifications.get_IsDisable()
+
+Disassembly:
+	0x02997780 LDR X1, [X10]
+	0x02997784 CBZ X9, 0x29977A8
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelNotifications.get_DisabledSent()
+
+Disassembly:
+	0x02997788 LDR X10, [X8 + 0xB0]
+	0x0299778C ADD X10, X10, 0x8
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IDataModelNotifications.get_Timezone()
+
+Disassembly:
+	0x02997790 LDUR X11, [X10 - 0x8]
+	0x02997794 CMP X11, X1
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.String BlackDeck.IDataModelNotifications.get_Language()
+
+Disassembly:
+	0x02997798 B.EQ 0x29977B8
+	0x0299779C SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String BlackDeck.IDataModelNotifications.get_PushToken()
+
+Disassembly:
+	0x029977A0 ADD X10, X10, 0x10
+	0x029977A4 B.NE 0x2997790
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029977A8 MOV X0, X19
+	0x029977AC MOV W2, W31
+
+ISIL:
+	001 Move X1, X31
+	002 Call DataModelBase..ctor, X0
+	003 Return 
+

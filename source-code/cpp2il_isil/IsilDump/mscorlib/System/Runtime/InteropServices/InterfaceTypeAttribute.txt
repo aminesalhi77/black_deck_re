@@ -1,0 +1,30 @@
+Type: System.Runtime.InteropServices.InterfaceTypeAttribute
+
+Method: System.Void .ctor(System.Runtime.InteropServices.ComInterfaceType interfaceType)
+
+Disassembly:
+	0x04D1AC68 MOV X1, X19
+	0x04D1AC6C LDP X20, X19, [X31 + 0x10]
+	0x04D1AC70 MOV X0, X21
+	0x04D1AC74 LDP X30, X21, [X31], #0x20
+	0x04D1AC78 B 0x259CDBC
+	0x04D1AC7C LDR X0, [X0 + 0x10]
+	0x04D1AC80 RET
+	0x04D1AC84 LDR X0, [X0 + 0x18]
+	0x04D1AC88 RET
+	0x04D1AC8C STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

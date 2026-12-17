@@ -1,0 +1,38 @@
+Type: BlackDeck.UI.CardCollectionPanel+<>c__DisplayClass86_1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F3F28C ADD X8, X8, X9, 0x4, LSL
+	0x02F3F290 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <UpdateDeckLabels>b__1(BlackDeck.IDeckCard deckCard)
+
+Disassembly:
+	0x02F3F294 LDP X8, X1, [X0]
+	0x02F3F298 MOV X0, X21
+	0x02F3F29C BLR X8
+	0x02F3F2A0 CBZ X20, 0x2F3F41C
+	0x02F3F2A4 ADRP X21, 0x3077000
+	0x02F3F2A8 LDR X21, [X21 + 0xB60]
+	0x02F3F2AC MOV W1, W0
+	0x02F3F2B0 MOV X0, X20
+	0x02F3F2B4 MOV W2, W31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X8+584]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Move X30, [X31+16]
+	009 Return X0
+	010 Call 0x25A10A4
+

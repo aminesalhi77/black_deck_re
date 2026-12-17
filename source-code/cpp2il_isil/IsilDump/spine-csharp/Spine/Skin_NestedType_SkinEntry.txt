@@ -1,0 +1,69 @@
+Type: Spine.Skin+SkinEntry
+
+Method: System.Void .ctor(System.Int32 slotIndex, System.String name, Spine.Attachment attachment)
+
+Disassembly:
+	0x051E3A24 LDR X22, [X22 + 0xD98]
+	0x051E3A28 MOV X0, X21
+	0x051E3A2C MOV X1, X19
+	0x051E3A30 MOV X2, X31
+	0x051E3A34 BL 0x4E597DC
+	0x051E3A38 MOV X8, X0
+	0x051E3A3C CBZ X0, 0x51E3A50
+	0x051E3A40 LDR X1, [X22]
+	0x051E3A44 LDR X9, [X8]
+	0x051E3A48 CMP X9, X1
+	0x051E3A4C B.NE 0x51E3A7C
+	0x051E3A50 MOV X0, X20
+	0x051E3A54 MOV X1, X8
+	0x051E3A58 MOV X2, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move [X0], W1
+	006 Move [X0+8], X2
+	007 Move X1, X2
+	008 Move X19, X3
+	009 Call 0x25A0DBC
+	010 Move [X20+16], X19
+	011 Move X0, X20
+	012 Move X1, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 Call 0x25A0DBC
+	017 Return 
+
+Method: System.Int32 get_SlotIndex()
+
+Disassembly:
+	0x051E4048 TBNZ X8, 0x0, 0x51E4060
+	0x051E404C ADRP X0, 0xE49000
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x051E4050 LDR X0, [X0 + 0xC0]
+	0x051E4054 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: Spine.Attachment get_Attachment()
+
+Disassembly:
+	0x051E4058 MOVZ W8, 0x1
+	0x051E405C STRB W8, [X20 + 0xCB5]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+

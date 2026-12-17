@@ -1,0 +1,107 @@
+Type: Sentry.SentryAttachment
+
+Method: Sentry.AttachmentType get_Type()
+
+Disassembly:
+	0x050A08D0 LDR X22, [X8 + 0x8]
+	0x050A08D4 LDR X25, [X25 + 0xE40]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: Sentry.IAttachmentContent get_Content()
+
+Disassembly:
+	0x050A08D8 CBNZ X22, 0x50A0934
+	0x050A08DC LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String get_FileName()
+
+Disassembly:
+	0x050A08E0 CBNZ W8, 0x50A08EC
+	0x050A08E4 BL 0x259CF84
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.String get_ContentType()
+
+Disassembly:
+	0x050A08E8 LDR X0, [X24]
+	0x050A08EC ADRP X9, 0xF67000
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(Sentry.AttachmentType type, Sentry.IAttachmentContent content, System.String fileName, System.String contentType)
+
+Disassembly:
+	0x050A08F0 LDR X8, [X0 + 0xB8]
+	0x050A08F4 LDR X9, [X9 + 0xB90]
+	0x050A08F8 LDR X23, [X8]
+	0x050A08FC LDR X0, [X9]
+	0x050A0900 BL 0x259D098
+	0x050A0904 ADRP X8, 0xF86000
+	0x050A0908 LDR X8, [X8 + 0x5B0]
+	0x050A090C MOV X1, X23
+	0x050A0910 MOV X3, X31
+	0x050A0914 MOV X22, X0
+	0x050A0918 LDR X2, [X8]
+	0x050A091C BL 0x4966C34
+	0x050A0920 LDR X8, [X24]
+	0x050A0924 MOV X1, X22
+	0x050A0928 LDR X0, [X8 + 0xB8]
+	0x050A092C STR X22, [X0 + 0x8]!
+	0x050A0930 BL 0x259CDBC
+	0x050A0934 LDR X0, [X25]
+	0x050A0938 LDR W8, [X0 + 0xE0]
+	0x050A093C CBNZ W8, 0x50A0944
+	0x050A0940 BL 0x259CF84
+	0x050A0944 ADRP X23, 0x1384000
+	0x050A0948 LDRB W8, [X23 + 0xA00]
+	0x050A094C CBNZ W8, 0x50A0964
+	0x050A0950 ADRP X0, 0xF58000
+	0x050A0954 LDR X0, [X0 + 0xE40]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move X0, X23
+	015 Move [X23+16], W22
+	016 Move [X0+24], X21
+	017 Move X1, X21
+	018 Call 0x25A0DBC
+	019 Move X0, X23
+	020 Move [X0+32], X20
+	021 Move X1, X20
+	022 Call 0x25A0DBC
+	023 Move [X23+40], X19
+	024 Move X1, X19
+	025 Move X20, [X31+32]
+	026 Move X19, [X31+40]
+	027 Move X22, [X31+16]
+	028 Move X21, [X31+24]
+	029 Move X0, X23
+	030 Move X30, [X31+48]
+	031 Move X23, [X31+56]
+	032 Call 0x25A0DBC
+	033 Return 
+

@@ -1,0 +1,38 @@
+Type: BlackDeck.Config.RankLocksConfig+<>c__DisplayClass3_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028796D8 STP X31, X31, [X31 + 0x30]
+	0x028796DC STR X31, [X31 + 0x40]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <Get>b__0(BlackDeck.Config.RankLock x)
+
+Disassembly:
+	0x02879778 LDR X8, [X25]
+	0x0287977C LDR X9, [X8 + 0xB8]
+	0x02879780 LDR X23, [X9 + 0x10]
+	0x02879784 CBNZ X23, 0x28797E4
+	0x02879788 LDR W9, [X8 + 0xE0]
+	0x0287978C CBNZ W9, 0x287979C
+	0x02879790 MOV X0, X8
+	0x02879794 BL 0x259CF84
+	0x02879798 LDR X8, [X25]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {10}
+	004 Move W8, [X1+16]
+	005 Move W9, [X0+16]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Move X30, [X31+16]
+	009 Return X0
+	010 Call 0x25A10A4
+

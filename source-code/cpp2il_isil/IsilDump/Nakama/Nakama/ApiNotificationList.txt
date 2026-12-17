@@ -1,0 +1,111 @@
+Type: Nakama.ApiNotificationList
+
+Method: System.String get_CacheableCursor()
+
+Disassembly:
+	0x04EA1390 MOV X0, X21
+	0x04EA1394 MOV X1, X22
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_CacheableCursor(System.String value)
+
+Disassembly:
+	0x04EA1398 MOV X2, X31
+	0x04EA139C BL 0x566B124
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<Nakama.IApiNotification> get_Notifications()
+
+Disassembly:
+	0x04EA13A0 MOV X0, X21
+	0x04EA13A4 MOV X1, X20
+	0x04EA13A8 MOV X2, X31
+	0x04EA13AC BL 0x566B1E4
+	0x04EA13B0 MOV X0, X21
+	0x04EA13B4 MOV X1, X31
+	0x04EA13B8 BL 0x566B2A8
+	0x04EA13BC ADRP X8, 0x1141000
+	0x04EA13C0 ADRP X9, 0x1115000
+	0x04EA13C4 LDR X8, [X8 + 0xD60]
+	0x04EA13C8 LDR X9, [X9 + 0xDF8]
+	0x04EA13CC MOV X20, X0
+	0x04EA13D0 LDR X21, [X8]
+	0x04EA13D4 LDR X0, [X9]
+	0x04EA13D8 BL 0x259D098
+	0x04EA13DC ADRP X8, 0x1115000
+	0x04EA13E0 LDR X8, [X8 + 0xE00]
+	0x04EA13E4 MOV X22, X0
+	0x04EA13E8 LDR X1, [X8]
+	0x04EA13EC BL 0x46723CC
+	0x04EA13F0 LDR X0, [X19 + 0x40]
+	0x04EA13F4 MOV X1, X31
+	0x04EA13F8 BL 0x4C628A0
+	0x04EA13FC TBNZ X0, 0x0, 0x4EA14A8
+	0x04EA1400 MOV X0, X31
+	0x04EA1404 BL 0x4C81524
+	0x04EA1408 ADRP X8, 0x111A000
+	0x04EA140C MOV X23, X0
+	0x04EA1410 LDP X0, X2, [X19 + 0x40]
+	0x04EA1414 LDR X8, [X8 + 0xC18]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x158EC35]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x117A928]
+	011 Call 0x25A0E10
+	012 Move X0, [0x117A930]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3125], W8
+	016 Move X19, [X19+24]
+	017 Compare X19, 0
+	018 JumpIfNotEqual {27}
+	019 Move X8, [0x117A930]
+	020 Move X0, [X8]
+	021 Call 0x25A1098
+	022 Move X8, [0x117A928]
+	023 Move W1, W31
+	024 Move X19, X0
+	025 Move X2, [X8]
+	026 Call List`1<Object>..ctor, X0, X1
+	027 Move X0, X19
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return X0
+
+Method: System.Collections.Generic.List`1<Nakama.ApiNotification> get__notifications()
+
+Disassembly:
+	0x04EA1418 LDR X1, [X8]
+	0x04EA141C MOV X3, X31
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set__notifications(System.Collections.Generic.List`1<Nakama.ApiNotification> value)
+
+Disassembly:
+	0x04EA1420 BL 0x4C6259C
+	0x04EA1424 MOV X1, X0
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

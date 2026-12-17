@@ -1,0 +1,165 @@
+Type: System.Runtime.CompilerServices.Unsafe
+
+Method: T Read(System.Void* source)
+
+Disassembly:
+	0x037C4F10 LDR X8, [X8]
+	0x037C4F14 CBZ X8, 0x37C510C
+	0x037C4F18 LDP X2, X26, [X29 - 0x38]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X1, [X0+8]
+	003 Move X0, X8
+	004 Return X0
+
+Method: T ReadUnaligned(ref System.Byte source)
+
+Disassembly:
+	0x037C4FC8 BL 0x25F44FC
+	0x037C4FCC LDR X8, [X0 + 0xB8]
+	0x037C4FD0 LDR X8, [X8]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X1, [X0+8]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void WriteUnaligned(ref System.Byte destination, T value)
+
+Disassembly:
+	0x037C5120 STP X24, X23, [X31 + 0x30]
+	0x037C5124 STP X22, X21, [X31 + 0x40]
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Void* AsPointer(ref T value)
+
+Disassembly:
+	0x037C4EA4 ANDS W31, W0, 0x1
+
+ISIL:
+	001 Return X0
+
+Method: System.Int32 SizeOf()
+
+Disassembly:
+	0x037C50B0 SUB X0, X29, 0x38
+	0x037C50B4 LDR X3, [X8]
+
+ISIL:
+	001 Move W0, 16
+	002 Return X0
+
+Method: System.Void CopyBlock(ref System.Byte destination, ref System.Byte source, System.UInt32 byteCount)
+
+Disassembly:
+	0x050D74B0 STRB W8, [X21 + 0x2AA]
+	0x050D74B4 UBFM W8, W19, 0x4, 0x1F
+
+ISIL:
+	001 Move W2, W2
+	002 Call 0x5C74370
+	003 Return 
+
+Method: System.Void InitBlockUnaligned(System.Void* startAddress, System.Byte value, System.UInt32 byteCount)
+
+Disassembly:
+	0x050D74B8 AND W9, W19, 0xF
+	0x050D74BC MOVZ W10, 0x989
+
+ISIL:
+	001 Move W2, W2
+	002 Call 0x5C74350
+	003 Return 
+
+Method: System.Void InitBlockUnaligned(ref System.Byte startAddress, System.Byte value, System.UInt32 byteCount)
+
+Disassembly:
+	0x050D74C0 BFM W9, W8, 0x18, 0x3
+	0x050D74C4 MOVZ W11, 0x707
+
+ISIL:
+	001 Move W2, W2
+	002 Call 0x5C74350
+	003 Return 
+
+Method: T As(System.Object o)
+
+Disassembly:
+	0x037C4E20 MOV X22, X0
+
+ISIL:
+	001 Return X0
+
+Method: T AsRef(System.Void* source)
+
+Disassembly:
+	0x037C4EAC MOVZ W9, 0x40
+
+ISIL:
+	001 Return X0
+
+Method: TTo As(ref TFrom source)
+
+Disassembly:
+	0x037C4E24 MOV X23, X1
+
+ISIL:
+	001 Return X0
+
+Method: T Add(ref T source, System.Int32 elementOffset)
+
+Disassembly:
+	0x037C4CFC MOV X0, X19
+	0x037C4D00 BL 0x25F4558
+
+ISIL:
+	001 Add X0, X0, W1
+	002 Return X0
+
+Method: T Add(ref T source, System.IntPtr elementOffset)
+
+Disassembly:
+	0x037C4D04 LDR X8, [X19 + 0x38]
+	0x037C4D08 STP X31, X31, [X29 - 0x18]
+
+ISIL:
+	001 Add X0, X0, X1
+	002 Return X0
+
+Method: T AddByteOffset(ref T source, System.IntPtr byteOffset)
+
+Disassembly:
+	0x037C4DD0 BL 0x3DDF404
+	0x037C4DD4 LDR X8, [X19 + 0x38]
+
+ISIL:
+	001 Add X0, X0, X1
+	002 Return X0
+
+Method: System.IntPtr ByteOffset(ref T origin, ref T target)
+
+Disassembly:
+	0x037C4EC8 MOV W1, W31
+	0x037C4ECC BL 0x5C70350
+
+ISIL:
+	001 Subtract X0, X1, X0
+	002 Return X0
+
+Method: System.Boolean AreSame(ref T left, ref T right)
+
+Disassembly:
+	0x037C4E08 MOV X0, X20
+	0x037C4E0C MOV W1, W23
+	0x037C4E10 LDR X2, [X8 + 0x20]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+

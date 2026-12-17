@@ -1,0 +1,134 @@
+Type: System.Text.Json.Serialization.Converters.Int16Converter
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0512791C CBNZ W8, 0x5127924
+	0x05127920 BL 0x259CF84
+	0x05127924 MOV X0, X21
+	0x05127928 BL 0x5127964
+	0x0512792C TBZ X0, 0x0, 0x5127950
+	0x05127930 MOV X0, X21
+	0x05127934 MOV X1, X20
+	0x05127938 MOV X2, X19
+	0x0512793C LDP X20, X19, [X31 + 0x20]
+	0x05127940 LDP X22, X21, [X31 + 0x10]
+	0x05127944 MOV X3, X31
+	0x05127948 LDP X30, X23, [X31], #0x30
+	0x0512794C B 0x50DFF78
+	0x05127950 LDP X20, X19, [X31 + 0x20]
+	0x05127954 LDP X22, X21, [X31 + 0x10]
+	0x05127958 LDP X30, X23, [X31], #0x30
+	0x0512795C RET
+	0x05127960 BL 0x259D0A4
+	0x05127964 STR X30, [X31 - 0x20]!
+	0x05127968 STP X20, X19, [X31 + 0x10]
+	0x0512796C ADRP X20, 0x1306000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x130A5C4]
+	006 Move X21, [0xF05B20]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xF05B20]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1476], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Call JsonConverter`1<Int16>..ctor, X0
+	019 Move W8, 1
+	020 Move [X19+20], W8
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Move X21, [X31+40]
+	025 Return 
+
+Method: System.Void Write(System.Text.Json.Utf8JsonWriter writer, System.Int16 value, System.Text.Json.JsonSerializerOptions options)
+
+Disassembly:
+	0x0512EB30 B 0x512EB40
+	0x0512EB34 LDRSW X9, [X10]
+	0x0512EB38 ADD X8, X8, X9, 0x4, LSL
+	0x0512EB3C ADD X0, X8, 0x138
+	0x0512EB40 LDP X8, X1, [X0]
+	0x0512EB44 MOV X0, X20
+	0x0512EB48 BLR X8
+	0x0512EB4C CBNZ X21, 0x512EBB0
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 NotImplemented "Instruction SXTH not yet implemented."
+	004 Move X0, X1
+	005 Move X1, X8
+	006 Move X2, X31
+	007 Call Utf8JsonWriter.WriteNumberValue, X0, X1
+	008 Return 
+	009 Move [X31-16], X30
+	010 Call 0x25A10A4
+
+Method: System.Void WriteAsPropertyNameCore(System.Text.Json.Utf8JsonWriter writer, System.Int16 value, System.Text.Json.JsonSerializerOptions options, System.Boolean isWritingExtensionDataProperty)
+
+Disassembly:
+	0x0512EB50 MOV X20, X31
+	0x0512EB54 CBZ X19, 0x512EB64
+	0x0512EB58 MOV X0, X19
+	0x0512EB5C MOV X1, X31
+	0x0512EB60 BL 0x597F608
+	0x0512EB64 CBNZ X20, 0x512EB7C
+	0x0512EB68 LDP X20, X19, [X31 + 0x30]
+	0x0512EB6C LDP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 NotImplemented "Instruction SXTH not yet implemented."
+	004 Move X0, X1
+	005 Move W1, W8
+	006 Move X2, X31
+	007 Call Utf8JsonWriter.WritePropertyName, X0, X1
+	008 Return 
+	009 Move [X31-16], X30
+	010 Call 0x25A10A4
+
+Method: System.Void WriteNumberWithCustomHandling(System.Text.Json.Utf8JsonWriter writer, System.Int16 value, System.Text.Json.Serialization.JsonNumberHandling handling)
+
+Disassembly:
+	0x0512EB70 LDP X30, X23, [X31 + 0x10]
+	0x0512EB74 ADD X31, X31, 0x40
+	0x0512EB78 RET
+	0x0512EB7C MOV X0, X20
+	0x0512EB80 BL 0x259D09C
+	0x0512EB84 BL 0x259D0A4
+	0x0512EB88 BL 0x259D0A4
+	0x0512EB8C BL 0x259D0A4
+	0x0512EB90 BL 0x259D0A4
+	0x0512EB94 BL 0x259D0A4
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {15}
+	003 NotImplemented "Instruction SXTH not yet implemented."
+	004 Move X0, X1
+	005 Move X1, X8
+	006 Move X2, X31
+	007 Move TEMP, X3
+	008 And TEMP, TEMP, 2
+	009 Compare TEMP, 2
+	010 JumpIfEqual {13}
+	011 Call Utf8JsonWriter.WriteNumberValue, X0, X1
+	012 Return 
+	013 Call Utf8JsonWriter.WriteNumberValueAsString, X0, X1
+	014 Return 
+	015 Move [X31-16], X30
+	016 Call 0x25A10A4
+

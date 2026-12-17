@@ -1,0 +1,148 @@
+Type: System.Net.WebSockets.WebSocketReceiveResult
+
+Method: System.Void .ctor(System.Int32 count, System.Net.WebSockets.WebSocketMessageType messageType, System.Boolean endOfMessage)
+
+Disassembly:
+	0x05656BC0 MOVZ W9, 0x1
+	0x05656BC4 MOV X20, X31
+	0x05656BC8 STRB W9, [X19 + 0x5D]
+	0x05656BCC CMP W8, 0x4
+
+ISIL:
+	001 And W3, W3, 1
+	002 Move X4, X31
+	003 Move X5, X31
+	004 Call WebSocketReceiveResult..ctor, X0, X1, X2, X3, X4, X5
+	005 Return 
+
+Method: System.Void .ctor(System.Int32 count, System.Net.WebSockets.WebSocketMessageType messageType, System.Boolean endOfMessage, System.Nullable`1<System.Net.WebSockets.WebSocketCloseStatus> closeStatus, System.String closeStatusDescription)
+
+Disassembly:
+	0x05656C58 LDP X24, X23, [X31 + 0xA0]
+	0x05656C5C LDR X30, [X31 + 0x90]
+	0x05656C60 ADD X31, X31, 0xD0
+	0x05656C64 RET
+	0x05656C68 LDRB W8, [X19 + 0x5E]
+	0x05656C6C CBZ W8, 0x5656C14
+	0x05656C70 LDR X8, [X31 + 0x98]
+	0x05656C74 LDR X1, [X8 + 0x38]
+	0x05656C78 MOV X0, X19
+	0x05656C7C BL 0x5651AF4
+	0x05656C80 CBZ X0, 0x5656DB0
+	0x05656C84 MOV W1, W31
+	0x05656C88 MOV X2, X31
+	0x05656C8C BL 0x4E89BD8
+	0x05656C90 STP X0, X1, [X31 + 0x30]
+	0x05656C94 ADD X0, X31, 0x30
+	0x05656C98 MOV X1, X31
+	0x05656C9C BL 0x4D1BC08
+	0x05656CA0 TBNZ X0, 0x0, 0x5656620
+	0x05656CA4 LDR X8, [X31 + 0x98]
+	0x05656CA8 MOVZ W9, 0x1
+	0x05656CAC STR W9, [X31 + 0x6C]
+	0x05656CB0 STR W9, [X8]
+	0x05656CB4 LDR V0, [X31 + 0x3]
+	0x05656CB8 ADD X0, X8, 0x58
+	0x05656CBC STUR V0, [X8 + 0x58]
+	0x05656CC0 MOV X1, X31
+	0x05656CC4 BL 0x259CDBC
+	0x05656CC8 LDR X0, [X23]
+	0x05656CCC LDR X19, [X31 + 0x98]
+	0x05656CD0 LDR W8, [X0 + 0xE0]
+	0x05656CD4 MOV X2, X19
+	0x05656CD8 CBNZ W8, 0x5656CE4
+	0x05656CDC BL 0x259CF84
+	0x05656CE0 LDR X2, [X31 + 0x98]
+	0x05656CE4 ADRP X8, 0x9EC000
+	0x05656CE8 LDR X8, [X8 + 0xEA8]
+	0x05656CEC ADD X0, X19, 0x8
+	0x05656CF0 LDR X3, [X8]
+	0x05656CF4 ADD X1, X31, 0x30
+	0x05656CF8 BL 0x35F2E68
+	0x05656CFC B 0x5656C50
+	0x05656D00 MOV X0, X20
+	0x05656D04 MOV X1, X31
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W23, W1
+	009 Move X1, X31
+	010 Move X19, X5
+	011 Move X20, X4
+	012 Move W24, W3
+	013 Move W21, W2
+	014 Move X22, X0
+	015 Call Object..ctor, X0
+	016 Move TEMP, X23
+	017 And TEMP, TEMP, -2147483648
+	018 Compare TEMP, -2147483648
+	019 Invalid "Jump target not found in method."
+	020 And W8, W24, 1
+	021 Move [X22+40], X19
+	022 Move [X22-24], W23
+	023 NotImplemented "Instruction STURB not yet implemented."
+	024 Move [X22-16], W21
+	025 Move [X22-12], X20
+	026 Move X0, X22
+	027 Move X1, X19
+	028 Move X20, [X31+48]
+	029 Move X19, [X31+56]
+	030 Move X22, [X31+32]
+	031 Move X21, [X31+40]
+	032 Move X24, [X31+16]
+	033 Move X23, [X31+24]
+	034 Move X30, [X31+64]
+	035 Call 0x25A0DBC
+	036 Return 
+	037 Move X0, [0x964348]
+	038 Call 0x25A0E24
+	039 Call 0x25A1098
+	040 Move X19, X0
+	041 Move X0, [0x9670C0]
+	042 Call 0x25A0E24
+	043 Move X1, X0
+	044 Move X0, X19
+	045 Move X2, X31
+	046 Call ArgumentOutOfRangeException..ctor, X0, X1
+	047 Move X0, [0x9F0E28]
+	048 Call 0x25A0E24
+	049 Move X1, X0
+	050 Move X0, X19
+	051 Call 0x25A0F74
+
+Method: System.Int32 get_Count()
+
+Disassembly:
+	0x05660DAC MOVZ W8, 0x1
+	0x05660DB0 STRB W8, [X19 + 0x39A]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_EndOfMessage()
+
+Disassembly:
+	0x05660DB4 LDR X0, [X20]
+	0x05660DB8 BL 0x259CF24
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Net.WebSockets.WebSocketMessageType get_MessageType()
+
+Disassembly:
+	0x05660DBC STR X30, [X31 - 0x20]!
+	0x05660DC0 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+

@@ -1,0 +1,45 @@
+Type: BlackDeck.Module+<>c__DisplayClass107_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028BA830 LDR X9, [X8 + 0x268]
+	0x028BA834 LDR X1, [X8 + 0x270]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <SetVersions>b__1(BlackDeck.VersionConfig x)
+
+Disassembly:
+	0x028C0160 ADD X10, X10, 0x10
+	0x028C0164 B.NE 0x28C0150
+	0x028C0168 MOV X0, X19
+	0x028C016C MOV W2, W31
+	0x028C0170 BL 0x25F4600
+	0x028C0174 B 0x28C0184
+	0x028C0178 LDRSW X9, [X10]
+	0x028C017C ADD X8, X8, X9, 0x4, LSL
+	0x028C0180 ADD X0, X8, 0x138
+	0x028C0184 LDP X8, X2, [X0]
+	0x028C0188 MOV X0, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {15}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call VersionConfig.get_VersionData, X0
+	009 Move X1, [X19+16]
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call Version.op_Equality, X0, X1
+	014 Return X0
+	015 Call 0x25A10A4
+

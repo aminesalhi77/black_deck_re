@@ -1,0 +1,70 @@
+Type: System.Xml.Schema.XmlSchemaComplexContent
+
+Method: System.Boolean get_IsMixed()
+
+Disassembly:
+	0x0549F9F0 LDR X30, [X31], #0x10
+	0x0549F9F4 RET
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_IsMixed(System.Boolean value)
+
+Disassembly:
+	0x0549F9F8 LDR X0, [X0 + 0x50]
+	0x0549F9FC RET
+	0x0549FA00 STR X1, [X0 + 0x50]!
+	0x0549FA04 B 0x259CDBC
+	0x0549FA08 LDR X0, [X0 + 0x58]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move W9, 1
+	003 Move [X0+88], W8
+	004 Move [X0+89], W9
+	005 Return 
+
+Method: System.Xml.Schema.XmlSchemaContent get_Content()
+
+Disassembly:
+	0x0549FA0C RET
+	0x0549FA10 STR X1, [X0 + 0x58]!
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_Content(System.Xml.Schema.XmlSchemaContent value)
+
+Disassembly:
+	0x0549FA14 B 0x259CDBC
+	0x0549FA18 LDR X0, [X0 + 0x60]
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_HasMixedAttribute()
+
+Disassembly:
+	0x0549FA1C RET
+	0x0549FA20 STR X1, [X0 + 0x60]!
+
+ISIL:
+	001 Move W0, [X0+89]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0549FA24 B 0x259CDBC
+	0x0549FA28 LDR X0, [X0 + 0x68]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

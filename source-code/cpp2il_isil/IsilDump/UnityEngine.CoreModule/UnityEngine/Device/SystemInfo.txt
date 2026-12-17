@@ -1,0 +1,46 @@
+Type: UnityEngine.Device.SystemInfo
+
+Method: System.String get_deviceUniqueIdentifier()
+
+Disassembly:
+	0x05A03998 ADD W10, W10, 0x1
+	0x05A0399C STR W10, [X20 + 0x1C]
+
+ISIL:
+	001 Move X0, X31
+	002 Call SystemInfo.get_deviceUniqueIdentifier
+	003 Return X0
+
+Method: System.String get_deviceName()
+
+Disassembly:
+	0x05A039A0 CBZ X8, 0x5A04218
+	0x05A039A4 LDRSW X10, [X20 + 0x18]
+
+ISIL:
+	001 Move X0, X31
+	002 Call SystemInfo.get_deviceName
+	003 Return X0
+
+Method: System.String get_deviceModel()
+
+Disassembly:
+	0x05A039A8 LDR W11, [X8 + 0x18]
+	0x05A039AC ADRP X24, 0x655000
+
+ISIL:
+	001 Move X0, X31
+	002 Call SystemInfo.get_deviceModel
+	003 Return X0
+
+Method: UnityEngine.DeviceType get_deviceType()
+
+Disassembly:
+	0x05A039B0 ADRP X25, 0x655000
+	0x05A039B4 LDR X24, [X24 + 0x860]
+
+ISIL:
+	001 Move X0, X31
+	002 Call SystemInfo.get_deviceType
+	003 Return X0
+

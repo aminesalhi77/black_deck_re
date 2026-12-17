@@ -1,0 +1,203 @@
+Type: BlackDeck.Config.DailyEventsConfigs
+
+Method: System.Int32 get_TowerFirstConst()
+
+Disassembly:
+	0x028745A0 LDR W10, [X0 + 0x1C]
+	0x028745A4 LDR X8, [X0 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_TowerSecondConst()
+
+Disassembly:
+	0x028745A8 LDR X9, [X24]
+	0x028745AC ADD W10, W10, 0x1
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IUnitsBucket> get_TowerBuckets()
+
+Disassembly:
+	0x028745B0 STR W10, [X0 + 0x1C]
+	0x028745B4 CBZ X8, 0x2874644
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IEventTowerFloor> get_TowerFloors()
+
+Disassembly:
+	0x028745B8 LDRSW X10, [X0 + 0x18]
+	0x028745BC LDR W11, [X8 + 0x18]
+	0x028745C0 CMP W10, W11
+	0x028745C4 B.CS 0x28745E8
+	0x028745C8 ADD W9, W10, 0x1
+	0x028745CC ADD X8, X8, X10, 0x3, LSL
+	0x028745D0 STR W9, [X0 + 0x18]
+	0x028745D4 STR X20, [X8 + 0x20]!
+	0x028745D8 MOV X0, X8
+	0x028745DC MOV X1, X20
+	0x028745E0 BL 0x259CDBC
+	0x028745E4 B 0x2874570
+	0x028745E8 LDR X8, [X9 + 0x20]
+	0x028745EC LDR X8, [X8 + 0xC0]
+	0x028745F0 LDR X2, [X8 + 0x70]
+	0x028745F4 MOV X1, X20
+	0x028745F8 BL 0x3A1082C
+	0x028745FC B 0x2874570
+	0x02874600 LDR X1, [X22]
+	0x02874604 ADD X0, X31, 0x20
+	0x02874608 BL 0x47B9804
+	0x0287460C LDP X20, X19, [X31 + 0x90]
+	0x02874610 LDP X22, X21, [X31 + 0x80]
+	0x02874614 LDP X24, X23, [X31 + 0x70]
+	0x02874618 LDP X26, X25, [X31 + 0x60]
+	0x0287461C LDP X28, X27, [X31 + 0x50]
+	0x02874620 LDP X29, X30, [X31 + 0x40]
+	0x02874624 ADD X31, X31, 0xA0
+	0x02874628 RET
+	0x0287462C BL 0x259D0A4
+	0x02874630 BL 0x259D0A4
+	0x02874634 BL 0x259D0A4
+	0x02874638 BL 0x259D0A4
+	0x0287463C BL 0x259D0A4
+	0x02874640 BL 0x259D0A4
+	0x02874644 BL 0x259D0A4
+	0x02874648 BL 0x259D0A4
+	0x0287464C B 0x2874674
+	0x02874650 B 0x2874674
+	0x02874654 B 0x2874674
+	0x02874658 B 0x2874674
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x3BB030F]
+	005 Move X20, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {18}
+	010 Move X0, [0x374FF28]
+	011 Call 0x25A0E10
+	012 Move X0, [0x374FF30]
+	013 Call 0x25A0E10
+	014 Move X0, [0x374FF38]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X19+783], W8
+	018 Move X19, X20
+	019 Add X19, X19, 56
+	020 Move X0, [X19]
+	021 Compare X0, 0
+	022 JumpIfNotEqual {39}
+	023 Move X0, [X20+40]
+	024 Compare X0, 0
+	025 JumpIfEqual {43}
+	026 Move W8, [X0+24]
+	027 Move X9, [0x374FF28]
+	028 Subtract W1, W8, 1
+	029 Move X2, [X9]
+	030 Call Enumerable.Take, X0, X1
+	031 Move X8, [0x374FF30]
+	032 Move X1, [X8]
+	033 Call Enumerable.ToList, X0
+	034 Move X1, X0
+	035 Move [X19], X0
+	036 Move X0, X19
+	037 Call 0x25A0DBC
+	038 Move X0, [X19]
+	039 Move X20, [X31+16]
+	040 Move X19, [X31+24]
+	041 Move X30, [X31+32]
+	042 Return X0
+	043 Call 0x25A10A4
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IEventTowerCheckPoint> get_TowerCheckPoints()
+
+Disassembly:
+	0x0287465C B 0x28746CC
+	0x02874660 B 0x28746CC
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: BlackDeck.IEventTowerFloor get_TowerLastFloorEndless()
+
+Disassembly:
+	0x02874664 B 0x28746CC
+	0x02874668 B 0x2874720
+	0x0287466C B 0x2874720
+	0x02874670 B 0x2874720
+	0x02874674 MOV X20, X0
+	0x02874678 CMP W1, 0x1
+	0x0287467C B.NE 0x28746A8
+	0x02874680 MOV X0, X20
+	0x02874684 BL 0x5C702E0
+	0x02874688 LDR X19, [X0]
+	0x0287468C BL 0x5C702F0
+	0x02874690 LDR X1, [X22]
+	0x02874694 ADD X0, X31, 0x20
+	0x02874698 BL 0x47B9804
+	0x0287469C CBZ X19, 0x287460C
+	0x028746A0 MOV X0, X19
+	0x028746A4 BL 0x259D09C
+	0x028746A8 MOV X19, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3BB0310]
+	006 Move X20, [0x374FF40]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x374FF40]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+784], W8
+	016 Move X0, [X19+40]
+	017 Move X1, [X20]
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call Enumerable.Last, X0
+	023 Return X0
+
+Method: System.Void UpdateConfig(System.Boolean strict)
+
+Disassembly:
+	0x028746AC B 0x28746B4
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028746B0 MOV X20, X0
+	0x028746B4 LDR X1, [X22]
+	0x028746B8 ADD X0, X31, 0x20
+	0x028746BC BL 0x47B9804
+	0x028746C0 CBZ X19, 0x2874770
+
+ISIL:
+	001 Move D0, [25854920]
+	002 Move X1, X31
+	003 Move [X0+24], D0
+	004 Call BaseConfig..ctor, X0
+	005 Return 
+

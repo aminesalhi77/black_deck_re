@@ -1,0 +1,121 @@
+Type: Spine.Unity.SkeletonSubmeshGraphic
+
+Method: System.Void SetMaterialDirty()
+
+Disassembly:
+	0x051EEED4 MOV V3.16B, V9.16B
+
+ISIL:
+	001 Return 
+
+Method: System.Void SetVerticesDirty()
+
+Disassembly:
+	0x051EEED8 MOV V4.16B, V8.16B
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnPopulateMesh(UnityEngine.UI.VertexHelper vh)
+
+Disassembly:
+	0x051EEEDC LDP X20, X19, [X31 + 0x60]
+	0x051EEEE0 LDP X22, X21, [X31 + 0x50]
+	0x051EEEE4 LDR X30, [X31 + 0x40]
+	0x051EEEE8 LDP D9, D8, [X31 + 0x30]
+	0x051EEEEC LDP D11, D10, [X31 + 0x20]
+	0x051EEEF0 LDP D13, D12, [X31 + 0x10]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {7}
+	003 Move X0, X1
+	004 Move X1, X31
+	005 Call VertexHelper.Clear, X0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0x25A10A4
+
+Method: System.Void OnDisable()
+
+Disassembly:
+	0x051EEEF4 LDP D15, D14, [X31], #0x70
+	0x051EEEF8 B 0x51EEF28
+	0x051EEEFC MOV V0.16B, V9.16B
+	0x051EEF00 MOV V1.16B, V8.16B
+	0x051EEF04 LDP X20, X19, [X31 + 0x60]
+	0x051EEF08 LDP X22, X21, [X31 + 0x50]
+	0x051EEF0C LDR X30, [X31 + 0x40]
+	0x051EEF10 LDP D9, D8, [X31 + 0x30]
+	0x051EEF14 LDP D11, D10, [X31 + 0x20]
+	0x051EEF18 LDP D13, D12, [X31 + 0x10]
+	0x051EEF1C LDP D15, D14, [X31], #0x70
+	0x051EEF20 B 0x51EDB40
+	0x051EEF24 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call MaskableGraphic.OnDisable, X0
+	006 Move X0, X19
+	007 Move X1, X31
+	008 Call Graphic.get_canvasRenderer, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {17}
+	011 Move W1, 1
+	012 Move X2, X31
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Call CanvasRenderer.set_cull, X0, X1
+	016 Return 
+	017 Call 0x25A10A4
+
+Method: System.Void OnEnable()
+
+Disassembly:
+	0x051EEF28 SUB X31, X31, 0xC0
+	0x051EEF2C STP D15, D14, [X31 + 0x40]
+	0x051EEF30 STP D13, D12, [X31 + 0x50]
+	0x051EEF34 STP D11, D10, [X31 + 0x60]
+	0x051EEF38 STP D9, D8, [X31 + 0x70]
+	0x051EEF3C STR X30, [X31 + 0x80]
+	0x051EEF40 STP X24, X23, [X31 + 0x90]
+	0x051EEF44 STP X22, X21, [X31 + 0xA0]
+	0x051EEF48 STP X20, X19, [X31 + 0xB0]
+	0x051EEF4C ADRP X20, 0x123F000
+	0x051EEF50 LDRB W8, [X20 + 0xD09]
+	0x051EEF54 MOV V9.16B, V3.16B
+	0x051EEF58 MOV V10.16B, V2.16B
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call MaskableGraphic.OnEnable, X0
+	006 Move X0, X19
+	007 Move X1, X31
+	008 Call Graphic.get_canvasRenderer, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {17}
+	011 Move W1, W31
+	012 Move X2, X31
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Call CanvasRenderer.set_cull, X0, X1
+	016 Return 
+	017 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x051EEF5C MOV V11.16B, V1.16B
+	0x051EEF60 MOV V12.16B, V0.16B
+
+ISIL:
+	001 Move X1, X31
+	002 Call MaskableGraphic..ctor, X0
+	003 Return 
+

@@ -1,0 +1,591 @@
+Type: BlackDeck.UI.TopPanel+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x032A694C CBZ X9, 0x32A6970
+	0x032A6950 LDR X10, [X8 + 0xB0]
+	0x032A6954 ADD X10, X10, 0x8
+	0x032A6958 LDUR X11, [X10 - 0x8]
+	0x032A695C CMP X11, X1
+	0x032A6960 B.EQ 0x32A6980
+	0x032A6964 SUBS X9, X9, 0x1
+	0x032A6968 ADD X10, X10, 0x10
+	0x032A696C B.NE 0x32A6958
+	0x032A6970 MOV X0, X21
+	0x032A6974 MOV W2, W31
+	0x032A6978 BL 0x25F4600
+	0x032A697C B 0x32A698C
+	0x032A6980 LDRSW X9, [X10]
+	0x032A6984 ADD X8, X8, X9, 0x4, LSL
+	0x032A6988 ADD X0, X8, 0x138
+	0x032A698C LDP X8, X1, [X0]
+	0x032A6990 MOV X0, X21
+	0x032A6994 BLR X8
+	0x032A6998 TBZ X0, 0x0, 0x32A6B74
+	0x032A699C LDR X8, [X21]
+	0x032A69A0 LDR X1, [X28]
+	0x032A69A4 LDRH W9, [X8 + 0x12E]
+	0x032A69A8 CBZ X9, 0x32A69CC
+	0x032A69AC LDR X10, [X8 + 0xB0]
+	0x032A69B0 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x31821EC]
+	005 Move X20, [0x2D51DC8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x2D51DC8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+492], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x032A69B4 LDUR X11, [X10 - 0x8]
+	0x032A69B8 CMP X11, X1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <SelectInactiveTopBarItem>b__59_0(BlackDeck.UI.UniversalTopBarItem x)
+
+Disassembly:
+	0x032A69BC B.EQ 0x32A69DC
+	0x032A69C0 SUBS X9, X9, 0x1
+	0x032A69C4 ADD X10, X10, 0x10
+	0x032A69C8 B.NE 0x32A69B4
+	0x032A69CC MOV X0, X21
+	0x032A69D0 MOV W2, W31
+	0x032A69D4 BL 0x25F4600
+	0x032A69D8 B 0x32A69E8
+	0x032A69DC LDRSW X9, [X10]
+	0x032A69E0 ADD X8, X8, X9, 0x4, LSL
+	0x032A69E4 ADD X0, X8, 0x138
+	0x032A69E8 LDP X8, X1, [X0]
+	0x032A69EC MOV X0, X21
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {15}
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call Component.get_gameObject, X0
+	007 Compare X0, 0
+	008 JumpIfEqual {15}
+	009 Move X1, X31
+	010 Call GameObject.get_activeSelf, X0
+	011 NotImplemented "Instruction ORN not yet implemented."
+	012 And W0, W8, 1
+	013 Move X30, [X31+16]
+	014 Return X0
+	015 Call 0x25A10A4
+
+Method: System.Boolean <OnStaminaInfoClick>b__73_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A69F0 BLR X8
+	0x032A69F4 MOV X22, X0
+	0x032A69F8 CBZ X0, 0x32A6C04
+	0x032A69FC LDR X8, [X22]
+	0x032A6A00 LDR X1, [X29]
+	0x032A6A04 LDRH W9, [X8 + 0x12E]
+	0x032A6A08 CBZ X9, 0x32A6A2C
+	0x032A6A0C LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnStaminaArenaInfoClick>b__74_1(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6A10 ADD X10, X10, 0x8
+	0x032A6A14 LDUR X11, [X10 - 0x8]
+	0x032A6A18 CMP X11, X1
+	0x032A6A1C B.EQ 0x32A6A3C
+	0x032A6A20 SUBS X9, X9, 0x1
+	0x032A6A24 ADD X10, X10, 0x10
+	0x032A6A28 B.NE 0x32A6A14
+	0x032A6A2C MOV X0, X22
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnCoinInfoClick>b__76_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6A30 MOV W2, W31
+	0x032A6A34 BL 0x25F4600
+	0x032A6A38 B 0x32A6A48
+	0x032A6A3C LDRSW X9, [X10]
+	0x032A6A40 ADD X8, X8, X9, 0x4, LSL
+	0x032A6A44 ADD X0, X8, 0x138
+	0x032A6A48 LDP X8, X1, [X0]
+	0x032A6A4C MOV X0, X22
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnGemInfoClick>b__77_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6A50 BLR X8
+	0x032A6A54 CMP W0, 0x7
+	0x032A6A58 B.EQ 0x32A6940
+	0x032A6A5C LDR X23, [X20 + 0x1B0]
+	0x032A6A60 CBZ X23, 0x32A6C38
+	0x032A6A64 LDR X25, [X19]
+	0x032A6A68 LDR X8, [X23]
+	0x032A6A6C LDR X24, [X20 + 0x158]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnGemNoBTNInfoClick>b__78_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6A70 LDR X1, [X25 + 0x20]
+	0x032A6A74 LDRH W9, [X8 + 0x12E]
+	0x032A6A78 LDRH W2, [X25 + 0x50]
+	0x032A6A7C CBZ X9, 0x32A6AA0
+	0x032A6A80 LDR X10, [X8 + 0xB0]
+	0x032A6A84 ADD X10, X10, 0x8
+	0x032A6A88 LDUR X11, [X10 - 0x8]
+	0x032A6A8C CMP X11, X1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnArenaBronzeMedalBTNInfoClick>b__79_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6A90 B.EQ 0x32A6AAC
+	0x032A6A94 SUBS X9, X9, 0x1
+	0x032A6A98 ADD X10, X10, 0x10
+	0x032A6A9C B.NE 0x32A6A88
+	0x032A6AA0 MOV X0, X23
+	0x032A6AA4 BL 0x25F4600
+	0x032A6AA8 B 0x32A6ABC
+	0x032A6AAC LDR W9, [X10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnArenaSilverMedalBTNInfoClick>b__80_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6AB0 ADD W9, W9, W2
+	0x032A6AB4 ADD X8, X8, W9, 0x4, SXTW
+	0x032A6AB8 ADD X0, X8, 0x138
+	0x032A6ABC LDR X0, [X0 + 0x8]
+	0x032A6AC0 MOV X1, X25
+	0x032A6AC4 BL 0x259CF80
+	0x032A6AC8 LDR X8, [X0 + 0x8]
+	0x032A6ACC MOV X3, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnArenaGoldMedalBTNInfoClick>b__81_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6AD0 LDR X1, [X31 + 0x10]
+	0x032A6AD4 MOV X0, X23
+	0x032A6AD8 MOV X2, X24
+	0x032A6ADC BLR X8
+	0x032A6AE0 MOV X23, X0
+	0x032A6AE4 CBZ X0, 0x32A6C3C
+	0x032A6AE8 ADRP X9, 0x2D0F000
+	0x032A6AEC LDR X8, [X23]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnAdSkipTicketsBarClick>b__82_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6AF0 LDR X9, [X9 + 0x9B8]
+	0x032A6AF4 LDR X3, [X8 + 0x310]
+	0x032A6AF8 LDR X2, [X9]
+	0x032A6AFC LDR X9, [X8 + 0x308]
+	0x032A6B00 MOV X0, X23
+	0x032A6B04 MOV X1, X22
+	0x032A6B08 BLR X9
+	0x032A6B0C LDR X0, [X20 + 0x1F8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnGuildCoinBarClick>b__83_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6B10 CBZ X0, 0x32A6C34
+	0x032A6B14 LDR W10, [X0 + 0x1C]
+	0x032A6B18 LDR X8, [X0 + 0x10]
+	0x032A6B1C LDR X9, [X26]
+	0x032A6B20 ADD W10, W10, 0x1
+	0x032A6B24 STR W10, [X0 + 0x1C]
+	0x032A6B28 CBZ X8, 0x32A6C40
+	0x032A6B2C LDRSW X10, [X0 + 0x18]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnGuildBossEnergyBarClick>b__84_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6B30 LDR W11, [X8 + 0x18]
+	0x032A6B34 CMP W10, W11
+	0x032A6B38 B.CS 0x32A6B5C
+	0x032A6B3C ADD W9, W10, 0x1
+	0x032A6B40 ADD X8, X8, X10, 0x3, LSL
+	0x032A6B44 STR W9, [X0 + 0x18]
+	0x032A6B48 STR X23, [X8 + 0x20]!
+	0x032A6B4C MOV X0, X8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnGuildWarEnergyBarClick>b__85_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6B50 MOV X1, X23
+	0x032A6B54 BL 0x259CDBC
+	0x032A6B58 B 0x32A6940
+	0x032A6B5C LDR X8, [X9 + 0x20]
+	0x032A6B60 LDR X8, [X8 + 0xC0]
+	0x032A6B64 LDR X2, [X8 + 0x70]
+	0x032A6B68 MOV X1, X23
+	0x032A6B6C BL 0x3A1082C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnCardShardButtonClick>b__87_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6B70 B 0x32A6940
+	0x032A6B74 MOV X19, X31
+	0x032A6B78 CBZ X21, 0x32A6BDC
+	0x032A6B7C LDR X8, [X21]
+	0x032A6B80 ADRP X10, 0x2D10000
+	0x032A6B84 LDRH W9, [X8 + 0x12E]
+	0x032A6B88 LDR X10, [X10 + 0x88]
+	0x032A6B8C LDR X1, [X10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnGodsXPButtonClick>b__88_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6B90 CBZ X9, 0x32A6BB4
+	0x032A6B94 LDR X10, [X8 + 0xB0]
+	0x032A6B98 ADD X10, X10, 0x8
+	0x032A6B9C LDUR X11, [X10 - 0x8]
+	0x032A6BA0 CMP X11, X1
+	0x032A6BA4 B.EQ 0x32A6BC4
+	0x032A6BA8 SUBS X9, X9, 0x1
+	0x032A6BAC ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnAltarsXPButtonClick>b__89_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6BB0 B.NE 0x32A6B9C
+	0x032A6BB4 MOV X0, X21
+	0x032A6BB8 MOV W2, W31
+	0x032A6BBC BL 0x25F4600
+	0x032A6BC0 B 0x32A6BD0
+	0x032A6BC4 LDRSW X9, [X10]
+	0x032A6BC8 ADD X8, X8, X9, 0x4, LSL
+	0x032A6BCC ADD X0, X8, 0x138
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnGodsSummonChipButtonClick>b__90_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6BD0 LDP X8, X1, [X0]
+	0x032A6BD4 MOV X0, X21
+	0x032A6BD8 BLR X8
+	0x032A6BDC CBNZ X19, 0x32A6C78
+	0x032A6BE0 LDP X20, X19, [X31 + 0xC0]
+	0x032A6BE4 LDP X22, X21, [X31 + 0xB0]
+	0x032A6BE8 LDP X24, X23, [X31 + 0xA0]
+	0x032A6BEC LDP X26, X25, [X31 + 0x90]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnCardLevelPointButtonClick>b__91_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6BF0 LDP X28, X27, [X31 + 0x80]
+	0x032A6BF4 LDP X29, X30, [X31 + 0x70]
+	0x032A6BF8 ADD X31, X31, 0xD0
+	0x032A6BFC RET
+	0x032A6C00 BL 0x259D0A4
+	0x032A6C04 BL 0x259D0A4
+	0x032A6C08 BL 0x259D0A4
+	0x032A6C0C BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnStarDustButtonClick>b__92_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6C10 BL 0x259D0A4
+	0x032A6C14 BL 0x259D0A4
+	0x032A6C18 BL 0x259D0A4
+	0x032A6C1C BL 0x259D0A4
+	0x032A6C20 BL 0x259D0A4
+	0x032A6C24 BL 0x259D0A4
+	0x032A6C28 BL 0x259D0A4
+	0x032A6C2C BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnDungeonsAllEnergyButtonClick>b__93_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6C30 BL 0x259D0A4
+	0x032A6C34 BL 0x259D0A4
+	0x032A6C38 BL 0x259D0A4
+	0x032A6C3C BL 0x259D0A4
+	0x032A6C40 BL 0x259D0A4
+	0x032A6C44 BL 0x259D0A4
+	0x032A6C48 BL 0x259D0A4
+	0x032A6C4C BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnDungeonsFactionEnergyButtonClick>b__94_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6C50 BL 0x259D0A4
+	0x032A6C54 BL 0x259D0A4
+	0x032A6C58 BL 0x259D0A4
+	0x032A6C5C BL 0x259D0A4
+	0x032A6C60 BL 0x259D0A4
+	0x032A6C64 BL 0x259D0A4
+	0x032A6C68 BL 0x259D0A4
+	0x032A6C6C MOV X0, X25
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean <OnSkipTicketInfoClick>b__95_0(BlackDeck.UI.TopPanelBarItem i)
+
+Disassembly:
+	0x032A6C70 BL 0x259D09C
+	0x032A6C74 BL 0x259D0A4
+	0x032A6C78 MOV X0, X19
+	0x032A6C7C BL 0x259D09C
+	0x032A6C80 B 0x32A6D4C
+	0x032A6C84 B 0x32A6DF4
+	0x032A6C88 B 0x32A6DF4
+	0x032A6C8C B 0x32A6DF4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+48]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+

@@ -1,0 +1,36 @@
+Type: System.Reflection.PortableExecutable.DirectoryEntry
+
+Method: System.Void .ctor(ref System.Reflection.PortableExecutable.PEBinaryReader reader)
+
+Disassembly:
+	0x050C7CAC STR W1, [X0]
+	0x050C7CB0 RET
+	0x050C7CB4 STP X30, X21, [X31 - 0x20]!
+	0x050C7CB8 STP X20, X19, [X31 + 0x10]
+	0x050C7CBC ADRP X21, 0x1366000
+	0x050C7CC0 LDRB W8, [X21 + 0x1F7]
+	0x050C7CC4 MOV X20, X1
+	0x050C7CC8 MOV X19, X0
+	0x050C7CCC TBNZ X8, 0x0, 0x50C7CE4
+	0x050C7CD0 ADRP X0, 0xF60000
+	0x050C7CD4 LDR X0, [X0 + 0x310]
+	0x050C7CD8 BL 0x259CE10
+	0x050C7CDC MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X0, X1
+	006 Move X19, X1
+	007 Call PEBinaryReader.ReadInt32, X0
+	008 Move [X20], W0
+	009 Move X0, X19
+	010 Call PEBinaryReader.ReadInt32, X0
+	011 Move [X20+4], W0
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+

@@ -1,0 +1,293 @@
+Type: UnityEngine.Localization.SmartFormat.Utilities.TimeSpanFormatOptionsConverter+<AllFlags>d__3
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x05836B94 CMP W8, 0x1
+	0x05836B98 B.EQ 0x5836BFC
+	0x05836B9C CBNZ W8, 0x5836CF0
+	0x05836BA0 LDR X8, [X19 + 0x20]
+	0x05836BA4 MOVN W9, 0x0
+	0x05836BA8 STR W9, [X19 + 0x10]
+	0x05836BAC CBZ X8, 0x5836CA8
+	0x05836BB0 LDR X0, [X8 + 0x20]
+	0x05836BB4 CBZ X0, 0x5836CAC
+	0x05836BB8 ADRP X8, 0x817000
+	0x05836BBC LDR X8, [X8 + 0x2D8]
+	0x05836BC0 LDR X1, [X8]
+	0x05836BC4 ADD X8, X31, 0x0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move X0, X31
+	009 Move [X20+16], W19
+	010 Call Environment.get_CurrentManagedThreadId
+	011 Move [X20+24], W0
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x05837698 ADRP X24, 0x817000
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x0583769C LDR X8, [X20]
+	0x058376A0 LDR X24, [X24 + 0x2A8]
+	0x058376A4 MOV W23, W0
+	0x058376A8 LDRH W9, [X8 + 0x12E]
+	0x058376AC LDR X1, [X24]
+	0x058376B0 CBZ X9, 0x58376D4
+	0x058376B4 LDR X10, [X8 + 0xB0]
+	0x058376B8 ADD X10, X10, 0x8
+	0x058376BC LDUR X11, [X10 - 0x8]
+	0x058376C0 CMP X11, X1
+	0x058376C4 B.EQ 0x58376E4
+	0x058376C8 SUBS X9, X9, 0x1
+	0x058376CC ADD X10, X10, 0x10
+	0x058376D0 B.NE 0x58376BC
+	0x058376D4 MOV X0, X20
+	0x058376D8 MOV W2, W31
+	0x058376DC BL 0x25F4600
+	0x058376E0 B 0x58376F0
+	0x058376E4 LDRSW X9, [X10]
+	0x058376E8 ADD X8, X8, X9, 0x4, LSL
+	0x058376EC ADD X0, X8, 0x138
+	0x058376F0 LDP X8, X1, [X0]
+	0x058376F4 MOV X0, X20
+	0x058376F8 BLR X8
+	0x058376FC CBZ X21, 0x58378B0
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Compare W8, 0
+	004 JumpIfNotEqual {22}
+	005 Move TEMP, 0
+	006 Not TEMP
+	007 Move W8, TEMP
+	008 Move W9, 1
+	009 Move [X0+16], W8
+	010 Move W9, [X0+36]
+	011 Move TEMP, 0
+	012 Not TEMP
+	013 Move W8, TEMP
+	014 Move [X0+16], W8
+	015 And W31, W8, W9
+	016 Move W9, W9
+	017 ShiftRight W9, 31
+	018 And W9, W9, 0x3FFFFFFF
+	019 Move W8, [X0+28]
+	020 Move [X0+36], W9
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W8, W31
+	023 Move W8, 1
+	024 Move [X0+16], W8
+	025 Move [X0+20], W9
+	026 Move W0, W8
+	027 Return X0
+
+Method: UnityEngine.Localization.SmartFormat.Utilities.TimeSpanFormatOptions System.Collections.Generic.IEnumerator<UnityEngine.Localization.SmartFormat.Utilities.TimeSpanFormatOptions>.get_Current()
+
+Disassembly:
+	0x05837700 LDR W8, [X21 + 0x18]
+	0x05837704 CMP W0, W8
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x05837708 B.LT 0x58378B4
+	0x0583770C LDR X8, [X20]
+	0x05837710 LDR X1, [X24]
+	0x05837714 LDRH W9, [X8 + 0x12E]
+	0x05837718 CBZ X9, 0x583773C
+	0x0583771C LDR X10, [X8 + 0xB0]
+	0x05837720 ADD X10, X10, 0x8
+	0x05837724 LDUR X11, [X10 - 0x8]
+	0x05837728 CMP X11, X1
+	0x0583772C B.EQ 0x583774C
+	0x05837730 SUBS X9, X9, 0x1
+	0x05837734 ADD X10, X10, 0x10
+	0x05837738 B.NE 0x5837724
+	0x0583773C MOV X0, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x783400]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0x81B078]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x05837740 MOV W2, W31
+	0x05837744 BL 0x25F4600
+	0x05837748 B 0x5837758
+	0x0583774C LDRSW X9, [X10]
+	0x05837750 ADD X8, X8, X9, 0x4, LSL
+	0x05837754 ADD X0, X8, 0x138
+	0x05837758 LDP X8, X1, [X0]
+	0x0583775C MOV X0, X20
+	0x05837760 BLR X8
+	0x05837764 LDR W8, [X21 + 0x18]
+	0x05837768 ADD W8, W8, 0x1
+	0x0583776C CMP W0, W8
+	0x05837770 B.GT 0x58378E0
+	0x05837774 ADDS W31, W23, 0x1
+	0x05837778 B.NE 0x583783C
+	0x0583777C LDR X8, [X20]
+	0x05837780 LDR X1, [X24]
+	0x05837784 LDRH W9, [X8 + 0x12E]
+	0x05837788 CBZ X9, 0x58377AC
+	0x0583778C LDR X10, [X8 + 0xB0]
+	0x05837790 ADD X10, X10, 0x8
+	0x05837794 LDUR X11, [X10 - 0x8]
+	0x05837798 CMP X11, X1
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0xBFE5FE]
+	007 Move X20, [0x81B080]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x81B080]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+1534], W8
+	017 Move W8, [X19+20]
+	018 Move X0, [X20]
+	019 Add X1, X31, 12
+	020 Move [X31+12], W8
+	021 Call 0x25A0F8C
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X30, [X31+16]
+	025 Move X21, [X31+24]
+	026 Add X31, X31, 48
+	027 Return X0
+
+Method: System.Collections.Generic.IEnumerator`1<UnityEngine.Localization.SmartFormat.Utilities.TimeSpanFormatOptions> System.Collections.Generic.IEnumerable<UnityEngine.Localization.SmartFormat.Utilities.TimeSpanFormatOptions>.GetEnumerator()
+
+Disassembly:
+	0x0583779C B.EQ 0x58377BC
+	0x058377A0 SUBS X9, X9, 0x1
+	0x058377A4 ADD X10, X10, 0x10
+	0x058377A8 B.NE 0x5837794
+	0x058377AC MOV X0, X20
+	0x058377B0 MOV W2, W31
+	0x058377B4 BL 0x25F4600
+	0x058377B8 B 0x58377C8
+	0x058377BC LDRSW X9, [X10]
+	0x058377C0 ADD X8, X8, X9, 0x4, LSL
+	0x058377C4 ADD X0, X8, 0x138
+	0x058377C8 LDP X8, X1, [X0]
+	0x058377CC MOV X0, X20
+	0x058377D0 BLR X8
+	0x058377D4 LDR W8, [X21 + 0x18]
+	0x058377D8 CMP W0, W8
+	0x058377DC B.EQ 0x5837984
+	0x058377E0 LDR X8, [X20]
+	0x058377E4 LDR X1, [X24]
+	0x058377E8 LDRH W9, [X8 + 0x12E]
+	0x058377EC CBZ X9, 0x5837810
+	0x058377F0 LDR X10, [X8 + 0xB0]
+	0x058377F4 ADD X10, X10, 0x8
+	0x058377F8 LDUR X11, [X10 - 0x8]
+	0x058377FC CMP X11, X1
+	0x05837800 B.EQ 0x5837820
+	0x05837804 SUBS X9, X9, 0x1
+	0x05837808 ADD X10, X10, 0x10
+	0x0583780C B.NE 0x58377F8
+	0x05837810 MOV X0, X20
+	0x05837814 MOV W2, W31
+	0x05837818 BL 0x25F4600
+	0x0583781C B 0x583782C
+	0x05837820 LDRSW X9, [X10]
+	0x05837824 ADD X8, X8, X9, 0x4, LSL
+	0x05837828 ADD X0, X8, 0x138
+	0x0583782C LDP X8, X1, [X0]
+	0x05837830 MOV X0, X20
+	0x05837834 BLR X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xBFE5FF]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x81B020]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+1535], W8
+	014 Move W8, [X19+16]
+	015 Add W31, W8, 2
+	016 Move W20, [X19+24]
+	017 Move X0, X31
+	018 Call Environment.get_CurrentManagedThreadId
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Move [X19+16], W31
+	021 Move X20, X19
+	022 Move X8, [0x81B020]
+	023 Move X0, [X8]
+	024 Call 0x25A1098
+	025 Move X1, X31
+	026 Move X20, X0
+	027 Call Object..ctor, X0
+	028 Move X0, X31
+	029 Move [X20+16], W31
+	030 Call Environment.get_CurrentManagedThreadId
+	031 Move [X20+24], W0
+	032 Move W8, [X19+32]
+	033 Move X0, X20
+	034 Move [X20+28], W8
+	035 Move X20, [X31+16]
+	036 Move X19, [X31+24]
+	037 Move X30, [X31+32]
+	038 Return X0
+
+Method: System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+
+Disassembly:
+	0x05837838 SUB W23, W0, 0x1
+
+ISIL:
+	001 Call <AllFlags>d__3.System.Collections.Generic.IEnumerable<UnityEngine.Localization.SmartFormat.Utilities.TimeSpanFormatOptions>.GetEnumerator, X0
+	002 Return X0
+

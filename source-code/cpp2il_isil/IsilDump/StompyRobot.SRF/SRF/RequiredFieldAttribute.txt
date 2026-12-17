@@ -1,0 +1,117 @@
+Type: SRF.RequiredFieldAttribute
+
+Method: System.Void .ctor(System.Boolean autoSearch)
+
+Disassembly:
+	0x0523C37C LDR X0, [X19]
+	0x0523C380 B 0x523C3C8
+	0x0523C384 LDR X0, [X21]
+	0x0523C388 LDR X20, [X19 + 0x28]
+	0x0523C38C LDR W8, [X0 + 0xE0]
+	0x0523C390 CBNZ W8, 0x523C398
+	0x0523C394 BL 0x259CF84
+	0x0523C398 MOV X0, X20
+	0x0523C39C MOV X1, X31
+	0x0523C3A0 MOV X2, X31
+	0x0523C3A4 BL 0x59D9670
+	0x0523C3A8 TBZ X0, 0x0, 0x523C3DC
+	0x0523C3AC LDR X0, [X22]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move W8, 1
+	006 Move X1, X31
+	007 Move X20, X0
+	008 Move [X0+18], W8
+	009 Call Attribute..ctor, X0
+	010 And W8, W19, 1
+	011 Move [X20+17], W8
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0523C3B0 LDR W8, [X0 + 0xE0]
+	0x0523C3B4 CBNZ W8, 0x523C3BC
+	0x0523C3B8 BL 0x259CF84
+	0x0523C3BC ADRP X8, 0xDF4000
+
+ISIL:
+	001 Move W8, 1
+	002 Move X1, X31
+	003 Move [X0+18], W8
+	004 Call Attribute..ctor, X0
+	005 Return 
+
+Method: System.Boolean get_AutoSearch()
+
+Disassembly:
+	0x0523C3C0 LDR X8, [X8 + 0x168]
+	0x0523C3C4 LDR X0, [X8]
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void set_AutoSearch(System.Boolean value)
+
+Disassembly:
+	0x0523C3C8 LDP X20, X19, [X31 + 0x20]
+	0x0523C3CC LDP X22, X21, [X31 + 0x10]
+	0x0523C3D0 MOV X1, X31
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+17], W8
+	003 Return 
+
+Method: System.Boolean get_AutoCreate()
+
+Disassembly:
+	0x0523C3D4 LDR X30, [X31], #0x30
+	0x0523C3D8 B 0x599BAFC
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_AutoCreate(System.Boolean value)
+
+Disassembly:
+	0x0523C3DC LDR X8, [X19 + 0x20]
+	0x0523C3E0 CBZ X8, 0x523C444
+	0x0523C3E4 LDR X20, [X8 + 0x68]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Boolean get_EditorOnly()
+
+Disassembly:
+	0x0523C3E8 ADRP X8, 0xDB4000
+	0x0523C3EC LDR X8, [X8 + 0x2F8]
+
+ISIL:
+	001 Move W0, [X0+18]
+	002 Return X0
+
+Method: System.Void set_EditorOnly(System.Boolean value)
+
+Disassembly:
+	0x0523C3F0 LDR X0, [X8]
+	0x0523C3F4 BL 0x259D098
+	0x0523C3F8 ADRP X8, 0xDF4000
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+18], W8
+	003 Return 
+

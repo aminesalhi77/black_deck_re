@@ -1,0 +1,318 @@
+Type: Nakama.Ninja.WebSockets.Internal.WebSocketFrame
+
+Method: System.Boolean get_IsFinBitSet()
+
+Disassembly:
+	0x04ED5504 LDR X2, [X21]
+	0x04ED5508 MOV X0, X19
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_IsFinBitSet(System.Boolean value)
+
+Disassembly:
+	0x04ED550C MOV X1, X20
+	0x04ED5510 BL 0x40DB42C
+	0x04ED5514 LDP X20, X19, [X31 + 0xB0]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: Nakama.Ninja.WebSockets.Internal.WebSocketOpCode get_OpCode()
+
+Disassembly:
+	0x04ED5518 LDP X22, X21, [X31 + 0xA0]
+	0x04ED551C LDP X24, X23, [X31 + 0x90]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_OpCode(Nakama.Ninja.WebSockets.Internal.WebSocketOpCode value)
+
+Disassembly:
+	0x04ED5520 LDP X26, X25, [X31 + 0x80]
+	0x04ED5524 LDP X28, X27, [X31 + 0x70]
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Int32 get_Count()
+
+Disassembly:
+	0x04ED5528 LDP X29, X30, [X31 + 0x60]
+	0x04ED552C ADD X31, X31, 0xC0
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Count(System.Int32 value)
+
+Disassembly:
+	0x04ED5530 RET
+	0x04ED5534 LDR X21, [X19 + 0x20]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Nullable`1<System.Net.WebSockets.WebSocketCloseStatus> get_CloseStatus()
+
+Disassembly:
+	0x04ED5538 MOV X28, X31
+	0x04ED553C CMP W29, 0xA
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Return X0
+
+Method: System.Void set_CloseStatus(System.Nullable`1<System.Net.WebSockets.WebSocketCloseStatus> value)
+
+Disassembly:
+	0x04ED5540 MOV X20, X31
+	0x04ED5544 B.CS 0x4ED557C
+
+ISIL:
+	001 Move [X0+28], X1
+	002 Return 
+
+Method: System.String get_CloseStatusDescription()
+
+Disassembly:
+	0x04ED5548 B 0x4ED55D0
+	0x04ED554C ADRP X0, 0x1143000
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_CloseStatusDescription(System.String value)
+
+Disassembly:
+	0x04ED5550 LDR X0, [X0 + 0xDD8]
+	0x04ED5554 BL 0x259CE24
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.ArraySegment`1<System.Byte> get_MaskKey()
+
+Disassembly:
+	0x04ED5558 MOV X1, X0
+	0x04ED555C MOV X0, X22
+	0x04ED5560 BL 0x259CF74
+
+ISIL:
+	001 Move X8, [X0+48]
+	002 Move X1, [X0+56]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_MaskKey(System.ArraySegment`1<System.Byte> value)
+
+Disassembly:
+	0x04ED5564 BL 0x259D0A4
+	0x04ED5568 B 0x4ED5570
+	0x04ED556C B 0x4ED5570
+	0x04ED5570 MOV X24, X1
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Move X1, X31
+	003 Move [X0+8], X2
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Void .ctor(System.Boolean isFinBitSet, Nakama.Ninja.WebSockets.Internal.WebSocketOpCode webSocketOpCode, System.Int32 count, System.ArraySegment`1<System.Byte> maskKey)
+
+Disassembly:
+	0x04ED5574 MOV X23, X0
+	0x04ED5578 B 0x4ED6BE4
+	0x04ED557C CBZ X21, 0x4ED63B8
+	0x04ED5580 LDR X0, [X21 + 0x40]
+	0x04ED5584 CBZ X0, 0x4ED63B4
+	0x04ED5588 MOV X1, X31
+	0x04ED558C BL 0x4E7A058
+	0x04ED5590 ADRP X8, 0x10E7000
+	0x04ED5594 LDR X8, [X8 + 0xA98]
+	0x04ED5598 MOV X22, X0
+	0x04ED559C LDR X23, [X19 + 0x28]
+	0x04ED55A0 LDR X0, [X8]
+	0x04ED55A4 LDR W8, [X0 + 0xE0]
+	0x04ED55A8 CBNZ W8, 0x4ED55B0
+	0x04ED55AC BL 0x259CF84
+	0x04ED55B0 MOV X0, X22
+	0x04ED55B4 MOV X1, X23
+	0x04ED55B8 MOV X2, X31
+	0x04ED55BC BL 0x4E7B170
+	0x04ED55C0 MOV X1, X0
+	0x04ED55C4 MOV X0, X19
+	0x04ED55C8 STR X1, [X0 + 0x48]!
+	0x04ED55CC BL 0x259CDBC
+	0x04ED55D0 CMP W29, 0x9
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W23, W1
+	009 Move X1, X31
+	010 Move X19, X5
+	011 Move X20, X4
+	012 Move W21, W3
+	013 Move W22, W2
+	014 Move X24, X0
+	015 Call Object..ctor, X0
+	016 And W8, W23, 1
+	017 Move [X24+48], X20
+	018 NotImplemented "Instruction STURB not yet implemented."
+	019 Move [X24-28], W22
+	020 Move [X24-24], W21
+	021 Move [X24+8], X19
+	022 Move X0, X24
+	023 Move X20, [X31+48]
+	024 Move X19, [X31+56]
+	025 Move X22, [X31+32]
+	026 Move X21, [X31+40]
+	027 Move X24, [X31+16]
+	028 Move X23, [X31+24]
+	029 Move X1, X31
+	030 Move X30, [X31+64]
+	031 Call 0x25A0DBC
+	032 Return 
+
+Method: System.Void .ctor(System.Boolean isFinBitSet, Nakama.Ninja.WebSockets.Internal.WebSocketOpCode webSocketOpCode, System.Int32 count, System.Net.WebSockets.WebSocketCloseStatus closeStatus, System.String closeStatusDescription, System.ArraySegment`1<System.Byte> maskKey)
+
+Disassembly:
+	0x04ED55D4 B.HI 0x4ED58C8
+	0x04ED55D8 ADRP X9, 0xFFFFFFFFFC1E2000
+	0x04ED55DC MOV W8, W29
+	0x04ED55E0 ADD X9, X9, 0xDDA
+	0x04ED55E4 ADR X10, 0x10
+	0x04ED55E8 LDRH W11, [X9, X8, LSL #1]
+	0x04ED55EC ADD X10, X10, X11, 0x2, LSL
+	0x04ED55F0 BR X10
+	0x04ED55F4 LDR X8, [X19 + 0x68]
+	0x04ED55F8 MOVN W29, 0x0
+	0x04ED55FC STR X8, [X31 + 0x58]
+	0x04ED5600 STR X31, [X19 + 0x68]
+	0x04ED5604 STR W29, [X19]
+	0x04ED5608 B 0x4ED5944
+	0x04ED560C LDR X8, [X19 + 0x70]
+	0x04ED5610 MOVN W29, 0x0
+	0x04ED5614 STR X8, [X31 + 0x50]
+	0x04ED5618 STR X31, [X19 + 0x70]
+	0x04ED561C STR W29, [X19]
+	0x04ED5620 ADD X0, X31, 0x50
+	0x04ED5624 MOV X1, X31
+	0x04ED5628 BL 0x4D1B618
+	0x04ED562C LDR X22, [X19 + 0x58]
+	0x04ED5630 CBZ X22, 0x4ED63D0
+	0x04ED5634 LDR X9, [X22]
+	0x04ED5638 LDR X8, [X27]
+	0x04ED563C LDRB W11, [X9 + 0x130]
+	0x04ED5640 LDRB W10, [X8 + 0x130]
+	0x04ED5644 CMP W11, W10
+	0x04ED5648 B.CC 0x4ED63D0
+	0x04ED564C LDR X9, [X9 + 0xC8]
+	0x04ED5650 ADD X9, X9, X10, 0x3, LSL
+	0x04ED5654 LDUR X9, [X9 - 0x8]
+	0x04ED5658 CMP X9, X8
+	0x04ED565C B.NE 0x4ED63D0
+	0x04ED5660 MOV X0, X22
+	0x04ED5664 MOV X1, X31
+	0x04ED5668 BL 0x4D19C0C
+	0x04ED566C CBZ X0, 0x4ED6450
+	0x04ED5670 MOV X1, X31
+	0x04ED5674 BL 0x4D19CCC
+	0x04ED5678 B 0x4ED5A74
+	0x04ED567C LDR X8, [X19 + 0x70]
+	0x04ED5680 MOVN W29, 0x0
+	0x04ED5684 STR X8, [X31 + 0x50]
+	0x04ED5688 STR X31, [X19 + 0x70]
+	0x04ED568C STR W29, [X19]
+	0x04ED5690 ADD X0, X31, 0x50
+	0x04ED5694 MOV X1, X31
+	0x04ED5698 BL 0x4D1B618
+	0x04ED569C LDR X22, [X19 + 0x58]
+	0x04ED56A0 CBZ X22, 0x4ED63E8
+	0x04ED56A4 LDR X9, [X22]
+
+ISIL:
+	001 Move [X31-96], X30
+	002 Move [X31+16], X28
+	003 Move [X31+24], X27
+	004 Move [X31+32], X26
+	005 Move [X31+40], X25
+	006 Move [X31+48], X24
+	007 Move [X31+56], X23
+	008 Move [X31+64], X22
+	009 Move [X31+72], X21
+	010 Move [X31+80], X20
+	011 Move [X31+88], X19
+	012 Move W8, [0x155AD94]
+	013 Move X27, [0x1147B60]
+	014 Move X22, X7
+	015 Move X23, X6
+	016 Move X19, X5
+	017 Move W21, W4
+	018 Move W24, W3
+	019 Move W25, W2
+	020 Move W26, W1
+	021 Move X20, X0
+	022 Move TEMP, X8
+	023 And TEMP, TEMP, 1
+	024 Compare TEMP, 1
+	025 JumpIfEqual {30}
+	026 Move X0, [0x1147B60]
+	027 Call 0x25A0E10
+	028 Move W8, 1
+	029 Move [X28+3476], W8
+	030 Move X0, X20
+	031 Move X1, X31
+	032 Call Object..ctor, X0
+	033 And W8, W26, 1
+	034 Move X0, X20
+	035 Move [X20+20], W25
+	036 Move [X20+24], W24
+	037 Move [X20+16], W8
+	038 Move [X0+48], X23
+	039 Move X1, X31
+	040 Move [X20+56], X22
+	041 Call 0x25A0DBC
+	042 Move X2, [X27]
+	043 Add X0, X31, 8
+	044 Move W1, W21
+	045 Move [X31+8], X31
+	046 Call Nullable`1<Int32Enum>..ctor, X0, X1
+	047 Move X8, [X31+8]
+	048 Move [X20+40], X19
+	049 Move X0, X20
+	050 Move X1, X19
+	051 Move [X20-12], X8
+	052 Call 0x25A0DBC
+	053 Move X20, [X31+80]
+	054 Move X19, [X31+88]
+	055 Move X22, [X31+64]
+	056 Move X21, [X31+72]
+	057 Move X24, [X31+48]
+	058 Move X23, [X31+56]
+	059 Move X26, [X31+32]
+	060 Move X25, [X31+40]
+	061 Move X28, [X31+16]
+	062 Move X27, [X31+24]
+	063 Move X30, [X31+96]
+	064 Return 
+

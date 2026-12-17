@@ -1,0 +1,39 @@
+Type: BlackDeck.Features.FeatureBattleCard+<>c__DisplayClass73_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02CBA3D8 LDR X8, [X0 + 0xB8]
+	0x02CBA3DC LDR X19, [X8 + 0x30]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <UpdateAbilitiesIcons>b__1(BlackDeck.UI.BattleCardUIAbilityIconData a)
+
+Disassembly:
+	0x02CBB174 LDRH W9, [X8 + 0x12E]
+	0x02CBB178 LDR X10, [X10 + 0x208]
+	0x02CBB17C LDR X1, [X10]
+	0x02CBB180 CBZ X9, 0x2CBB1A4
+	0x02CBB184 LDR X10, [X8 + 0xB0]
+	0x02CBB188 ADD X10, X10, 0x8
+	0x02CBB18C LDUR X11, [X10 - 0x8]
+	0x02CBB190 CMP X11, X1
+	0x02CBB194 B.EQ 0x2CBB1B4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+16]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

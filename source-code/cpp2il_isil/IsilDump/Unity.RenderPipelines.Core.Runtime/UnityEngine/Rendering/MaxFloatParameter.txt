@@ -1,0 +1,56 @@
+Type: UnityEngine.Rendering.MaxFloatParameter
+
+Method: System.Single get_value()
+
+Disassembly:
+	0x058DE3BC TBNZ X8, 0x0, 0x58DE50C
+	0x058DE3C0 ADRP X0, 0x714000
+
+ISIL:
+	001 Move S0, [X0+20]
+	002 Return V0
+
+Method: System.Void set_value(System.Single value)
+
+Disassembly:
+	0x058DE3C4 LDR X0, [X0 + 0x2A8]
+	0x058DE3C8 BL 0x259CE10
+	0x058DE3CC ADRP X0, 0x772000
+	0x058DE3D0 LDR X0, [X0 + 0x100]
+	0x058DE3D4 BL 0x259CE10
+
+ISIL:
+	001 Move S1, [X0+24]
+	002 NotImplemented "Instruction FCMP not yet implemented."
+	003 NotImplemented "Instruction FCSEL not yet implemented."
+	004 Move [X0+20], S0
+	005 Return 
+
+Method: System.Void .ctor(System.Single value, System.Single max, System.Boolean overrideState = False)
+
+Disassembly:
+	0x058DE3D8 ADRP X0, 0x775000
+	0x058DE3DC LDR X0, [X0 + 0x3D8]
+	0x058DE3E0 BL 0x259CE10
+	0x058DE3E4 ADRP X0, 0x775000
+	0x058DE3E8 LDR X0, [X0 + 0x3E0]
+	0x058DE3EC BL 0x259CE10
+	0x058DE3F0 ADRP X0, 0x775000
+	0x058DE3F4 LDR X0, [X0 + 0x3E8]
+	0x058DE3F8 BL 0x259CE10
+	0x058DE3FC ADRP X0, 0x775000
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 And W1, W1, 1
+	005 Move V8, V1
+	006 Move X19, X0
+	007 Call FloatParameter..ctor, X0, V0, X1
+	008 Move [X19+24], S8
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move V8, [X31+32]
+	012 Return 
+

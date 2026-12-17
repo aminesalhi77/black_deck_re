@@ -1,0 +1,129 @@
+Type: UnityEngine.Events.ArgumentCache
+
+Method: UnityEngine.Object get_unityObjectArgument()
+
+Disassembly:
+	0x059EE580 MOVN W1, 0x0
+	0x059EE584 MOV W3, W31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_unityObjectArgumentAssemblyTypeName()
+
+Disassembly:
+	0x059EE588 LDR X30, [X31], #0x30
+	0x059EE58C B 0x59EDAD8
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_intArgument()
+
+Disassembly:
+	0x059EE590 STP X30, X21, [X31 - 0x20]!
+	0x059EE594 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Single get_floatArgument()
+
+Disassembly:
+	0x059EE598 ADRP X20, 0xA48000
+	0x059EE59C ADRP X21, 0x5C8000
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Return V0
+
+Method: System.String get_stringArgument()
+
+Disassembly:
+	0x059EE5A0 LDRB W8, [X20 + 0xF2]
+	0x059EE5A4 LDR X21, [X21 + 0x620]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Boolean get_boolArgument()
+
+Disassembly:
+	0x059EE5A8 MOV X19, X0
+	0x059EE5AC TBNZ X8, 0x0, 0x59EE5C4
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Void OnBeforeSerialize()
+
+Disassembly:
+	0x059EE5B0 ADRP X0, 0x5C8000
+	0x059EE5B4 LDR X0, [X0 + 0x620]
+	0x059EE5B8 BL 0x259CE10
+	0x059EE5BC MOVZ W8, 0x1
+	0x059EE5C0 STRB W8, [X20 + 0xF2]
+	0x059EE5C4 LDR X0, [X21]
+	0x059EE5C8 LDR W8, [X0 + 0xE0]
+	0x059EE5CC CBNZ W8, 0x59EE5D4
+	0x059EE5D0 BL 0x259CF84
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Add X19, X19, 24
+	005 Move X0, [X19]
+	006 Call UnityEventTools.TidyAssemblyTypeName, X0
+	007 Move X1, X0
+	008 Move [X19], X0
+	009 Move X0, X19
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Call 0x25A0DBC
+	013 Return 
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x059EE5D4 MOV X0, X19
+	0x059EE5D8 LDP X20, X19, [X31 + 0x10]
+	0x059EE5DC MOV X1, X31
+	0x059EE5E0 LDP X30, X21, [X31], #0x20
+	0x059EE5E4 B 0x59EE524
+	0x059EE5E8 SUB X31, X31, 0x30
+	0x059EE5EC STP X30, X21, [X31 + 0x10]
+	0x059EE5F0 STP X20, X19, [X31 + 0x20]
+	0x059EE5F4 ADRP X21, 0xA48000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Add X19, X19, 24
+	005 Move X0, [X19]
+	006 Call UnityEventTools.TidyAssemblyTypeName, X0
+	007 Move X1, X0
+	008 Move [X19], X0
+	009 Move X0, X19
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Call 0x25A0DBC
+	013 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x059EE5F8 ADRP X20, 0x5C8000
+	0x059EE5FC LDRB W8, [X21 + 0xF4]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

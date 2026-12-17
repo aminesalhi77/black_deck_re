@@ -1,0 +1,50 @@
+Type: BlackDeck.Data.CheatAddCardsRequestHandler+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A55848 LDR X10, [X8 + 0xB0]
+	0x02A5584C ADD X10, X10, 0x8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__0(BlackDeck.Data.DataModelTrait t)
+
+Disassembly:
+	0x02A55898 MOV X1, X31
+	0x02A5589C BL 0x29D26C0
+	0x02A558A0 CBZ X19, 0x2A558F8
+	0x02A558A4 MOV X20, X0
+	0x02A558A8 LDR X0, [X19 + 0x48]
+	0x02A558AC ADD X8, X31, 0x8
+	0x02A558B0 MOV X1, X31
+	0x02A558B4 BL 0x269263C
+	0x02A558B8 LDUR V0, [X31 + 0x8]
+	0x02A558BC LDUR V1, [X31 + 0x18]
+	0x02A558C0 LDR X8, [X31 + 0x28]
+	0x02A558C4 STP V0, V1, [X31 + 0x30]
+	0x02A558C8 STR X8, [X31 + 0x50]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {18}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call DataModelTrait.get_CardId, X0
+	009 Move X8, [X19+16]
+	010 Compare X8, 0
+	011 JumpIfEqual {18}
+	012 Move X1, [X8+16]
+	013 Move X2, X31
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Call String.op_Equality, X0, X1
+	017 Return X0
+	018 Call 0x25A10A4
+

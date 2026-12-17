@@ -1,0 +1,152 @@
+Type: UnityEngine.WaitForSecondsRealtime
+
+Method: System.Single get_waitTime()
+
+Disassembly:
+	0x059E2F14 BL 0x59E29E0
+	0x059E2F18 ADRP X20, 0xA40000
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Return V0
+
+Method: System.Void set_waitTime(System.Single value)
+
+Disassembly:
+	0x059E2F1C LDRB W8, [X20 + 0xD72]
+	0x059E2F20 MOV V8.16B, V0.16B
+
+ISIL:
+	001 Move [X0+16], S0
+	002 Return 
+
+Method: System.Boolean get_keepWaiting()
+
+Disassembly:
+	0x059E2F24 MOV V9.16B, V1.16B
+	0x059E2F28 CBNZ W8, 0x59E2F40
+	0x059E2F2C ADRP X0, 0x5D3000
+	0x059E2F30 LDR X0, [X0 + 0xA60]
+	0x059E2F34 BL 0x259CE10
+	0x059E2F38 MOVZ W8, 0x1
+	0x059E2F3C STRB W8, [X20 + 0xD72]
+	0x059E2F40 ADRP X8, 0x5D3000
+	0x059E2F44 LDR X8, [X8 + 0xA60]
+	0x059E2F48 MOV X0, X19
+	0x059E2F4C LDR X8, [X8]
+	0x059E2F50 LDR X8, [X8 + 0xB8]
+	0x059E2F54 LDP S12, S13, [X8 + 0x8]
+	0x059E2F58 BL 0x59E2C18
+	0x059E2F5C FSUB S0, S12, S0
+	0x059E2F60 FSUB S1, S13, S1
+	0x059E2F64 FMUL S0, S10, S0
+	0x059E2F68 FMUL S1, S11, S1
+	0x059E2F6C FADD S0, S8, S0
+	0x059E2F70 FADD S1, S9, S1
+	0x059E2F74 MOV X0, X19
+	0x059E2F78 LDP X20, X19, [X31 + 0x40]
+	0x059E2F7C LDR X30, [X31 + 0x30]
+	0x059E2F80 LDP D9, D8, [X31 + 0x20]
+	0x059E2F84 LDP D11, D10, [X31 + 0x10]
+	0x059E2F88 LDP D13, D12, [X31], #0x50
+	0x059E2F8C B 0x59E2A70
+	0x059E2F90 STP D13, D12, [X31 - 0x50]!
+	0x059E2F94 STP D11, D10, [X31 + 0x10]
+	0x059E2F98 STP D9, D8, [X31 + 0x20]
+	0x059E2F9C STR X30, [X31 + 0x30]
+	0x059E2FA0 STP X20, X19, [X31 + 0x40]
+	0x059E2FA4 MOV X19, X0
+	0x059E2FA8 BL 0x59E29E0
+	0x059E2FAC MOV X0, X19
+	0x059E2FB0 MOV V8.16B, V0.16B
+	0x059E2FB4 MOV V9.16B, V1.16B
+	0x059E2FB8 BL 0x59E2AFC
+	0x059E2FBC ADRP X20, 0xA40000
+
+ISIL:
+	001 Move [X31-48], D9
+	002 Move [X31-40], D8
+	003 Move [X31+16], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move S0, [X0+20]
+	007 Move X19, X0
+	008 NotImplemented "Instruction FCMP not yet implemented."
+	009 Move X0, [0xA57B08]
+	010 Compare X0, 0
+	011 JumpIfNotEqual {15}
+	012 Add X0, X0, 1869
+	013 Call 0x25A0DD4
+	014 Move [X20+2824], X0
+	015 NotImplemented "Instruction BLR not yet implemented."
+	016 Move S1, [X19+16]
+	017 Add S0, S0, S1
+	018 Move [X19+20], S0
+	019 Move X0, [0xA57B08]
+	020 Compare X0, 0
+	021 JumpIfNotEqual {25}
+	022 Add X0, X0, 1869
+	023 Call 0x25A0DD4
+	024 Move [X20+2824], X0
+	025 NotImplemented "Instruction BLR not yet implemented."
+	026 Move S9, [X19+20]
+	027 Move V8, V0
+	028 NotImplemented "Instruction FCMP not yet implemented."
+	029 Move X8, [X19]
+	030 Move X0, X19
+	031 Move X9, [X8+440]
+	032 Move X1, [X8+448]
+	033 NotImplemented "Instruction BLR not yet implemented."
+	034 Move X20, [X31+32]
+	035 Move X19, [X31+40]
+	036 Move X30, [X31+16]
+	037 NotImplemented "Instruction FCMP not yet implemented."
+	038 NotImplemented "Instruction CSET not yet implemented."
+	039 Move D9, [X31+48]
+	040 Move D8, [X31+56]
+	041 Return X0
+
+Method: System.Void .ctor(System.Single time)
+
+Disassembly:
+	0x059E2FE8 LDR X8, [X8 + 0xA60]
+	0x059E2FEC MOV X0, X19
+	0x059E2FF0 LDR X8, [X8]
+	0x059E2FF4 LDR X8, [X8 + 0xB8]
+	0x059E2FF8 LDP S12, S13, [X8 + 0x8]
+	0x059E2FFC BL 0x59E2C18
+	0x059E3000 FSUB S0, S12, S0
+	0x059E3004 FSUB S1, S13, S1
+	0x059E3008 FMUL S0, S10, S0
+	0x059E300C FMUL S1, S11, S1
+	0x059E3010 FADD S0, S8, S0
+	0x059E3014 FADD S1, S9, S1
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move W8, 0xBF800000
+	005 Move X1, X31
+	006 Move V8, V0
+	007 Move X19, X0
+	008 Move [X0+20], W8
+	009 Call Object..ctor, X0
+	010 Move [X19+16], S8
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move V8, [X31+32]
+	014 Return 
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x059E3018 LDP X20, X19, [X31 + 0x40]
+	0x059E301C LDR X30, [X31 + 0x30]
+	0x059E3020 LDP D9, D8, [X31 + 0x20]
+
+ISIL:
+	001 Move W8, 0xBF800000
+	002 Move [X0+20], W8
+	003 Return 
+

@@ -1,0 +1,178 @@
+Type: UnityEngine.AddressableAssets.Initialization.CacheInitializationData
+
+Method: System.Boolean get_CompressionEnabled()
+
+Disassembly:
+	0x0581943C MOV X1, X31
+	0x05819440 BL 0x59DC888
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_CompressionEnabled(System.Boolean value)
+
+Disassembly:
+	0x05819444 MOV X1, X0
+	0x05819448 STR X0, [X19 + 0x30]
+	0x0581944C MOV X0, X20
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.String get_CacheDirectoryOverride()
+
+Disassembly:
+	0x05819450 LDP X20, X19, [X31 + 0x10]
+	0x05819454 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_CacheDirectoryOverride(System.String value)
+
+Disassembly:
+	0x05819458 B 0x259CDBC
+	0x0581945C LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_ExpirationDelay()
+
+Disassembly:
+	0x05819460 LDR X30, [X31], #0x20
+	0x05819464 RET
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_ExpirationDelay(System.Int32 value)
+
+Disassembly:
+	0x05819468 STP X30, X19, [X31 - 0x10]!
+	0x0581946C MOV X19, X0
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Boolean get_LimitCacheSize()
+
+Disassembly:
+	0x05819470 BL 0x5818CAC
+	0x05819474 MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Void set_LimitCacheSize(System.Boolean value)
+
+Disassembly:
+	0x05819478 BL 0x4C628A0
+	0x0581947C TBZ X0, 0x0, 0x5819490
+	0x05819480 MOV X0, X19
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+36], W8
+	003 Return 
+
+Method: System.Int64 get_MaximumCacheSize()
+
+Disassembly:
+	0x05819484 MOV X1, X31
+	0x05819488 LDP X30, X19, [X31], #0x10
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_MaximumCacheSize(System.Int64 value)
+
+Disassembly:
+	0x0581948C B 0x59DC888
+	0x05819490 MOV X0, X19
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05819494 LDP X30, X19, [X31], #0x10
+	0x05819498 B 0x5818CAC
+	0x0581949C SUB X31, X31, 0x40
+	0x058194A0 STR X30, [X31 + 0x10]
+	0x058194A4 STP X22, X21, [X31 + 0x20]
+	0x058194A8 STP X20, X19, [X31 + 0x30]
+	0x058194AC ADRP X21, 0xC18000
+	0x058194B0 ADRP X22, 0x79C000
+	0x058194B4 LDRB W8, [X21 + 0x4AC]
+	0x058194B8 LDR X22, [X22 + 0x970]
+	0x058194BC MOV X19, X1
+	0x058194C0 MOV X20, X0
+	0x058194C4 TBNZ X8, 0x0, 0x58194DC
+	0x058194C8 ADRP X0, 0x79C000
+	0x058194CC LDR X0, [X0 + 0x970]
+	0x058194D0 BL 0x259CE10
+	0x058194D4 MOVZ W8, 0x1
+	0x058194D8 STRB W8, [X21 + 0x4AC]
+	0x058194DC LDR X0, [X22]
+	0x058194E0 LDR W8, [X0 + 0xE0]
+	0x058194E4 CBNZ W8, 0x58194EC
+	0x058194E8 BL 0x259CF84
+	0x058194EC MOV X0, X19
+	0x058194F0 MOV X1, X31
+	0x058194F4 MOV X2, X31
+	0x058194F8 BL 0x59D9670
+	0x058194FC TBNZ X0, 0x0, 0x5819544
+	0x05819500 MOV X0, X20
+	0x05819504 BL 0x5818CAC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xC1C485]
+	006 Move X20, [0x7A09B8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x7A09B8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1157], W8
+	016 Move W8, 1
+	017 Move [X19+16], W8
+	018 Move X1, [X20]
+	019 Move X0, X19
+	020 Move [X0+24], X1
+	021 Call 0x25A0DBC
+	022 Move W8, 0xC100
+	023 NotImplemented "Instruction MOVK not yet implemented."
+	024 Move TEMP, 0x80000000
+	025 Not TEMP
+	026 Move X9, TEMP
+	027 Move [X19+32], W8
+	028 Move [X19+40], X9
+	029 Move X0, X19
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X1, X31
+	033 Move X30, [X31+32]
+	034 Move X21, [X31+40]
+	035 Call Object..ctor, X0
+	036 Return 
+

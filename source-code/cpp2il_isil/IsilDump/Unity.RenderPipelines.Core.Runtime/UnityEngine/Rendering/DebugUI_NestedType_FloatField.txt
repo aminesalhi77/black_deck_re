@@ -1,0 +1,116 @@
+Type: UnityEngine.Rendering.DebugUI+FloatField
+
+Method: System.Single ValidateValue(System.Single value)
+
+Disassembly:
+	0x05898ACC ADRP X23, 0x71D000
+	0x05898AD0 LDRB W8, [X22 + 0xA4D]
+	0x05898AD4 LDR X23, [X23 + 0x9B8]
+	0x05898AD8 MOV X21, X2
+	0x05898ADC MOV X20, X1
+	0x05898AE0 MOV X19, X0
+	0x05898AE4 TBNZ X8, 0x0, 0x5898AFC
+	0x05898AE8 ADRP X0, 0x71D000
+	0x05898AEC LDR X0, [X0 + 0x9B8]
+	0x05898AF0 BL 0x259CE10
+	0x05898AF4 MOVZ W8, 0x1
+	0x05898AF8 STRB W8, [X22 + 0xA4D]
+	0x05898AFC LDR X2, [X23]
+	0x05898B00 MOV X0, X21
+	0x05898B04 MOV X1, X20
+	0x05898B08 BL 0x5898B28
+	0x05898B0C MOV X1, X0
+	0x05898B10 MOV X0, X19
+	0x05898B14 LDP X20, X19, [X31 + 0x20]
+	0x05898B18 LDP X22, X21, [X31 + 0x10]
+	0x05898B1C MOV X2, X31
+	0x05898B20 LDP X30, X23, [X31], #0x30
+	0x05898B24 B 0x59D3F20
+	0x05898B28 STP X30, X23, [X31 - 0x30]!
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X8, [X0+96]
+	005 Move X19, X0
+	006 Move V8, V0
+	007 Compare X8, 0
+	008 JumpIfEqual {15}
+	009 Move X9, [X8+24]
+	010 Move X0, [X8+64]
+	011 Move X1, [X8+40]
+	012 NotImplemented "Instruction BLR not yet implemented."
+	013 NotImplemented "Instruction FCMP not yet implemented."
+	014 NotImplemented "Instruction FCSEL not yet implemented."
+	015 Move X8, [X19+104]
+	016 Compare X8, 0
+	017 JumpIfEqual {24}
+	018 Move X9, [X8+24]
+	019 Move X0, [X8+64]
+	020 Move X1, [X8+40]
+	021 NotImplemented "Instruction BLR not yet implemented."
+	022 NotImplemented "Instruction FCMP not yet implemented."
+	023 NotImplemented "Instruction FCSEL not yet implemented."
+	024 Move X30, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move V0, V8
+	027 Move V8, [X31+32]
+	028 Return V0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05898B2C STP X22, X21, [X31 + 0x10]
+	0x05898B30 STP X20, X19, [X31 + 0x20]
+	0x05898B34 ADRP X20, 0xB99000
+	0x05898B38 ADRP X23, 0x71E000
+	0x05898B3C LDRB W8, [X20 + 0xA50]
+	0x05898B40 LDR X23, [X23 + 0x50]
+	0x05898B44 MOV X19, X2
+	0x05898B48 MOV X21, X1
+	0x05898B4C MOV X22, X0
+	0x05898B50 TBNZ X8, 0x0, 0x5898B74
+	0x05898B54 ADRP X0, 0x71E000
+	0x05898B58 LDR X0, [X0 + 0x50]
+	0x05898B5C BL 0x259CE10
+	0x05898B60 ADRP X0, 0x7B9000
+	0x05898B64 LDR X0, [X0 + 0x7F0]
+	0x05898B68 BL 0x259CE10
+	0x05898B6C MOVZ W8, 0x1
+	0x05898B70 STRB W8, [X20 + 0xA50]
+	0x05898B74 LDR X0, [X23]
+	0x05898B78 MOVZ W1, 0x4
+	0x05898B7C BL 0x259CEF4
+	0x05898B80 CBZ X0, 0x5898CB4
+	0x05898B84 MOV X20, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xB9DA0B]
+	006 Move X20, [0x7BD550]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 Invalid "Jump target not found in method."
+	012 Move X0, [0x7BD550]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2571], W8
+	016 Move D0, [76332696]
+	017 Move W8, 3
+	018 Move [X19+120], W8
+	019 Move X0, X19
+	020 Move [X19+112], D0
+	021 Move X1, [X20]
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Call Field`1<Single>..ctor, X0
+	027 Return 
+

@@ -1,0 +1,46 @@
+Type: Spine.Unity.AttachmentTools.AtlasUtilities+IntAndAtlasRegionKey
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x0520E5B8 LDR X0, [X19 + 0x50]
+	0x0520E5BC CBZ X0, 0x520E674
+	0x0520E5C0 ADRP X20, 0xDA7000
+	0x0520E5C4 LDR X20, [X20 + 0x970]
+	0x0520E5C8 FMOV S0, W31
+	0x0520E5CC FMOV S1, W31
+	0x0520E5D0 MOV X1, X31
+	0x0520E5D4 BL 0x59E2A70
+	0x0520E5D8 LDR X0, [X20]
+	0x0520E5DC LDR X20, [X19 + 0x30]
+	0x0520E5E0 LDR W8, [X0 + 0xE0]
+	0x0520E5E4 CBNZ W8, 0x520E5EC
+	0x0520E5E8 BL 0x259CF84
+	0x0520E5EC MOV X0, X20
+	0x0520E5F0 MOV X1, X31
+	0x0520E5F4 MOV X2, X31
+	0x0520E5F8 BL 0x59D9670
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Int32.GetHashCode, X0
+	006 Move X8, [X19+8]
+	007 Compare X8, 0
+	008 JumpIfEqual {21}
+	009 Move X9, [X8]
+	010 Move W19, W0
+	011 Move X0, X8
+	012 Move X10, [X9+344]
+	013 Move X1, [X9+352]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move W8, 23
+	016 Multiply W8, W19, W8
+	017 Xor W0, W0, W8
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Return X0
+	021 Call 0x25A10A4
+

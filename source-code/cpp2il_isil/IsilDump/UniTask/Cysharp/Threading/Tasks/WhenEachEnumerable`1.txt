@@ -1,0 +1,96 @@
+Type: Cysharp.Threading.Tasks.WhenEachEnumerable`1
+
+Method: System.Void .ctor(System.Collections.Generic.IEnumerable`1<Cysharp.Threading.Tasks.UniTask`1<T>> source)
+
+Disassembly:
+	0x040FF4BC ADRP X22, 0x1EB7000
+	0x040FF4C0 LDR X22, [X22 + 0x9D8]
+	0x040FF4C4 CMP W8, 0x2
+	0x040FF4C8 B.EQ 0x40FF56C
+	0x040FF4CC CMP W8, 0x1
+	0x040FF4D0 B.NE 0x40FF690
+	0x040FF4D4 LDR X21, [X19 + 0x20]
+	0x040FF4D8 CBZ X21, 0x40FF6A4
+	0x040FF4DC LDR X8, [X20 + 0x20]
+	0x040FF4E0 LDR X8, [X8 + 0xC0]
+	0x040FF4E4 LDR X1, [X8 + 0x10]
+	0x040FF4E8 LDRB W8, [X1 + 0x135]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: Cysharp.Threading.Tasks.IUniTaskAsyncEnumerator`1<Cysharp.Threading.Tasks.WhenEachResult`1<T>> GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken = null)
+
+Disassembly:
+	0x040FF4EC TBNZ X8, 0x0, 0x40FF4FC
+	0x040FF4F0 MOV X0, X1
+	0x040FF4F4 BL 0x25F44FC
+	0x040FF4F8 MOV X1, X0
+	0x040FF4FC LDR X8, [X21]
+	0x040FF500 LDRH W9, [X8 + 0x12E]
+	0x040FF504 CBZ X9, 0x40FF528
+	0x040FF508 LDR X10, [X8 + 0xB0]
+	0x040FF50C ADD X10, X10, 0x8
+	0x040FF510 LDUR X11, [X10 - 0x8]
+	0x040FF514 CMP X11, X1
+	0x040FF518 B.EQ 0x40FF538
+	0x040FF51C SUBS X9, X9, 0x1
+	0x040FF520 ADD X10, X10, 0x10
+	0x040FF524 B.NE 0x40FF510
+	0x040FF528 MOV X0, X21
+	0x040FF52C MOV W2, W31
+	0x040FF530 BL 0x25F4600
+	0x040FF534 B 0x40FF544
+	0x040FF538 LDRSW X9, [X10]
+	0x040FF53C ADD X8, X8, X9, 0x4, LSL
+	0x040FF540 ADD X0, X8, 0x138
+	0x040FF544 LDP X8, X1, [X0]
+	0x040FF548 MOV X0, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X9, [X2+32]
+	006 Move X8, X0
+	007 Move X21, [X8+16]
+	008 Move X19, X2
+	009 Move X9, [X9+192]
+	010 Move X20, X1
+	011 Move X0, [X9+16]
+	012 Move W9, [X0+309]
+	013 Move TEMP, X9
+	014 And TEMP, TEMP, 1
+	015 Compare TEMP, 1
+	016 JumpIfEqual {18}
+	017 Call 0x25F84FC
+	018 Call 0x25A1098
+	019 Move X8, [X19+32]
+	020 Move X1, X21
+	021 Move X2, X20
+	022 Move X19, X0
+	023 Move X8, [X8+192]
+	024 Move X3, [X8+24]
+	025 Call 0x47BEEB4, X0, X1, X2
+	026 Move X0, X19
+	027 Move X20, [X31+16]
+	028 Move X19, [X31+24]
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 Return X0
+

@@ -1,0 +1,126 @@
+Type: System.Text.Json.JsonReaderOptions
+
+Method: System.Text.Json.JsonCommentHandling get_CommentHandling()
+
+Disassembly:
+	0x050F3D14 STR X31, [X31 + 0xE8]
+	0x050F3D18 ADD X3, X31, 0xD8
+
+ISIL:
+	001 Move W0, [X0+4]
+	002 Return X0
+
+Method: System.Void set_CommentHandling(System.Text.Json.JsonCommentHandling value)
+
+Disassembly:
+	0x050F0888 STRB W31, [X19 + 0x34]
+	0x050F088C LDP X20, X19, [X31 + 0x70]
+	0x050F0890 LDP X22, X21, [X31 + 0x60]
+	0x050F0894 LDR X30, [X31 + 0x50]
+	0x050F0898 ADD X31, X31, 0x80
+	0x050F089C RET
+	0x050F08A0 ADD X3, X31, 0x38
+	0x050F08A4 MOV X0, X19
+	0x050F08A8 MOV W1, W31
+	0x050F08AC MOV W2, W31
+	0x050F08B0 STP X31, X31, [X31 + 0x38]
+	0x050F08B4 STR X31, [X31 + 0x48]
+	0x050F08B8 BL 0x50DE4DC
+	0x050F08BC SUB X31, X31, 0x90
+	0x050F08C0 STR X30, [X31 + 0x60]
+	0x050F08C4 STP X22, X21, [X31 + 0x70]
+	0x050F08C8 STP X20, X19, [X31 + 0x80]
+	0x050F08CC ADRP X20, 0x133D000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 And W8, W1, 255
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Move [X0+4], W1
+	006 Move X30, [X31+16]
+	007 Move X19, [X31+24]
+	008 Return 
+	009 Move X0, [0xECB1D8]
+	010 Call 0x25A0E24
+	011 Call ThrowHelper.GetArgumentOutOfRangeException_CommentEnumMustBeInRange, X0
+	012 Move X19, X0
+	013 Move X0, [0xF3C228]
+	014 Call 0x25A0E24
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Call 0x25A0F74
+
+Method: System.Int32 get_MaxDepth()
+
+Disassembly:
+	0x050F3D1C MOVZ W1, 0x19
+	0x050F3D20 MOV X0, X19
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void set_MaxDepth(System.Int32 value)
+
+Disassembly:
+	0x050F08D0 LDRB W8, [X20 + 0x3C6]
+	0x050F08D4 MOV X19, X0
+	0x050F08D8 TBNZ X8, 0x0, 0x50F08F0
+	0x050F08DC ADRP X0, 0xF36000
+	0x050F08E0 LDR X0, [X0 + 0xD68]
+	0x050F08E4 BL 0x259CE10
+	0x050F08E8 MOVZ W8, 0x1
+	0x050F08EC STRB W8, [X20 + 0x3C6]
+	0x050F08F0 LDRB W8, [X19 + 0x34]
+	0x050F08F4 CBNZ W8, 0x50F0A4C
+	0x050F08F8 LDR W8, [X19 + 0x50]
+	0x050F08FC CMP W8, 0x0
+	0x050F0900 B.LE 0x50F0A4C
+	0x050F0904 LDRB W8, [X19 + 0x63]
+	0x050F0908 CBZ W8, 0x50F0918
+	0x050F090C LDRB W8, [X19 + 0x3D]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move TEMP, X1
+	004 And TEMP, TEMP, -2147483648
+	005 Compare TEMP, -2147483648
+	006 Invalid "Jump target not found in method."
+	007 Move [X0], W1
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+	011 Move X0, [0xECB1D8]
+	012 Call 0x25A0E24
+	013 Call ThrowHelper.GetArgumentOutOfRangeException_MaxDepthMustBePositive, X0
+	014 Move X19, X0
+	015 Move X0, [0xF3C230]
+	016 Call 0x25A0E24
+	017 Move X1, X0
+	018 Move X0, X19
+	019 Call 0x25A0F74
+
+Method: System.Boolean get_AllowTrailingCommas()
+
+Disassembly:
+	0x050F3D24 MOV W2, W31
+	0x050F3D28 BL 0x50DE4DC
+
+ISIL:
+	001 Move W0, [X0+5]
+	002 Return X0
+
+Method: System.Void set_AllowTrailingCommas(System.Boolean value)
+
+Disassembly:
+	0x050F3D2C ADD X3, X31, 0xA8
+	0x050F3D30 MOVZ W1, 0x6
+	0x050F3D34 MOV X0, X19
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+5], W8
+	003 Return 
+

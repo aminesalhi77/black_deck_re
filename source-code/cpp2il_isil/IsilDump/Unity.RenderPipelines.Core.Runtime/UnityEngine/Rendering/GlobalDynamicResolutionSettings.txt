@@ -1,0 +1,52 @@
+Type: UnityEngine.Rendering.GlobalDynamicResolutionSettings
+
+Method: UnityEngine.Rendering.GlobalDynamicResolutionSettings NewDefault()
+
+Disassembly:
+	0x058889C0 ADRP X21, 0x7C8000
+	0x058889C4 ADRP X22, 0x7C8000
+	0x058889C8 LDR X21, [X21 + 0xFF0]
+	0x058889CC LDR X22, [X22 + 0xE88]
+	0x058889D0 MOV X0, X19
+	0x058889D4 STR X20, [X0 + 0x18]!
+	0x058889D8 MOV X1, X20
+	0x058889DC BL 0x259CDBC
+	0x058889E0 LDR X0, [X21]
+	0x058889E4 BL 0x259D098
+	0x058889E8 MOV X21, X0
+	0x058889EC BL 0x5888B90
+	0x058889F0 LDR X0, [X22]
+	0x058889F4 LDR W8, [X0 + 0xE0]
+	0x058889F8 CBNZ W8, 0x5888A04
+	0x058889FC BL 0x259CF84
+	0x05888A00 LDR X0, [X22]
+	0x05888A04 CBZ X21, 0x5888B84
+	0x05888A08 LDR X8, [X0 + 0xB8]
+	0x05888A0C ADRP X23, 0x7C8000
+	0x05888A10 MOV X0, X21
+	0x05888A14 LDR X1, [X8 + 0x10]
+	0x05888A18 LDR X23, [X23 + 0xE60]
+
+ISIL:
+	001 Move W9, 1
+	002 Move [X8+12], W9
+	003 Move D0, [76266672]
+	004 Move W9, 0x3F000000
+	005 Move [X8+16], W9
+	006 Move [X8+24], D0
+	007 Move V0, [76263388]
+	008 Move X9, 0x42C80000
+	009 NotImplemented "Instruction MOVK not yet implemented."
+	010 Move [X8+32], X9
+	011 Move W9, 0x42480000
+	012 Move [X8+8], W31
+	013 Move [X8], X31
+	014 NotImplemented "Instruction STURH not yet implemented."
+	015 Move [X8+15], W31
+	016 Move [X8+20], W31
+	017 NotImplemented "Instruction STURH not yet implemented."
+	018 Move [X8+23], W31
+	019 Move [X8+40], V0
+	020 Move [X8+56], W9
+	021 Return X0
+

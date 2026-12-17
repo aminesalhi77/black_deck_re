@@ -1,0 +1,204 @@
+Type: BlackDeck.Features.BattlePuzzlesFakeMission
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x02BD3908 ADRP X0, 0x33E7000
+	0x02BD390C LDR X0, [X0 + 0xFE8]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Tier()
+
+Disassembly:
+	0x02BD3910 BL 0x259CE10
+	0x02BD3914 ADRP X0, 0x33E2000
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.DataTypes+MissionType get_Type()
+
+Disassembly:
+	0x02BD3918 LDR X0, [X0 + 0xEF8]
+	0x02BD391C BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: BlackDeck.MissionTrigger get_Trigger()
+
+Disassembly:
+	0x02BD3920 MOVZ W8, 0x1
+	0x02BD3924 STRB W8, [X25 + 0x526]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: BlackDeck.IConfigMission get_Config()
+
+Disassembly:
+	0x02BD3928 LDR X0, [X26]
+	0x02BD392C MOVZ W1, 0x1
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Boolean get_IsAvailable()
+
+Disassembly:
+	0x02BD3930 BL 0x259CEF4
+	0x02BD3934 CBZ X0, 0x2BD39B4
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Boolean get_IsCollected()
+
+Disassembly:
+	0x02BD3938 LDR W8, [X0 + 0x18]
+	0x02BD393C MOV X25, X0
+
+ISIL:
+	001 Move W0, [X0+49]
+	002 Return X0
+
+Method: System.Boolean get_IsComplete()
+
+Disassembly:
+	0x02BD3940 CBZ W8, 0x2BD39B8
+	0x02BD3944 ADRP X26, 0x33E7000
+
+ISIL:
+	001 Move W0, [X0+50]
+	002 Return X0
+
+Method: System.Boolean get_IsLocked()
+
+Disassembly:
+	0x02BD3948 LDR X26, [X26 + 0xFE8]
+	0x02BD394C MOV X0, X25
+
+ISIL:
+	001 Move W0, [X0+51]
+	002 Return X0
+
+Method: System.Void CheckIsAvailable(BlackDeck.IDataRootModelMissions missions)
+
+Disassembly:
+	0x02BD3950 STR X24, [X0 + 0x20]!
+
+ISIL:
+	001 Return 
+
+Method: System.Int32 get_ValueCurrent()
+
+Disassembly:
+	0x02BD3954 MOV X1, X24
+	0x02BD3958 BL 0x259CDBC
+
+ISIL:
+	001 Move W0, [X0+52]
+	002 Return X0
+
+Method: System.Int32 get_TargetValue()
+
+Disassembly:
+	0x02BD395C MOV X0, X22
+	0x02BD3960 MOV X1, X25
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: BlackDeck.IDataModelMission get_PrevMission()
+
+Disassembly:
+	0x02BD3964 BL 0x2BD39BC
+	0x02BD3968 LDR X1, [X26]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> BlackDeck.IDataModelMission.GetReward(BlackDeck.IGameRandom random)
+
+Disassembly:
+	0x02BD396C BL 0x36A97BC
+	0x02BD3970 MOV X1, X0
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void ClearRewardCache()
+
+Disassembly:
+	0x02BD3974 AND W3, W23, 0x1
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor(System.Boolean isComplete, System.Int32 valueCurrent, System.Int32 targetValue, System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> reward)
+
+Disassembly:
+	0x02BD3978 ADD X8, X31, 0x8
+	0x02BD397C MOV X0, X22
+	0x02BD3980 MOV X2, X21
+	0x02BD3984 MOV W4, W20
+	0x02BD3988 BL 0x2BD3A54
+	0x02BD398C LDP X8, X30, [X31 + 0x18]
+	0x02BD3990 LDUR V0, [X31 + 0x8]
+	0x02BD3994 LDP X22, X21, [X31 + 0x50]
+	0x02BD3998 LDP X24, X23, [X31 + 0x40]
+	0x02BD399C STR X8, [X19 + 0x10]
+	0x02BD39A0 STR V0, [X19]
+	0x02BD39A4 LDP X20, X19, [X31 + 0x60]
+	0x02BD39A8 LDP X26, X25, [X31 + 0x30]
+	0x02BD39AC ADD X31, X31, 0x70
+	0x02BD39B0 RET
+	0x02BD39B4 BL 0x259D0A4
+	0x02BD39B8 BL 0x259D0AC
+	0x02BD39BC STR X30, [X31 - 0x30]!
+	0x02BD39C0 STP X22, X21, [X31 + 0x10]
+	0x02BD39C4 STP X20, X19, [X31 + 0x20]
+	0x02BD39C8 ADRP X21, 0x384E000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 And W23, W1, 1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move W20, W3
+	011 Move W21, W2
+	012 Move X22, X0
+	013 Call Object..ctor, X0
+	014 Move [X22+72], X19
+	015 NotImplemented "Instruction STURB not yet implemented."
+	016 NotImplemented "Instruction STURB not yet implemented."
+	017 NotImplemented "Instruction STURB not yet implemented."
+	018 Move [X22-20], W21
+	019 Move [X22-16], W20
+	020 Move X0, X22
+	021 Move X1, X19
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X22, [X31+16]
+	025 Move X21, [X31+24]
+	026 Move X30, [X31+48]
+	027 Move X23, [X31+56]
+	028 Call 0x25A0DBC
+	029 Return 
+

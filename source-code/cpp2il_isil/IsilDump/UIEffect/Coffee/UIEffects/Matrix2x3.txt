@@ -1,0 +1,90 @@
+Type: Coffee.UIEffects.Matrix2x3
+
+Method: System.Void .ctor(UnityEngine.Rect rect, System.Single cos, System.Single sin)
+
+Disassembly:
+	0x05753ECC LDR D0, [X9 + 0x10]
+	0x05753ED0 STR D0, [X19 + 0x20]
+	0x05753ED4 LDRB W9, [X21 + 0xD72]
+	0x05753ED8 CBNZ W9, 0x5753EF4
+	0x05753EDC ADRP X0, 0x862000
+	0x05753EE0 LDR X0, [X0 + 0xA60]
+	0x05753EE4 BL 0x259CE10
+	0x05753EE8 MOVZ W8, 0x1
+	0x05753EEC STRB W8, [X21 + 0xD72]
+	0x05753EF0 LDR W8, [X19 + 0x18]
+	0x05753EF4 CMP W8, 0x1
+	0x05753EF8 B.LS 0x5753FB0
+	0x05753EFC LDR X9, [X20]
+	0x05753F00 ADRP X21, 0xCD1000
+	0x05753F04 LDR X9, [X9 + 0xB8]
+	0x05753F08 LDR D0, [X9 + 0x8]
+	0x05753F0C STR D0, [X19 + 0x28]
+	0x05753F10 LDRB W9, [X21 + 0xE32]
+	0x05753F14 CBNZ W9, 0x5753F30
+	0x05753F18 ADRP X0, 0x862000
+	0x05753F1C LDR X0, [X0 + 0xA60]
+	0x05753F20 BL 0x259CE10
+	0x05753F24 MOVZ W8, 0x1
+
+ISIL:
+	001 NotImplemented "Instruction FDIV not yet implemented."
+	002 Move S6, -0.5
+	003 NotImplemented "Instruction FDIV not yet implemented."
+	004 NotImplemented "Instruction FNEG not yet implemented."
+	005 NotImplemented "Instruction FDIV not yet implemented."
+	006 Subtract S0, S6, S0
+	007 Subtract S1, S6, S1
+	008 NotImplemented "Instruction FDIV not yet implemented."
+	009 NotImplemented "Instruction FDIV not yet implemented."
+	010 Move [X0], S7
+	011 Move [X0+8], S16
+	012 Multiply S7, S0, S4
+	013 Multiply S0, S0, S5
+	014 Multiply S5, S1, S5
+	015 Multiply S1, S1, S4
+	016 Move S6, 0.5
+	017 NotImplemented "Instruction FDIV not yet implemented."
+	018 Subtract S4, S7, S5
+	019 Add S0, S0, S1
+	020 Add S1, S4, S6
+	021 Add S0, S0, S6
+	022 Move [X0+8], S1
+	023 Move [X0+16], S2
+	024 Move [X0+16], S3
+	025 Move [X0+24], S0
+	026 Return 
+
+Method: UnityEngine.Vector2 op_Multiply(Coffee.UIEffects.Matrix2x3 m, UnityEngine.Vector2 v)
+
+Disassembly:
+	0x05753B8C FADD S2, S2, S4
+	0x05753B90 FADD S2, S14, S2
+	0x05753B94 CMP W8, 0x3
+	0x05753B98 FADD S19, S3, S2
+	0x05753B9C B.NE 0x5753C58
+	0x05753BA0 LDR S2, [X31 + 0xC]
+	0x05753BA4 LDR S3, [X20 + 0x44]
+	0x05753BA8 LDP S5, S6, [X20 + 0x50]
+	0x05753BAC FMUL S1, S12, S1
+	0x05753BB0 FMUL S0, S2, S0
+	0x05753BB4 LDR S2, [X20 + 0x8C]
+	0x05753BB8 LDP S16, S17, [X20 + 0x60]
+
+ISIL:
+	001 Move S2, [X0]
+	002 Move S3, [X0+4]
+	003 Move S4, [X0+8]
+	004 Move S5, [X0+12]
+	005 Move S6, [X0+16]
+	006 Move S7, [X0+20]
+	007 Multiply S2, S0, S2
+	008 Multiply S3, S1, S3
+	009 Multiply S0, S0, S5
+	010 Multiply S1, S1, S6
+	011 Add S2, S2, S3
+	012 Add S1, S0, S1
+	013 Add S0, S4, S2
+	014 Add S1, S7, S1
+	015 Return X0
+

@@ -1,0 +1,453 @@
+Type: Interop+NetSecurityNative
+
+Method: System.Void ReleaseGssBuffer(System.IntPtr bufferPtr, System.UInt64 length)
+
+Disassembly:
+	0x052C9A08 STR X0, [X31 + 0x18]
+	0x052C9A0C ADD X0, X31, 0x18
+	0x052C9A10 MOV X1, X31
+	0x052C9A14 BL 0x4D1800C
+	0x052C9A18 CBZ X0, 0x52C9A7C
+	0x052C9A1C ADRP X9, 0xD6A000
+	0x052C9A20 LDR X9, [X9 + 0x880]
+	0x052C9A24 LDR X8, [X0]
+	0x052C9A28 LDR X1, [X9]
+	0x052C9A2C LDRB W10, [X8 + 0x130]
+	0x052C9A30 LDRB W9, [X1 + 0x130]
+	0x052C9A34 CMP W10, W9
+	0x052C9A38 B.CC 0x52C9A78
+	0x052C9A3C LDR X8, [X8 + 0xC8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E738]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status DisplayMinorStatus(out Interop+NetSecurityNative+Status minorStatus, Interop+NetSecurityNative+Status statusValue, ref Interop+NetSecurityNative+GssBuffer buffer)
+
+Disassembly:
+	0x052C9A40 ADD X8, X8, X9, 0x3, LSL
+	0x052C9A44 LDUR X8, [X8 - 0x8]
+	0x052C9A48 CMP X8, X1
+	0x052C9A4C B.NE 0x52C9A78
+	0x052C9A50 LDR X8, [X31 + 0x40]
+	0x052C9A54 MOV X6, X20
+	0x052C9A58 MOV X7, X19
+	0x052C9A5C STR X8, [X31]
+	0x052C9A60 BL 0x52CBF2C
+	0x052C9A64 LDP X20, X19, [X31 + 0x30]
+	0x052C9A68 LDP X22, X21, [X31 + 0x20]
+	0x052C9A6C LDR X30, [X31 + 0x10]
+	0x052C9A70 ADD X31, X31, 0x40
+	0x052C9A74 RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E740]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status DisplayMajorStatus(out Interop+NetSecurityNative+Status minorStatus, Interop+NetSecurityNative+Status statusValue, ref Interop+NetSecurityNative+GssBuffer buffer)
+
+Disassembly:
+	0x052C9A78 BL 0x259D440
+	0x052C9A7C BL 0x259D0A4
+	0x052C9A80 SUB X31, X31, 0x110
+	0x052C9A84 STP X29, X30, [X31 + 0xC0]
+	0x052C9A88 STP X26, X25, [X31 + 0xD0]
+	0x052C9A8C STP X24, X23, [X31 + 0xE0]
+	0x052C9A90 STP X22, X21, [X31 + 0xF0]
+	0x052C9A94 STP X20, X19, [X31 + 0x100]
+	0x052C9A98 ADRP X22, 0x1165000
+	0x052C9A9C LDRB W8, [X22 + 0x675]
+	0x052C9AA0 MOV X20, X2
+	0x052C9AA4 MOV X21, X1
+	0x052C9AA8 MOV X19, X0
+	0x052C9AAC TBNZ X8, 0x0, 0x52C9B30
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E748]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status ImportUserName(out Interop+NetSecurityNative+Status minorStatus, System.String inputName, System.Int32 inputNameByteCount, out Microsoft.Win32.SafeHandles.SafeGssNameHandle outputName)
+
+Disassembly:
+	0x052C9AB0 ADRP X0, 0xD6A000
+	0x052C9AB4 LDR X0, [X0 + 0x888]
+	0x052C9AB8 BL 0x259CE10
+	0x052C9ABC ADRP X0, 0xD6A000
+	0x052C9AC0 LDR X0, [X0 + 0x890]
+	0x052C9AC4 BL 0x259CE10
+	0x052C9AC8 ADRP X0, 0xD6A000
+	0x052C9ACC LDR X0, [X0 + 0x898]
+	0x052C9AD0 BL 0x259CE10
+	0x052C9AD4 ADRP X0, 0xD6A000
+	0x052C9AD8 LDR X0, [X0 + 0x8A0]
+	0x052C9ADC BL 0x259CE10
+	0x052C9AE0 ADRP X0, 0xD6A000
+	0x052C9AE4 LDR X0, [X0 + 0x8A8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E750]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status ImportPrincipalName(out Interop+NetSecurityNative+Status minorStatus, System.String inputName, System.Int32 inputNameByteCount, out Microsoft.Win32.SafeHandles.SafeGssNameHandle outputName)
+
+Disassembly:
+	0x052C9AE8 BL 0x259CE10
+	0x052C9AEC ADRP X0, 0xD6A000
+	0x052C9AF0 LDR X0, [X0 + 0x8B0]
+	0x052C9AF4 BL 0x259CE10
+	0x052C9AF8 ADRP X0, 0xD6A000
+	0x052C9AFC LDR X0, [X0 + 0x8B8]
+	0x052C9B00 BL 0x259CE10
+	0x052C9B04 ADRP X0, 0xD6A000
+	0x052C9B08 LDR X0, [X0 + 0x8C0]
+	0x052C9B0C BL 0x259CE10
+	0x052C9B10 ADRP X0, 0xD6A000
+	0x052C9B14 LDR X0, [X0 + 0x8C8]
+	0x052C9B18 BL 0x259CE10
+	0x052C9B1C ADRP X0, 0xD6A000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E758]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status ReleaseName(out Interop+NetSecurityNative+Status minorStatus, ref System.IntPtr inputName)
+
+Disassembly:
+	0x052C9B20 LDR X0, [X0 + 0x8D0]
+	0x052C9B24 BL 0x259CE10
+	0x052C9B28 MOVZ W8, 0x1
+	0x052C9B2C STRB W8, [X22 + 0x675]
+	0x052C9B30 MOV X25, X19
+	0x052C9B34 MOV X0, X19
+	0x052C9B38 MOV X1, X21
+	0x052C9B3C MOV X2, X20
+	0x052C9B40 STP X31, X31, [X31 + 0x50]
+	0x052C9B44 STR X31, [X31 + 0x60]
+	0x052C9B48 STP X31, X31, [X31 + 0x38]
+	0x052C9B4C STR X31, [X31 + 0x48]
+	0x052C9B50 STP X31, X31, [X31 + 0x28]
+	0x052C9B54 STR X31, [X25 + 0x58]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E760]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status InitiateCredSpNego(out Interop+NetSecurityNative+Status minorStatus, Microsoft.Win32.SafeHandles.SafeGssNameHandle desiredName, out Microsoft.Win32.SafeHandles.SafeGssCredHandle outputCredHandle)
+
+Disassembly:
+	0x052C9B58 STP X31, X31, [X19 + 0x60]
+	0x052C9B5C BL 0x52CA1F8
+	0x052C9B60 MOV X0, X19
+	0x052C9B64 MOV X1, X31
+	0x052C9B68 BL 0x4D1818C
+	0x052C9B6C STR X0, [X19 + 0xC0]
+	0x052C9B70 BL 0x52C78E4
+	0x052C9B74 CBZ X0, 0x52CA1DC
+	0x052C9B78 LDR X8, [X0 + 0x20]
+	0x052C9B7C CBZ X8, 0x52CA1DC
+	0x052C9B80 LDR X9, [X8 + 0x18]
+	0x052C9B84 LDR X0, [X8 + 0x40]
+	0x052C9B88 LDR X1, [X8 + 0x28]
+	0x052C9B8C BLR X9
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E768]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status InitiateCredWithPassword(out Interop+NetSecurityNative+Status minorStatus, System.Boolean isNtlm, Microsoft.Win32.SafeHandles.SafeGssNameHandle desiredName, System.String password, System.Int32 passwordLen, out Microsoft.Win32.SafeHandles.SafeGssCredHandle outputCredHandle)
+
+Disassembly:
+	0x052C9B90 STP X0, X1, [X31 + 0x70]
+	0x052C9B94 CBZ X20, 0x52CA1DC
+	0x052C9B98 LDR X8, [X20]
+	0x052C9B9C MOV X0, X20
+	0x052C9BA0 LDP X9, X1, [X8 + 0x188]
+	0x052C9BA4 BLR X9
+	0x052C9BA8 ORN W8, W31, W0, 0x0
+	0x052C9BAC ANDS W31, W8, 0xC0
+	0x052C9BB0 B.NE 0x52C9BBC
+	0x052C9BB4 MOV X21, X31
+	0x052C9BB8 B 0x52C9BDC
+	0x052C9BBC ANDS W31, W8, 0x300
+	0x052C9BC0 B.NE 0x52C9BCC
+	0x052C9BC4 MOVZ W21, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E770]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status ReleaseCred(out Interop+NetSecurityNative+Status minorStatus, ref System.IntPtr credHandle)
+
+Disassembly:
+	0x052C9BC8 B 0x52C9BDC
+	0x052C9BCC MOVZ W8, 0xC00
+	0x052C9BD0 BICS W31, W8, W0, 0x0
+	0x052C9BD4 CSET W8, EQ
+	0x052C9BD8 UBFM X21, X8, 0x3F, 0x3E
+	0x052C9BDC LDR X8, [X20]
+	0x052C9BE0 ADRP X23, 0xD6A000
+	0x052C9BE4 LDR X23, [X23 + 0x8C0]
+	0x052C9BE8 ADRP X22, 0xD6A000
+	0x052C9BEC LDP X9, X1, [X8 + 0x188]
+	0x052C9BF0 ADRP X26, 0xD6A000
+	0x052C9BF4 ADRP X24, 0xD6A000
+	0x052C9BF8 LDR X22, [X22 + 0x890]
+	0x052C9BFC LDR X26, [X26 + 0x8C8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E778]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status InitSecContext(out Interop+NetSecurityNative+Status minorStatus, Microsoft.Win32.SafeHandles.SafeGssCredHandle initiatorCredHandle, ref Microsoft.Win32.SafeHandles.SafeGssContextHandle contextHandle, System.Boolean isNtlmOnly, Microsoft.Win32.SafeHandles.SafeGssNameHandle targetName, System.UInt32 reqFlags, System.Byte[] inputBytes, System.Int32 inputLength, ref Interop+NetSecurityNative+GssBuffer token, out System.UInt32 retFlags, out System.Int32 isNtlmUsed)
+
+Disassembly:
+	0x052C9C00 LDR X24, [X24 + 0x8A0]
+	0x052C9C04 MOV X0, X20
+	0x052C9C08 BLR X9
+	0x052C9C0C ORN W8, W31, W0, 0x0
+	0x052C9C10 ANDS W31, W8, 0xC00
+	0x052C9C14 B.NE 0x52C9C20
+	0x052C9C18 MOVZ X8, 0x2
+	0x052C9C1C B 0x52C9C40
+	0x052C9C20 ANDS W31, W8, 0x300
+	0x052C9C24 B.NE 0x52C9C30
+	0x052C9C28 MOVZ X8, 0x1
+	0x052C9C2C B 0x52C9C40
+	0x052C9C30 MOVZ W8, 0xC0
+	0x052C9C34 BICS W31, W8, W0, 0x0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E780]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status DeleteSecContext(out Interop+NetSecurityNative+Status minorStatus, ref System.IntPtr contextHandle)
+
+Disassembly:
+	0x052C9C38 CSET W8, NE
+	0x052C9C3C UBFM X8, X8, 0x1F, 0x1E
+	0x052C9C40 LDR X0, [X23]
+	0x052C9C44 ORR X21, X8, X21, 0x0
+	0x052C9C48 BL 0x259D098
+	0x052C9C4C LDR X2, [X22]
+	0x052C9C50 MOV X1, X31
+	0x052C9C54 MOV X22, X0
+	0x052C9C58 BL 0x52C7D24
+	0x052C9C5C MOV X23, X19
+	0x052C9C60 STR X22, [X23 + 0x70]!
+	0x052C9C64 MOV X0, X23
+	0x052C9C68 MOV X1, X22
+	0x052C9C6C BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E788]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status Wrap(out Interop+NetSecurityNative+Status minorStatus, Microsoft.Win32.SafeHandles.SafeGssContextHandle contextHandle, System.Boolean isEncrypt, System.Byte[] inputBytes, System.Int32 offset, System.Int32 count, ref Interop+NetSecurityNative+GssBuffer outBuffer)
+
+Disassembly:
+	0x052C9C70 LDR X0, [X26]
+	0x052C9C74 BL 0x259D098
+	0x052C9C78 LDR X2, [X24]
+	0x052C9C7C MOV X1, X31
+	0x052C9C80 MOV X22, X0
+	0x052C9C84 BL 0x52C7C5C
+	0x052C9C88 MOV X24, X19
+	0x052C9C8C STR X22, [X24 + 0x78]!
+	0x052C9C90 MOV X0, X24
+	0x052C9C94 MOV X1, X22
+	0x052C9C98 BL 0x259CDBC
+	0x052C9C9C STP X31, X31, [X31 + 0x38]
+	0x052C9CA0 LDR X1, [X24]
+	0x052C9CA4 ADD X8, X31, 0x38
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E790]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status Unwrap(out Interop+NetSecurityNative+Status minorStatus, Microsoft.Win32.SafeHandles.SafeGssContextHandle contextHandle, System.Byte[] inputBytes, System.Int32 offset, System.Int32 count, ref Interop+NetSecurityNative+GssBuffer outBuffer)
+
+Disassembly:
+	0x052C9CA8 ADD X0, X8, 0x8
+	0x052C9CAC STP X1, X31, [X31 + 0x40]
+	0x052C9CB0 BL 0x259CDBC
+	0x052C9CB4 LDR X1, [X23]
+	0x052C9CB8 ADD X0, X31, 0x38
+	0x052C9CBC STR X1, [X31 + 0x38]
+	0x052C9CC0 BL 0x259CDBC
+	0x052C9CC4 LDR X0, [X24 + 0x48]
+	0x052C9CC8 MOV X1, X31
+	0x052C9CCC BL 0x4E5F5DC
+	0x052C9CD0 LDUR V0, [X31 + 0x38]
+	0x052C9CD4 STR X0, [X31 + 0x48]
+	0x052C9CD8 STR X0, [X31 + 0x60]
+	0x052C9CDC MOV X0, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD341D0]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call PlatformNotSupportedException..ctor, X0
+	009 Move X0, [0xD6E798]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: Interop+NetSecurityNative+Status WrapBuffer(out Interop+NetSecurityNative+Status minorStatus, Microsoft.Win32.SafeHandles.SafeGssContextHandle contextHandle, System.Boolean isEncrypt, System.Byte[] inputBytes, System.Int32 offset, System.Int32 count, ref Interop+NetSecurityNative+GssBuffer outBuffer)
+
+Disassembly:
+	0x052C9CE0 STR V0, [X31 + 0x5]
+	0x052C9CE4 LDR X8, [X20]
+	0x052C9CE8 LDP X9, X1, [X8 + 0x178]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W2, W31
+	003 Call NetSecurityNative.Wrap, X0, X1, X2, X3, X4, X5, X6
+
+Method: Interop+NetSecurityNative+Status UnwrapBuffer(out Interop+NetSecurityNative+Status minorStatus, Microsoft.Win32.SafeHandles.SafeGssContextHandle contextHandle, System.Byte[] inputBytes, System.Int32 offset, System.Int32 count, ref Interop+NetSecurityNative+GssBuffer outBuffer)
+
+Disassembly:
+	0x052C9CEC BLR X9
+	0x052C9CF0 TBZ X0, 0x0, 0x52C9FE8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call NetSecurityNative.Unwrap, X0, X1, X2, X3, X4, X5
+

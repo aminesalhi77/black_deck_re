@@ -1,0 +1,130 @@
+Type: Unity.Properties.ListPropertyBag`1
+
+Method: Unity.Properties.InstantiationKind get_InstantiationKind()
+
+Disassembly:
+	0x04B13EB8 BL 0x4E356CC
+	0x04B13EBC LDR W1, [X20 + 0x18]
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Collections.Generic.List`1<TElement> InstantiateWithCount(System.Int32 count)
+
+Disassembly:
+	0x04B13EC0 LDR W8, [X20 + 0x1C]
+	0x04B13EC4 LDR X0, [X20 + 0x10]
+	0x04B13EC8 MOV W2, W19
+	0x04B13ECC MOV X3, X31
+	0x04B13ED0 ADD W8, W8, 0x1
+	0x04B13ED4 STR W8, [X20 + 0x1C]
+	0x04B13ED8 LDP X20, X19, [X31 + 0x10]
+	0x04B13EDC LDP X30, X21, [X31], #0x20
+	0x04B13EE0 B 0x4E35418
+	0x04B13EE4 MOV X0, X31
+	0x04B13EE8 BL 0x4E33C4C
+	0x04B13EEC TBZ X19, 0x1F, 0x4B13E6C
+	0x04B13EF0 MOVZ W0, 0x10
+	0x04B13EF4 MOVZ W1, 0x4
+	0x04B13EF8 MOV X2, X31
+	0x04B13EFC BL 0x4E33890
+	0x04B13F00 B 0x4B13E6C
+	0x04B13F04 LDP X20, X19, [X31 + 0x10]
+	0x04B13F08 LDP X30, X21, [X31], #0x20
+	0x04B13F0C RET
+	0x04B13F10 LDR X8, [X1 + 0x20]
+	0x04B13F14 LDR W2, [X0 + 0x18]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X2+32]
+	005 Move X19, X2
+	006 Move W20, W1
+	007 Move X8, [X8+192]
+	008 Move X0, [X8]
+	009 Move W8, [X0+309]
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {15}
+	014 Call 0x25F84FC
+	015 Call 0x25A1098
+	016 Move X8, [X19+32]
+	017 Move W1, W20
+	018 Move X19, X0
+	019 Move X8, [X8+192]
+	020 Move X2, [X8+8]
+	021 Move X8, [X2]
+	022 NotImplemented "Instruction BLR not yet implemented."
+	023 Move X0, X19
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X30, [X31+32]
+	027 Return X0
+
+Method: System.Collections.Generic.List`1<TElement> Instantiate()
+
+Disassembly:
+	0x04B13F18 MOV W1, W31
+	0x04B13F1C LDR X8, [X8 + 0xC0]
+	0x04B13F20 LDR X3, [X8 + 0x180]
+	0x04B13F24 B 0x4B13F28
+	0x04B13F28 STR X30, [X31 - 0x30]!
+	0x04B13F2C STP X22, X21, [X31 + 0x10]
+	0x04B13F30 STP X20, X19, [X31 + 0x20]
+	0x04B13F34 MOV X22, X3
+	0x04B13F38 MOV W20, W2
+	0x04B13F3C MOV W21, W1
+	0x04B13F40 MOV X19, X0
+	0x04B13F44 TBNZ X1, 0x1F, 0x4B13FA8
+	0x04B13F48 TBNZ X20, 0x1F, 0x4B13FB4
+	0x04B13F4C LDR W8, [X19 + 0x18]
+	0x04B13F50 SUB W8, W8, W21
+	0x04B13F54 CMP W8, W20
+	0x04B13F58 B.GE 0x4B13F68
+	0x04B13F5C MOVZ W0, 0x17
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X1+32]
+	004 Move X19, X1
+	005 Move X8, [X8+192]
+	006 Move X0, [X8]
+	007 Move W8, [X0+309]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {13}
+	012 Call 0x25F84FC
+	013 Call 0x25A1098
+	014 Move X8, [X19+32]
+	015 Move X19, X0
+	016 Move X8, [X8+192]
+	017 Move X1, [X8+16]
+	018 Move X8, [X1]
+	019 NotImplemented "Instruction BLR not yet implemented."
+	020 Move X0, X19
+	021 Move X30, [X31+16]
+	022 Move X19, [X31+24]
+	023 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04B13F60 MOV X1, X31
+	0x04B13F64 BL 0x4E333CC
+	0x04B13F68 CMP W20, 0x2
+	0x04B13F6C B.LT 0x4B13F8C
+	0x04B13F70 LDR X8, [X22 + 0x20]
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move X8, [X8+192]
+	003 Move X1, [X8+24]
+	004 Move X2, [X1]
+	005 CallNoReturn X2
+

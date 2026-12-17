@@ -1,0 +1,40 @@
+Type: TMPro.TMP_Dropdown+<>c__DisplayClass69_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05931714 LDR X22, [X8 + 0x40]
+	0x05931718 BL 0x59DC42C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <Show>b__0(System.Boolean x)
+
+Disassembly:
+	0x059326F4 ADRP X19, 0xAFF000
+	0x059326F8 LDRB W8, [X19 + 0xFB6]
+	0x059326FC MOV W20, W4
+	0x05932700 MOV X21, X2
+	0x05932704 MOV X22, X1
+	0x05932708 MOV X23, X0
+	0x0593270C STR W3, [X31 + 0x14]
+	0x05932710 TBNZ X8, 0x0, 0x59327B8
+	0x05932714 ADRP X0, 0x723000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {12}
+	005 Move X0, [X0+24]
+	006 Compare X0, 0
+	007 JumpIfEqual {12}
+	008 Move X1, [X8+56]
+	009 Move X30, [X31+16]
+	010 Call TMP_Dropdown.OnSelectItem, X0, X1
+	011 Return 
+	012 Call 0x25A10A4
+

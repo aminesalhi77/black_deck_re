@@ -1,0 +1,75 @@
+Type: System.Linq.Expressions.PrimitiveParameterExpression`1
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x03C663A0 LDR W8, [X0 + 0xE0]
+	0x03C663A4 CBNZ W8, 0x3C663AC
+
+ISIL:
+	001 Move X2, X31
+	002 Call ParameterExpression..ctor, X0, X1
+	003 Return 
+
+Method: System.Type get_Type()
+
+Disassembly:
+	0x03C663A8 BL 0x259CF84
+	0x03C663AC LDR X8, [X20 + 0x20]
+	0x03C663B0 MOV X0, X19
+	0x03C663B4 LDP X20, X19, [X31 + 0x20]
+	0x03C663B8 LDP X22, X21, [X31 + 0x10]
+	0x03C663BC LDR X8, [X8 + 0xC0]
+	0x03C663C0 LDR X1, [X8 + 0x8]
+	0x03C663C4 LDR X30, [X31], #0x30
+	0x03C663C8 B 0x374E854
+	0x03C663CC STR X30, [X31 - 0x20]!
+	0x03C663D0 STP X20, X19, [X31 + 0x10]
+	0x03C663D4 MOV X20, X2
+	0x03C663D8 CBZ X1, 0x3C66460
+	0x03C663DC LDR X8, [X20 + 0x20]
+	0x03C663E0 MOV X19, X1
+	0x03C663E4 LDR X9, [X8 + 0xC0]
+	0x03C663E8 LDR X8, [X1]
+	0x03C663EC LDR X20, [X9 + 0x18]
+	0x03C663F0 LDRH W9, [X8 + 0x12E]
+	0x03C663F4 LDR X1, [X20 + 0x20]
+	0x03C663F8 LDRH W2, [X20 + 0x50]
+	0x03C663FC CBZ X9, 0x3C66420
+	0x03C66400 LDR X10, [X8 + 0xB0]
+	0x03C66404 ADD X10, X10, 0x8
+	0x03C66408 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x27C379F]
+	006 Move X20, [0x2353B28]
+	007 Move X19, X1
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2353B28]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1951], W8
+	016 Move X8, [X19+32]
+	017 Move X0, [X20]
+	018 Move X8, [X8+192]
+	019 Move W9, [X0+224]
+	020 Move X19, [X8]
+	021 Compare W9, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0x25A0F84
+	024 Move X0, X19
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X1, X31
+	028 Move X30, [X31+32]
+	029 Move X21, [X31+40]
+	030 Call Type.GetTypeFromHandle, X0
+	031 Return X0
+

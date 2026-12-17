@@ -1,0 +1,17 @@
+Type: System.Runtime.CompilerServices.TrueReadOnlyCollection`1
+
+Method: System.Void .ctor(T[] list)
+
+Disassembly:
+	0x03ECB33C STR X30, [X31 - 0x30]!
+	0x03ECB340 STP X22, X21, [X31 + 0x10]
+	0x03ECB344 STP X20, X19, [X31 + 0x20]
+	0x03ECB348 LDR X8, [X2 + 0x8]
+
+ISIL:
+	001 Move X8, [X2+32]
+	002 Move X8, [X8+192]
+	003 Move X2, [X8+8]
+	004 Call ReadOnlyCollection`1<Object>..ctor, X0, X1
+	005 Return 
+

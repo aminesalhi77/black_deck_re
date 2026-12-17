@@ -1,0 +1,116 @@
+Type: BlackDeck.BattlePassLootPopUpData
+
+Method: BlackDeck.DataTypes+MissionType get_MissionType()
+
+Disassembly:
+	0x02F026E8 ADRP X0, 0x30E4000
+	0x02F026EC LDR X0, [X0 + 0x168]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Boolean get_IsBonus()
+
+Disassembly:
+	0x02F026F0 BL 0x259CE10
+	0x02F026F4 ADRP X0, 0x30BA000
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Int32 get_LevelLock()
+
+Disassembly:
+	0x02F026F8 LDR X0, [X0 + 0x898]
+	0x02F026FC BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Boolean get_IsPassLocked()
+
+Disassembly:
+	0x02F02700 ADRP X0, 0x30D5000
+	0x02F02704 LDR X0, [X0 + 0x370]
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.IDataModelItem lootItem, System.String description, BlackDeck.DataTypes+MissionType missionType, System.Boolean isBonus = False, System.Boolean isPassLocked = False, System.Int32 levelLock = -1)
+
+Disassembly:
+	0x02F02708 BL 0x259CE10
+	0x02F0270C ADRP X0, 0x30D5000
+	0x02F02710 LDR X0, [X0 + 0x378]
+	0x02F02714 BL 0x259CE10
+	0x02F02718 ADRP X0, 0x30B4000
+	0x02F0271C LDR X0, [X0 + 0xB60]
+	0x02F02720 BL 0x259CE10
+	0x02F02724 ADRP X0, 0x30E4000
+	0x02F02728 LDR X0, [X0 + 0x8]
+	0x02F0272C BL 0x259CE10
+	0x02F02730 MOVZ W8, 0x1
+	0x02F02734 STRB W8, [X20 + 0xC9A]
+	0x02F02738 LDR X0, [X23]
+	0x02F0273C LDR W8, [X0 + 0xE0]
+	0x02F02740 CBNZ W8, 0x2F02748
+	0x02F02744 BL 0x259CF84
+	0x02F02748 ADRP X20, 0x351D000
+	0x02F0274C LDRB W8, [X20 + 0xB62]
+	0x02F02750 CBNZ W8, 0x2F02768
+	0x02F02754 ADRP X0, 0x30B4000
+	0x02F02758 LDR X0, [X0 + 0xB60]
+	0x02F0275C BL 0x259CE10
+	0x02F02760 MOVZ W8, 0x1
+	0x02F02764 STRB W8, [X20 + 0xB62]
+	0x02F02768 LDR X0, [X23]
+	0x02F0276C LDR W8, [X0 + 0xE0]
+	0x02F02770 CBNZ W8, 0x2F0277C
+	0x02F02774 BL 0x259CF84
+	0x02F02778 LDR X0, [X23]
+	0x02F0277C LDR X8, [X0 + 0xB8]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move X22, X1
+	010 Move X1, X31
+	011 Move W19, W6
+	012 Move W20, W3
+	013 Move X21, X2
+	014 Move X23, X0
+	015 And W24, W4, 1
+	016 And W25, W5, 1
+	017 Call BaseLootPopUpData..ctor, X0
+	018 Move X0, X23
+	019 Move [X0+16], X22
+	020 Move X1, X22
+	021 Call 0x25A0DBC
+	022 Move [X23+24], X21
+	023 Move X0, X23
+	024 Move X1, X21
+	025 Call 0x25A0DBC
+	026 Move [X23+8], W20
+	027 Move [X23+12], W24
+	028 Move [X23+16], W19
+	029 Move [X23+20], W25
+	030 Move X20, [X31+48]
+	031 Move X19, [X31+56]
+	032 Move X22, [X31+32]
+	033 Move X21, [X31+40]
+	034 Move X24, [X31+16]
+	035 Move X23, [X31+24]
+	036 Move X30, [X31+64]
+	037 Move X25, [X31+72]
+	038 Return 
+

@@ -1,0 +1,138 @@
+Type: BlackDeck.UI.CheatListItem
+
+Method: System.Boolean get_IsSelected()
+
+Disassembly:
+	0x03324C68 LDRB W8, [X21 + 0x524]
+	0x03324C6C MOV X19, X1
+
+ISIL:
+	001 Move W0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_IsSelected(System.Boolean value)
+
+Disassembly:
+	0x03324C70 MOV X20, X0
+	0x03324C74 TBNZ X8, 0x0, 0x3324C8C
+	0x03324C78 ADRP X0, 0x2C91000
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+96], W8
+	003 Return 
+
+Method: System.String get_TriggerId()
+
+Disassembly:
+	0x03324C7C LDR X0, [X0 + 0x968]
+	0x03324C80 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_TriggerId(System.String value)
+
+Disassembly:
+	0x03324C84 MOVZ W8, 0x1
+	0x03324C88 STRB W8, [X21 + 0x524]
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void OnCheckCLicked()
+
+Disassembly:
+	0x033244BC STP X22, X21, [X31 + 0x30]
+	0x033244C0 STP X20, X19, [X31 + 0x40]
+	0x033244C4 ADRP X20, 0x3100000
+	0x033244C8 LDRB W8, [X20 + 0x509]
+	0x033244CC MOV X19, X0
+	0x033244D0 TBNZ X8, 0x0, 0x33245A8
+	0x033244D4 ADRP X0, 0x2CD1000
+	0x033244D8 LDR X0, [X0 + 0xB00]
+	0x033244DC BL 0x259CE10
+	0x033244E0 ADRP X0, 0x2CC3000
+	0x033244E4 LDR X0, [X0 + 0x7B8]
+	0x033244E8 BL 0x259CE10
+	0x033244EC ADRP X0, 0x2CD1000
+	0x033244F0 LDR X0, [X0 + 0xB08]
+	0x033244F4 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+96]
+	004 Move X19, X0
+	005 Move X0, [X0+88]
+	006 Xor W8, W8, 1
+	007 Move [X19+96], W8
+	008 Compare X0, 0
+	009 JumpIfEqual {20}
+	010 Move X1, X31
+	011 Call Component.get_gameObject, X0
+	012 Compare X0, 0
+	013 JumpIfEqual {20}
+	014 Move W1, [X19+96]
+	015 Move X2, X31
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Call GameObject.SetActive, X0, X1
+	019 Return 
+	020 Call 0x25A10A4
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x03324C8C ADRP X22, 0x2C91000
+	0x03324C90 LDR X21, [X20 + 0x80]!
+	0x03324C94 LDR X22, [X22 + 0x968]
+	0x03324C98 MOV X0, X21
+	0x03324C9C MOV X1, X19
+	0x03324CA0 MOV X2, X31
+	0x03324CA4 BL 0x4E597DC
+	0x03324CA8 MOV X8, X0
+	0x03324CAC CBZ X0, 0x3324CC0
+	0x03324CB0 LDR X1, [X22]
+	0x03324CB4 LDR X9, [X8]
+	0x03324CB8 CMP X9, X1
+	0x03324CBC B.NE 0x3324CEC
+	0x03324CC0 MOV X0, X20
+	0x03324CC4 MOV X1, X8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call BaseElement.ResetElement, X0
+	006 Move X0, [X19+88]
+	007 Move [X19+96], W31
+	008 Compare X0, 0
+	009 JumpIfEqual {20}
+	010 Move X1, X31
+	011 Call Component.get_gameObject, X0
+	012 Compare X0, 0
+	013 JumpIfEqual {20}
+	014 Move W1, W31
+	015 Move X2, X31
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Call GameObject.SetActive, X0, X1
+	019 Return 
+	020 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03324444 STR W0, [X31 + 0xC]
+	0x03324448 ADD X1, X31, 0xC
+
+ISIL:
+	001 Move X1, X31
+	002 Call PoolElement..ctor, X0
+	003 Return 
+

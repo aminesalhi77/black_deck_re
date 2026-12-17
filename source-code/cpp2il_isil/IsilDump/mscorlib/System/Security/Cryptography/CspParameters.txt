@@ -1,0 +1,496 @@
+Type: System.Security.Cryptography.CspParameters
+
+Method: System.Security.Cryptography.CspProviderFlags get_Flags()
+
+Disassembly:
+	0x04C9C00C STP X20, X19, [X31 + 0x10]
+	0x04C9C010 ADRP X21, 0x178E000
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Void set_Flags(System.Security.Cryptography.CspProviderFlags value)
+
+Disassembly:
+	0x04C9C014 LDRB W8, [X21 + 0x91C]
+	0x04C9C018 MOV W19, W1
+	0x04C9C01C MOV X20, X0
+	0x04C9C020 TBNZ X8, 0x0, 0x4C9C038
+	0x04C9C024 ADRP X0, 0x131A000
+	0x04C9C028 LDR X0, [X0 + 0x88]
+	0x04C9C02C BL 0x259CE10
+	0x04C9C030 MOVZ W8, 0x1
+	0x04C9C034 STRB W8, [X21 + 0x91C]
+	0x04C9C038 TBZ X19, 0x0, 0x4C9C13C
+	0x04C9C03C LDR X21, [X20 + 0x40]
+	0x04C9C040 CBZ X21, 0x4C9C0A4
+	0x04C9C044 ADRP X10, 0x131A000
+	0x04C9C048 LDR X8, [X21]
+	0x04C9C04C LDR X10, [X10 + 0x88]
+	0x04C9C050 LDRH W9, [X8 + 0x12E]
+	0x04C9C054 LDR X1, [X10]
+	0x04C9C058 CBZ X9, 0x4C9C07C
+	0x04C9C05C LDR X10, [X8 + 0xB0]
+	0x04C9C060 ADD X10, X10, 0x8
+	0x04C9C064 LDUR X11, [X10 - 0x8]
+	0x04C9C068 CMP X11, X1
+	0x04C9C06C B.EQ 0x4C9C08C
+	0x04C9C070 SUBS X9, X9, 0x1
+	0x04C9C074 ADD X10, X10, 0x10
+	0x04C9C078 B.NE 0x4C9C064
+	0x04C9C07C MOV X0, X21
+	0x04C9C080 MOV W2, W31
+	0x04C9C084 BL 0x25F4600
+	0x04C9C088 B 0x4C9C098
+	0x04C9C08C LDRSW X9, [X10]
+	0x04C9C090 ADD X8, X8, X9, 0x4, LSL
+	0x04C9C094 ADD X0, X8, 0x138
+	0x04C9C098 LDP X8, X1, [X0]
+	0x04C9C09C MOV X0, X21
+	0x04C9C0A0 BLR X8
+	0x04C9C0A4 LDR X21, [X20 + 0x48]
+	0x04C9C0A8 CBZ X21, 0x4C9C10C
+	0x04C9C0AC ADRP X10, 0x131A000
+	0x04C9C0B0 LDR X8, [X21]
+	0x04C9C0B4 LDR X10, [X10 + 0x88]
+	0x04C9C0B8 LDRH W9, [X8 + 0x12E]
+	0x04C9C0BC LDR X1, [X10]
+	0x04C9C0C0 CBZ X9, 0x4C9C0E4
+	0x04C9C0C4 LDR X10, [X8 + 0xB0]
+	0x04C9C0C8 ADD X10, X10, 0x8
+	0x04C9C0CC LDUR X11, [X10 - 0x8]
+	0x04C9C0D0 CMP X11, X1
+	0x04C9C0D4 B.EQ 0x4C9C0F4
+	0x04C9C0D8 SUBS X9, X9, 0x1
+	0x04C9C0DC ADD X10, X10, 0x10
+	0x04C9C0E0 B.NE 0x4C9C0CC
+	0x04C9C0E4 MOV X0, X21
+	0x04C9C0E8 MOV W2, W31
+	0x04C9C0EC BL 0x25F4600
+	0x04C9C0F0 B 0x4C9C100
+	0x04C9C0F4 LDRSW X9, [X10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Move X20, [X31+16]
+	006 Move X19, [X31+24]
+	007 Move [X0+44], W1
+	008 Move X30, [X31+32]
+	009 Return 
+	010 Move X0, [0x131E050]
+	011 Move W20, W1
+	012 Call 0x25A0E24
+	013 Move W1, 1
+	014 Call 0x25A0EF4
+	015 Move X19, X0
+	016 Move [X31+12], W20
+	017 Move X0, [0x131E580]
+	018 Call 0x25A0E24
+	019 Add X1, X31, 12
+	020 Call 0x25A0F8C
+	021 Move X20, X0
+	022 Move X0, X19
+	023 Call 0x22E1698
+	024 Move X0, X19
+	025 Move X1, X20
+	026 Call 0x22E30F8
+	027 Move X0, X19
+	028 Move X1, X31
+	029 Move X2, X20
+	030 Call 0x22E16A8
+	031 Move X0, [0x13720E0]
+	032 Call 0x25A0E24
+	033 Move X1, X19
+	034 Move X2, X31
+	035 Call Environment.GetResourceString, X0, X1
+	036 Move X19, X0
+	037 Move X0, [0x131E790]
+	038 Call 0x25A0E24
+	039 Call 0x25A1098
+	040 Move X20, X0
+	041 Move X0, [0x131F1D8]
+	042 Call 0x25A0E24
+	043 Move X2, X0
+	044 Move X0, X20
+	045 Move X1, X19
+	046 Move X3, X31
+	047 Call ArgumentException..ctor, X0, X1, X2
+	048 Move X0, [0x1373160]
+	049 Call 0x25A0E24
+	050 Move X1, X0
+	051 Move X0, X20
+	052 Call 0x25A0F74
+
+Method: System.Security.AccessControl.CryptoKeySecurity get_CryptoKeySecurity()
+
+Disassembly:
+	0x04C9C0F8 ADD X8, X8, X9, 0x4, LSL
+	0x04C9C0FC ADD X0, X8, 0x138
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_CryptoKeySecurity(System.Security.AccessControl.CryptoKeySecurity value)
+
+Disassembly:
+	0x04C9C100 LDP X8, X1, [X0]
+	0x04C9C104 MOV X0, X21
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Security.SecureString get_KeyPassword()
+
+Disassembly:
+	0x04C9C108 BLR X8
+	0x04C9C10C LDR X0, [X20 + 0x50]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_KeyPassword(System.Security.SecureString value)
+
+Disassembly:
+	0x04C9C110 CBZ X0, 0x4C9C124
+	0x04C9C114 LDR W2, [X0 + 0x18]
+	0x04C9C118 MOV W1, W31
+	0x04C9C11C MOV X3, X31
+	0x04C9C120 BL 0x4E35418
+	0x04C9C124 LDR X0, [X20 + 0x58]
+	0x04C9C128 CBZ X0, 0x4C9C13C
+	0x04C9C12C LDR W2, [X0 + 0x18]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move [X19+56], X1
+	005 Move X0, X19
+	006 Call 0x25A0DBC
+	007 Move [X19+8], X31
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.IntPtr get_ParentWindowHandle()
+
+Disassembly:
+	0x04C9C130 MOV W1, W31
+	0x04C9C134 MOV X3, X31
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_ParentWindowHandle(System.IntPtr value)
+
+Disassembly:
+	0x04C9C138 BL 0x4E35418
+	0x04C9C13C AND W1, W19, 0x1
+	0x04C9C140 MOV X0, X20
+	0x04C9C144 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+56], X31
+	002 Move [X0+8], X1
+	003 Move X1, X31
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04C9C148 LDP X30, X21, [X31], #0x20
+	0x04C9C14C B 0x4C9C150
+	0x04C9C150 TBZ X1, 0x0, 0x4C9C19C
+	0x04C9C154 STR X30, [X31 - 0x20]!
+	0x04C9C158 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W1, 1
+	002 Move X2, X31
+	003 Move X3, X31
+	004 Move W4, W31
+	005 Call CspParameters..ctor, X0, X1, X2, X3, X4
+	006 Return 
+
+Method: System.Void .ctor(System.Int32 dwTypeIn)
+
+Disassembly:
+	0x04C9C164 LDR X0, [X20 + 0x28]!
+	0x04C9C168 CBZ X0, 0x4C9C17C
+	0x04C9C16C LDR W2, [X0 + 0x18]
+	0x04C9C170 MOV W1, W31
+
+ISIL:
+	001 Move X2, X31
+	002 Move X3, X31
+	003 Move W4, W31
+	004 Call CspParameters..ctor, X0, X1, X2, X3, X4
+	005 Return 
+
+Method: System.Void .ctor(System.Int32 dwTypeIn, System.String strProviderNameIn)
+
+Disassembly:
+	0x04C9C174 MOV X3, X31
+	0x04C9C178 BL 0x4E35418
+	0x04C9C17C MOV X0, X20
+
+ISIL:
+	001 Move X3, X31
+	002 Move W4, W31
+
+Method: System.Void .ctor(System.Int32 dwTypeIn, System.String strProviderNameIn, System.String strContainerNameIn)
+
+Disassembly:
+	0x04C9C15C MOV X20, X0
+	0x04C9C160 MOV X19, X0
+
+ISIL:
+	001 Move W4, W31
+	002 Call CspParameters..ctor, X0, X1, X2, X3, X4
+	003 Return 
+
+Method: System.Void .ctor(System.Int32 providerType, System.String providerName, System.String keyContainerName, System.Security.AccessControl.CryptoKeySecurity cryptoKeySecurity, System.Security.SecureString keyPassword)
+
+Disassembly:
+	0x04C9C1EC MOV X0, X31
+	0x04C9C1F0 BL 0x4CAC4BC
+	0x04C9C1F4 TBZ X0, 0x0, 0x4C9C21C
+	0x04C9C1F8 CBZ X19, 0x4C9C23C
+	0x04C9C1FC LDR X0, [X19 + 0x40]
+	0x04C9C200 LDR X1, [X19 + 0x28]
+	0x04C9C204 LDR X8, [X19 + 0x18]
+	0x04C9C208 BLR X8
+	0x04C9C20C LDP X20, X19, [X31 + 0x20]
+	0x04C9C210 LDP X22, X21, [X31 + 0x10]
+	0x04C9C214 LDR X30, [X31], #0x30
+	0x04C9C218 RET
+	0x04C9C21C CBZ X20, 0x4C9C240
+	0x04C9C220 LDR X2, [X20 + 0x18]
+	0x04C9C224 LDR X0, [X20 + 0x40]
+	0x04C9C228 LDR X1, [X20 + 0x28]
+	0x04C9C22C LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X4
+	006 Move W4, W31
+	007 Move X19, X5
+	008 Move X21, X0
+	009 Call CspParameters..ctor, X0, X1, X2, X3, X4
+	010 Move X0, X21
+	011 Move [X0+48], X20
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+56], X19
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X0, X21
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call 0x25A0DBC
+	022 Return 
+
+Method: System.Void .ctor(System.Int32 providerType, System.String providerName, System.String keyContainerName, System.Security.AccessControl.CryptoKeySecurity cryptoKeySecurity, System.IntPtr parentWindowHandle)
+
+Disassembly:
+	0x04C9C230 LDP X22, X21, [X31 + 0x10]
+	0x04C9C234 LDR X30, [X31], #0x30
+	0x04C9C238 BR X2
+	0x04C9C23C BL 0x259D0A4
+	0x04C9C240 BL 0x259D0A4
+	0x04C9C244 B 0x4C9C248
+	0x04C9C248 MOV X19, X0
+	0x04C9C24C CMP W1, 0x1
+	0x04C9C250 B.NE 0x4C9C304
+	0x04C9C254 MOV X0, X19
+	0x04C9C258 BL 0x5C702E0
+	0x04C9C25C MOV X19, X0
+	0x04C9C260 ADRP X0, 0x135D000
+	0x04C9C264 LDR X0, [X0 + 0x1D0]
+	0x04C9C268 BL 0x259CE24
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X4
+	006 Move W4, W31
+	007 Move X19, X5
+	008 Move X21, X0
+	009 Call CspParameters..ctor, X0, X1, X2, X3, X4
+	010 Move [X21+48], X20
+	011 Move X0, X21
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+16], X19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Move X21, [X31+40]
+	019 Return 
+
+Method: System.Void .ctor(System.Int32 providerType, System.String providerName, System.String keyContainerName, System.Security.Cryptography.CspProviderFlags flags)
+
+Disassembly:
+	0x04C9C180 MOV X1, X31
+	0x04C9C184 STR X31, [X19 + 0x28]
+	0x04C9C188 BL 0x259CDBC
+	0x04C9C18C MOVZ W8, 0x1
+	0x04C9C190 STRB W8, [X19 + 0x10]
+	0x04C9C194 LDP X20, X19, [X31 + 0x10]
+	0x04C9C198 LDR X30, [X31], #0x20
+	0x04C9C19C RET
+	0x04C9C1A0 STR X30, [X31 - 0x30]!
+	0x04C9C1A4 STP X22, X21, [X31 + 0x10]
+	0x04C9C1A8 STP X20, X19, [X31 + 0x20]
+	0x04C9C1AC ADRP X21, 0x178E000
+	0x04C9C1B0 ADRP X22, 0x136C000
+	0x04C9C1B4 LDRB W8, [X21 + 0x91D]
+	0x04C9C1B8 LDR X22, [X22 + 0x5E0]
+	0x04C9C1BC MOV X19, X1
+	0x04C9C1C0 MOV X20, X0
+	0x04C9C1C4 TBNZ X8, 0x0, 0x4C9C1DC
+	0x04C9C1C8 ADRP X0, 0x136C000
+	0x04C9C1CC LDR X0, [X0 + 0x5E0]
+	0x04C9C1D0 BL 0x259CE10
+	0x04C9C1D4 MOVZ W8, 0x1
+	0x04C9C1D8 STRB W8, [X21 + 0x91D]
+	0x04C9C1DC LDR X0, [X22]
+	0x04C9C1E0 LDR W8, [X0 + 0xE0]
+	0x04C9C1E4 CBNZ W8, 0x4C9C1EC
+	0x04C9C1E8 BL 0x259CF84
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move W19, W4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move X0, X23
+	015 Move [X23+16], W22
+	016 Move [X0+24], X21
+	017 Move X1, X21
+	018 Call 0x25A0DBC
+	019 Move X0, X23
+	020 Move [X0+32], X20
+	021 Move X1, X20
+	022 Call 0x25A0DBC
+	023 Move W1, W19
+	024 Move X20, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move X22, [X31+16]
+	027 Move X21, [X31+24]
+	028 Move TEMP, 0
+	029 Not TEMP
+	030 Move W8, TEMP
+	031 Move [X23+40], W8
+	032 Move X0, X23
+	033 Move X30, [X31+48]
+	034 Move X23, [X31+56]
+	035 Call CspParameters.set_Flags, X0, X1
+	036 Return 
+
+Method: System.Void .ctor(System.Security.Cryptography.CspParameters parameters)
+
+Disassembly:
+	0x04C9C26C LDR X8, [X19]
+	0x04C9C270 LDR X1, [X8]
+	0x04C9C274 BL 0x259D4D0
+	0x04C9C278 TBZ X0, 0x0, 0x4C9C2DC
+	0x04C9C27C LDR X19, [X19]
+	0x04C9C280 BL 0x5C702F0
+	0x04C9C284 MOV X0, X19
+	0x04C9C288 BL 0x22DD698
+	0x04C9C28C LDR X8, [X19]
+	0x04C9C290 MOV X0, X19
+	0x04C9C294 LDP X9, X1, [X8 + 0x188]
+	0x04C9C298 BLR X9
+	0x04C9C29C MOV X20, X0
+	0x04C9C2A0 ADRP X0, 0x131A000
+	0x04C9C2A4 LDR X0, [X0 + 0xF70]
+	0x04C9C2A8 BL 0x259CE24
+	0x04C9C2AC BL 0x259D098
+	0x04C9C2B0 MOV X1, X20
+	0x04C9C2B4 MOV X2, X19
+	0x04C9C2B8 MOV X3, X31
+	0x04C9C2BC MOV X21, X0
+	0x04C9C2C0 BL 0x4E118FC
+	0x04C9C2C4 ADRP X0, 0x136F000
+	0x04C9C2C8 LDR X0, [X0 + 0x388]
+	0x04C9C2CC BL 0x259CE24
+	0x04C9C2D0 MOV X1, X0
+	0x04C9C2D4 MOV X0, X21
+	0x04C9C2D8 BL 0x259CF74
+	0x04C9C2DC MOVZ W0, 0x8
+	0x04C9C2E0 BL 0x5C70300
+	0x04C9C2E4 LDR X8, [X19]
+	0x04C9C2E8 STR X8, [X0]
+	0x04C9C2EC ADRP X1, 0xFDA000
+	0x04C9C2F0 ADD X1, X1, 0x6E8
+	0x04C9C2F4 MOV X2, X31
+	0x04C9C2F8 BL 0x5C70310
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Compare X19, 0
+	009 JumpIfEqual {39}
+	010 Move W8, [X19+16]
+	011 Move X0, X20
+	012 Move [X20+16], W8
+	013 Move X1, [X19+24]
+	014 Move [X0+24], X1
+	015 Call 0x25A0DBC
+	016 Move X1, [X19+32]
+	017 Move X0, X20
+	018 Move [X0+32], X1
+	019 Call 0x25A0DBC
+	020 Move W8, [X19+40]
+	021 Move X0, X20
+	022 Move [X20+40], W8
+	023 Move W1, [X19+44]
+	024 Call CspParameters.set_Flags, X0, X1
+	025 Move X1, [X19+48]
+	026 Move X0, X20
+	027 Move [X0+48], X1
+	028 Call 0x25A0DBC
+	029 Move X1, [X19+56]
+	030 Move [X20+56], X1
+	031 Move X0, X20
+	032 Call 0x25A0DBC
+	033 Move X8, [X19+64]
+	034 Move [X20+8], X8
+	035 Move X20, [X31+16]
+	036 Move X19, [X31+24]
+	037 Move X30, [X31+32]
+	038 Return 
+	039 Call 0x25A10A4
+

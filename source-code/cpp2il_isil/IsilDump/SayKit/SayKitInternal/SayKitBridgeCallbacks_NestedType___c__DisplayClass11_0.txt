@@ -1,0 +1,72 @@
+Type: SayKitInternal.SayKitBridgeCallbacks+<>c__DisplayClass11_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05082EF4 CBZ X19, 0x5082F24
+	0x05082EF8 MOVZ W1, 0x2D
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <OnNotificationTokenReceived>b__0()
+
+Disassembly:
+	0x05083D18 ADRP X22, 0xF32000
+	0x05083D1C LDR X22, [X22 + 0x9B8]
+	0x05083D20 MOV X21, X0
+	0x05083D24 MOV X0, X22
+	0x05083D28 BL 0x259CE24
+	0x05083D2C MOV X23, X0
+	0x05083D30 MOV X0, X22
+	0x05083D34 BL 0x259CE24
+	0x05083D38 STR X0, [X31]
+	0x05083D3C MOV X0, X20
+	0x05083D40 MOV X1, X21
+	0x05083D44 MOV X2, X31
+	0x05083D48 MOV X3, X31
+	0x05083D4C MOV X4, X31
+	0x05083D50 MOV X5, X31
+	0x05083D54 MOV X6, X19
+	0x05083D58 MOV X7, X23
+	0x05083D5C STP X31, X31, [X31 + 0x8]
+	0x05083D60 BL 0x5044FD0
+	0x05083D64 B 0x5083B80
+	0x05083D68 BL 0x259D0A4
+	0x05083D6C MOVZ W0, 0x8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Move X1, X31
+	006 Call String.IsNullOrEmpty, X0
+	007 Move TEMP, X0
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {28}
+	011 Move X0, X31
+	012 Call SKManager.get_Instance
+	013 Compare X0, 0
+	014 JumpIfEqual {31}
+	015 Move X8, [X0+32]
+	016 Compare X8, 0
+	017 JumpIfEqual {31}
+	018 Move X8, [X8+128]
+	019 Compare X8, 0
+	020 JumpIfEqual {28}
+	021 Move X1, [X19+16]
+	022 Move X3, [X8+24]
+	023 Move X0, [X8+64]
+	024 Move X2, [X8+40]
+	025 Move X30, [X31+16]
+	026 Move X19, [X31+24]
+	027 CallNoReturn X3
+	028 Move X30, [X31+16]
+	029 Move X19, [X31+24]
+	030 Return 
+	031 Call 0x25A10A4
+

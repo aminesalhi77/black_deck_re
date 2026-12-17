@@ -1,0 +1,87 @@
+Type: BlackDeck.Data.V1192.DataModelOffersStatistics
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028F2190 ADRP X0, 0x36D3000
+	0x028F2194 LDR X0, [X0 + 0xE0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.Int64 rawTicks, System.Int32 value)
+
+Disassembly:
+	0x028ED9C4 STP X26, X25, [X31 + 0xA0]
+	0x028ED9C8 STP X24, X23, [X31 + 0xB0]
+	0x028ED9CC STP X22, X21, [X31 + 0xC0]
+	0x028ED9D0 STP X20, X19, [X31 + 0xD0]
+	0x028ED9D4 LDR X9, [X31 + 0x100]
+	0x028ED9D8 LDR X8, [X31 + 0xF8]
+	0x028ED9DC STP X6, X7, [X31 + 0x48]
+	0x028ED9E0 STP X4, X5, [X31 + 0x38]
+	0x028ED9E4 STP X2, X3, [X31 + 0x28]
+	0x028ED9E8 STP X8, X9, [X31 + 0x70]
+	0x028ED9EC LDR X9, [X31 + 0xF0]
+	0x028ED9F0 LDR X8, [X31 + 0xE8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+24], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Int64 get_time()
+
+Disassembly:
+	0x028F2198 BL 0x259CE10
+	0x028F219C MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_time(System.Int64 value)
+
+Disassembly:
+	0x028F21A0 STRB W8, [X19 + 0x759]
+	0x028F21A4 ADD X24, X31, 0x0
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Int32 get_value()
+
+Disassembly:
+	0x028F21A8 ORR X19, X24, 0xF
+	0x028F21AC MOVI V0.2D, 0x0
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_value(System.Int32 value)
+
+Disassembly:
+	0x028F21B0 MOV X0, X19
+	0x028F21B4 MOV X1, X31
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+

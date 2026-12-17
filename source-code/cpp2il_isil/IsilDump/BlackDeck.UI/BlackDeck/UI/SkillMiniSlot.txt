@@ -1,0 +1,77 @@
+Type: BlackDeck.UI.SkillMiniSlot
+
+Method: System.Void Setup(BlackDeck.IDeckCard deckCard, BlackDeck.IAbilitiesObjects skillData, BlackDeck.ConfigEnums+AbilitySlot slotType, System.Int32 level, System.Boolean isOneLevel, System.Boolean isForceUnlock, System.Boolean isForceFirstLevelUpdate = False)
+
+Disassembly:
+	0x02F58100 LDR X1, [X10]
+	0x02F58104 CBZ X9, 0x2F58128
+	0x02F58108 LDR X10, [X8 + 0xB0]
+	0x02F5810C ADD X10, X10, 0x8
+	0x02F58110 LDUR X11, [X10 - 0x8]
+	0x02F58114 CMP X11, X1
+	0x02F58118 B.EQ 0x2F58138
+	0x02F5811C SUBS X9, X9, 0x1
+	0x02F58120 ADD X10, X10, 0x10
+	0x02F58124 B.NE 0x2F58110
+	0x02F58128 MOVZ W2, 0x1
+	0x02F5812C MOV X0, X19
+	0x02F58130 BL 0x25F4600
+	0x02F58134 B 0x2F58148
+	0x02F58138 LDR W9, [X10]
+	0x02F5813C ADD W9, W9, 0x1
+	0x02F58140 ADD X8, X8, W9, 0x4, SXTW
+	0x02F58144 ADD X0, X8, 0x138
+	0x02F58148 LDP X8, X1, [X0]
+	0x02F5814C MOV X0, X19
+	0x02F58150 BLR X8
+	0x02F58154 CBZ X0, 0x2F582AC
+	0x02F58158 ADRP X10, 0x3061000
+	0x02F5815C LDR X8, [X0]
+	0x02F58160 LDR X10, [X10 + 0x7E0]
+	0x02F58164 MOV X22, X0
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+32], X20
+	004 Move [X31+40], X19
+	005 And W5, W5, 1
+	006 And W6, W6, 1
+	007 Move W7, W31
+	008 Move X20, X2
+	009 Move X19, X0
+	010 Move [X31], X31
+	011 Call SkillSlot.Setup, X0, X1, X2, X3, X4, X5, X6, X7
+	012 Move X0, X19
+	013 Move X1, X31
+	014 Call Component.get_gameObject, X0
+	015 Compare X20, 0
+	016 JumpIfEqual {29}
+	017 Move W8, [X19+249]
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 NotImplemented "Instruction CSET not yet implemented."
+	020 Compare X0, 0
+	021 JumpIfEqual {32}
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X30, [X31+16]
+	025 Move X2, X31
+	026 Add X31, X31, 48
+	027 Call GameObject.SetActive, X0, X1
+	028 Return 
+	029 Move W1, W31
+	030 Compare X0, 0
+	031 JumpIfNotEqual {22}
+	032 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F58168 LDRH W9, [X8 + 0x12E]
+	0x02F5816C LDR X1, [X10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call SkillSlot..ctor, X0
+	003 Return 
+

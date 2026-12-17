@@ -1,0 +1,138 @@
+Type: System.Reflection.Metadata.Ecma335.ClassLayoutTableReader
+
+Method: System.Void .ctor(System.Int32 numberOfRows, System.Boolean declaredSorted, System.Int32 typeDefTableRowRefSize, System.Reflection.Internal.MemoryBlock containingBlock, System.Int32 containingBlockOffset)
+
+Disassembly:
+	0x050D10B4 BL 0x4D449FC
+	0x050D10B8 ADRP X0, 0xF56000
+	0x050D10BC LDR X0, [X0 + 0x720]
+	0x050D10C0 BL 0x259CE24
+	0x050D10C4 MOV X1, X0
+	0x050D10C8 MOV X0, X20
+	0x050D10CC BL 0x259CF74
+	0x050D10D0 SUB X31, X31, 0x40
+	0x050D10D4 STP X30, X31, [X31 + 0x10]
+	0x050D10D8 STP X22, X21, [X31 + 0x20]
+	0x050D10DC STP X20, X19, [X31 + 0x30]
+	0x050D10E0 STRB W31, [X31 + 0xC]
+	0x050D10E4 LDR X8, [X0 + 0x28]
+	0x050D10E8 MOV W20, W2
+	0x050D10EC MOV X21, X0
+	0x050D10F0 CMP W2, 0x4000
+	0x050D10F4 ADD X22, X8, W1, SXTW
+	0x050D10F8 B.LE 0x50D1128
+	0x050D10FC LDRB W8, [X21 + 0x21]
+	0x050D1100 CBZ W8, 0x50D1128
+	0x050D1104 ADD X3, X31, 0x18
+	0x050D1108 MOV X0, X21
+	0x050D110C MOV X1, X22
+	0x050D1110 MOV W2, W20
+	0x050D1114 BL 0x50D11F4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Add W9, W3, 6
+	003 Multiply W8, W9, W1
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Add X11, X8, W6
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move D0, [68179200]
+	009 Move W11, 6
+	010 Move [X0], W1
+	011 Move [X0+4], W10
+	012 Move [X0+8], D0
+	013 Move [X0+16], W11
+	014 Move [X0+20], W9
+	015 Add X9, X4, W6
+	016 Move [X0+24], X9
+	017 Move [X0+32], X8
+	018 Move TEMP, X2
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfEqual {27}
+	022 Call ClassLayoutTableReader.CheckSorted, X0
+	023 Move TEMP, X0
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfNotEqual {30}
+	027 Move X30, [X31+16]
+	028 Return 
+	029 Call Throw.OutOfBounds
+	030 Move W0, 15
+	031 Call Throw.TableNotSorted, X0
+
+Method: System.Boolean CheckSorted()
+
+Disassembly:
+	0x050D3FF0 MOV W9, W31
+	0x050D3FF4 MOVZ W0, 0x2
+	0x050D3FF8 MOVZ W8, 0xFFFD
+	0x050D3FFC B 0x50D4060
+	0x050D4000 LDR X12, [X21 + 0x8]
+	0x050D4004 MOV X8, X12
+	0x00000000 INVALID
+	0x050D400C AND W8, W9, 0xFF
+	0x050D4010 TBNZ X9, 0x1F, 0x50D401C
+	0x050D4014 MOV W0, W31
+	0x050D4018 B 0x50D405C
+	0x050D401C SUB W8, W8, 0xC2
+	0x050D4020 CMP W8, 0x32
+	0x050D4024 B.HI 0x50D404C
+	0x050D4028 CMP W11, 0x2
+	0x050D402C B.CC 0x50D4054
+	0x050D4030 ADD X9, X10, X12
+	0x050D4034 ADD X9, X9, 0x10
+	0x050D4038 CMP X10, 0x0
+	0x050D403C CSEL X9, X12, X9, EQ
+	0x00000000 INVALID
+	0x050D4044 ADDS W31, W9, 0x41
+	0x050D4048 B.LE 0x50D4078
+	0x050D404C MOVZ W0, 0x3
+	0x050D4050 B 0x50D4058
+	0x050D4054 MOVZ W0, 0x2
+	0x050D4058 MOVZ W8, 0xFFFD
+	0x050D405C MOVZ W9, 0x1
+	0x050D4060 STR W9, [X20]
+	0x050D4064 STR W8, [X19]
+	0x050D4068 LDP X20, X19, [X31 + 0x20]
+	0x050D406C LDP X22, X21, [X31 + 0x10]
+	0x050D4070 LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W19, [X0+16]
+	009 Move W21, [X0+32]
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move W23, [X0+20]
+	012 Move W24, [X0+4]
+	013 Move W22, W31
+	014 Add X20, X0, 24
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 NotImplemented "Instruction CSET not yet implemented."
+	017 Move X0, X20
+	018 Move W1, W19
+	019 Call MemoryBlock.PeekReferenceUnchecked, X0, X1, X2
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 Add W19, W19, W23
+	022 Move W8, W0
+	023 NotImplemented "Instruction CSET not yet implemented."
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move W22, W8
+	027 Move W0, 1
+	028 Move X20, [X31+48]
+	029 Move X19, [X31+56]
+	030 Move X22, [X31+32]
+	031 Move X21, [X31+40]
+	032 Move X24, [X31+16]
+	033 Move X23, [X31+24]
+	034 Move X30, [X31+64]
+	035 Return X0
+

@@ -1,0 +1,46 @@
+Type: System.Runtime.Remoting.RemotingException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04CD2344 LDR X30, [X31], #0x30
+	0x04CD2348 RET
+
+ISIL:
+	001 Move X1, X31
+	002 Call SystemException..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x04CC97C8 LDR X9, [X8 + 0x308]
+	0x04CC97CC LDR X2, [X8 + 0x310]
+
+ISIL:
+	001 Move X2, X31
+	002 Call SystemException..ctor, X0, X1
+	003 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x04CD234C BL 0x259D0A4
+	0x04CD2350 MOV X0, X19
+
+ISIL:
+	001 Move X4, X31
+	002 Call SystemException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception InnerException)
+
+Disassembly:
+	0x04CD007C LDR W8, [X0 + 0xE0]
+	0x04CD0080 CBNZ W8, 0x4CD0088
+
+ISIL:
+	001 Move X3, X31
+	002 Call SystemException..ctor, X0, X1, X2
+	003 Return 
+

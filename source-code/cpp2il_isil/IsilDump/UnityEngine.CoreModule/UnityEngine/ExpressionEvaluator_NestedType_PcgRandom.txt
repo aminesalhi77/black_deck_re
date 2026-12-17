@@ -1,0 +1,127 @@
+Type: UnityEngine.ExpressionEvaluator+PcgRandom
+
+Method: System.Void .ctor(System.UInt64 state = 0, System.UInt64 sequence = 0)
+
+Disassembly:
+	0x059A2CB4 STP X30, X19, [X31 - 0x10]!
+	0x059A2CB8 ADRP X19, 0xA91000
+	0x059A2CBC LDR X0, [X19 + 0xD10]
+	0x059A2CC0 CBNZ X0, 0x59A2CD4
+	0x059A2CC4 ADRP X0, 0xFFFFFFFFFB645000
+	0x059A2CC8 ADD X0, X0, 0xE8C
+	0x059A2CCC BL 0x259CDD4
+	0x059A2CD0 STR X0, [X19 + 0xD10]
+	0x059A2CD4 LDP X30, X19, [X31], #0x10
+	0x059A2CD8 BR X0
+
+ISIL:
+	001 Move X9, 0x7F2D
+	002 Move W8, 1
+	003 NotImplemented "Instruction MOVK not yet implemented."
+	004 NotImplemented "Instruction MOVK not yet implemented."
+	005 NotImplemented "Instruction BFM not yet implemented."
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 Add X10, X8, X1
+	008 NotImplemented "Instruction MADD not yet implemented."
+	009 Move [X0], X8
+	010 Move [X0+8], X9
+	011 Return 
+
+Method: System.UInt32 GetUInt()
+
+Disassembly:
+	0x059A2708 LDP X20, X19, [X31 + 0x10]
+	0x059A270C LDR X0, [X8 + 0x8]
+	0x059A2710 LDR X30, [X31], #0x20
+	0x059A2714 RET
+	0x059A2718 STR X30, [X31 - 0x50]!
+	0x059A271C STP X26, X25, [X31 + 0x10]
+	0x059A2720 STP X24, X23, [X31 + 0x20]
+	0x059A2724 STP X22, X21, [X31 + 0x30]
+	0x059A2728 STP X20, X19, [X31 + 0x40]
+	0x059A272C ADRP X20, 0xA91000
+	0x059A2730 LDRB W8, [X20 + 0xCDB]
+	0x059A2734 MOV X19, X0
+	0x059A2738 TBNZ X8, 0x0, 0x59A275C
+	0x059A273C ADRP X0, 0x6B4000
+
+ISIL:
+	001 Move X9, [X0]
+	002 Move X8, [X0+8]
+	003 Move X10, 0x7F2D
+	004 NotImplemented "Instruction MOVK not yet implemented."
+	005 NotImplemented "Instruction MOVK not yet implemented."
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 NotImplemented "Instruction MADD not yet implemented."
+	008 Move X10, X8
+	009 ShiftRight X10, 45
+	010 And X10, X10, 0x7FFFFFFF
+	011 Move X11, X8
+	012 ShiftRight X11, 27
+	013 And X11, X11, 0x7FFFFFFF
+	014 Xor W10, W10, W11
+	015 Move X8, X8
+	016 ShiftRight X8, 59
+	017 And X8, X8, 0x7FFFFFFF
+	018 NotImplemented "Instruction RORV not yet implemented."
+	019 Move [X0+8], X9
+	020 Move W0, W8
+	021 Return X0
+
+Method: System.UInt32 RotateRight(System.UInt32 v, System.Int32 rot)
+
+Disassembly:
+	0x059A2EFC BL 0x259CDD4
+	0x059A2F00 STR X0, [X19 + 0xD50]
+
+ISIL:
+	001 NotImplemented "Instruction RORV not yet implemented."
+	002 Return X0
+
+Method: System.UInt32 XshRr(System.UInt64 s)
+
+Disassembly:
+	0x059A2EE4 STP X30, X19, [X31 - 0x10]!
+	0x059A2EE8 ADRP X19, 0xA91000
+	0x059A2EEC LDR X0, [X19 + 0xD50]
+	0x059A2EF0 CBNZ X0, 0x59A2F04
+	0x059A2EF4 ADRP X0, 0xFFFFFFFFFB657000
+	0x059A2EF8 ADD X0, X0, 0x366
+
+ISIL:
+	001 Move X8, X0
+	002 ShiftRight X8, 45
+	003 And X8, X8, 0x7FFFFFFF
+	004 Move X9, X0
+	005 ShiftRight X9, 27
+	006 And X9, X9, 0x7FFFFFFF
+	007 Xor W8, W8, W9
+	008 Move X9, X0
+	009 ShiftRight X9, 59
+	010 And X9, X9, 0x7FFFFFFF
+	011 NotImplemented "Instruction RORV not yet implemented."
+	012 Return X0
+
+Method: System.Void Step()
+
+Disassembly:
+	0x059A2EC4 LDR X0, [X19 + 0xD48]
+	0x059A2EC8 CBNZ X0, 0x59A2EDC
+	0x059A2ECC ADRP X0, 0xFFFFFFFFFB645000
+	0x059A2ED0 ADD X0, X0, 0xEAA
+	0x059A2ED4 BL 0x259CDD4
+	0x059A2ED8 STR X0, [X19 + 0xD48]
+	0x059A2EDC LDP X30, X19, [X31], #0x10
+	0x059A2EE0 BR X0
+
+ISIL:
+	001 Move X9, [X0]
+	002 Move X8, [X0+8]
+	003 Move X10, 0x7F2D
+	004 NotImplemented "Instruction MOVK not yet implemented."
+	005 NotImplemented "Instruction MOVK not yet implemented."
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 NotImplemented "Instruction MADD not yet implemented."
+	008 Move [X0+8], X8
+	009 Return 
+

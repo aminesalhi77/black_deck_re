@@ -1,0 +1,97 @@
+Type: UnityEngine.AddressableAssets.AddressablesImpl+<>c__DisplayClass106_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05805F94 STP X20, X19, [X31 + 0x10]
+	0x05805F98 ADRP X19, 0xC2C000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<System.Collections.Generic.IList`1<UnityEngine.ResourceManagement.ResourceProviders.IAssetBundleResource>> <DownloadDependenciesAsyncWithChain>b__0(UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle op)
+
+Disassembly:
+	0x0580A560 MOV X19, X1
+	0x0580A564 TBNZ X8, 0x0, 0x580A588
+	0x0580A568 ADRP X0, 0x842000
+	0x0580A56C LDR X0, [X0 + 0x960]
+	0x0580A570 BL 0x259CE10
+	0x0580A574 ADRP X0, 0x7AB000
+	0x0580A578 LDR X0, [X0 + 0xB28]
+	0x0580A57C BL 0x259CE10
+	0x0580A580 MOVZ W8, 0x1
+	0x0580A584 STRB W8, [X20 + 0x437]
+	0x0580A588 CBZ X19, 0x580A5E8
+	0x0580A58C ADRP X20, 0x842000
+	0x0580A590 ADRP X21, 0x7AB000
+	0x0580A594 LDR X20, [X20 + 0x960]
+	0x0580A598 LDR X21, [X21 + 0xB28]
+	0x0580A59C MOV X0, X19
+	0x0580A5A0 MOV X1, X31
+	0x0580A5A4 BL 0x4E56888
+	0x0580A5A8 LDR X8, [X21]
+	0x0580A5AC LDR X20, [X20]
+	0x0580A5B0 MOV X19, X0
+	0x0580A5B4 LDR W9, [X8 + 0xE0]
+	0x0580A5B8 CBNZ W9, 0x580A5C4
+	0x0580A5BC MOV X0, X8
+	0x0580A5C0 BL 0x259CF84
+	0x0580A5C4 MOV X0, X20
+	0x0580A5C8 MOV X1, X31
+	0x0580A5CC BL 0x4E209DC
+	0x0580A5D0 MOV X1, X0
+	0x0580A5D4 MOV X0, X19
+	0x0580A5D8 LDP X20, X19, [X31 + 0x10]
+	0x0580A5DC MOV X2, X31
+	0x0580A5E0 LDP X30, X21, [X31], #0x20
+	0x0580A5E4 B 0x4E2A040
+	0x0580A5E8 BL 0x259D0A4
+	0x0580A5EC STR X30, [X31 - 0x40]!
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+48], X30
+	003 Move [X31+56], X21
+	004 Move [X31+64], X20
+	005 Move [X31+72], X19
+	006 Move W9, [0xC2B403]
+	007 Move X20, X0
+	008 Move X19, X8
+	009 Move TEMP, X9
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x8468E8]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+1027], W8
+	017 Move [X31+24], X31
+	018 Move [X31+32], X31
+	019 Move [X31+40], X31
+	020 Move X0, [X20+16]
+	021 Compare X0, 0
+	022 JumpIfEqual {42}
+	023 Move X1, [X20+24]
+	024 Move X20, [0x8468E8]
+	025 Add X8, X31, 24
+	026 Move W2, W31
+	027 Call AddressablesImpl.DownloadDependenciesAsync, X0, X1, X2
+	028 Move X1, [X20]
+	029 Add X8, X31, 0
+	030 Add X0, X31, 24
+	031 Call 0x35F0D74, X0
+	032 Move X8, [X31+16]
+	033 Move V0, [X31]
+	034 Move X30, [X31+48]
+	035 Move X21, [X31+56]
+	036 Move [X19+16], X8
+	037 Move [X19], V0
+	038 Move X20, [X31+64]
+	039 Move X19, [X31+72]
+	040 Add X31, X31, 80
+	041 Return X0
+	042 Call 0x25A10A4
+

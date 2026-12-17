@@ -1,0 +1,61 @@
+Type: System.Net.IntPtrHelper
+
+Method: System.IntPtr Add(System.IntPtr a, System.Int32 b)
+
+Disassembly:
+	0x055C6820 ADRP X20, 0xE69000
+	0x055C6824 LDRB W8, [X20 + 0xE3E]
+	0x055C6828 MOV X19, X0
+	0x055C682C TBNZ X8, 0x0, 0x55C6844
+	0x055C6830 ADRP X0, 0xA79000
+	0x055C6834 LDR X0, [X0 + 0xBA0]
+	0x055C6838 BL 0x259CE10
+	0x055C683C MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W19, W1
+	004 Move X1, X31
+	005 Call IntPtr.op_Explicit, X0
+	006 Add X0, X0, W19
+	007 Move X1, X31
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Call IntPtr.op_Explicit, X0
+	011 Return X0
+
+Method: System.Int64 Subtract(System.IntPtr a, System.IntPtr b)
+
+Disassembly:
+	0x055C6840 STRB W8, [X20 + 0xE3E]
+	0x055C6844 LDR X8, [X19 + 0x68]
+	0x055C6848 CBZ X8, 0x55C6868
+	0x055C684C LDR W9, [X8 + 0x18]
+	0x055C6850 CMP W9, 0x3
+	0x055C6854 B.LS 0x55C68BC
+	0x055C6858 LDR X0, [X8 + 0x38]
+	0x055C685C LDP X20, X19, [X31 + 0x10]
+	0x055C6860 LDR X30, [X31], #0x20
+	0x055C6864 RET
+	0x055C6868 ADRP X20, 0xA79000
+	0x055C686C LDR X20, [X20 + 0xBA0]
+	0x055C6870 LDR X0, [X20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Call IntPtr.op_Explicit, X0
+	007 Move X20, X0
+	008 Move X0, X19
+	009 Move X1, X31
+	010 Call IntPtr.op_Explicit, X0
+	011 Subtract X0, X20, X0
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return X0
+

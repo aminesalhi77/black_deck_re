@@ -1,0 +1,144 @@
+Type: Mono.RuntimeGPtrArrayHandle
+
+Method: System.Void .ctor(System.IntPtr ptr)
+
+Disassembly:
+	0x04C46304 ADRP X0, 0x136F000
+	0x04C46308 LDR X0, [X0 + 0x8C0]
+	0x04C4630C BL 0x259CE10
+	0x04C46310 ADRP X0, 0x13C3000
+	0x04C46314 LDR X0, [X0 + 0x950]
+	0x04C46318 BL 0x259CE10
+	0x04C4631C ADRP X0, 0x1372000
+	0x04C46320 LDR X0, [X0 + 0xC70]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call IntPtr.op_Explicit, X0
+	007 Move [X19], X0
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Int32 get_Length()
+
+Disassembly:
+	0x04C46324 BL 0x259CE10
+	0x04C46328 ADRP X0, 0x13C3000
+	0x04C4632C LDR X0, [X0 + 0xA10]
+	0x04C46330 BL 0x259CE10
+	0x04C46334 ADRP X0, 0x13C3000
+	0x04C46338 LDR X0, [X0 + 0xA18]
+	0x04C4633C BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move W0, [X8+8]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.IntPtr get_Item(System.Int32 i)
+
+Disassembly:
+	0x04C46340 ADRP X0, 0x13C3000
+
+ISIL:
+No ISIL was generated
+Method: System.IntPtr Lookup(System.Int32 i)
+
+Disassembly:
+	0x04C46344 LDR X0, [X0 + 0xA08]
+	0x04C46348 BL 0x259CE10
+	0x04C4634C ADRP X0, 0x13C3000
+	0x04C46350 LDR X0, [X0 + 0xA20]
+	0x04C46354 BL 0x259CE10
+	0x04C46358 MOVZ W8, 0x1
+	0x04C4635C STRB W8, [X21 + 0x65C]
+	0x04C46360 LDR X8, [X22]
+	0x04C46364 MOVZ W9, 0x3
+	0x04C46368 LDR X8, [X8 + 0xB8]
+	0x04C4636C STR W9, [X8]
+	0x04C46370 LDR X0, [X19]
+	0x04C46374 BL 0x259D098
+	0x04C46378 MOV X1, X31
+	0x04C4637C MOV X19, X0
+	0x04C46380 BL 0x4E560C0
+	0x04C46384 LDR X8, [X22]
+	0x04C46388 MOV X1, X19
+	0x04C4638C LDR X0, [X8 + 0xB8]
+	0x04C46390 STR X19, [X0 + 0x88]!
+	0x04C46394 BL 0x259CDBC
+	0x04C46398 LDR X0, [X20]
+	0x04C4639C BL 0x4C461E0
+	0x04C463A0 MOV X1, X31
+	0x04C463A4 MOV X2, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move TEMP, X1
+	004 And TEMP, TEMP, -2147483648
+	005 Compare TEMP, -2147483648
+	006 Invalid "Jump target not found in method."
+	007 Move X8, [X0]
+	008 Compare X8, 0
+	009 JumpIfEqual {28}
+	010 Move W9, [X8+8]
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Move X8, [X8]
+	013 Move X0, [X8]
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return X0
+	017 Move X0, [0x1373D30]
+	018 Call 0x25A0E24
+	019 Call 0x25A1098
+	020 Move X1, X31
+	021 Move X19, X0
+	022 Call IndexOutOfRangeException..ctor, X0
+	023 Move X0, [0x13C7810]
+	024 Call 0x25A0E24
+	025 Move X1, X0
+	026 Move X0, X19
+	027 Call 0x25A0F74
+	028 Call 0x25A10A4
+
+Method: System.Void GPtrArrayFree(Mono.RuntimeStructs+GPtrArray* value)
+
+Disassembly:
+	0x04C463A8 MOV X19, X0
+
+ISIL:
+	001 Call 0x25C0D4C
+	002 Return 
+
+Method: System.Void DestroyAndFree(ref Mono.RuntimeGPtrArrayHandle h)
+
+Disassembly:
+	0x04C463AC BL 0x4E56918
+	0x04C463B0 TBNZ X0, 0x0, 0x4C466FC
+	0x04C463B4 ADRP X20, 0x13C3000
+	0x04C463B8 LDR X20, [X20 + 0xA20]
+	0x04C463BC MOV X0, X19
+	0x04C463C0 MOV X1, X31
+	0x04C463C4 BL 0x4E5F5DC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0]
+	005 Call 0x25C0D4C
+	006 Move [X19], X31
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+

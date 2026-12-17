@@ -1,0 +1,45 @@
+Type: System.Linq.Expressions.AssignBinaryExpression
+
+Method: System.Void .ctor(System.Linq.Expressions.Expression left, System.Linq.Expressions.Expression right)
+
+Disassembly:
+	0x05253C18 B 0x52505DC
+
+ISIL:
+	001 Call BinaryExpression..ctor, X0, X1, X2
+	002 Return 
+
+Method: System.Type get_Type()
+
+Disassembly:
+	0x05253C1C LDR X0, [X23]
+	0x05253C20 LDR W8, [X0 + 0xE0]
+	0x05253C24 CBNZ W8, 0x5253C2C
+	0x05253C28 BL 0x259CF84
+	0x05253C2C ADRP X8, 0xDDD000
+	0x05253C30 LDR X8, [X8 + 0xA40]
+	0x05253C34 MOV X2, X20
+	0x05253C38 MOV X3, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X2, [X8+392]
+	007 Move X1, [X8+400]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X2
+	010 Call 0x25A10A4
+
+Method: System.Linq.Expressions.ExpressionType get_NodeType()
+
+Disassembly:
+	0x05253C3C LDP X20, X19, [X31 + 0x30]
+	0x05253C40 LDR X1, [X8]
+
+ISIL:
+	001 Move W0, 46
+	002 Return X0
+

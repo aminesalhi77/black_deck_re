@@ -1,0 +1,43 @@
+Type: BlackDeck.Config.ConfigCardSkinUpgradeLevel
+
+Method: System.Int32 get_Level()
+
+Disassembly:
+	0x02870520 LDR X0, [X8]
+	0x02870524 LDR X19, [X19 + 0x18]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_Price()
+
+Disassembly:
+	0x02870528 LDR X20, [X20 + 0xF20]
+	0x0287052C LDR X22, [X22 + 0xF10]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+ResourceType get_ResourceType()
+
+Disassembly:
+	0x02870530 BL 0x259D098
+	0x02870534 LDR X2, [X20]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02870538 MOV X1, X21
+	0x0287053C MOV X3, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseConfig..ctor, X0
+	003 Return 
+

@@ -1,0 +1,65 @@
+Type: BlackDeck.Data.DataModelArenaPlayer+<>c__DisplayClass93_1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0291BD34 LDR V0, [X31 + 0x14]
+	0x0291BD38 MOVZ W11, 0x14
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <LoadDecks>b__6(BlackDeck.NetworkPlayerDeck d)
+
+Disassembly:
+	0x0291E890 STRB W8, [X21 + 0x7E5]
+	0x0291E894 CBZ X19, 0x291E9CC
+	0x0291E898 ADRP X21, 0x369B000
+	0x0291E89C LDR X8, [X19]
+	0x0291E8A0 LDR X21, [X21 + 0x748]
+	0x0291E8A4 LDR X20, [X20 + 0x10]
+	0x0291E8A8 LDRH W9, [X8 + 0x12E]
+	0x0291E8AC LDR X1, [X21]
+	0x0291E8B0 CBZ X9, 0x291E8D4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+16]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+
+Method: System.Boolean <LoadDecks>b__7(BlackDeck.NetworkPlayerDeck d)
+
+Disassembly:
+	0x0291E8B4 LDR X10, [X8 + 0xB0]
+	0x0291E8B8 ADD X10, X10, 0x8
+	0x0291E8BC LDUR X11, [X10 - 0x8]
+	0x0291E8C0 CMP X11, X1
+	0x0291E8C4 B.EQ 0x291E8E4
+	0x0291E8C8 SUBS X9, X9, 0x1
+	0x0291E8CC ADD X10, X10, 0x10
+	0x0291E8D0 B.NE 0x291E8BC
+	0x0291E8D4 MOVZ W2, 0x4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+16]
+	005 Move X1, [X0+24]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

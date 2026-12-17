@@ -1,0 +1,101 @@
+Type: System.Xml.Schema.XdrBuilder+GroupContent
+
+Method: System.Void Copy(System.Xml.Schema.XdrBuilder+GroupContent from, System.Xml.Schema.XdrBuilder+GroupContent to)
+
+Disassembly:
+	0x05497804 MOV X0, X31
+	0x05497808 TBZ X8, 0x0, 0x5497810
+	0x0549780C LDR X0, [X19 + 0x18]
+	0x05497810 LDP X30, X19, [X31], #0x10
+	0x05497814 RET
+	0x05497818 STP X30, X19, [X31 - 0x10]!
+	0x0549781C MOV X19, X0
+	0x05497820 LDR X0, [X0 + 0x18]
+	0x05497824 MOV X2, X31
+	0x05497828 BL 0x4C557BC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {12}
+	004 Compare X1, 0
+	005 JumpIfEqual {12}
+	006 Move D0, [X0+16]
+	007 Move [X1+16], D0
+	008 Move W8, [X0+28]
+	009 Move [X1+28], W8
+	010 Move X30, [X31+16]
+	011 Return 
+	012 Call 0x25A10A4
+
+Method: System.Xml.Schema.XdrBuilder+GroupContent Copy(System.Xml.Schema.XdrBuilder+GroupContent other)
+
+Disassembly:
+	0x05491708 CBZ X20, 0x5491868
+	0x0549170C ADRP X8, 0xBAA000
+	0x05491710 LDR X8, [X8 + 0xB8]
+	0x05491714 LDR X0, [X8]
+	0x05491718 BL 0x259D098
+	0x0549171C MOV X27, X0
+	0x05491720 MOV X1, X26
+	0x05491724 BL 0x548BDCC
+	0x05491728 LDR X0, [X20 + 0x40]
+	0x0549172C LDR X8, [X20 + 0x18]
+	0x05491730 LDR X3, [X20 + 0x28]
+	0x05491734 MOV X1, X19
+	0x05491738 MOV X2, X27
+	0x0549173C BLR X8
+	0x05491740 B 0x5491818
+	0x05491744 LDR X8, [X28]
+	0x05491748 LDP X9, X1, [X8 + 0x1A8]
+	0x0549174C MOV X0, X28
+	0x05491750 BLR X9
+	0x05491754 CMP W0, 0x1
+	0x05491758 B.NE 0x54917D8
+	0x0549175C CBZ X25, 0x5491858
+	0x05491760 ADRP X8, 0xB24000
+	0x05491764 LDR X8, [X8 + 0xEF8]
+	0x05491768 LDR X28, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xFA24C3]
+	006 Move X21, [0xBAE328]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xBAE328]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1219], W8
+	016 Move X0, [X21]
+	017 Call 0x25A1098
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call Object..ctor, X0
+	021 Move X0, X19
+	022 Move X1, X20
+	023 Call GroupContent.Copy, X0, X1
+	024 Move X0, X20
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05490318 ADRP X8, 0xBAB000
+	0x0549031C LDR X8, [X8 + 0x38]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

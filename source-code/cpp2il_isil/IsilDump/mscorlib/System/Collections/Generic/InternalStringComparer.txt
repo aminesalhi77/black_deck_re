@@ -1,0 +1,169 @@
+Type: System.Collections.Generic.InternalStringComparer
+
+Method: System.Int32 GetHashCode(System.String obj)
+
+Disassembly:
+	0x04DEA0E4 AND W13, W13, 0xF00
+	0x04DEA0E8 AND W14, W14, 0xF00
+	0x04DEA0EC AND W16, W16, 0xF00
+	0x04DEA0F0 AND W0, W0, 0xF00
+	0x04DEA0F4 MOV W2, W2
+	0x04DEA0F8 MOVZ W10, 0x989
+	0x04DEA0FC MOVZ W11, 0x3030
+	0x04DEA100 MOVZ W3, 0x7D0000
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 Move X8, [X1]
+	004 Move X0, X1
+	005 Move X2, [X8+344]
+	006 Move X8, [X8+352]
+	007 Move X1, X8
+	008 CallNoReturn X2
+	009 Move W0, W31
+	010 Return X0
+
+Method: System.Boolean Equals(System.String x, System.String y)
+
+Disassembly:
+	0x04DEA104 BFM W12, W19, 0x10, 0x13
+	0x04DEA108 BFM W13, W19, 0x18, 0x1B
+	0x04DEA10C ORR W14, W14, W15, 0x0
+	0x04DEA110 ORR W15, W16, W17, 0x0
+	0x04DEA114 ORR W16, W0, W1, 0x0
+	0x04DEA118 AND W17, W2, 0xFFFFFF0F
+	0x04DEA11C ANDS W31, W24, W3, 0x0
+	0x04DEA120 SUB W0, W10, W12
+	0x04DEA124 ORR W12, W12, W11, 0x0
+	0x04DEA128 SUB W1, W10, W13
+	0x04DEA12C ORR W13, W13, W11, 0x0
+	0x04DEA130 SUB W2, W10, W14
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Move X0, X1
+	005 Move X1, X2
+	006 Move X2, X31
+	007 Call String.Equals, X0, X1
+	008 Return X0
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Return X0
+	012 Move W0, 1
+	013 Return X0
+
+Method: System.Int32 IndexOf(System.String[] array, System.String value, System.Int32 startIndex, System.Int32 count)
+
+Disassembly:
+	0x04DEA134 ORR W14, W14, W11, 0x0
+	0x04DEA138 SUB W3, W10, W15
+	0x04DEA13C ORR W15, W15, W11, 0x0
+	0x04DEA140 SUB W4, W10, W16
+	0x04DEA144 ORR W16, W16, W11, 0x0
+	0x04DEA148 SUB W10, W10, W17
+	0x04DEA14C ORR W11, W17, W11, 0x0
+	0x04DEA150 MOVZ W17, 0x707
+	0x04DEA154 AND W0, W17, W0, 0x4
+	0x04DEA158 AND W1, W17, W1, 0x4
+	0x04DEA15C AND W2, W17, W2, 0x4
+	0x04DEA160 AND W3, W17, W3, 0x4
+	0x04DEA164 AND W4, W17, W4, 0x4
+	0x04DEA168 AND W10, W17, W10, 0x4
+	0x04DEA16C ADD W12, W12, W0
+	0x04DEA170 ADD W13, W13, W1
+	0x04DEA174 ADD W14, W14, W2
+	0x04DEA178 ADD W15, W15, W3
+	0x04DEA17C ADD W16, W16, W4
+	0x04DEA180 ADD W10, W11, W10
+	0x04DEA184 MOVZ W11, 0x2020
+	0x04DEA188 ADD X9, X21, X9
+	0x04DEA18C ORR W12, W12, W11, 0x0
+	0x04DEA190 ORR W13, W13, W11, 0x0
+	0x04DEA194 ORR W14, W14, W11, 0x0
+	0x04DEA198 ORR W15, W15, W11, 0x0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Add W8, W4, W3
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Add X8, X1, W3
+	009 Move W20, W4
+	010 Move W19, W3
+	011 Move X21, X2
+	012 Add X22, X8, 32
+	013 Move X0, [X22]
+	014 Move X1, X21
+	015 Move X2, X31
+	016 Call String.op_Equality, X0, X1
+	017 Move TEMP, X0
+	018 And TEMP, TEMP, 1
+	019 Compare TEMP, 1
+	020 JumpIfEqual {27}
+	021 Add W19, W19, 1
+	022 Subtract W20, W20, 1
+	023 Add X22, X22, 8
+	024 Move TEMP, 0
+	025 Not TEMP
+	026 Move W19, TEMP
+	027 Move W0, W19
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X30, [X31+48]
+	033 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04DEA19C ORR W16, W16, W11, 0x0
+	0x04DEA1A0 ORR W10, W10, W11, 0x0
+	0x04DEA1A4 STRB W12, [X9 + 0x1]
+	0x04DEA1A8 UBFM W11, W12, 0x8, 0x1F
+	0x04DEA1AC STRB W13, [X9 + 0x3]
+	0x04DEA1B0 UBFM W12, W13, 0x8, 0x1F
+	0x04DEA1B4 STRB W14, [X9 + 0x5]
+	0x04DEA1B8 UBFM W13, W14, 0x8, 0x1F
+	0x04DEA1BC STRB W15, [X9 + 0x7]
+	0x04DEA1C0 UBFM W14, W15, 0x8, 0x1F
+	0x04DEA1C4 UBFM W15, W16, 0x8, 0x1F
+	0x04DEA1C8 STRB W10, [X9 + 0xB]
+	0x04DEA1CC UBFM W10, W10, 0x8, 0x1F
+	0x04DEA1D0 STRB W16, [X9 + 0x9]
+	0x04DEA1D4 STRB W11, [X9]
+	0x04DEA1D8 STRB W12, [X9 + 0x2]
+	0x04DEA1DC STRB W13, [X9 + 0x4]
+	0x04DEA1E0 STRB W14, [X9 + 0x6]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x1645465]
+	006 Move X21, [0x122E0E8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x122E0E8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1125], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call EqualityComparer`1<Object>..ctor, X0
+	023 Return 
+

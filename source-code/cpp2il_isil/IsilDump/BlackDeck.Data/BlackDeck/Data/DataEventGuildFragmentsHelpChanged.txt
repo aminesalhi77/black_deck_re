@@ -1,0 +1,67 @@
+Type: BlackDeck.Data.DataEventGuildFragmentsHelpChanged
+
+Method: System.Boolean get_IsTimeOutReset()
+
+Disassembly:
+	0x029E4078 LDR X0, [X0 + 0xB78]
+	0x029E407C BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_IsResetCooldown()
+
+Disassembly:
+	0x029E4080 ADRP X0, 0x35E0000
+	0x029E4084 LDR X0, [X0 + 0xB80]
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029E4088 BL 0x259CE10
+	0x029E408C ADRP X0, 0x35E0000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.Boolean isResetCooldown, System.Boolean isTimeOutReset)
+
+Disassembly:
+	0x029E4090 LDR X0, [X0 + 0xB88]
+	0x029E4094 BL 0x259CE10
+	0x029E4098 MOVZ W8, 0x1
+	0x029E409C STRB W8, [X20 + 0xC0B]
+	0x029E40A0 STP X31, X31, [X31 + 0x8]
+	0x029E40A4 STP X31, X31, [X31 + 0x30]
+	0x029E40A8 STR X31, [X31 + 0x40]
+	0x029E40AC CBZ X19, 0x29E41C8
+	0x029E40B0 LDR X8, [X19]
+	0x029E40B4 MOV X0, X19
+	0x029E40B8 LDR X9, [X8 + 0x218]
+	0x029E40BC LDR X1, [X8 + 0x220]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 And W20, W1, 1
+	006 Move X1, X31
+	007 Move X19, X0
+	008 And W21, W2, 1
+	009 Call Object..ctor, X0
+	010 Move [X19+16], W21
+	011 Move [X19+17], W20
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

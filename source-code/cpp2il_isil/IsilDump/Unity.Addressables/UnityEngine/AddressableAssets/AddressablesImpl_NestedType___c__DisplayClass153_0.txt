@@ -1,0 +1,58 @@
+Type: UnityEngine.AddressableAssets.AddressablesImpl+<>c__DisplayClass153_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05809C2C ADRP X0, 0x7CD000
+	0x05809C30 LDR X0, [X0 + 0x798]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<System.Boolean> <CleanBundleCacheWithChain>b__0(UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle op)
+
+Disassembly:
+	0x0580ABCC B 0x580AB0C
+	0x0580ABD0 MOV X21, X31
+	0x0580ABD4 B 0x580ABDC
+	0x0580ABD8 MOV X20, X0
+	0x0580ABDC CBZ X19, 0x580AC40
+	0x0580ABE0 ADRP X10, 0x7AC000
+	0x0580ABE4 LDR X8, [X19]
+	0x0580ABE8 LDR X10, [X10 + 0x88]
+	0x0580ABEC LDRH W9, [X8 + 0x12E]
+	0x0580ABF0 LDR X1, [X10]
+	0x0580ABF4 CBZ X9, 0x580AC18
+	0x0580ABF8 LDR X10, [X8 + 0xB0]
+	0x0580ABFC ADD X10, X10, 0x8
+	0x0580AC00 LDUR X11, [X10 - 0x8]
+	0x0580AC04 CMP X11, X1
+	0x0580AC08 B.EQ 0x580AC28
+	0x0580AC0C SUBS X9, X9, 0x1
+	0x0580AC10 ADD X10, X10, 0x10
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move [X31+40], X19
+	004 Move X9, X0
+	005 Move X0, [X0+16]
+	006 Compare X0, 0
+	007 JumpIfEqual {21}
+	008 Move W2, [X9+32]
+	009 Move X1, [X9+24]
+	010 Move X19, X8
+	011 Add X8, X31, 8
+	012 Call AddressablesImpl.CleanBundleCache, X0, X1, X2
+	013 Move X8, [X31+24]
+	014 NotImplemented "Instruction LDUR not yet implemented."
+	015 Move [X19+16], X8
+	016 Move [X19], V0
+	017 Move X30, [X31+32]
+	018 Move X19, [X31+40]
+	019 Add X31, X31, 48
+	020 Return X0
+	021 Call 0x25A10A4
+

@@ -1,0 +1,434 @@
+Type: BlackDeck.Config.ConfigLiveOps+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x0288C88C ADRP X0, 0x3735000
+	0x0288C890 LDR X0, [X0 + 0x5E0]
+	0x0288C894 BL 0x259CE10
+	0x0288C898 ADRP X0, 0x3735000
+	0x0288C89C LDR X0, [X0 + 0x5E8]
+	0x0288C8A0 BL 0x259CE10
+	0x0288C8A4 ADRP X0, 0x3735000
+	0x0288C8A8 LDR X0, [X0 + 0x5F0]
+	0x0288C8AC BL 0x259CE10
+	0x0288C8B0 ADRP X0, 0x3735000
+	0x0288C8B4 LDR X0, [X0 + 0x5F8]
+	0x0288C8B8 BL 0x259CE10
+	0x0288C8BC ADRP X0, 0x3735000
+	0x0288C8C0 LDR X0, [X0 + 0x600]
+	0x0288C8C4 BL 0x259CE10
+	0x0288C8C8 ADRP X0, 0x3735000
+	0x0288C8CC LDR X0, [X0 + 0x608]
+	0x0288C8D0 BL 0x259CE10
+	0x0288C8D4 ADRP X0, 0x3729000
+	0x0288C8D8 LDR X0, [X0 + 0xA30]
+	0x0288C8DC BL 0x259CE10
+	0x0288C8E0 ADRP X0, 0x3735000
+	0x0288C8E4 LDR X0, [X0 + 0x610]
+	0x0288C8E8 BL 0x259CE10
+	0x0288C8EC ADRP X0, 0x3735000
+	0x0288C8F0 LDR X0, [X0 + 0x618]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x3B983EC]
+	005 Move X20, [0x3739180]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x3739180]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1004], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0288C8F4 BL 0x259CE10
+	0x0288C8F8 ADRP X0, 0x3735000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <ProcessGroups>b__19_2(BlackDeck.Config.ConfigLiveOpsEvent liveOpsConfig)
+
+Disassembly:
+	0x0288C8FC LDR X0, [X0 + 0x620]
+	0x0288C900 BL 0x259CE10
+	0x0288C904 MOVZ W8, 0x1
+	0x0288C908 STRB W8, [X20 + 0x418]
+	0x0288C90C STR W31, [X31 + 0x4C]
+	0x0288C910 MOV X20, X19
+	0x0288C914 LDR X21, [X20 + 0x88]!
+	0x0288C918 CBZ X21, 0x288CC08
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+52]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.ValueTuple`2<System.String, System.String> <ProcessGroups>b__19_3(BlackDeck.Config.ConfigLiveOpsEvent liveOpsConfig)
+
+Disassembly:
+	0x0288C91C ADRP X25, 0x3735000
+	0x0288C920 LDR X8, [X21 + 0x18]
+	0x0288C924 LDR X25, [X25 + 0x620]
+	0x0288C928 CBZ X8, 0x288C9BC
+	0x0288C92C LDR X0, [X25]
+	0x0288C930 LDR W8, [X0 + 0xE0]
+	0x0288C934 CBNZ W8, 0x288C940
+	0x0288C938 BL 0x259CF84
+	0x0288C93C LDR X0, [X25]
+	0x0288C940 LDR X8, [X0 + 0xB8]
+	0x0288C944 ADRP X24, 0x3735000
+	0x0288C948 LDR X22, [X8 + 0x8]
+	0x0288C94C LDR X24, [X24 + 0x5F0]
+	0x0288C950 CBNZ X22, 0x288C9AC
+	0x0288C954 LDR W8, [X0 + 0xE0]
+	0x0288C958 CBNZ W8, 0x288C964
+	0x0288C95C BL 0x259CF84
+	0x0288C960 LDR X0, [X25]
+	0x0288C964 ADRP X9, 0x3735000
+	0x0288C968 LDR X8, [X0 + 0xB8]
+	0x0288C96C LDR X9, [X9 + 0x5F8]
+	0x0288C970 LDR X23, [X8]
+	0x0288C974 LDR X0, [X9]
+	0x0288C978 BL 0x259D098
+	0x0288C97C ADRP X8, 0x3735000
+	0x0288C980 LDR X8, [X8 + 0x610]
+	0x0288C984 MOV X1, X23
+	0x0288C988 MOV X3, X31
+	0x0288C98C MOV X22, X0
+	0x0288C990 LDR X2, [X8]
+	0x0288C994 BL 0x4464F54
+	0x0288C998 LDR X8, [X25]
+	0x0288C99C MOV X1, X22
+	0x0288C9A0 LDR X0, [X8 + 0xB8]
+	0x0288C9A4 STR X22, [X0 + 0x8]!
+	0x0288C9A8 BL 0x259CDBC
+	0x0288C9AC LDR X2, [X24]
+	0x0288C9B0 MOV X0, X21
+	0x0288C9B4 MOV X1, X22
+	0x0288C9B8 BL 0x35CD1A8
+	0x0288C9BC MOV X21, X19
+	0x0288C9C0 LDR X22, [X21 + 0x90]!
+	0x0288C9C4 CBZ X22, 0x288CC08
+	0x0288C9C8 LDR X8, [X22 + 0x18]
+	0x0288C9CC CBZ X8, 0x288CA60
+	0x0288C9D0 LDR X0, [X25]
+	0x0288C9D4 LDR W8, [X0 + 0xE0]
+	0x0288C9D8 CBNZ W8, 0x288C9E4
+	0x0288C9DC BL 0x259CF84
+	0x0288C9E0 LDR X0, [X25]
+	0x0288C9E4 LDR X8, [X0 + 0xB8]
+	0x0288C9E8 ADRP X26, 0x3735000
+	0x0288C9EC LDR X23, [X8 + 0x10]
+	0x0288C9F0 LDR X26, [X26 + 0x5E8]
+	0x0288C9F4 CBNZ X23, 0x288CA50
+	0x0288C9F8 LDR W8, [X0 + 0xE0]
+	0x0288C9FC CBNZ W8, 0x288CA08
+	0x0288CA00 BL 0x259CF84
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3B983ED]
+	007 Move X19, X1
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x3739378]
+	013 Call 0x25A0E10
+	014 Move X0, [0x3739438]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X20+1005], W8
+	018 Compare X19, 0
+	019 JumpIfEqual {63}
+	020 Move X20, [X19+176]
+	021 Compare X20, 0
+	022 JumpIfEqual {63}
+	023 Move X8, [X20]
+	024 Move X10, [0x3739378]
+	025 Move X19, [X19+56]
+	026 NotImplemented "Instruction LDRH not yet implemented."
+	027 Move X1, [X10]
+	028 Move X21, [0x3739438]
+	029 Compare X9, 0
+	030 JumpIfEqual {37}
+	031 Move X10, [X8+176]
+	032 Add X10, X10, 8
+	033 NotImplemented "Instruction LDUR not yet implemented."
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 Subtract X9, X9, 1
+	036 Add X10, X10, 16
+	037 Move W2, 5
+	038 Move X0, X20
+	039 Call 0x25F8600
+	040 Move W9, [X10]
+	041 Add W9, W9, 5
+	042 Add X8, X8, W9
+	043 Add X0, X8, 312
+	044 Move X8, [X0]
+	045 Move X1, [X0+8]
+	046 Move X0, X20
+	047 NotImplemented "Instruction BLR not yet implemented."
+	048 Move X3, [X21]
+	049 Move X2, X0
+	050 Add X0, X31, 0
+	051 Move X1, X19
+	052 Move [X31], X31
+	053 Move [X31+8], X31
+	054 Call ValueTuple`2<Object, Object>..ctor, X0, X1, X2
+	055 Move X0, [X31]
+	056 Move X1, [X31+8]
+	057 Move X20, [X31+32]
+	058 Move X19, [X31+40]
+	059 Move X30, [X31+16]
+	060 Move X21, [X31+24]
+	061 Add X31, X31, 48
+	062 Return X0
+	063 Call 0x25A10A4
+
+Method: System.String <get_GroupToLiveOpsIdMap>b__28_1(BlackDeck.Config.ConfigLiveOpsEvent liveOpsConfig)
+
+Disassembly:
+	0x0288CA04 LDR X0, [X25]
+	0x0288CA08 ADRP X9, 0x3735000
+	0x0288CA0C LDR X8, [X0 + 0xB8]
+	0x0288CA10 LDR X9, [X9 + 0x600]
+	0x0288CA14 LDR X24, [X8]
+	0x0288CA18 LDR X0, [X9]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {7}
+	004 Move X0, [X1+16]
+	005 Move X30, [X31+16]
+	006 Return X0
+	007 Call 0x25A10A4
+
+Method: System.Boolean <IsValidLiveOpsVersion>b__31_0(BlackDeck.Config.ConfigLiveOpsEvent e)
+
+Disassembly:
+	0x0288CA1C BL 0x259D098
+	0x0288CA20 ADRP X8, 0x3735000
+	0x0288CA24 LDR X8, [X8 + 0x618]
+	0x0288CA28 MOV X1, X24
+	0x0288CA2C MOV X3, X31
+	0x0288CA30 MOV X23, X0
+	0x0288CA34 LDR X2, [X8]
+	0x0288CA38 BL 0x4464F54
+	0x0288CA3C LDR X8, [X25]
+	0x0288CA40 MOV X1, X23
+	0x0288CA44 LDR X0, [X8 + 0xB8]
+	0x0288CA48 STR X23, [X0 + 0x10]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move W8, [X1+65]
+	005 Compare W8, 0
+	006 JumpIfEqual {10}
+	007 Move W8, [X1+24]
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 NotImplemented "Instruction CSET not yet implemented."
+	010 Move W0, W31
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Boolean <ProcessSeasonEvents>b__36_0(BlackDeck.Config.ConfigLiveOpsEvent liveOpsConfig)
+
+Disassembly:
+	0x0288CA4C BL 0x259CDBC
+	0x0288CA50 LDR X2, [X26]
+	0x0288CA54 MOV X0, X22
+	0x0288CA58 MOV X1, X23
+	0x0288CA5C BL 0x35CD1A8
+	0x0288CA60 MOV X22, X19
+	0x0288CA64 LDR X8, [X22 + 0x60]!
+	0x0288CA68 CBNZ X8, 0x288CA88
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {9}
+	004 Move W8, [X1+52]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.ValueTuple`2<BlackDeck.Config.ConfigLiveOpsEvent, System.DateTime> <ProcessSeasonEvents>b__36_5(BlackDeck.Config.ConfigLiveOpsEvent config)
+
+Disassembly:
+	0x0288CA6C LDP X1, X2, [X19 + 0x88]
+	0x0288CA70 MOV X0, X19
+	0x0288CA74 BL 0x288CC0C
+	0x0288CA78 MOV X1, X0
+	0x0288CA7C STR X0, [X19 + 0x60]
+	0x0288CA80 MOV X0, X22
+	0x0288CA84 BL 0x259CDBC
+	0x0288CA88 MOV X22, X19
+	0x0288CA8C LDR X0, [X22 + 0x98]!
+	0x0288CA90 ADRP X23, 0x3735000
+	0x0288CA94 LDR X23, [X23 + 0x5E0]
+	0x0288CA98 MOV X1, X31
+	0x0288CA9C BL 0x4C628A0
+	0x0288CAA0 TBNZ X0, 0x0, 0x288CAE4
+	0x0288CAA4 ADRP X8, 0x3735000
+	0x0288CAA8 LDR X0, [X22]
+	0x0288CAAC LDR X8, [X8 + 0x608]
+	0x0288CAB0 ADD X1, X31, 0x4C
+	0x0288CAB4 LDR X2, [X8]
+	0x0288CAB8 BL 0x4788CE8
+	0x0288CABC TBZ X0, 0x0, 0x288CACC
+	0x0288CAC0 LDR W8, [X31 + 0x4C]
+	0x0288CAC4 STR W8, [X19 + 0x30]
+	0x0288CAC8 B 0x288CAE4
+	0x0288CACC LDR X1, [X19 + 0x98]
+	0x0288CAD0 MOV X0, X19
+	0x0288CAD4 MOVN W8, 0x0
+	0x0288CAD8 STR X1, [X0 + 0x38]!
+	0x0288CADC STUR W8, [X0 - 0x8]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+32], X20
+	004 Move [X31+40], X19
+	005 Move W8, [0x3B983EE]
+	006 Move X19, X1
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {15}
+	011 Move X0, [0x3739440]
+	012 Call 0x25A0E10
+	013 Move W8, 1
+	014 Move [X20+1006], W8
+	015 Compare X19, 0
+	016 JumpIfEqual {34}
+	017 Move X20, [0x3739440]
+	018 Move X0, X19
+	019 Call ConfigLiveOpsEvent.get_StartTime, X0
+	020 Move X3, [X20]
+	021 Move X2, X0
+	022 Add X0, X31, 0
+	023 Move X1, X19
+	024 Move [X31], X31
+	025 Move [X31+8], X31
+	026 Call ValueTuple`2<Object, DateTime>..ctor, X0, X1, X2
+	027 Move X0, [X31]
+	028 Move X1, [X31+8]
+	029 Move X20, [X31+32]
+	030 Move X19, [X31+40]
+	031 Move X30, [X31+16]
+	032 Add X31, X31, 48
+	033 Return X0
+	034 Call 0x25A10A4
+
+Method: System.Int32 <ProcessSeasonEvents>b__36_6(System.ValueTuple`2<BlackDeck.Config.ConfigLiveOpsEvent, System.DateTime> x, System.ValueTuple`2<BlackDeck.Config.ConfigLiveOpsEvent, System.DateTime> y)
+
+Disassembly:
+	0x0288CD60 LDR X2, [X19]
+	0x0288CD64 MOV X0, X20
+	0x0288CD68 MOV X1, X25
+	0x0288CD6C BL 0x3687700
+	0x0288CD70 LDR X1, [X24]
+	0x0288CD74 MOV X2, X0
+	0x0288CD78 BL 0x288CE58
+	0x0288CD7C CBZ X22, 0x288CE48
+	0x0288CD80 LDR W10, [X22 + 0x1C]
+	0x0288CD84 LDR X8, [X22 + 0x10]
+	0x0288CD88 LDR X9, [X27]
+	0x0288CD8C ADD W10, W10, 0x1
+	0x0288CD90 STR W10, [X22 + 0x1C]
+	0x0288CD94 CBZ X8, 0x288CE48
+	0x0288CD98 LDRSW X10, [X22 + 0x18]
+	0x0288CD9C LDR W11, [X8 + 0x18]
+	0x0288CDA0 MOV X1, X0
+	0x0288CDA4 CMP W10, W11
+	0x0288CDA8 B.CS 0x288CDC4
+	0x0288CDAC ADD W9, W10, 0x1
+	0x0288CDB0 ADD X0, X8, X10, 0x3, LSL
+	0x0288CDB4 STR W9, [X22 + 0x18]
+	0x0288CDB8 STR X1, [X0 + 0x20]!
+	0x0288CDBC BL 0x259CDBC
+	0x0288CDC0 B 0x288CDD8
+	0x0288CDC4 LDR X8, [X9 + 0x20]
+	0x0288CDC8 MOV X0, X22
+	0x0288CDCC LDR X8, [X8 + 0xC0]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move [X31], X1
+	007 Move [X31+8], X2
+	008 Move W8, [0x3B983EF]
+	009 Move X20, [0x372D8E0]
+	010 Move X19, X4
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {19}
+	015 Move X0, [0x372D8E0]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X21+1007], W8
+	019 Move X0, [X20]
+	020 Move W8, [X0+224]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0x25A0F84
+	024 Add X8, X31, 0
+	025 Add X0, X8, 8
+	026 Move X1, X19
+	027 Move X2, X31
+	028 Call DateTime.CompareTo, X0, X1
+	029 Move X20, [X31+32]
+	030 Move X19, [X31+40]
+	031 Move X30, [X31+16]
+	032 Move X21, [X31+24]
+	033 Add X31, X31, 48
+	034 Return X0
+

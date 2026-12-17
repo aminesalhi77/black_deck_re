@@ -1,0 +1,38 @@
+Type: BlackDeck.Config.ConfigLoreViewRewards+<>c__DisplayClass1_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02874568 STR V0, [X31 + 0x2]
+	0x0287456C STR X8, [X31 + 0x30]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetRewardAtRank>b__0(BlackDeck.Config.LoreViewRewardConfig r)
+
+Disassembly:
+	0x0287457C TBZ X0, 0x0, 0x2874600
+	0x02874580 LDR X20, [X31 + 0x30]
+	0x02874584 CBZ X20, 0x287463C
+	0x02874588 MOV X0, X20
+	0x0287458C MOV X1, X31
+	0x02874590 BL 0x289CE14
+	0x02874594 TBZ X0, 0x0, 0x2874570
+	0x02874598 LDR X0, [X19]
+	0x0287459C CBZ X0, 0x2874640
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {10}
+	004 Move W8, [X1+16]
+	005 Move W9, [X0+16]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Move X30, [X31+16]
+	009 Return X0
+	010 Call 0x25A10A4
+

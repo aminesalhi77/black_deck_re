@@ -1,0 +1,198 @@
+Type: Sentry.Internal.GrowableArray`1+GrowableArrayEnumerator
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x04998324 CBZ X0, 0x4998588
+	0x04998328 MOV X1, X31
+	0x0499832C BL 0x4BD63DC
+	0x04998330 MOV X21, X0
+	0x04998334 CBZ X0, 0x499858C
+	0x04998338 ADRP X23, 0x161E000
+	0x0499833C ADRP X25, 0x1669000
+	0x04998340 ADRP X26, 0x1669000
+	0x04998344 ADRP X27, 0x1661000
+	0x04998348 LDR X23, [X23 + 0x9D8]
+	0x0499834C LDR X25, [X25 + 0x200]
+	0x04998350 LDR X26, [X26 + 0x218]
+	0x04998354 LDR X27, [X27 + 0x548]
+	0x04998358 LDR X8, [X21]
+	0x0499835C LDR X1, [X23]
+	0x04998360 LDRH W9, [X8 + 0x12E]
+	0x04998364 CBZ X9, 0x4998388
+	0x04998368 LDR X10, [X8 + 0xB0]
+	0x0499836C ADD X10, X10, 0x8
+	0x04998370 LDUR X11, [X10 - 0x8]
+	0x04998374 CMP X11, X1
+	0x04998378 B.EQ 0x4998398
+	0x0499837C SUBS X9, X9, 0x1
+	0x04998380 ADD X10, X10, 0x10
+	0x04998384 B.NE 0x4998370
+	0x04998388 MOV X0, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X1+32]
+	005 Move X19, X1
+	006 Move X20, X0
+	007 Move W9, [X8+309]
+	008 Move TEMP, X9
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {15}
+	012 Move X0, X8
+	013 Call 0x25F84FC
+	014 Move X8, X0
+	015 Move X8, [X8+192]
+	016 Move X0, X20
+	017 Move X1, [X8]
+	018 Call 0x499838C, X0
+	019 Move [X31+12], W0
+	020 Move X0, [X19+32]
+	021 Move W8, [X0+309]
+	022 Move TEMP, X8
+	023 And TEMP, TEMP, 1
+	024 Compare TEMP, 1
+	025 JumpIfEqual {27}
+	026 Call 0x25F84FC
+	027 Move X8, [X0+192]
+	028 Add X1, X31, 12
+	029 Move X0, [X8+16]
+	030 Call 0x25A0F8C
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X30, [X31+32]
+	034 Return X0
+
+Method: T get_Current()
+
+Disassembly:
+	0x0499838C MOV W2, W31
+	0x04998390 BL 0x25F4600
+	0x04998394 B 0x49983A4
+	0x04998398 LDRSW X9, [X10]
+	0x0499839C ADD X8, X8, X9, 0x4, LSL
+	0x049983A0 ADD X0, X8, 0x138
+	0x049983A4 LDP X8, X1, [X0]
+	0x049983A8 MOV X0, X21
+	0x049983AC BLR X8
+	0x049983B0 TBZ X0, 0x0, 0x4998474
+	0x049983B4 LDR X8, [X21]
+	0x049983B8 LDR X1, [X25]
+	0x049983BC LDRH W9, [X8 + 0x12E]
+	0x049983C0 CBZ X9, 0x49983E4
+	0x049983C4 LDR X10, [X8 + 0xB0]
+	0x049983C8 ADD X10, X10, 0x8
+	0x049983CC LDUR X11, [X10 - 0x8]
+	0x049983D0 CMP X11, X1
+	0x049983D4 B.EQ 0x49983F4
+	0x049983D8 SUBS X9, X9, 0x1
+	0x049983DC ADD X10, X10, 0x10
+	0x049983E0 B.NE 0x49983CC
+	0x049983E4 MOV X0, X21
+	0x049983E8 MOV W2, W31
+	0x049983EC BL 0x25F4600
+	0x049983F0 B 0x4998400
+	0x049983F4 LDRSW X9, [X10]
+	0x049983F8 ADD X8, X8, X9, 0x4, LSL
+	0x049983FC ADD X0, X8, 0x138
+	0x04998400 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [X0]
+	005 Move TEMP, X8
+	006 And TEMP, TEMP, -2147483648
+	007 Compare TEMP, -2147483648
+	008 Invalid "Jump target not found in method."
+	009 Move W9, [X0+4]
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move X9, [X0+8]
+	012 Compare X9, 0
+	013 JumpIfEqual {32}
+	014 Move W10, [X9+24]
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Add X8, X9, X8
+	017 Move W0, [X8+32]
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Return X0
+	022 Move X0, [0x1622F70]
+	023 Move X19, X1
+	024 Call 0x25A0E24
+	025 Call 0x25A1098
+	026 Move X1, X31
+	027 Move X20, X0
+	028 Call InvalidOperationException..ctor, X0
+	029 Move X0, X20
+	030 Move X1, X19
+	031 Call 0x25A0F74
+	032 Call 0x25A10A4
+	033 Call 0x25A10AC
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x04998404 MOV X0, X21
+	0x04998408 BLR X8
+	0x0499840C MOV X22, X0
+	0x04998410 CBZ X0, 0x4998584
+	0x04998414 LDR X0, [X22 + 0x10]
+	0x04998418 LDR X1, [X24]
+	0x0499841C MOV X2, X31
+
+ISIL:
+	001 Move W8, [X0]
+	002 Move W9, [X0+4]
+	003 Add W10, W8, 1
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 Move [X0], W10
+	007 Move W0, W8
+	008 Return X0
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x04998420 BL 0x4C557BC
+	0x04998424 TBNZ X0, 0x0, 0x4998358
+	0x04998428 LDR X0, [X22 + 0x10]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move [X0], W8
+	005 Return 
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x0499842C LDR X1, [X26]
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor(Sentry.Internal.GrowableArray`1<T> growableArray)
+
+Disassembly:
+	0x04998430 MOV X2, X31
+	0x04998434 BL 0x4C557BC
+	0x04998438 TBZ X0, 0x0, 0x4998460
+	0x0499843C MOV X0, X22
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move [X0], W8
+	005 Move [X0+4], W2
+	006 Move [X0+8], X1
+	007 Call 0x25A0DBC
+	008 Return 
+

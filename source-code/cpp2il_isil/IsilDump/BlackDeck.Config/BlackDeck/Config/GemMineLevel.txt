@@ -1,0 +1,121 @@
+Type: BlackDeck.Config.GemMineLevel
+
+Method: System.Int32 BlackDeck.IGemMineLevel.get_UpgradePrice()
+
+Disassembly:
+	0x02895A70 CBNZ X8, 0x2895A80
+	0x02895A74 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IGemMineLevel.get_ResourceCap()
+
+Disassembly:
+	0x02895A78 LDR X8, [X19 + 0x18]
+	0x02895A7C CBZ X8, 0x2895A74
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Double GetRegenTime()
+
+Disassembly:
+	0x02895A80 LDR W0, [X8 + 0x18]
+	0x02895A84 LDP X20, X19, [X31 + 0x10]
+	0x02895A88 LDP X30, X21, [X31], #0x20
+	0x02895A8C RET
+	0x02895A90 MOV X1, X31
+	0x02895A94 B 0x284E2C0
+	0x02895A98 LDR X0, [X0 + 0x10]
+	0x02895A9C RET
+	0x02895AA0 LDR X0, [X0 + 0x18]
+	0x02895AA4 RET
+	0x02895AA8 MOV X1, X31
+	0x02895AAC B 0x4E560C0
+	0x02895AB0 LDR X0, [X0 + 0x18]
+	0x02895AB4 RET
+	0x02895AB8 STP X30, X21, [X31 - 0x20]!
+	0x02895ABC STP X20, X19, [X31 + 0x10]
+	0x02895AC0 MOV X19, X0
+	0x02895AC4 LDR X20, [X19 + 0x30]!
+	0x02895AC8 CBNZ X20, 0x2895AE8
+	0x02895ACC MOV X21, X0
+	0x02895AD0 BL 0x2895AF8
+	0x02895AD4 MOV X20, X0
+	0x02895AD8 STR X0, [X21 + 0x30]
+	0x02895ADC MOV X0, X19
+	0x02895AE0 MOV X1, X20
+	0x02895AE4 BL 0x259CDBC
+	0x02895AE8 MOV X0, X20
+	0x02895AEC LDP X20, X19, [X31 + 0x10]
+	0x02895AF0 LDP X30, X21, [X31], #0x20
+	0x02895AF4 RET
+	0x02895AF8 STR X30, [X31 - 0x60]!
+	0x02895AFC STP X28, X27, [X31 + 0x10]
+	0x02895B00 STP X26, X25, [X31 + 0x20]
+	0x02895B04 STP X24, X23, [X31 + 0x30]
+	0x02895B08 STP X22, X21, [X31 + 0x40]
+	0x02895B0C STP X20, X19, [X31 + 0x50]
+	0x02895B10 ADRP X20, 0x3B8B000
+	0x02895B14 LDRB W8, [X20 + 0x468]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3B8F438]
+	007 Move X20, [0x37291E8]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x37291E8]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+1080], W8
+	017 Add X0, X31, 0
+	018 Move W1, 1
+	019 Move W2, W31
+	020 Move W3, W31
+	021 Move W4, W31
+	022 Move X5, X31
+	023 Move [X31], X31
+	024 Move [X31+8], X31
+	025 Call TimeSpan..ctor, X0, X1, X2, X3, X4
+	026 Move X8, [X31]
+	027 Move X0, [X20]
+	028 Move [X31+8], X8
+	029 Move W8, [X0+224]
+	030 Compare W8, 0
+	031 JumpIfNotEqual {33}
+	032 Call 0x25A0F84
+	033 Add X0, X31, 8
+	034 Move X1, X31
+	035 Call TimeSpan.get_TotalSeconds, X0
+	036 Move W8, [X19+20]
+	037 Move X20, [X31+32]
+	038 Move X19, [X31+40]
+	039 Move X30, [X31+16]
+	040 Move X21, [X31+24]
+	041 NotImplemented "Instruction SCVTF not yet implemented."
+	042 NotImplemented "Instruction FDIV not yet implemented."
+	043 Add X31, X31, 48
+	044 Return V0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02895B18 MOV X19, X0
+	0x02895B1C TBNZ X8, 0x0, 0x2895B64
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

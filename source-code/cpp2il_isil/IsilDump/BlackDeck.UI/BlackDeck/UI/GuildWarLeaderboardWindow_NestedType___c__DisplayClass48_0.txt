@@ -1,0 +1,59 @@
+Type: BlackDeck.UI.GuildWarLeaderboardWindow+<>c__DisplayClass48_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03055688 LDR X0, [X0 + 0xCF0]
+	0x0305568C BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <SetupPanels>b__0(BlackDeck.NetworkGuildWarLeaderboard l)
+
+Disassembly:
+	0x03055854 LDR X0, [X0 + 0xB60]
+	0x03055858 BL 0x259CE10
+	0x0305585C ADRP X0, 0x2F68000
+	0x03055860 LDR X0, [X0 + 0x298]
+	0x03055864 BL 0x259CE10
+	0x03055868 ADRP X0, 0x2F67000
+	0x0305586C LDR X0, [X0 + 0xD28]
+	0x03055870 BL 0x259CE10
+	0x03055874 MOVZ W8, 0x1
+	0x03055878 STRB W8, [X20 + 0x4A9]
+	0x0305587C STP X31, X31, [X31]
+	0x03055880 ADRP X25, 0x2F61000
+	0x03055884 ADRP X24, 0x2F64000
+	0x03055888 LDR W8, [X19]
+	0x0305588C LDR X20, [X19 + 0x18]
+	0x03055890 LDR X25, [X25 + 0xB60]
+	0x03055894 LDR X24, [X24 + 0x5E0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {23}
+	005 Move X8, [X1+16]
+	006 Compare X8, 0
+	007 JumpIfEqual {23}
+	008 Move X19, X0
+	009 Move X0, [X8+88]
+	010 Compare X0, 0
+	011 JumpIfEqual {23}
+	012 Move X1, X31
+	013 Call NetworkGuildMetadata.GetCurrentGuildLeague, X0
+	014 Compare X0, 0
+	015 JumpIfEqual {23}
+	016 Move W8, [X0+20]
+	017 Move W9, [X19+16]
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 NotImplemented "Instruction CSET not yet implemented."
+	020 Move X30, [X31+16]
+	021 Move X19, [X31+24]
+	022 Return X0
+	023 Call 0x25A10A4
+

@@ -1,0 +1,40 @@
+Type: System.Diagnostics.CodeAnalysis.DoesNotReturnIfAttribute
+
+Method: System.Boolean get_ParameterValue()
+
+Disassembly:
+	0x05138994 BL 0x4E82E34
+	0x05138998 MOVZ W1, 0x1
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(System.Boolean parameterValue)
+
+Disassembly:
+	0x0513899C MOV X0, X20
+	0x051389A0 MOV X2, X31
+	0x051389A4 BL 0x4E8297C
+	0x051389A8 MOV X21, X19
+	0x051389AC STR X20, [X21 + 0x40]!
+	0x051389B0 MOV X0, X21
+	0x051389B4 MOV X1, X20
+	0x051389B8 BL 0x259CDBC
+	0x051389BC LDR X0, [X21]
+	0x051389C0 CBZ X0, 0x5138A00
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 And W20, W1, 1
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X19+16], W20
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

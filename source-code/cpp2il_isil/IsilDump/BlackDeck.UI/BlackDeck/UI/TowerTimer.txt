@@ -1,0 +1,131 @@
+Type: BlackDeck.UI.TowerTimer
+
+Method: System.Void OnComplete()
+
+Disassembly:
+	0x031FFB1C MOV X1, X31
+	0x031FFB20 B 0x4E560C0
+	0x031FFB24 MOV X1, X31
+	0x031FFB28 B 0x4E560C0
+	0x031FFB2C MOV X1, X31
+	0x031FFB30 B 0x4E560C0
+	0x031FFB34 SUB X31, X31, 0x70
+	0x031FFB38 STR X30, [X31 + 0x30]
+	0x031FFB3C STP X24, X23, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0]
+	004 Move X19, X0
+	005 Move X9, [X8+504]
+	006 Move X1, [X8+512]
+	007 NotImplemented "Instruction BLR not yet implemented."
+	008 Move X0, X19
+	009 Move X1, X31
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Call TimerUI.OnComplete, X0
+	013 Return 
+
+Method: System.Void Show()
+
+Disassembly:
+	0x031FFB40 STP X22, X21, [X31 + 0x50]
+	0x031FFB44 STP X20, X19, [X31 + 0x60]
+	0x031FFB48 ADRP X21, 0x3224000
+	0x031FFB4C ADRP X23, 0x2DF2000
+	0x031FFB50 LDRB W8, [X21 + 0xE27]
+	0x031FFB54 LDR X23, [X23 + 0xCA0]
+	0x031FFB58 MOV X19, X1
+	0x031FFB5C MOV X20, X0
+	0x031FFB60 TBNZ X8, 0x0, 0x31FFB78
+	0x031FFB64 ADRP X0, 0x2DF2000
+	0x031FFB68 LDR X0, [X0 + 0xCA0]
+	0x031FFB6C BL 0x259CE10
+	0x031FFB70 MOVZ W8, 0x1
+	0x031FFB74 STRB W8, [X21 + 0xE27]
+	0x031FFB78 ADD X24, X31, 0x0
+	0x031FFB7C ORR X21, X24, 0xF
+	0x031FFB80 MOVI V0.2D, 0x0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+72]
+	005 Compare X0, 0
+	006 JumpIfEqual {22}
+	007 Move W1, W31
+	008 Move X2, X31
+	009 Call GameObject.SetActive, X0, X1
+	010 Move X0, [X19+80]
+	011 Compare X0, 0
+	012 JumpIfEqual {22}
+	013 Move W1, 1
+	014 Move X2, X31
+	015 Call GameObject.SetActive, X0, X1
+	016 Move X0, X19
+	017 Move X1, X31
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Call TimerUI.Show, X0
+	021 Return 
+	022 Call 0x25A10A4
+
+Method: System.Void Hide()
+
+Disassembly:
+	0x031FFB84 MOV X0, X21
+	0x031FFB88 MOV X1, X31
+	0x031FFB8C STP V0, V0, [X31 + 0x10]
+	0x031FFB90 STR V0, [X31]
+	0x031FFB94 ADD X22, X24, 0x10
+	0x031FFB98 BL 0x259CDBC
+	0x031FFB9C ADD X0, X24, 0x18
+	0x031FFBA0 MOV X1, X20
+	0x031FFBA4 STR X20, [X31 + 0x18]
+	0x031FFBA8 BL 0x259CDBC
+	0x031FFBAC MOV X0, X22
+	0x031FFBB0 MOV X1, X31
+	0x031FFBB4 STR X19, [X31 + 0x10]
+	0x031FFBB8 BL 0x259CDBC
+	0x031FFBBC LDR X2, [X23]
+	0x031FFBC0 MOVN W8, 0x0
+	0x031FFBC4 ADD X1, X31, 0x0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+72]
+	005 Compare X0, 0
+	006 JumpIfEqual {22}
+	007 Move W1, 1
+	008 Move X2, X31
+	009 Call GameObject.SetActive, X0, X1
+	010 Move X0, [X19+80]
+	011 Compare X0, 0
+	012 JumpIfEqual {22}
+	013 Move W1, W31
+	014 Move X2, X31
+	015 Call GameObject.SetActive, X0, X1
+	016 Move X0, X19
+	017 Move X1, X31
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Call TimerUI.Hide, X0
+	021 Return 
+	022 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x031FFBC8 MOV X0, X21
+	0x031FFBCC STR W8, [X31]
+
+ISIL:
+	001 Move X1, X31
+	002 Call TimerUI..ctor, X0
+	003 Return 
+

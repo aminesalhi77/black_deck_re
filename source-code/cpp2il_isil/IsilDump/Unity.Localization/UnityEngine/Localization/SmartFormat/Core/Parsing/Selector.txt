@@ -1,0 +1,113 @@
+Type: UnityEngine.Localization.SmartFormat.Core.Parsing.Selector
+
+Method: System.Void Clear()
+
+Disassembly:
+	0x0584D344 STP X20, X19, [X31 + 0x10]
+	0x0584D348 MOV X19, X0
+	0x0584D34C BL 0x584CA48
+	0x0584D350 TBZ X0, 0x0, 0x584D360
+	0x0584D354 LDP X20, X19, [X31 + 0x10]
+	0x0584D358 LDR X30, [X31], #0x20
+	0x0584D35C RET
+	0x0584D360 ADRP X0, 0x801000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call FormatItem.Clear, X0
+	005 Move [X19+64], X31
+	006 Move X0, X19
+	007 Move X1, X31
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Call 0x25A0DBC
+	011 Return 
+
+Method: System.Int32 get_SelectorIndex()
+
+Disassembly:
+	0x0584D364 LDR X0, [X0 + 0xA48]
+	0x0584D368 BL 0x259CE24
+
+ISIL:
+	001 Move W0, [X0+76]
+	002 Return X0
+
+Method: System.Void set_SelectorIndex(System.Int32 value)
+
+Disassembly:
+	0x0584D36C MOV X1, X19
+	0x0584D370 MOV X2, X31
+
+ISIL:
+	001 Move [X0+76], W1
+	002 Return 
+
+Method: System.String get_Operator()
+
+Disassembly:
+	0x0584D374 BL 0x4C556EC
+	0x0584D378 MOV X19, X0
+	0x0584D37C ADRP X0, 0x768000
+	0x0584D380 LDR X0, [X0 + 0x918]
+	0x0584D384 BL 0x259CE24
+	0x0584D388 BL 0x259D098
+	0x0584D38C MOV X1, X19
+	0x0584D390 MOV X2, X31
+	0x0584D394 MOV X20, X0
+	0x0584D398 BL 0x4E4A994
+	0x0584D39C ADRP X0, 0x801000
+	0x0584D3A0 LDR X0, [X0 + 0xA50]
+	0x0584D3A4 BL 0x259CE24
+	0x0584D3A8 MOV X1, X0
+	0x0584D3AC MOV X0, X20
+	0x0584D3B0 BL 0x259CF74
+	0x0584D3B4 SUB X31, X31, 0xD0
+	0x0584D3B8 STR X30, [X31 + 0xA0]
+	0x0584D3BC STP X22, X21, [X31 + 0xB0]
+	0x0584D3C0 STP X20, X19, [X31 + 0xC0]
+	0x0584D3C4 ADRP X22, 0xBE4000
+	0x0584D3C8 ADRP X21, 0x801000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X19, X0
+	006 Add X20, X20, 64
+	007 Move X0, [X20]
+	008 Compare X0, 0
+	009 JumpIfNotEqual {23}
+	010 Move X0, [X19+16]
+	011 Compare X0, 0
+	012 JumpIfEqual {27}
+	013 Move W1, [X19+72]
+	014 Move W8, [X19+40]
+	015 Move X3, X31
+	016 Subtract W2, W8, W1
+	017 Call String.Substring, X0, X1, X2
+	018 Move X1, X0
+	019 Move [X19+64], X0
+	020 Move X0, X20
+	021 Call 0x25A0DBC
+	022 Move X0, [X19+64]
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Return X0
+	027 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0584D3CC MOV X19, X8
+	0x0584D3D0 LDRB W8, [X22 + 0x6ED]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

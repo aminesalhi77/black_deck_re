@@ -1,0 +1,100 @@
+Type: BlackDeck.Data.DataRootModelTutorial
+
+Method: System.Collections.Generic.Dictionary`2<System.String, System.Boolean> get_StagesProto()
+
+Disassembly:
+	0x0299AF98 ADD X10, X10, 0x8
+	0x0299AF9C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_StagesProto(System.Collections.Generic.Dictionary`2<System.String, System.Boolean> value)
+
+Disassembly:
+	0x0299AFA0 CMP X11, X1
+	0x0299AFA4 B.EQ 0x299AFC0
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0299AFA8 SUBS X9, X9, 0x1
+	0x0299AFAC ADD X10, X10, 0x10
+	0x0299AFB0 B.NE 0x299AF9C
+	0x0299AFB4 MOV X0, X20
+	0x0299AFB8 BL 0x25F4600
+	0x0299AFBC B 0x299AFD0
+	0x0299AFC0 LDR W9, [X10]
+	0x0299AFC4 ADD W9, W9, W2
+	0x0299AFC8 ADD X8, X8, W9, 0x4, SXTW
+	0x0299AFCC ADD X0, X8, 0x138
+	0x0299AFD0 LDR X0, [X0 + 0x8]
+	0x0299AFD4 MOV X1, X21
+	0x0299AFD8 BL 0x259CF80
+	0x0299AFDC LDR X8, [X0 + 0x8]
+	0x0299AFE0 MOV X1, X0
+	0x0299AFE4 MOV X0, X20
+	0x0299AFE8 BLR X8
+	0x0299AFEC MOV X20, X19
+	0x0299AFF0 STR X0, [X20 + 0xB0]!
+	0x0299AFF4 MOV X1, X0
+	0x0299AFF8 MOV X0, X20
+	0x0299AFFC BL 0x259CDBC
+	0x0299B000 LDR X0, [X20]
+	0x0299B004 CBZ X0, 0x299BF54
+	0x0299B008 LDR X1, [X19 + 0x28]
+	0x0299B00C MOV X2, X31
+	0x0299B010 BL 0x2A22E48
+	0x0299B014 MOV X20, X19
+	0x0299B018 STR X0, [X20 + 0xB8]!
+	0x0299B01C MOV X1, X0
+	0x0299B020 MOV X0, X20
+	0x0299B024 BL 0x259CDBC
+	0x0299B028 LDR X20, [X20]
+	0x0299B02C CBZ X20, 0x299BF54
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3A8AA18]
+	007 Move X22, [0x362EF48]
+	008 Move X20, [0x362EF50]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x362EF50]
+	015 Call 0x25A0E10
+	016 Move X0, [0x362EF48]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X21+2584], W8
+	020 Move X0, [X22]
+	021 Call 0x25A1098
+	022 Move X1, [X20]
+	023 Move X20, X0
+	024 Call Dictionary`2<Object, Boolean>..ctor, X0
+	025 Move X0, X19
+	026 Move [X0+16], X20
+	027 Move X1, X20
+	028 Call 0x25A0DBC
+	029 Move X0, X19
+	030 Move X20, [X31+32]
+	031 Move X19, [X31+40]
+	032 Move X22, [X31+16]
+	033 Move X21, [X31+24]
+	034 Move X1, X31
+	035 Move X30, [X31+48]
+	036 Call DataModelBase..ctor, X0
+	037 Return 
+

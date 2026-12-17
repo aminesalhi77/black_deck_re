@@ -1,0 +1,155 @@
+Type: System.Linq.Expressions.Interpreter.GreaterThanInstruction+GreaterThanChar
+
+Method: System.Void .ctor(System.Object nullValue)
+
+Disassembly:
+	0x052891C0 CBZ X24, 0x5289270
+	0x052891C4 LDR W8, [X24 + 0x18]
+	0x052891C8 CMP W22, W8
+	0x052891CC B.CS 0x5289274
+	0x052891D0 MOV W25, W22
+	0x052891D4 ADD X8, X24, X25, 0x3, LSL
+	0x052891D8 LDR X21, [X8 + 0x20]
+	0x052891DC CBNZ X21, 0x5289250
+	0x052891E0 LDR W8, [X0 + 0xE0]
+	0x052891E4 CBNZ W8, 0x52891F8
+	0x052891E8 BL 0x259CF84
+	0x052891EC LDR X8, [X23]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x05289528 BL 0x3A1055C
+	0x0528952C LDR X1, [X23]
+	0x05289530 BL 0x259CF88
+	0x05289534 CBZ X0, 0x52895C8
+	0x05289538 LDR X8, [X0]
+	0x0528953C LDR X1, [X23]
+	0x05289540 MOV X22, X0
+	0x05289544 LDRH W9, [X8 + 0x12E]
+	0x05289548 CBZ X9, 0x528956C
+	0x0528954C LDR X10, [X8 + 0xB0]
+	0x05289550 ADD X10, X10, 0x8
+	0x05289554 LDUR X11, [X10 - 0x8]
+	0x05289558 CMP X11, X1
+	0x0528955C B.EQ 0x528957C
+	0x05289560 SUBS X9, X9, 0x1
+	0x05289564 ADD X10, X10, 0x10
+	0x05289568 B.NE 0x5289554
+	0x0528956C MOV X0, X22
+	0x05289570 MOV W2, W31
+	0x05289574 BL 0x25F4600
+	0x05289578 B 0x5289588
+	0x0528957C LDRSW X9, [X10]
+	0x05289580 ADD X8, X8, X9, 0x4, LSL
+	0x05289584 ADD X0, X8, 0x138
+	0x05289588 LDP X8, X2, [X0]
+	0x0528958C MOV X0, X22
+	0x05289590 MOV W1, W21
+	0x05289594 BLR X8
+	0x05289598 CBZ X0, 0x52895C8
+	0x0528959C MOV X2, X0
+	0x052895A0 LDR X0, [X20 + 0x10]
+	0x052895A4 CBZ X0, 0x52895D8
+	0x052895A8 ADRP X8, 0xDA8000
+	0x052895AC LDR X8, [X8 + 0xFD8]
+	0x052895B0 MOV W1, W19
+	0x052895B4 LDP X20, X19, [X31 + 0x20]
+	0x052895B8 LDP X22, X21, [X31 + 0x10]
+	0x052895BC LDR X3, [X8]
+	0x052895C0 LDP X30, X23, [X31], #0x30
+	0x052895C4 B 0x3A105B0
+	0x052895C8 LDP X20, X19, [X31 + 0x20]
+	0x052895CC LDP X22, X21, [X31 + 0x10]
+	0x052895D0 LDP X30, X23, [X31], #0x30
+	0x052895D4 RET
+	0x052895D8 BL 0x259D0A4
+	0x052895DC STR X30, [X31 - 0x40]!
+	0x052895E0 STP X24, X23, [X31 + 0x10]
+	0x052895E4 STP X22, X21, [X31 + 0x20]
+	0x052895E8 STP X20, X19, [X31 + 0x30]
+	0x052895EC ADRP X21, 0x11A5000
+	0x052895F0 ADRP X22, 0xDA8000
+	0x052895F4 LDRB W8, [X21 + 0x3CC]
+	0x052895F8 LDR X22, [X22 + 0xF98]
+	0x052895FC MOV W20, W1
+	0x05289600 MOV X19, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x11A939D]
+	006 Move X19, X1
+	007 Move X21, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xD30BD0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+925], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {56}
+	018 Move X0, X19
+	019 Call InterpretedFrame.Pop, X0
+	020 Move X20, X0
+	021 Move X0, X19
+	022 Call InterpretedFrame.Pop, X0
+	023 Compare X20, 0
+	024 JumpIfEqual {47}
+	025 Compare X0, 0
+	026 JumpIfEqual {47}
+	027 Move X21, [0xD30BD0]
+	028 Move X8, [X0]
+	029 Move X1, [X21]
+	030 Move X8, [X8+64]
+	031 Move X9, [X1+64]
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 Call 0x25A0F90
+	034 Move X8, [X20]
+	035 Move X1, [X21]
+	036 Move X8, [X8+64]
+	037 Move X9, [X1+64]
+	038 NotImplemented "Instruction CMP not yet implemented."
+	039 NotImplemented "Instruction LDRH not yet implemented."
+	040 Move X0, X20
+	041 Call 0x25A0F90
+	042 NotImplemented "Instruction LDRH not yet implemented."
+	043 Move X0, X19
+	044 NotImplemented "Instruction CMP not yet implemented."
+	045 NotImplemented "Instruction CSET not yet implemented."
+	046 Call InterpretedFrame.Push, X0, X1
+	047 Move X1, [X21+16]
+	048 Move X0, X19
+	049 Call InterpretedFrame.Push, X0, X1
+	050 Move X20, [X31+16]
+	051 Move X19, [X31+24]
+	052 Move W0, 1
+	053 Move X30, [X31+32]
+	054 Move X21, [X31+40]
+	055 Return X0
+	056 Call 0x25A10A4
+	057 Call 0x25A1440
+	058 Move X0, X20
+	059 Call 0x25A1440
+

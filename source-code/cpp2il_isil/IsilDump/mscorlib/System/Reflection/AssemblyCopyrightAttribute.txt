@@ -1,0 +1,35 @@
+Type: System.Reflection.AssemblyCopyrightAttribute
+
+Method: System.Void .ctor(System.String copyright)
+
+Disassembly:
+	0x04D2DD74 LDR X1, [X8]
+	0x04D2DD78 BL 0x4CFC674
+	0x04D2DD7C CBZ X0, 0x4D2DDBC
+	0x04D2DD80 ADRP X22, 0x12E1000
+	0x04D2DD84 LDR X22, [X22 + 0x150]
+	0x04D2DD88 MOV X20, X0
+	0x04D2DD8C LDR X21, [X22]
+	0x04D2DD90 MOV X1, X21
+	0x04D2DD94 BL 0x259CF88
+	0x04D2DD98 CBZ X0, 0x4D2DDDC
+	0x04D2DD9C STR X0, [X19 + 0x98]!
+	0x04D2DDA0 LDR X21, [X22]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

@@ -1,0 +1,109 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass68_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033D1304 LDR W8, [X20 + 0x10]
+	0x033D1308 CMP W8, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Color <DOBlendableColor>b__0()
+
+Disassembly:
+	0x033D3EEC NOP
+	0x033D3EF0 MADD X10, X10, X11, X8
+	0x033D3EF4 LDP S11, S12, [X10 + 0x20]
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Move S1, [X0+20]
+	003 Move S2, [X0+24]
+	004 Move S3, [X0+28]
+	005 Return X0
+
+Method: System.Void <DOBlendableColor>b__1(UnityEngine.Color x)
+
+Disassembly:
+	0x033D3EF8 LDR S13, [X10 + 0x28]
+	0x033D3EFC CMP W12, 0x2
+	0x033D3F00 B.NE 0x33D3F60
+	0x033D3F04 CMP W25, 0x2
+	0x033D3F08 B.LE 0x33D3F34
+	0x033D3F0C MOV W10, W25
+	0x033D3F10 SXTW X10, W10
+	0x033D3F14 SUB X10, X10, 0x3
+	0x033D3F18 CMP W10, W9
+	0x033D3F1C B.CS 0x33D4110
+	0x033D3F20 MOVZ W9, 0xC
+	0x033D3F24 MADD X8, X10, X9, X8
+	0x033D3F28 LDP S11, S12, [X8 + 0x20]
+	0x033D3F2C LDR S13, [X8 + 0x28]
+	0x033D3F30 B 0x33D3F60
+	0x033D3F34 ADRP X8, 0x2BE2000
+	0x033D3F38 LDR X8, [X8 + 0x928]
+	0x033D3F3C LDR X0, [X8]
+	0x033D3F40 LDR W8, [X0 + 0xE0]
+	0x033D3F44 CBNZ W8, 0x33D3F4C
+	0x033D3F48 BL 0x259CF84
+	0x033D3F4C ADRP X8, 0x2C27000
+	0x033D3F50 LDR X8, [X8 + 0x9E8]
+	0x033D3F54 MOV X1, X31
+	0x033D3F58 LDR X0, [X8]
+	0x033D3F5C BL 0x599BAFC
+	0x033D3F60 ADRP X8, 0xFFFFFFFFFDBF5000
+	0x033D3F64 FSUB S0, S11, S8
+	0x033D3F68 FSUB S1, S12, S9
+	0x033D3F6C LDR S3, [X8 + 0x538]
+	0x033D3F70 FSUB S2, S13, S10
+	0x033D3F74 FMUL S0, S0, S0
+
+ISIL:
+	001 Move [X31-64], D11
+	002 Move [X31-56], D10
+	003 Move [X31+16], D9
+	004 Move [X31+24], D8
+	005 Move [X31+32], X30
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move S4, [X0+16]
+	009 Move S5, [X0+20]
+	010 Move S6, [X0+24]
+	011 Move S7, [X0+28]
+	012 Move X19, [X0+32]
+	013 Move [X0+16], S0
+	014 Move [X0+24], S1
+	015 Move [X0+24], S2
+	016 Move [X0+32], S3
+	017 Compare X19, 0
+	018 JumpIfEqual {44}
+	019 Move X20, [X0+40]
+	020 Move X0, X19
+	021 Move X2, X31
+	022 Subtract S8, S3, S7
+	023 Move X1, X20
+	024 Subtract S9, S2, S6
+	025 Subtract S10, S1, S5
+	026 Subtract S11, S0, S4
+	027 Call Material.GetColor, X0, X1
+	028 Add S2, S9, S2
+	029 Add S3, S8, S3
+	030 Move X0, X19
+	031 Move X1, X20
+	032 Move X20, [X31+48]
+	033 Move X19, [X31+56]
+	034 Move X30, [X31+32]
+	035 Move D9, [X31+16]
+	036 Move D8, [X31+24]
+	037 Add S0, S11, S0
+	038 Add S1, S10, S1
+	039 Move X2, X31
+	040 Move D11, [X31+64]
+	041 Move D10, [X31+72]
+	042 Call Material.SetColor, X0, X1, X2
+	043 Return 
+	044 Call 0x25A10A4
+

@@ -1,0 +1,39 @@
+Type: BlackDeck.UI.CardFilterButtonData
+
+Method: BlackDeck.ConfigEnums+CardTypes get_CardType()
+
+Disassembly:
+	0x0332A8EC MOV X1, X19
+	0x0332A8F0 MOV X3, X31
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.UI.SwapStateButton get_Button()
+
+Disassembly:
+	0x0332A8F4 MOV X21, X0
+	0x0332A8F8 BL 0x4729D0C
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0332A8FC CBZ X20, 0x332A970
+	0x0332A900 LDR X8, [X20]
+	0x0332A904 LDR X1, [X24]
+	0x0332A908 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move X1, X31
+	005 Move [X0+16], W8
+	006 Call Object..ctor, X0
+	007 Return 
+

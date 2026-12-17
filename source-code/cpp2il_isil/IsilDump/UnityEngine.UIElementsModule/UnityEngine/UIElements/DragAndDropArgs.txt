@@ -1,0 +1,114 @@
+Type: UnityEngine.UIElements.DragAndDropArgs
+
+Method: System.Void set_target(System.Object value)
+
+Disassembly:
+	0x05B54BDC LDR X0, [X21]
+	0x05B54BE0 CBZ X0, 0x5B551E8
+
+ISIL:
+	001 Move [X0], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_insertAtIndex()
+
+Disassembly:
+	0x05B54BE4 LDR X8, [X0]
+	0x05B54BE8 MOV V11.16B, V1.16B
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Void set_insertAtIndex(System.Int32 value)
+
+Disassembly:
+	0x05B54BEC LDP X9, X1, [X8 + 0x178]
+	0x05B54BF0 BLR X9
+
+ISIL:
+	001 Move [X0+8], W1
+	002 Return 
+
+Method: System.Int32 get_parentId()
+
+Disassembly:
+	0x05B54BF4 CBZ X0, 0x5B551E8
+	0x05B54BF8 MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+12]
+	002 Return X0
+
+Method: System.Void set_parentId(System.Int32 value)
+
+Disassembly:
+	0x05B54BFC BL 0x5BAC00C
+	0x05B54C00 LDR X0, [X20 + 0x98]
+
+ISIL:
+	001 Move [X0+12], W1
+	002 Return 
+
+Method: System.Int32 get_childIndex()
+
+Disassembly:
+	0x05B54C04 STR S3, [X20 + 0x80]
+	0x05B54C08 CBZ X0, 0x5B551E8
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_childIndex(System.Int32 value)
+
+Disassembly:
+	0x05B54C0C LDR X8, [X0]
+	0x05B54C10 LDP X9, X1, [X8 + 0x178]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: UnityEngine.UIElements.DragAndDropPosition get_dragAndDropPosition()
+
+Disassembly:
+	0x05B54C14 BLR X9
+	0x05B54C18 CBZ X0, 0x5B551E8
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_dragAndDropPosition(UnityEngine.UIElements.DragAndDropPosition value)
+
+Disassembly:
+	0x05B54C1C ADRP X22, 0x507000
+	0x05B54C20 LDR X22, [X22 + 0x2D0]
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: UnityEngine.UIElements.DragAndDropData get_dragAndDropData()
+
+Disassembly:
+	0x05B54C24 MOV X1, X31
+	0x05B54C28 BL 0x5BABE38
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_dragAndDropData(UnityEngine.UIElements.DragAndDropData value)
+
+Disassembly:
+	0x05B54C2C LDR X1, [X22]
+	0x05B54C30 MOV X22, X0
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

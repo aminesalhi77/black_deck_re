@@ -1,0 +1,40 @@
+Type: System.Diagnostics.CodeAnalysis.NotNullWhenAttribute
+
+Method: System.Boolean get_ReturnValue()
+
+Disassembly:
+	0x05138BF8 LDR X0, [X0 + 0x10]
+	0x05138BFC MOV X1, X2
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(System.Boolean returnValue)
+
+Disassembly:
+	0x05138C00 MOV X2, X31
+	0x05138C04 B 0x509FF24
+	0x05138C08 STR X30, [X31 - 0x40]!
+	0x05138C0C STP X24, X23, [X31 + 0x10]
+	0x05138C10 STP X22, X21, [X31 + 0x20]
+	0x05138C14 STP X20, X19, [X31 + 0x30]
+	0x05138C18 ADRP X21, 0x12F5000
+	0x05138C1C LDRB W8, [X21 + 0x651]
+	0x05138C20 MOV X19, X1
+	0x05138C24 MOV X20, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 And W20, W1, 1
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X19+16], W20
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

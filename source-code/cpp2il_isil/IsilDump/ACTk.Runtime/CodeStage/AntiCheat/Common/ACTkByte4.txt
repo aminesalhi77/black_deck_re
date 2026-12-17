@@ -1,0 +1,34 @@
+Type: CodeStage.AntiCheat.Common.ACTkByte4
+
+Method: System.Void Shuffle()
+
+Disassembly:
+	0x026A91A4 LDP X9, X1, [X8 + 0x168]
+	0x026A91A8 LDR X19, [X19 + 0x928]
+	0x026A91AC LDR X20, [X20 + 0x928]
+	0x026A91B0 BLR X9
+	0x026A91B4 LDR X8, [X19]
+
+ISIL:
+	001 Move W8, [X0+2]
+	002 Move W9, [X0+1]
+	003 Move [X0+1], W8
+	004 Move [X0+2], W9
+	005 Return 
+
+Method: System.Void UnShuffle()
+
+Disassembly:
+	0x026A91B8 MOV X1, X0
+	0x026A91BC MOV X2, X31
+	0x026A91C0 MOV X0, X8
+	0x026A91C4 BL 0x4C5960C
+	0x026A91C8 LDR X8, [X20]
+
+ISIL:
+	001 Move W8, [X0+1]
+	002 Move W9, [X0+2]
+	003 Move [X0+2], W8
+	004 Move [X0+1], W9
+	005 Return 
+

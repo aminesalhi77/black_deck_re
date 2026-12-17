@@ -1,0 +1,39 @@
+Type: BlackDeck.Features.FeatureGuildWar+<>c__DisplayClass87_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02B78364 ADD X0, X8, X10, 0x3, LSL
+	0x02B78368 STR W9, [X21 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetBastionInfos>b__1(BlackDeck.NetworkGuildWarAction wa)
+
+Disassembly:
+	0x02B7836C STR X1, [X0 + 0x20]!
+	0x02B78370 BL 0x259CDBC
+	0x02B78374 B 0x2B7838C
+	0x02B78378 LDR X8, [X9 + 0x20]
+	0x02B7837C LDR X8, [X8 + 0xC0]
+	0x02B78380 LDR X2, [X8 + 0x70]
+	0x02B78384 MOV X0, X21
+	0x02B78388 BL 0x3A1082C
+	0x02B7838C LDR W10, [X21 + 0x1C]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+112]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Inequality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

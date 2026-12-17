@@ -1,0 +1,30 @@
+Type: Cysharp.Text.Utf16FormatSegment
+
+Method: System.Boolean get_IsFormatArgument()
+
+Disassembly:
+	0x05C6DABC ADRP X8, 0x3F9000
+	0x05C6DAC0 LDR X8, [X8 + 0x108]
+	0x05C6DAC4 LDP X20, X19, [X31 + 0x20]
+	0x05C6DAC8 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move W8, [X0+8]
+	002 Add W31, W8, 1
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Void .ctor(System.Int32 offset, System.Int32 count, System.Int32 formatIndex, System.Int32 alignment)
+
+Disassembly:
+	0x05C6D6D4 MOV X19, X0
+	0x05C6D6D8 LDR X2, [X8]
+	0x05C6D6DC BL 0x3ECA980
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+4], W2
+	003 Move [X0+8], W3
+	004 Move [X0+12], W4
+	005 Return 
+

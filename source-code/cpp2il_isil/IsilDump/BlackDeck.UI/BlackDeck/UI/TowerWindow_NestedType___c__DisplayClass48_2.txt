@@ -1,0 +1,41 @@
+Type: BlackDeck.UI.TowerWindow+<>c__DisplayClass48_2
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03203B2C MOV X0, X21
+	0x03203B30 BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <SetupLoot>b__3(BlackDeck.UI.LevelSelectLoot l)
+
+Disassembly:
+	0x0320436C LDR X20, [X19 + 0x80]
+	0x03204370 MOV X21, X0
+	0x03204374 CBNZ W8, 0x320438C
+	0x03204378 ADRP X0, 0x2DB2000
+	0x0320437C LDR X0, [X0 + 0xB60]
+	0x03204380 BL 0x259CE10
+	0x03204384 MOVZ W8, 0x1
+	0x03204388 STRB W8, [X22 + 0xEA4]
+	0x0320438C LDR X0, [X25]
+	0x03204390 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {12}
+	004 Move X8, [X0+16]
+	005 Move X0, X1
+	006 Move X2, X31
+	007 Move X3, X31
+	008 Move X1, X8
+	009 Move X30, [X31+16]
+	010 Call LevelSelectLoot.SetupGameItem, X0, X1, X2
+	011 Return 
+	012 Call 0x25A10A4
+

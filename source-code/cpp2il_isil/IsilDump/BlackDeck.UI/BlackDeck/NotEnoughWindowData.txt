@@ -1,0 +1,55 @@
+Type: BlackDeck.NotEnoughWindowData
+
+Method: BlackDeck.UI.NotEnoughWindows+NotEnoughWindowType get_WindowType()
+
+Disassembly:
+	0x02F0C68C MOVZ W8, 0x1
+	0x02F0C690 STRB W8, [X21 + 0xCDA]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_ResourceNeeded()
+
+Disassembly:
+	0x02F0C694 LDR X0, [X20]
+	0x02F0C698 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.UI.NotEnoughWindows+NotEnoughWindowType windowType, System.Int32 resourceNeeded = 1)
+
+Disassembly:
+	0x02F0C69C CBNZ W8, 0x2F0C6A4
+	0x02F0C6A0 BL 0x259CF84
+	0x02F0C6A4 ADRP X21, 0x3513000
+	0x02F0C6A8 LDRB W8, [X21 + 0xEA5]
+	0x02F0C6AC CBNZ W8, 0x2F0C6C4
+	0x02F0C6B0 ADRP X0, 0x30AA000
+	0x02F0C6B4 LDR X0, [X0 + 0xB60]
+	0x02F0C6B8 BL 0x259CE10
+	0x02F0C6BC MOVZ W8, 0x1
+	0x02F0C6C0 STRB W8, [X21 + 0xEA5]
+	0x02F0C6C4 LDR X0, [X20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call WindowData..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+20], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

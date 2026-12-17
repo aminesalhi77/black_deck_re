@@ -1,0 +1,77 @@
+Type: UnityEngine.UIElements.StyleSheets.StyleSheetCache+SheetHandleKeyComparer
+
+Method: System.Boolean Equals(UnityEngine.UIElements.StyleSheets.StyleSheetCache+SheetHandleKey x, UnityEngine.UIElements.StyleSheets.StyleSheetCache+SheetHandleKey y)
+
+Disassembly:
+	0x05B10C2C CMP W8, 0x1
+	0x05B10C30 B.LT 0x5B10C70
+	0x05B10C34 LDR X1, [X23]
+	0x05B10C38 BL 0x3DED73C
+	0x05B10C3C CMP W0, W21
+	0x05B10C40 B.LE 0x5B10C70
+	0x05B10C44 CMP W0, 0x5
+	0x05B10C48 B.EQ 0x5B10C70
+
+ISIL:
+	001 Move X8, X1
+	002 ShiftRight X8, 32
+	003 And X8, X8, 0x7FFFFFFF
+	004 Move X9, X2
+	005 ShiftRight X9, 32
+	006 And X9, X9, 0x7FFFFFFF
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 NotImplemented "Instruction CSET not yet implemented."
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 And W0, W10, W8
+	012 Return X0
+
+Method: System.Int32 GetHashCode(UnityEngine.UIElements.StyleSheets.StyleSheetCache+SheetHandleKey key)
+
+Disassembly:
+	0x05B10C4C MOV X0, X19
+	0x05B10C50 BL 0x5B11314
+	0x05B10C54 LDR X0, [X19 + 0x20]
+	0x05B10C58 CBZ X0, 0x5B10D08
+	0x05B10C5C LDR W8, [X0 + 0x18]
+	0x05B10C60 CMP W8, 0x1
+	0x05B10C64 B.GE 0x5B10C34
+	0x05B10C68 MOV W0, W31
+	0x05B10C6C B 0x5B10C3C
+	0x05B10C70 LDR X0, [X19 + 0x20]
+	0x05B10C74 CBZ X0, 0x5B10D08
+	0x05B10C78 LDR X2, [X25]
+	0x05B10C7C MOV W1, W21
+	0x05B10C80 BL 0x3DED824
+	0x05B10C84 ADD X8, X31, 0x8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move [X31+8], X1
+	005 Add X0, X31, 8
+	006 Move X1, X31
+	007 Add X20, X31, 8
+	008 Call Int32.GetHashCode, X0
+	009 Move W19, W0
+	010 Or X0, X20, 7
+	011 Move X1, X31
+	012 Call Int32.GetHashCode, X0
+	013 Xor W0, W0, W19
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05B10C24 CBZ X0, 0x5B10D08
+	0x05B10C28 LDR W8, [X0 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

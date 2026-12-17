@@ -1,0 +1,30 @@
+Type: BlackDeck.UI.FeatureUnlockWindowData
+
+Method: System.Void .ctor(BlackDeck.ConfigEnums+LockFeature feature)
+
+Disassembly:
+	0x02F6CC64 CBZ W8, 0x2F6CD54
+	0x02F6CC68 ADRP X21, 0x3049000
+	0x02F6CC6C LDR X21, [X21 + 0xF50]
+	0x02F6CC70 LDR X20, [X19 + 0x18]
+	0x02F6CC74 LDR X0, [X21]
+	0x02F6CC78 LDR W8, [X0 + 0xE0]
+	0x02F6CC7C CBNZ W8, 0x2F6CC84
+	0x02F6CC80 BL 0x259CF84
+	0x02F6CC84 MOVZ W0, 0xC
+	0x02F6CC88 MOV X1, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call WindowData..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

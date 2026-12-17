@@ -1,0 +1,82 @@
+Type: DG.Tweening.Color2
+
+Method: System.Void .ctor(UnityEngine.Color ca, UnityEngine.Color cb)
+
+Disassembly:
+	0x033BFC34 LDR X0, [X20]
+	0x033BFC38 LDR W8, [X0 + 0xE0]
+	0x033BFC3C CBNZ W8, 0x33BFC44
+	0x033BFC40 BL 0x259CF84
+	0x033BFC44 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0], S0
+	002 Move [X0+8], S1
+	003 Move [X0+8], S2
+	004 Move [X0+16], S3
+	005 Move [X0+16], S4
+	006 Move [X0+24], S5
+	007 Move [X0+24], S6
+	008 Move [X0+32], S7
+	009 Return 
+
+Method: DG.Tweening.Color2 op_Addition(DG.Tweening.Color2 c1, DG.Tweening.Color2 c2)
+
+Disassembly:
+	0x033BFC48 MOV X0, X31
+	0x033BFC4C LDR X30, [X31], #0x20
+	0x033BFC50 B 0x33E5D40
+	0x033BFC54 STR X30, [X31 - 0x20]!
+	0x033BFC58 STP X20, X19, [X31 + 0x10]
+	0x033BFC5C ADRP X20, 0x3065000
+
+ISIL:
+	001 Move V0, [X0]
+	002 Move V1, [X0+16]
+	003 Move V2, [X1]
+	004 Move V3, [X1+16]
+	005 Add V0, V0, V2
+	006 Add V1, V1, V3
+	007 Move [X8], V0
+	008 Move [X8+8], V1
+	009 Return X0
+
+Method: DG.Tweening.Color2 op_Subtraction(DG.Tweening.Color2 c1, DG.Tweening.Color2 c2)
+
+Disassembly:
+	0x033BFC60 LDRB W8, [X20 + 0xCE1]
+	0x033BFC64 MOV X19, X0
+	0x033BFC68 TBNZ X8, 0x0, 0x33BFC8C
+	0x033BFC6C ADRP X0, 0x2C28000
+	0x033BFC70 LDR X0, [X0 + 0xD00]
+	0x033BFC74 BL 0x259CE10
+
+ISIL:
+	001 Move V0, [X0]
+	002 Move V1, [X0+16]
+	003 Move V2, [X1]
+	004 Move V3, [X1+16]
+	005 Subtract V0, V0, V2
+	006 Subtract V1, V1, V3
+	007 Move [X8], V0
+	008 Move [X8+8], V1
+	009 Return X0
+
+Method: DG.Tweening.Color2 op_Multiply(DG.Tweening.Color2 c1, System.Single f)
+
+Disassembly:
+	0x033BFC78 ADRP X0, 0x2C3A000
+	0x033BFC7C LDR X0, [X0 + 0xF58]
+	0x033BFC80 BL 0x259CE10
+	0x033BFC84 MOVZ W8, 0x1
+	0x033BFC88 STRB W8, [X20 + 0xCE1]
+
+ISIL:
+	001 Move V1, [X0]
+	002 Move V2, [X0+16]
+	003 NotImplemented "Instruction INVALID not yet implemented."
+	004 NotImplemented "Instruction INVALID not yet implemented."
+	005 Move [X8], V1
+	006 Move [X8+8], V0
+	007 Return X0
+

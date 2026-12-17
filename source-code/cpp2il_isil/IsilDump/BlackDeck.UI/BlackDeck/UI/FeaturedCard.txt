@@ -1,0 +1,131 @@
+Type: BlackDeck.UI.FeaturedCard
+
+Method: System.Void Setup(UnityEngine.Events.UnityAction onTap, System.String labelText)
+
+Disassembly:
+	0x031C0690 ADD X10, X10, 0x8
+	0x031C0694 LDUR X11, [X10 - 0x8]
+	0x031C0698 CMP X11, X1
+	0x031C069C B.EQ 0x31C06D0
+	0x031C06A0 SUBS X9, X9, 0x1
+	0x031C06A4 ADD X10, X10, 0x10
+	0x031C06A8 B.NE 0x31C0694
+	0x031C06AC MOVZ W2, 0x3
+	0x031C06B0 MOV X19, X0
+	0x031C06B4 BL 0x25F4600
+	0x031C06B8 B 0x31C06E4
+	0x031C06BC STR X20, [X19 + 0x10]!
+	0x031C06C0 MOV X0, X19
+	0x031C06C4 MOV X1, X20
+	0x031C06C8 BL 0x259CDBC
+	0x031C06CC B 0x31C05CC
+	0x031C06D0 LDR W9, [X10]
+	0x031C06D4 MOV X19, X0
+	0x031C06D8 ADD W9, W9, 0x3
+	0x031C06DC ADD X8, X8, W9, 0x4, SXTW
+	0x031C06E0 ADD X0, X8, 0x138
+	0x031C06E4 LDP X8, X2, [X0]
+	0x031C06E8 MOV X0, X19
+	0x031C06EC MOV X1, X20
+	0x031C06F0 BLR X8
+	0x031C06F4 B 0x31C05CC
+	0x031C06F8 MOVZ W0, 0x8
+	0x031C06FC BL 0x5C70300
+	0x031C0700 LDR X8, [X20]
+	0x031C0704 STR X8, [X0]
+	0x031C0708 ADRP X1, 0x2AB6000
+	0x031C070C ADD X1, X1, 0x6E8
+	0x031C0710 MOV X2, X31
+	0x031C0714 BL 0x5C70310
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X0+184]
+	006 Compare X8, 0
+	007 JumpIfEqual {43}
+	008 Move X20, X0
+	009 Move X0, [X8+168]
+	010 Compare X0, 0
+	011 JumpIfEqual {43}
+	012 Move X19, X2
+	013 Move X2, X31
+	014 Call UnityEvent.AddListener, X0, X1
+	015 Move X0, [X20+192]
+	016 Compare X0, 0
+	017 JumpIfEqual {43}
+	018 Move X1, X31
+	019 Call Component.get_gameObject, X0
+	020 Move X21, X0
+	021 Move X0, X19
+	022 Move X1, X31
+	023 Call String.IsNullOrEmpty, X0
+	024 Compare X21, 0
+	025 JumpIfEqual {43}
+	026 NotImplemented "Instruction ORN not yet implemented."
+	027 And W1, W8, 1
+	028 Move X0, X21
+	029 Move X2, X31
+	030 Call GameObject.SetActive, X0, X1
+	031 Move X0, [X20+192]
+	032 Compare X0, 0
+	033 JumpIfEqual {43}
+	034 Move X8, [X0]
+	035 Move X1, X19
+	036 Move X20, [X31+16]
+	037 Move X19, [X31+24]
+	038 Move X3, [X8+1368]
+	039 Move X2, [X8+1376]
+	040 Move X30, [X31+32]
+	041 Move X21, [X31+40]
+	042 CallNoReturn X3
+	043 Call 0x25A10A4
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x031C0718 MOV X20, X0
+	0x031C071C BL 0x5C702F0
+	0x031C0720 MOV X0, X20
+	0x031C0724 BL 0x2682F48
+	0x031C0728 BL 0x22DA5F4
+	0x031C072C ADD X0, X0, 0x8
+	0x031C0730 MOV X2, X31
+	0x031C0734 B 0x57D69E8
+	0x031C0738 STP X30, X23, [X31 - 0x30]!
+	0x031C073C STP X22, X21, [X31 + 0x10]
+	0x031C0740 STP X20, X19, [X31 + 0x20]
+	0x031C0744 ADRP X20, 0x3263000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call CardFakeUI.ResetElement, X0
+	006 Move X8, [X19+184]
+	007 Compare X8, 0
+	008 JumpIfEqual {17}
+	009 Move X0, [X8+168]
+	010 Compare X0, 0
+	011 JumpIfEqual {17}
+	012 Move X1, X31
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Call UnityEventBase.RemoveAllListeners, X0
+	016 Return 
+	017 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x031C0748 ADRP X23, 0x2DF5000
+	0x031C074C LDRB W8, [X20 + 0xC9A]
+
+ISIL:
+	001 Move X1, X31
+	002 Call CardFakeUI..ctor, X0
+	003 Return 
+

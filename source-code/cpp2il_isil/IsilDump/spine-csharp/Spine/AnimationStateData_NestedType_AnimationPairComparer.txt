@@ -1,0 +1,146 @@
+Type: Spine.AnimationStateData+AnimationPairComparer
+
+Method: System.Boolean System.Collections.Generic.IEqualityComparer<Spine.AnimationStateData.AnimationPair>.Equals(Spine.AnimationStateData+AnimationPair x, Spine.AnimationStateData+AnimationPair y)
+
+Disassembly:
+	0x051C2528 B.EQ 0x51C26A8
+	0x051C252C LDR S0, [X8 + 0x18]
+	0x051C2530 B 0x51C2600
+	0x051C2534 CBZ X20, 0x51C26AC
+	0x051C2538 LDR W8, [X20 + 0x18]
+	0x051C253C CBZ W8, 0x51C26A8
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 And W0, W8, W9
+	006 Return X0
+
+Method: System.Int32 System.Collections.Generic.IEqualityComparer<Spine.AnimationStateData.AnimationPair>.GetHashCode(Spine.AnimationStateData+AnimationPair obj)
+
+Disassembly:
+	0x051C2540 CMP W8, 0x1
+	0x051C2544 STR W31, [X20 + 0x20]
+	0x051C2548 B.EQ 0x51C26A8
+	0x051C254C CMP W8, 0x2
+	0x051C2550 STR W31, [X20 + 0x24]
+	0x051C2554 B.LS 0x51C26A8
+	0x051C2558 CMP W8, 0x3
+	0x051C255C STR W31, [X20 + 0x28]
+	0x051C2560 B.EQ 0x51C26A8
+	0x051C2564 MOVZ W9, 0x3F800000
+	0x051C2568 CMP W8, 0x4
+	0x051C256C STR W9, [X20 + 0x2C]
+	0x051C2570 B.LS 0x51C26A8
+	0x051C2574 CMP W8, 0x5
+	0x051C2578 STR W9, [X20 + 0x30]
+	0x051C257C B.EQ 0x51C26A8
+	0x051C2580 MOVZ W9, 0x3F800000
+	0x051C2584 CMP W8, 0x6
+	0x051C2588 STR W9, [X20 + 0x34]
+	0x051C258C B.LS 0x51C26A8
+	0x051C2590 CMP W8, 0x7
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {27}
+	006 Move X8, [X1]
+	007 Move X0, X1
+	008 Move X19, X2
+	009 Move X9, [X8+344]
+	010 Move X8, [X8+352]
+	011 Move X1, X8
+	012 NotImplemented "Instruction BLR not yet implemented."
+	013 Compare X19, 0
+	014 JumpIfEqual {27}
+	015 Move X8, [X19]
+	016 Move W20, W0
+	017 Move X0, X19
+	018 Move X9, [X8+344]
+	019 Move X1, [X8+352]
+	020 NotImplemented "Instruction BLR not yet implemented."
+	021 Add W8, W20, W20
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Xor W0, W0, W8
+	025 Move X30, [X31+32]
+	026 Return X0
+	027 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x051C2594 FMOV S0, W31
+	0x051C2598 STR W9, [X20 + 0x38]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x051C259C B.NE 0x51C2610
+	0x051C25A0 B 0x51C26A8
+	0x051C25A4 B.LS 0x51C26A8
+	0x051C25A8 LDR S0, [X8 + 0x24]
+	0x051C25AC CMP W9, 0x2
+	0x051C25B0 STR S0, [X20 + 0x24]
+	0x051C25B4 B.EQ 0x51C26A8
+	0x051C25B8 LDR S0, [X8 + 0x18]
+	0x051C25BC CMP W9, 0x3
+	0x051C25C0 STR S0, [X20 + 0x28]
+	0x051C25C4 B.LS 0x51C26A8
+	0x051C25C8 LDR S0, [X8 + 0x24]
+	0x051C25CC CMP W9, 0x4
+	0x051C25D0 STR S0, [X20 + 0x2C]
+	0x051C25D4 B.EQ 0x51C26A8
+	0x051C25D8 LDR S0, [X8 + 0x18]
+	0x051C25DC CMP W9, 0x5
+	0x051C25E0 STR S0, [X20 + 0x30]
+	0x051C25E4 B.LS 0x51C26A8
+	0x051C25E8 ADD X10, X8, 0x1C
+	0x051C25EC LDR S0, [X10]
+	0x051C25F0 CMP W9, 0x6
+	0x051C25F4 STR S0, [X20 + 0x34]
+	0x051C25F8 B.EQ 0x51C26A8
+	0x051C25FC LDR S0, [X8 + 0x20]
+	0x051C2600 CMP W9, 0x7
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x126FC1D]
+	005 Move X20, [0xE6EE18]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xE6EE18]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+3101], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+

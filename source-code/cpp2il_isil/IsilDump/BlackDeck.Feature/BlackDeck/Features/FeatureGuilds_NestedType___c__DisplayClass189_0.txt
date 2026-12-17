@@ -1,0 +1,39 @@
+Type: BlackDeck.Features.FeatureGuilds+<>c__DisplayClass189_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02DB98D8 LDR X9, [X9]
+	0x02DB98DC STR X31, [X31]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetUserGuildRole>b__0(BlackDeck.NetworkUserInfo u)
+
+Disassembly:
+	0x02DBBB94 BL 0x259CE10
+	0x02DBBB98 MOVZ W8, 0x1
+	0x02DBBB9C STRB W8, [X20 + 0xF34]
+	0x02DBBBA0 LDR X19, [X19 + 0x8]
+	0x02DBBBA4 CBZ X19, 0x2DBBC0C
+	0x02DBBBA8 ADRP X10, 0x3201000
+	0x02DBBBAC LDR X8, [X19]
+	0x02DBBBB0 LDR X10, [X10 + 0x5F8]
+	0x02DBBBB4 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+16]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

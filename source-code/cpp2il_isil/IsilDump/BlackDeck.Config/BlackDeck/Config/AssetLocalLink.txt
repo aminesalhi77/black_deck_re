@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.AssetLocalLink
+
+Method: System.String get_RemoteAsset()
+
+Disassembly:
+	0x02895D68 MOV X19, X2
+	0x02895D6C MOV X20, X1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_LocalAsset()
+
+Disassembly:
+	0x02895D70 MOV X21, X0
+	0x02895D74 TBNZ X8, 0x0, 0x2895DBC
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02895D78 ADRP X0, 0x372C000
+	0x02895D7C LDR X0, [X0 + 0xC40]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

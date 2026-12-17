@@ -1,0 +1,82 @@
+Type: System.Reflection.Internal.ExternalMemoryBlock
+
+Method: System.Void .ctor(System.Object memoryOwner, System.Byte* buffer, System.Int32 size)
+
+Disassembly:
+	0x050D4648 ADRP X20, 0xF53000
+	0x050D464C ADRP X21, 0xF53000
+	0x050D4650 MOV X19, X8
+	0x050D4654 LDRB W8, [X22 + 0x281]
+	0x050D4658 LDR X20, [X20 + 0x8E8]
+	0x050D465C LDR X21, [X21 + 0x8F0]
+	0x050D4660 TBNZ X8, 0x0, 0x50D4684
+	0x050D4664 ADRP X0, 0xF53000
+	0x050D4668 LDR X0, [X0 + 0x8F0]
+	0x050D466C BL 0x259CE10
+	0x050D4670 ADRP X0, 0xF53000
+	0x050D4674 LDR X0, [X0 + 0x8E8]
+	0x050D4678 BL 0x259CE10
+	0x050D467C MOVZ W8, 0x1
+	0x050D4680 STRB W8, [X22 + 0x281]
+	0x050D4684 LDR X1, [X20]
+	0x050D4688 LDR X3, [X21]
+	0x050D468C STP X31, X31, [X19]
+	0x050D4690 STR X31, [X19 + 0x10]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move X0, X22
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+8], X20
+	017 Move [X22+16], W19
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Return 
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x050D4694 MOV X0, X19
+	0x050D4698 LDP X20, X19, [X31 + 0x20]
+	0x050D469C LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+24], X31
+	002 Move [X0+32], W31
+	003 Return 
+
+Method: System.Byte* get_Pointer()
+
+Disassembly:
+	0x050D46A0 MOVZ W2, 0x2000
+	0x050D46A4 LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_Size()
+
+Disassembly:
+	0x050D46A8 B 0x3D98580
+	0x050D46AC MOVZ W8, 0x35F0000
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+

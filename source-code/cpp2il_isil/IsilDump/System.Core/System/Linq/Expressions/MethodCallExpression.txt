@@ -1,0 +1,247 @@
+Type: System.Linq.Expressions.MethodCallExpression
+
+Method: System.Void .ctor(System.Reflection.MethodInfo method)
+
+Disassembly:
+	0x05277B7C RET
+	0x05277B80 BL 0x259D0A4
+	0x05277B84 STP X30, X21, [X31 - 0x20]!
+	0x05277B88 STP X20, X19, [X31 + 0x10]
+	0x05277B8C ADRP X21, 0x11B7000
+	0x05277B90 ADRP X20, 0xD89000
+	0x05277B94 LDRB W8, [X21 + 0x2ED]
+	0x05277B98 LDR X20, [X20 + 0x300]
+	0x05277B9C MOV W19, W0
+	0x05277BA0 TBNZ X8, 0x0, 0x5277BB8
+	0x05277BA4 ADRP X0, 0xD89000
+	0x05277BA8 LDR X0, [X0 + 0x300]
+	0x05277BAC BL 0x259CE10
+	0x05277BB0 MOVZ W8, 0x1
+	0x05277BB4 STRB W8, [X21 + 0x2ED]
+	0x05277BB8 LDR X0, [X20]
+	0x05277BBC LDR W8, [X0 + 0xE0]
+	0x05277BC0 CBNZ W8, 0x5277BCC
+	0x05277BC4 BL 0x259CF84
+	0x05277BC8 LDR X0, [X20]
+	0x05277BCC LDR X8, [X0 + 0xB8]
+	0x05277BD0 ANDS W31, W19, 0x1
+	0x05277BD4 MOVZ W9, 0xA0
+	0x05277BD8 MOVZ W10, 0x98
+	0x05277BDC CSEL X9, X10, X9, NE
+	0x05277BE0 LDR X0, [X8, X9, LSL]
+	0x05277BE4 LDP X20, X19, [X31 + 0x10]
+	0x05277BE8 LDP X30, X21, [X31], #0x20
+	0x05277BEC RET
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x11BB247]
+	007 Move X22, [0xD89F60]
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xD89F60]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+583], W8
+	018 Move X0, [X22]
+	019 Move W8, [X0+224]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0x25A0F84
+	023 Move X0, X20
+	024 Move X1, X31
+	025 Call Expression..ctor, X0
+	026 Move [X20+16], X19
+	027 Move X0, X20
+	028 Move X1, X19
+	029 Move X20, [X31+32]
+	030 Move X19, [X31+40]
+	031 Move X22, [X31+16]
+	032 Move X21, [X31+24]
+	033 Move X30, [X31+48]
+	034 Call 0x25A0DBC
+	035 Return 
+
+Method: System.Linq.Expressions.Expression GetInstance()
+
+Disassembly:
+	0x05277BF0 STR X30, [X31 - 0x20]!
+	0x05277BF4 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Linq.Expressions.ExpressionType get_NodeType()
+
+Disassembly:
+	0x05277BF8 ADRP X20, 0x11B7000
+	0x05277BFC LDRB W8, [X20 + 0x2EE]
+
+ISIL:
+	001 Move W0, 6
+	002 Return X0
+
+Method: System.Type get_Type()
+
+Disassembly:
+	0x05277C00 MOV W19, W0
+	0x05277C04 TBNZ X8, 0x0, 0x5277C34
+	0x05277C08 ADRP X0, 0xD85000
+	0x05277C0C LDR X0, [X0 + 0xF60]
+	0x05277C10 BL 0x259CE10
+	0x05277C14 ADRP X0, 0xD3F000
+	0x05277C18 LDR X0, [X0 + 0x580]
+	0x05277C1C BL 0x259CE10
+	0x05277C20 ADRP X0, 0xD89000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X2, [X8+1000]
+	007 Move X1, [X8+1008]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X2
+	010 Call 0x25A10A4
+
+Method: System.Reflection.MethodInfo get_Method()
+
+Disassembly:
+	0x05277C24 LDR X0, [X0 + 0x300]
+	0x05277C28 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Linq.Expressions.Expression get_Object()
+
+Disassembly:
+	0x05273B78 RET
+	0x05273B7C STR X30, [X31 - 0x30]!
+	0x05273B80 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X2, [X8+504]
+	003 Move X1, [X8+512]
+	004 CallNoReturn X2
+
+Method: System.Linq.Expressions.Expression Accept(System.Linq.Expressions.ExpressionVisitor visitor)
+
+Disassembly:
+	0x05277C2C MOVZ W8, 0x1
+	0x05277C30 STRB W8, [X20 + 0x2EE]
+	0x05277C34 ADD W8, W19, 0x1
+	0x05277C38 CMP W8, 0x4
+	0x05277C3C B.HI 0x5277C80
+	0x05277C40 ADRP X9, 0xFFFFFFFFFBE41000
+	0x05277C44 ADD X9, X9, 0xABB
+	0x05277C48 ADR X10, 0x10
+	0x05277C4C LDRB W11, [X9, X8, LSL]
+	0x05277C50 ADD X10, X10, X11, 0x2, LSL
+	0x05277C54 BR X10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {12}
+	004 Move X9, [X1]
+	005 Move X8, X0
+	006 Move X0, X1
+	007 Move X1, X8
+	008 Move X3, [X9+616]
+	009 Move X2, [X9+624]
+	010 Move X30, [X31+16]
+	011 CallNoReturn X3
+	012 Call 0x25A10A4
+
+Method: System.Linq.Expressions.MethodCallExpression Rewrite(System.Linq.Expressions.Expression instance, System.Collections.Generic.IReadOnlyList`1<System.Linq.Expressions.Expression> args)
+
+Disassembly:
+	0x05277C58 ADRP X19, 0xD89000
+	0x05277C5C LDR X19, [X19 + 0x300]
+	0x05277C60 LDR X0, [X19]
+	0x05277C64 LDR W8, [X0 + 0xE0]
+	0x05277C68 CBNZ W8, 0x5277C74
+	0x05277C6C BL 0x259CF84
+	0x05277C70 LDR X0, [X19]
+	0x05277C74 LDR X8, [X0 + 0xB8]
+	0x05277C78 LDR X0, [X8 + 0xA8]
+	0x05277C7C B 0x5277D64
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, X31
+	004 Call ContractUtils.get_Unreachable
+	005 Move X19, X0
+	006 Move X0, [0xDBE6B0]
+	007 Call 0x25A0E24
+	008 Move X1, X0
+	009 Move X0, X19
+	010 Call 0x25A0F74
+
+Method: System.Linq.Expressions.Expression GetArgument(System.Int32 index)
+
+Disassembly:
+	0x05277C80 ADRP X8, 0xD3F000
+	0x05277C84 LDR X8, [X8 + 0x580]
+	0x05277C88 ADD X1, X31, 0xC
+	0x05277C8C STR W19, [X31 + 0xC]
+	0x05277C90 LDR X0, [X8]
+	0x05277C94 BL 0x259CF8C
+	0x05277C98 ADRP X8, 0xD85000
+	0x05277C9C LDR X8, [X8 + 0xF60]
+	0x05277CA0 MOV X19, X0
+	0x05277CA4 LDR X8, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, X31
+	004 Call ContractUtils.get_Unreachable
+	005 Move X19, X0
+	006 Move X0, [0xDBE6B8]
+	007 Call 0x25A0E24
+	008 Move X1, X0
+	009 Move X0, X19
+	010 Call 0x25A0F74
+
+Method: System.Int32 get_ArgumentCount()
+
+Disassembly:
+	0x05277CA8 LDR W9, [X8 + 0xE0]
+	0x05277CAC CBNZ W9, 0x5277CB8
+	0x05277CB0 MOV X0, X8
+	0x05277CB4 BL 0x259CF84
+	0x05277CB8 MOV X0, X19
+	0x05277CBC MOV X1, X31
+	0x05277CC0 BL 0x525ABA4
+	0x05277CC4 B 0x5277D64
+	0x05277CC8 ADRP X19, 0xD89000
+	0x05277CCC LDR X19, [X19 + 0x300]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, X31
+	004 Call ContractUtils.get_Unreachable
+	005 Move X19, X0
+	006 Move X0, [0xDBE6C0]
+	007 Call 0x25A0E24
+	008 Move X1, X0
+	009 Move X0, X19
+	010 Call 0x25A0F74
+

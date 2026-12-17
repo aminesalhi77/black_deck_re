@@ -1,0 +1,64 @@
+Type: System.Reflection.Metadata.Ecma335.MethodTableReader
+
+Method: System.Void .ctor(System.Int32 numberOfRows, System.Int32 paramRefSize, System.Int32 stringHeapRefSize, System.Int32 blobHeapRefSize, System.Reflection.Internal.MemoryBlock containingBlock, System.Int32 containingBlockOffset)
+
+Disassembly:
+	0x050D0CC0 RET
+	0x050D0CC4 STR X30, [X31 - 0x20]!
+	0x050D0CC8 STP X20, X19, [X31 + 0x10]
+	0x050D0CCC ADRP X20, 0x135D000
+	0x050D0CD0 LDRB W8, [X20 + 0x250]
+	0x050D0CD4 MOV X19, X0
+	0x050D0CD8 TBNZ X8, 0x0, 0x50D0CF0
+	0x050D0CDC ADRP X0, 0xEE6000
+	0x050D0CE0 LDR X0, [X0 + 0x88]
+	0x050D0CE4 BL 0x259CE10
+	0x050D0CE8 MOVZ W8, 0x1
+	0x050D0CEC STRB W8, [X20 + 0x250]
+	0x050D0CF0 LDRB W8, [X19 + 0x20]
+	0x050D0CF4 CBNZ W8, 0x50D0D10
+	0x050D0CF8 ADD X0, X19, 0x10
+	0x050D0CFC MOV X1, X31
+	0x050D0D00 BL 0x259B784
+	0x050D0D04 CBZ X0, 0x50D0D10
+	0x050D0D08 MOV X1, X31
+	0x050D0D0C BL 0x4D8558C
+	0x050D0D10 ADD X0, X19, 0x38
+	0x050D0D14 MOV X1, X31
+	0x050D0D18 BL 0x259B784
+	0x050D0D1C CBZ X0, 0x50D0D6C
+	0x050D0D20 ADRP X10, 0xEE6000
+	0x050D0D24 LDR X8, [X0]
+	0x050D0D28 LDR X10, [X10 + 0x88]
+	0x050D0D2C MOV X19, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Add W9, W3, 8
+	004 Move V0, [68169650]
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Add W10, W9, W4
+	008 Move [X0+4], W8
+	009 NotImplemented "Instruction CSET not yet implemented."
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move [X0+24], W9
+	012 Move [X0+28], W10
+	013 Add W9, W10, W2
+	014 Move [X0+5], W8
+	015 NotImplemented "Instruction CSET not yet implemented."
+	016 Multiply W8, W9, W1
+	017 Move [X0+6], W10
+	018 Add X10, X8, W7
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Move [X0], W1
+	021 Move [X0+8], V0
+	022 Move [X0+32], W9
+	023 Add X9, X5, W7
+	024 Move [X0+40], X9
+	025 Move [X0+48], X8
+	026 Move X30, [X31+16]
+	027 Return 
+	028 Call Throw.OutOfBounds
+

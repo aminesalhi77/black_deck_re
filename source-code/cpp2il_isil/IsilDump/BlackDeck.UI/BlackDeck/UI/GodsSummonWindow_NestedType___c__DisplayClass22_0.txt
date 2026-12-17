@@ -1,0 +1,168 @@
+Type: BlackDeck.UI.GodsSummonWindow+<>c__DisplayClass22_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F8D274 MOV X19, X0
+	0x02F8D278 LDR X8, [X8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <SetupAltars>b__0(BlackDeck.IConfigCard c)
+
+Disassembly:
+	0x02F8D30C LDR X2, [X9]
+	0x02F8D310 STR X31, [X31 + 0x8]
+	0x02F8D314 BL 0x3BE5E78
+	0x02F8D318 CBZ X19, 0x2F8D3A8
+	0x02F8D31C ADRP X9, 0x302C000
+	0x02F8D320 LDR X8, [X19]
+	0x02F8D324 LDR X9, [X9 + 0x5E0]
+	0x02F8D328 LDR X20, [X31 + 0x8]
+	0x02F8D32C LDR X1, [X9]
+	0x02F8D330 LDRH W9, [X8 + 0x12E]
+	0x02F8D334 CBZ X9, 0x2F8D358
+	0x02F8D338 LDR X10, [X8 + 0xB0]
+	0x02F8D33C ADD X10, X10, 0x8
+	0x02F8D340 LDUR X11, [X10 - 0x8]
+	0x02F8D344 CMP X11, X1
+	0x02F8D348 B.EQ 0x2F8D368
+	0x02F8D34C SUBS X9, X9, 0x1
+	0x02F8D350 ADD X10, X10, 0x10
+	0x02F8D354 B.NE 0x2F8D340
+	0x02F8D358 MOVZ W2, 0x4A
+	0x02F8D35C MOV X0, X19
+	0x02F8D360 BL 0x25F4600
+	0x02F8D364 B 0x2F8D378
+	0x02F8D368 LDR W9, [X10]
+	0x02F8D36C ADD W9, W9, 0x4A
+	0x02F8D370 ADD X8, X8, W9, 0x4, SXTW
+	0x02F8D374 ADD X0, X8, 0x138
+	0x02F8D378 LDP X8, X4, [X0]
+	0x02F8D37C MOV X0, X19
+	0x02F8D380 MOV X1, X20
+	0x02F8D384 MOV X2, X31
+	0x02F8D388 MOV X3, X31
+	0x02F8D38C BLR X8
+	0x02F8D390 LDP X20, X19, [X31 + 0x50]
+	0x02F8D394 LDP X22, X21, [X31 + 0x40]
+	0x02F8D398 LDP X24, X23, [X31 + 0x30]
+	0x02F8D39C LDR X30, [X31 + 0x20]
+	0x02F8D3A0 ADD X31, X31, 0x60
+	0x02F8D3A4 RET
+	0x02F8D3A8 BL 0x259D0A4
+	0x02F8D3AC STR X30, [X31 - 0x10]!
+	0x02F8D3B0 LDR X8, [X0 + 0x30]
+	0x02F8D3B4 CBZ X8, 0x2F8D3C4
+	0x02F8D3B8 LDR X0, [X8 + 0x220]
+	0x02F8D3BC LDR X30, [X31], #0x10
+	0x02F8D3C0 RET
+	0x02F8D3C4 BL 0x259D0A4
+	0x02F8D3C8 SUB X31, X31, 0x90
+	0x02F8D3CC STR X30, [X31 + 0x50]
+	0x02F8D3D0 STP X24, X23, [X31 + 0x60]
+	0x02F8D3D4 STP X22, X21, [X31 + 0x70]
+	0x02F8D3D8 STP X20, X19, [X31 + 0x80]
+	0x02F8D3DC ADRP X21, 0x3496000
+	0x02F8D3E0 ADRP X23, 0x305B000
+	0x02F8D3E4 LDRB W8, [X21 + 0x45]
+	0x02F8D3E8 LDR X23, [X23 + 0x5A8]
+	0x02F8D3EC MOV X19, X1
+	0x02F8D3F0 MOV X20, X0
+	0x02F8D3F4 TBNZ X8, 0x0, 0x2F8D40C
+	0x02F8D3F8 ADRP X0, 0x305B000
+	0x02F8D3FC LDR X0, [X0 + 0x5A8]
+	0x02F8D400 BL 0x259CE10
+	0x02F8D404 MOVZ W8, 0x1
+	0x02F8D408 STRB W8, [X21 + 0x45]
+	0x02F8D40C ADD X24, X31, 0x0
+	0x02F8D410 ORR X21, X24, 0xF
+	0x02F8D414 MOVI V0.2D, 0x0
+	0x02F8D418 MOV X0, X21
+	0x02F8D41C MOV X1, X31
+	0x02F8D420 STP V0, V0, [X31 + 0x30]
+	0x02F8D424 STP V0, V0, [X31 + 0x10]
+	0x02F8D428 STR V0, [X31]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x349A02D]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x30307E0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+45], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {77}
+	018 Move X8, [X19]
+	019 Move X21, [0x30307E0]
+	020 Move X20, [X20+16]
+	021 NotImplemented "Instruction LDRH not yet implemented."
+	022 Move X1, [X21]
+	023 Compare X9, 0
+	024 JumpIfEqual {31}
+	025 Move X10, [X8+176]
+	026 Add X10, X10, 8
+	027 NotImplemented "Instruction LDUR not yet implemented."
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 Subtract X9, X9, 1
+	030 Add X10, X10, 16
+	031 Move W2, 30
+	032 Move X0, X19
+	033 Call 0x25F8600
+	034 Move W9, [X10]
+	035 Add W9, W9, 30
+	036 Add X8, X8, W9
+	037 Add X0, X8, 312
+	038 Move X8, [X0]
+	039 Move X2, [X0+8]
+	040 Move X0, X19
+	041 Move X1, X20
+	042 NotImplemented "Instruction BLR not yet implemented."
+	043 Move TEMP, X0
+	044 And TEMP, TEMP, 1
+	045 Compare TEMP, 1
+	046 JumpIfNotEqual {61}
+	047 Move X8, [X19]
+	048 Move X1, [X21]
+	049 NotImplemented "Instruction LDRH not yet implemented."
+	050 Compare X9, 0
+	051 JumpIfEqual {58}
+	052 Move X10, [X8+176]
+	053 Add X10, X10, 8
+	054 NotImplemented "Instruction LDUR not yet implemented."
+	055 NotImplemented "Instruction CMP not yet implemented."
+	056 Subtract X9, X9, 1
+	057 Add X10, X10, 16
+	058 Move W2, 6
+	059 Move X0, X19
+	060 Call 0x25F8600
+	061 Move W0, W31
+	062 Move W9, [X10]
+	063 Add W9, W9, 6
+	064 Add X8, X8, W9
+	065 Add X0, X8, 312
+	066 Move X8, [X0]
+	067 Move X1, [X0+8]
+	068 Move X0, X19
+	069 NotImplemented "Instruction BLR not yet implemented."
+	070 NotImplemented "Instruction CMP not yet implemented."
+	071 NotImplemented "Instruction CSET not yet implemented."
+	072 Move X20, [X31+16]
+	073 Move X19, [X31+24]
+	074 Move X30, [X31+32]
+	075 Move X21, [X31+40]
+	076 Return X0
+	077 Call 0x25A10A4
+

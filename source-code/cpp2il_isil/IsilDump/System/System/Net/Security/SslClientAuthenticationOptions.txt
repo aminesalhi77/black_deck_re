@@ -1,0 +1,270 @@
+Type: System.Net.Security.SslClientAuthenticationOptions
+
+Method: System.Net.Security.LocalCertificateSelectionCallback get_LocalCertificateSelectionCallback()
+
+Disassembly:
+	0x05662E04 ADRP X0, 0x9E1000
+	0x05662E08 LDR X0, [X0 + 0x8D8]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_LocalCertificateSelectionCallback(System.Net.Security.LocalCertificateSelectionCallback value)
+
+Disassembly:
+	0x05662E0C BL 0x259CE10
+	0x05662E10 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Net.Security.RemoteCertificateValidationCallback get_RemoteCertificateValidationCallback()
+
+Disassembly:
+	0x05662E14 STRB W8, [X19 + 0x42E]
+	0x05662E18 LDR X0, [X20]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.String get_TargetHost()
+
+Disassembly:
+	0x05662E1C BL 0x259CF24
+	0x05662E20 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_TargetHost(System.String value)
+
+Disassembly:
+	0x05662E24 STP X20, X19, [X31 + 0x10]
+	0x05662E28 ADRP X19, 0xDCE000
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Security.Cryptography.X509Certificates.X509CertificateCollection get_ClientCertificates()
+
+Disassembly:
+	0x05662E2C ADRP X20, 0x9E1000
+	0x05662E30 LDRB W8, [X19 + 0x42F]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_ClientCertificates(System.Security.Cryptography.X509Certificates.X509CertificateCollection value)
+
+Disassembly:
+	0x05662E34 LDR X20, [X20 + 0x8E0]
+	0x05662E38 TBNZ X8, 0x0, 0x5662E50
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void set_CertificateRevocationCheckMode(System.Security.Cryptography.X509Certificates.X509RevocationMode value)
+
+Disassembly:
+	0x05662E3C ADRP X0, 0x9E1000
+	0x05662E40 LDR X0, [X0 + 0x8E0]
+	0x05662E44 BL 0x259CE10
+	0x05662E48 MOVZ W8, 0x1
+	0x05662E4C STRB W8, [X19 + 0x42F]
+	0x05662E50 LDR X0, [X20]
+	0x05662E54 BL 0x259CF24
+	0x05662E58 STR X30, [X31 - 0x20]!
+	0x05662E5C STP X20, X19, [X31 + 0x10]
+	0x05662E60 ADRP X19, 0xDCE000
+	0x05662E64 ADRP X20, 0x9E1000
+	0x05662E68 LDRB W8, [X19 + 0x430]
+	0x05662E6C LDR X20, [X20 + 0x8E8]
+	0x05662E70 TBNZ X8, 0x0, 0x5662E88
+	0x05662E74 ADRP X0, 0x9E1000
+	0x05662E78 LDR X0, [X0 + 0x8E8]
+	0x05662E7C BL 0x259CE10
+	0x05662E80 MOVZ W8, 0x1
+	0x05662E84 STRB W8, [X19 + 0x430]
+	0x05662E88 LDR X0, [X20]
+	0x05662E8C BL 0x259CF24
+	0x05662E90 STR X30, [X31 - 0x20]!
+	0x05662E94 STP X20, X19, [X31 + 0x10]
+	0x05662E98 ADRP X19, 0xDCE000
+	0x05662E9C ADRP X20, 0x9E1000
+	0x05662EA0 LDRB W8, [X19 + 0x431]
+	0x05662EA4 LDR X20, [X20 + 0x8F0]
+	0x05662EA8 TBNZ X8, 0x0, 0x5662EC0
+	0x05662EAC ADRP X0, 0x9E1000
+	0x05662EB0 LDR X0, [X0 + 0x8F0]
+	0x05662EB4 BL 0x259CE10
+	0x05662EB8 MOVZ W8, 0x1
+	0x05662EBC STRB W8, [X19 + 0x431]
+	0x05662EC0 LDR X0, [X20]
+	0x05662EC4 BL 0x259CF24
+	0x05662EC8 STR X30, [X31 - 0x20]!
+	0x05662ECC STP X20, X19, [X31 + 0x10]
+	0x05662ED0 ADRP X19, 0xDCE000
+	0x05662ED4 ADRP X20, 0x9E1000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Move X20, [X31+16]
+	006 Move X19, [X31+24]
+	007 Move [X0+20], W1
+	008 Move X30, [X31+32]
+	009 Return 
+	010 Move X0, [0x9E5290]
+	011 Call 0x25A0E24
+	012 Move X19, X0
+	013 Move X0, [0x9E5298]
+	014 Call 0x25A0E24
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Move X2, X31
+	018 Call SR.Format, X0, X1
+	019 Move X19, X0
+	020 Move X0, [0x958790]
+	021 Call 0x25A0E24
+	022 Call 0x25A1098
+	023 Move X20, X0
+	024 Move X0, [0x9591D8]
+	025 Call 0x25A0E24
+	026 Move X2, X0
+	027 Move X0, X20
+	028 Move X1, X19
+	029 Move X3, X31
+	030 Call ArgumentException..ctor, X0, X1, X2
+	031 Move X0, [0x9E52A0]
+	032 Call 0x25A0E24
+	033 Move X1, X0
+	034 Move X0, X20
+	035 Call 0x25A0F74
+
+Method: System.Void set_EncryptionPolicy(System.Net.Security.EncryptionPolicy value)
+
+Disassembly:
+	0x05662ED8 LDRB W8, [X19 + 0x432]
+	0x05662EDC LDR X20, [X20 + 0x8F8]
+	0x05662EE0 TBNZ X8, 0x0, 0x5662EF8
+	0x05662EE4 ADRP X0, 0x9E1000
+	0x05662EE8 LDR X0, [X0 + 0x8F8]
+	0x05662EEC BL 0x259CE10
+	0x05662EF0 MOVZ W8, 0x1
+	0x05662EF4 STRB W8, [X19 + 0x432]
+	0x05662EF8 LDR X0, [X20]
+	0x05662EFC BL 0x259CF24
+	0x05662F00 STR X30, [X31 - 0x20]!
+	0x05662F04 STP X20, X19, [X31 + 0x10]
+	0x05662F08 ADRP X19, 0xDCE000
+	0x05662F0C ADRP X20, 0x9E1000
+	0x05662F10 LDRB W8, [X19 + 0x433]
+	0x05662F14 LDR X20, [X20 + 0x900]
+	0x05662F18 TBNZ X8, 0x0, 0x5662F30
+	0x05662F1C ADRP X0, 0x9E1000
+	0x05662F20 LDR X0, [X0 + 0x900]
+	0x05662F24 BL 0x259CE10
+	0x05662F28 MOVZ W8, 0x1
+	0x05662F2C STRB W8, [X19 + 0x433]
+	0x05662F30 LDR X0, [X20]
+	0x05662F34 BL 0x259CF24
+	0x05662F38 STR X30, [X31 - 0x20]!
+	0x05662F3C STP X20, X19, [X31 + 0x10]
+	0x05662F40 ADRP X19, 0xDCE000
+	0x05662F44 ADRP X20, 0x9E1000
+	0x05662F48 LDRB W8, [X19 + 0x434]
+	0x05662F4C LDR X20, [X20 + 0x908]
+	0x05662F50 TBNZ X8, 0x0, 0x5662F68
+	0x05662F54 ADRP X0, 0x9E1000
+	0x05662F58 LDR X0, [X0 + 0x908]
+	0x05662F5C BL 0x259CE10
+	0x05662F60 MOVZ W8, 0x1
+	0x05662F64 STRB W8, [X19 + 0x434]
+	0x05662F68 LDR X0, [X20]
+	0x05662F6C BL 0x259CF24
+	0x05662F70 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 Move X20, [X31+16]
+	006 Move X19, [X31+24]
+	007 Move [X0+16], W1
+	008 Move X30, [X31+32]
+	009 Return 
+	010 Move X0, [0x9E5290]
+	011 Call 0x25A0E24
+	012 Move X19, X0
+	013 Move X0, [0x9E52A8]
+	014 Call 0x25A0E24
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Move X2, X31
+	018 Call SR.Format, X0, X1
+	019 Move X19, X0
+	020 Move X0, [0x958790]
+	021 Call 0x25A0E24
+	022 Call 0x25A1098
+	023 Move X20, X0
+	024 Move X0, [0x9591D8]
+	025 Call 0x25A0E24
+	026 Move X2, X0
+	027 Move X0, X20
+	028 Move X1, X19
+	029 Move X3, X31
+	030 Call ArgumentException..ctor, X0, X1, X2
+	031 Move X0, [0x9E52B0]
+	032 Call 0x25A0E24
+	033 Move X1, X0
+	034 Move X0, X20
+	035 Call 0x25A0F74
+
+Method: System.Security.Authentication.SslProtocols get_EnabledSslProtocols()
+
+Disassembly:
+	0x05662F74 STP X20, X19, [X31 + 0x10]
+	0x05662F78 ADRP X19, 0xDCE000
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_EnabledSslProtocols(System.Security.Authentication.SslProtocols value)
+
+Disassembly:
+	0x05662F7C ADRP X20, 0x9E1000
+	0x05662F80 LDRB W8, [X19 + 0x435]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05662F84 LDR X20, [X20 + 0x910]
+	0x05662F88 TBNZ X8, 0x0, 0x5662FA0
+	0x05662F8C ADRP X0, 0x9E1000
+	0x05662F90 LDR X0, [X0 + 0x910]
+
+ISIL:
+	001 Move W8, 1
+	002 Move X1, X31
+	003 Move [X0+28], W8
+	004 Call Object..ctor, X0
+	005 Return 
+

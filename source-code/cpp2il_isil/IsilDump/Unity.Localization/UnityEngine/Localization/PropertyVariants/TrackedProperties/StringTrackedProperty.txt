@@ -1,0 +1,69 @@
+Type: UnityEngine.Localization.PropertyVariants.TrackedProperties.StringTrackedProperty
+
+Method: System.String ConvertFromString(System.String value)
+
+Disassembly:
+	0x05861498 LDRSW X9, [X10]
+	0x0586149C ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Move X0, X1
+	002 Return X0
+
+Method: System.String ConvertToString(System.String value)
+
+Disassembly:
+	0x058614A0 ADD X0, X8, 0x138
+	0x058614A4 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X0, X1
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x058614A8 MOV X0, X21
+	0x058614AC BLR X8
+	0x058614B0 CBNZ X22, 0x58614BC
+	0x058614B4 MOV X0, X19
+	0x058614B8 BL 0x2682F48
+	0x058614BC MOV X0, X22
+	0x058614C0 BL 0x259D09C
+	0x058614C4 BL 0x22DA5F4
+	0x058614C8 STP X30, X21, [X31 - 0x20]!
+	0x058614CC STP X20, X19, [X31 + 0x10]
+	0x058614D0 ADRP X20, 0xBD0000
+	0x058614D4 ADRP X21, 0x7EE000
+	0x058614D8 LDRB W8, [X20 + 0x7CB]
+	0x058614DC LDR X21, [X21 + 0x770]
+	0x058614E0 MOV X19, X1
+	0x058614E4 TBNZ X8, 0x0, 0x58614FC
+	0x058614E8 ADRP X0, 0x7EE000
+	0x058614EC LDR X0, [X0 + 0x770]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xBD47B0]
+	006 Move X21, [0x7F24C8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x7F24C8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1968], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call TrackedProperty`1<Object>..ctor, X0
+	023 Return 
+

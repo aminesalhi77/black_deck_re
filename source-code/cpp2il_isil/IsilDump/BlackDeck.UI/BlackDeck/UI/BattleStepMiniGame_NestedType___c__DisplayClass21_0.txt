@@ -1,0 +1,52 @@
+Type: BlackDeck.UI.BattleStepMiniGame+<>c__DisplayClass21_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x030F4BEC CBNZ W9, 0x30F4BF4
+	0x030F4BF0 BL 0x259CF84
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <ShowCommonLoot>b__0()
+
+Disassembly:
+	0x030F4BF4 FMOV S0, 1
+	0x030F4BF8 MOV X0, X20
+	0x030F4BFC MOV X1, X31
+	0x030F4C00 BL 0x28B0098
+	0x030F4C04 LDR X0, [X19 + 0x90]
+	0x030F4C08 CBZ X0, 0x30F4DE4
+	0x030F4C0C FMOV S0, 1
+	0x030F4C10 MOV X1, X31
+	0x030F4C14 BL 0x5BCE75C
+	0x030F4C18 MOV X0, X19
+	0x030F4C1C MOV W1, W31
+	0x030F4C20 BL 0x30F44D0
+	0x030F4C24 LDR X0, [X19 + 0x80]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Move X1, X31
+	006 Call TweenExtensions.IsActive, X0
+	007 Move TEMP, X0
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfNotEqual {17}
+	011 Move X0, [X19+16]
+	012 Move X1, X31
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Call TweenExtensions.IsPlaying, X0
+	016 Return X0
+	017 Move W0, W31
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Return X0
+

@@ -1,0 +1,83 @@
+Type: BlackDeck.UI.TableCell
+
+Method: System.Void Setup(System.String text, UnityEngine.Color color)
+
+Disassembly:
+	0x0329D218 ADD X0, X8, 0x138
+	0x0329D21C LDP X8, X2, [X0]
+	0x0329D220 MOV X0, X21
+	0x0329D224 MOV W1, W19
+	0x0329D228 BLR X8
+	0x0329D22C CBZ X20, 0x329D24C
+	0x0329D230 MOV X1, X0
+	0x0329D234 MOV X0, X20
+	0x0329D238 LDP X20, X19, [X31 + 0x20]
+	0x0329D23C LDP X22, X21, [X31 + 0x10]
+	0x0329D240 MOV X2, X31
+	0x0329D244 LDR X30, [X31], #0x30
+	0x0329D248 B 0x328FBC8
+	0x0329D24C BL 0x259D0A4
+	0x0329D250 SUB X31, X31, 0x20
+	0x0329D254 STP X30, X19, [X31 + 0x10]
+	0x0329D258 STR W1, [X31 + 0xC]
+	0x0329D25C LDR X19, [X0 + 0x98]
+	0x0329D260 ADD X0, X31, 0xC
+	0x0329D264 MOV X1, X31
+	0x0329D268 BL 0x4E0F13C
+	0x0329D26C CBZ X19, 0x329D294
+	0x0329D270 LDR X8, [X19]
+	0x0329D274 MOV X1, X0
+	0x0329D278 MOV X0, X19
+	0x0329D27C LDR X9, [X8 + 0x558]
+	0x0329D280 LDR X2, [X8 + 0x560]
+	0x0329D284 BLR X9
+
+ISIL:
+	001 Move [X31-48], D11
+	002 Move [X31-40], D10
+	003 Move [X31+16], D9
+	004 Move [X31+24], D8
+	005 Move [X31+32], X30
+	006 Move [X31+40], X19
+	007 Move X19, X0
+	008 Move X0, [X0+80]
+	009 Compare X0, 0
+	010 JumpIfEqual {36}
+	011 Move X8, [X0]
+	012 Move V8, V3
+	013 Move V9, V2
+	014 Move V10, V1
+	015 Move X9, [X8+1368]
+	016 Move X2, [X8+1376]
+	017 Move V11, V0
+	018 NotImplemented "Instruction BLR not yet implemented."
+	019 Move X0, [X19+88]
+	020 Compare X0, 0
+	021 JumpIfEqual {36}
+	022 Move X8, [X0]
+	023 Move V2, V9
+	024 Move V3, V8
+	025 Move X30, [X31+32]
+	026 Move X19, [X31+40]
+	027 Move X2, [X8+680]
+	028 Move X1, [X8+688]
+	029 Move D9, [X31+16]
+	030 Move D8, [X31+24]
+	031 Move V0, V11
+	032 Move V1, V10
+	033 Move D11, [X31+48]
+	034 Move D10, [X31+56]
+	035 CallNoReturn X2
+	036 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0329D470 ADRP X0, 0x2D1C000
+	0x0329D474 LDR X0, [X0 + 0x7E0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call PoolElement..ctor, X0
+	003 Return 
+

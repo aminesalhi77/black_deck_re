@@ -1,0 +1,52 @@
+Type: BlackDeck.Data.DataLogicUtils+<>c__DisplayClass158_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0299C880 CBZ X9, 0x299C8A4
+	0x0299C884 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <ValidateMail>b__0(BlackDeck.MailLetterConfig l)
+
+Disassembly:
+	0x0299C888 ADD X10, X10, 0x8
+	0x0299C88C LDUR X11, [X10 - 0x8]
+	0x0299C890 CMP X11, X1
+	0x0299C894 B.EQ 0x299C8B4
+	0x0299C898 SUBS X9, X9, 0x1
+	0x0299C89C ADD X10, X10, 0x10
+	0x0299C8A0 B.NE 0x299C88C
+	0x0299C8A4 MOVZ W2, 0x3
+	0x0299C8A8 B 0x299C70C
+	0x0299C8AC STR X20, [X19 + 0x10]!
+	0x0299C8B0 B 0x299C71C
+	0x0299C8B4 LDR W9, [X10]
+	0x0299C8B8 ADD W9, W9, 0x3
+	0x0299C8BC B 0x299C734
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {19}
+	005 Move X8, [X0+16]
+	006 Compare X8, 0
+	007 JumpIfEqual {19}
+	008 Move X0, [X8+16]
+	009 Move X19, [X1+24]
+	010 Move X1, X31
+	011 Call ObscuredString.op_Implicit, X0
+	012 Move X1, X0
+	013 Move X0, X19
+	014 Move X2, X31
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Call String.op_Equality, X0, X1
+	018 Return X0
+	019 Call 0x25A10A4
+

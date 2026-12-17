@@ -1,0 +1,112 @@
+Type: Newtonsoft.Json.Serialization.KebabCaseNamingStrategy
+
+Method: System.Void .ctor(System.Boolean processDictionaryKeys, System.Boolean overrideSpecifiedNames)
+
+Disassembly:
+	0x04F33118 LDR X4, [X8 + 0x648]
+	0x04F3311C LDR X3, [X8 + 0x650]
+	0x04F33120 BR X4
+	0x04F33124 MOV W0, W31
+	0x04F33128 RET
+	0x04F3312C LDR X8, [X0]
+	0x04F33130 LDR X3, [X8 + 0x5E8]
+	0x04F33134 LDR X2, [X8 + 0x5F0]
+	0x04F33138 BR X3
+	0x04F3313C LDR X0, [X0 + 0x60]
+	0x04F33140 RET
+	0x04F33144 STP X30, X21, [X31 - 0x20]!
+	0x04F33148 STP X20, X19, [X31 + 0x10]
+	0x04F3314C ADRP X21, 0x14F9000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 And W8, W20, 1
+	011 And W9, W19, 1
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move [X21+16], W8
+	015 Move [X21+18], W9
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Return 
+
+Method: System.Void .ctor(System.Boolean processDictionaryKeys, System.Boolean overrideSpecifiedNames, System.Boolean processExtensionDataNames)
+
+Disassembly:
+	0x04F33158 MOV X20, X0
+	0x04F3315C TBNZ X8, 0x0, 0x4F33174
+	0x04F33160 ADRP X0, 0x10E8000
+	0x04F33164 LDR X0, [X0 + 0x138]
+	0x04F33168 BL 0x259CE10
+	0x04F3316C MOVZ W8, 0x1
+	0x04F33170 STRB W8, [X21 + 0x8F]
+	0x04F33174 CBZ X19, 0x4F33198
+	0x04F33178 ADRP X8, 0x10E8000
+	0x04F3317C LDR X8, [X8 + 0x138]
+	0x04F33180 LDR X0, [X20 + 0x60]
+	0x04F33184 MOV X1, X19
+	0x04F33188 LDP X20, X19, [X31 + 0x10]
+	0x04F3318C LDR X2, [X8]
+	0x04F33190 LDP X30, X21, [X31], #0x20
+	0x04F33194 B 0x36459EC
+	0x04F33198 LDP X20, X19, [X31 + 0x10]
+	0x04F3319C MOVN W0, 0x0
+	0x04F331A0 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W21, W1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 And W8, W21, 1
+	013 And W9, W20, 1
+	014 And W10, W19, 1
+	015 Move [X22+16], W8
+	016 Move [X22+18], W9
+	017 Move [X22+17], W10
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04F331A4 RET
+	0x04F331A8 LDR X0, [X0 + 0x58]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.String ResolvePropertyName(System.String name)
+
+Disassembly:
+	0x04F331AC RET
+	0x04F331B0 MOVZ W0, 0x3
+	0x04F331B4 RET
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call StringUtils.ToKebabCase, X0
+	004 Return X0
+

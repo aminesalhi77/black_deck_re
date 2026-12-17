@@ -1,0 +1,42 @@
+Type: System.Decimal+DecCalc+Buf12
+
+Method: System.UInt64 get_Low64()
+
+Disassembly:
+	0x04E78E40 LDR W8, [X0 + 0xE0]
+	0x04E78E44 CBNZ W8, 0x4E78E4C
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Void set_Low64(System.UInt64 value)
+
+Disassembly:
+	0x04E78E48 BL 0x259CF84
+	0x04E78E4C MUL W8, W27, W24
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.UInt64 get_High64()
+
+Disassembly:
+	0x04E78E30 LDR W27, [X31 + 0x30]
+	0x04E78E34 CMP W27, 0x64
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Return X0
+
+Method: System.Void set_High64(System.UInt64 value)
+
+Disassembly:
+	0x04E78E38 B.LT 0x4E78DE0
+	0x04E78E3C LDR X0, [X23]
+
+ISIL:
+	001 Move [X0+4], X1
+	002 Return 
+

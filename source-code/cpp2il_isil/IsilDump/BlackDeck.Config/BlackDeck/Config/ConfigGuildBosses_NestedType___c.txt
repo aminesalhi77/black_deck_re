@@ -1,0 +1,141 @@
+Type: BlackDeck.Config.ConfigGuildBosses+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x02886EF4 B 0x2886F0C
+	0x02886EF8 B 0x2886F0C
+	0x02886EFC B 0x2886F0C
+	0x02886F00 B 0x2886F0C
+	0x02886F04 B 0x2886F0C
+	0x02886F08 B 0x2886F0C
+	0x02886F0C CMP W1, 0x1
+	0x02886F10 B.NE 0x2886FA0
+	0x02886F14 BL 0x5C702E0
+	0x02886F18 LDR X22, [X0]
+	0x02886F1C BL 0x5C702F0
+	0x02886F20 MOV W23, W31
+	0x02886F24 CBNZ X21, 0x2886E54
+	0x02886F28 B 0x2886EB4
+	0x02886F2C ADRP X8, 0x373A000
+	0x02886F30 LDR X8, [X8 + 0xB40]
+	0x02886F34 ADD X0, X31, 0x30
+	0x02886F38 LDR X1, [X8]
+	0x02886F3C BL 0x47B9804
+	0x02886F40 LDR X0, [X20]
+	0x02886F44 LDR W22, [X31 + 0x14]
+	0x02886F48 CBZ X0, 0x288702C
+	0x02886F4C ADRP X8, 0x373B000
+	0x02886F50 LDR X8, [X8 + 0x2B0]
+	0x02886F54 ADD X2, X31, 0x48
+	0x02886F58 MOV W1, W22
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x3B9E3C5]
+	005 Move X20, [0x373EF60]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x373EF60]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+965], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02886F5C LDR X3, [X8]
+	0x02886F60 BL 0x45B4198
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: BlackDeck.ConfigEnums+GuildBossType <GetGuildBoss>b__17_0(BlackDeck.Config.ConfigGuildBoss b)
+
+Disassembly:
+	0x02886F64 LDR X0, [X31 + 0x48]
+	0x02886F68 LDP X20, X19, [X31 + 0xA0]
+	0x02886F6C LDP X22, X21, [X31 + 0x90]
+	0x02886F70 LDP X24, X23, [X31 + 0x80]
+	0x02886F74 LDP X26, X25, [X31 + 0x70]
+	0x02886F78 LDP X28, X27, [X31 + 0x60]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {7}
+	004 Move W0, [X1+24]
+	005 Move X30, [X31+16]
+	006 Return X0
+	007 Call 0x25A10A4
+
+Method: BlackDeck.Config.ConfigGuildBoss <GetGuildBoss>b__17_1(BlackDeck.Config.ConfigGuildBoss b)
+
+Disassembly:
+	0x02886F7C LDP X29, X30, [X31 + 0x50]
+	0x02886F80 ADD X31, X31, 0xB0
+
+ISIL:
+	001 Move X0, X1
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+GuildBossDifficulty <GetUpgradeAfterBattle>b__18_0(BlackDeck.Config.ConfigGuildBossUpgradeAfterBattle u)
+
+Disassembly:
+	0x02886F84 RET
+	0x02886F88 ADRP X8, 0x373A000
+	0x02886F8C LDR X8, [X8 + 0xB40]
+	0x02886F90 ADD X0, X31, 0x30
+	0x02886F94 LDR X1, [X8]
+	0x02886F98 BL 0x47B9804
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {7}
+	004 Move W0, [X1+16]
+	005 Move X30, [X31+16]
+	006 Return X0
+	007 Call 0x25A10A4
+
+Method: BlackDeck.Config.DataCardUpgradeAfterBattleConfig <GetUpgradeAfterBattle>b__18_1(BlackDeck.Config.ConfigGuildBossUpgradeAfterBattle u)
+
+Disassembly:
+	0x02886F9C B 0x2886F68
+	0x02886FA0 STP X1, X0, [X31]
+	0x02886FA4 MOV X22, X31
+	0x02886FA8 CBZ X21, 0x288700C
+	0x02886FAC LDR X8, [X21]
+	0x02886FB0 ADRP X10, 0x3730000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {7}
+	004 Move X0, [X1+24]
+	005 Move X30, [X31+16]
+	006 Return X0
+	007 Call 0x25A10A4
+

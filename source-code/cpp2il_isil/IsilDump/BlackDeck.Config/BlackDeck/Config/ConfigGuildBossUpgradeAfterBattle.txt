@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.ConfigGuildBossUpgradeAfterBattle
+
+Method: BlackDeck.ConfigEnums+GuildBossDifficulty get_Difficulty()
+
+Disassembly:
+	0x02887440 CBNZ X8, 0x28874F8
+	0x02887444 LDR X8, [X20 + 0x20]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.Config.DataCardUpgradeAfterBattleConfig get_UpgradeAfterBattle()
+
+Disassembly:
+	0x02887448 CBZ X8, 0x2887518
+	0x0288744C LDR W21, [X8 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02887450 ADRP X8, 0x373A000
+	0x02887454 LDR X8, [X8 + 0x2D8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

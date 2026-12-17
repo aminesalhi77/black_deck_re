@@ -1,0 +1,299 @@
+Type: BlackDeck.Data.DataModelLiveOpsBot
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x029320C0 MOV X0, X20
+	0x029320C4 BL 0x259CF74
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Id(System.String value)
+
+Disassembly:
+	0x029320C8 STP X29, X30, [X31 - 0x60]!
+	0x029320CC STP X28, X27, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x029320D0 STP X26, X25, [X31 + 0x20]
+	0x029320D4 STP X24, X23, [X31 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Name(System.String value)
+
+Disassembly:
+	0x029320D8 STP X22, X21, [X31 + 0x40]
+	0x029320DC STP X20, X19, [X31 + 0x50]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Avatar()
+
+Disassembly:
+	0x029320E0 ADRP X21, 0x3AEE000
+	0x029320E4 ADRP X25, 0x3690000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_Avatar(System.String value)
+
+Disassembly:
+	0x029320E8 LDRB W8, [X21 + 0x879]
+	0x029320EC LDR X25, [X25 + 0xEE8]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_Rank()
+
+Disassembly:
+	0x029320F0 MOV X19, X1
+	0x029320F4 MOV W20, W0
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_Rank(System.Int32 value)
+
+Disassembly:
+	0x029320F8 TBNZ X8, 0x0, 0x29321AC
+	0x029320FC ADRP X0, 0x3690000
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.Int32 get_Points()
+
+Disassembly:
+	0x02932100 LDR X0, [X0 + 0xEE8]
+	0x02932104 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Void set_Points(System.Int32 value)
+
+Disassembly:
+	0x02932108 ADRP X0, 0x3694000
+	0x0293210C LDR X0, [X0 + 0x8A8]
+
+ISIL:
+	001 Move [X0+44], W1
+	002 Return 
+
+Method: System.String BlackDeck.ILiveOpsEntity.get_Id()
+
+Disassembly:
+	0x02932110 BL 0x259CE10
+	0x02932114 ADRP X0, 0x3694000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String BlackDeck.ILiveOpsEntity.get_Name()
+
+Disassembly:
+	0x02932118 LDR X0, [X0 + 0x8B0]
+	0x0293211C BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String BlackDeck.ILiveOpsEntity.get_Avatar()
+
+Disassembly:
+	0x02932120 ADRP X0, 0x3694000
+	0x02932124 LDR X0, [X0 + 0x8B8]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.ILiveOpsEntity.get_Score()
+
+Disassembly:
+	0x02932128 BL 0x259CE10
+	0x0293212C ADRP X0, 0x3694000
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.ILiveOpsEntity.get_Rank()
+
+Disassembly:
+	0x02932130 LDR X0, [X0 + 0x8C0]
+	0x02932134 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.ILiveOpsEntity.get_Position()
+
+Disassembly:
+	0x02932138 ADRP X0, 0x3687000
+	0x0293213C LDR X0, [X0 + 0x5B8]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean BlackDeck.ILiveOpsEntity.get_Subscription()
+
+Disassembly:
+	0x02932140 BL 0x259CE10
+	0x02932144 ADRP X0, 0x3690000
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Int64 BlackDeck.ILiveOpsEntity.get_UpdateTime()
+
+Disassembly:
+	0x02932148 LDR X0, [X0 + 0xE60]
+	0x0293214C BL 0x259CE10
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02932150 ADRP X0, 0x3694000
+	0x02932154 LDR X0, [X0 + 0x8C8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.String get_IdProto()
+
+Disassembly:
+	0x02932158 BL 0x259CE10
+	0x0293215C ADRP X0, 0x3694000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_IdProto(System.String value)
+
+Disassembly:
+	0x02932160 LDR X0, [X0 + 0x8D0]
+	0x02932164 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_NameProto()
+
+Disassembly:
+	0x02932168 ADRP X0, 0x3694000
+	0x0293216C LDR X0, [X0 + 0x8D8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_NameProto(System.String value)
+
+Disassembly:
+	0x02932170 BL 0x259CE10
+	0x02932174 ADRP X0, 0x3694000
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_AvatarProto()
+
+Disassembly:
+	0x02932178 LDR X0, [X0 + 0x8E0]
+	0x0293217C BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_AvatarProto(System.String value)
+
+Disassembly:
+	0x02932180 ADRP X0, 0x3694000
+	0x02932184 LDR X0, [X0 + 0x8E8]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_RankProto()
+
+Disassembly:
+	0x02932188 BL 0x259CE10
+	0x0293218C ADRP X0, 0x3694000
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_RankProto(System.Int32 value)
+
+Disassembly:
+	0x02932190 LDR X0, [X0 + 0x8F0]
+	0x02932194 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.Int32 get_ScoreProto()
+
+Disassembly:
+	0x02932198 ADRP X0, 0x3683000
+	0x0293219C LDR X0, [X0 + 0x9B8]
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Void set_ScoreProto(System.Int32 value)
+
+Disassembly:
+	0x029321A0 BL 0x259CE10
+	0x029321A4 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X0+44], W1
+	002 Return 
+

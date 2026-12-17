@@ -1,0 +1,465 @@
+Type: BlackDeck.Data.DataModelTempleRaiding
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x029321A8 STRB W8, [X21 + 0x879]
+	0x029321AC LDR X0, [X25]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Id(System.String value)
+
+Disassembly:
+	0x029321B0 LDR W8, [X0 + 0xE0]
+	0x029321B4 CBNZ W8, 0x29321C0
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_Level()
+
+Disassembly:
+	0x029321B8 BL 0x259CF84
+	0x029321BC LDR X0, [X25]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Level(System.Int32 value)
+
+Disassembly:
+	0x029321C0 LDR X8, [X0 + 0xB8]
+	0x029321C4 LDR X21, [X8]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Collections.Generic.List`1<System.Boolean> get_Field()
+
+Disassembly:
+	0x029321C8 CBZ X21, 0x2932658
+	0x029321CC ADRP X10, 0x3690000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_Field(System.Collections.Generic.List`1<System.Boolean> value)
+
+Disassembly:
+	0x029321D0 LDR X8, [X21]
+	0x029321D4 LDR X10, [X10 + 0xE60]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.List`1<BlackDeck.Data.DataModelTempleRaidingItem> get_Items()
+
+Disassembly:
+	0x029321D8 ADRP X23, 0x3694000
+	0x029321DC ADRP X22, 0x3694000
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_Items(System.Collections.Generic.List`1<BlackDeck.Data.DataModelTempleRaidingItem> value)
+
+Disassembly:
+	0x029321E0 LDRH W9, [X8 + 0x12E]
+	0x029321E4 LDR X1, [X10]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_ClosedTilesCounter()
+
+Disassembly:
+	0x029321E8 LDR X23, [X23 + 0x8F0]
+	0x029321EC LDR X22, [X22 + 0x8E8]
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_ClosedTilesCounter(System.Int32 value)
+
+Disassembly:
+	0x029321F0 CBZ X9, 0x2932214
+	0x029321F4 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X0+48], W1
+	002 Return 
+
+Method: System.Int32 get_EmptyTilesCounter()
+
+Disassembly:
+	0x029321F8 ADD X10, X10, 0x8
+	0x029321FC LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move W0, [X0+52]
+	002 Return X0
+
+Method: System.Void set_EmptyTilesCounter(System.Int32 value)
+
+Disassembly:
+	0x02932200 CMP X11, X1
+	0x02932204 B.EQ 0x2932224
+
+ISIL:
+	001 Move [X0+52], W1
+	002 Return 
+
+Method: System.Int32 get_StoneTilesCounter()
+
+Disassembly:
+	0x02932208 SUBS X9, X9, 0x1
+	0x0293220C ADD X10, X10, 0x10
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_StoneTilesCounter(System.Int32 value)
+
+Disassembly:
+	0x02932210 B.NE 0x29321FC
+	0x02932214 MOVZ W2, 0x3
+
+ISIL:
+	001 Move [X0+56], W1
+	002 Return 
+
+Method: System.Int32 get_RewardTilesCounter()
+
+Disassembly:
+	0x02932218 MOV X0, X21
+	0x0293221C BL 0x25F4600
+
+ISIL:
+	001 Move W0, [X0+60]
+	002 Return X0
+
+Method: System.Void set_RewardTilesCounter(System.Int32 value)
+
+Disassembly:
+	0x02932220 B 0x2932234
+	0x02932224 LDR W9, [X10]
+
+ISIL:
+	001 Move [X0+60], W1
+	002 Return 
+
+Method: System.Collections.Generic.IReadOnlyCollection`1<System.Boolean> BlackDeck.IDataModelTempleRaiding.get_Field()
+
+Disassembly:
+	0x02932228 ADD W9, W9, 0x3
+	0x0293222C ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelTempleRaidingItem> BlackDeck.IDataModelTempleRaiding.get_Items()
+
+Disassembly:
+	0x02932230 ADD X0, X8, 0x138
+	0x02932234 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02932238 MOV X0, X21
+	0x0293223C BLR X8
+	0x02932240 LDR X8, [X23]
+	0x02932244 MOV X21, X0
+	0x02932248 MOV X0, X8
+	0x0293224C BL 0x259D098
+	0x02932250 LDR X1, [X22]
+	0x02932254 MOV X22, X0
+	0x02932258 BL 0x3A0FFF8
+	0x0293225C CBZ X21, 0x2932658
+	0x02932260 ADRP X27, 0x3687000
+	0x02932264 ADRP X28, 0x3694000
+	0x02932268 ADRP X29, 0x3694000
+	0x0293226C LDR X27, [X27 + 0x5B8]
+	0x02932270 LDR X28, [X28 + 0x8C0]
+	0x02932274 LDR X29, [X29 + 0x8D0]
+	0x02932278 MOV W23, W31
+	0x0293227C LDR X8, [X21]
+	0x02932280 LDR X1, [X27]
+	0x02932284 LDRH W9, [X8 + 0x12E]
+	0x02932288 CBZ X9, 0x29322AC
+	0x0293228C LDR X10, [X8 + 0xB0]
+	0x02932290 ADD X10, X10, 0x8
+	0x02932294 LDUR X11, [X10 - 0x8]
+	0x02932298 CMP X11, X1
+	0x0293229C B.EQ 0x29322BC
+	0x029322A0 SUBS X9, X9, 0x1
+	0x029322A4 ADD X10, X10, 0x10
+	0x029322A8 B.NE 0x2932294
+	0x029322AC MOVZ W2, 0xD
+	0x029322B0 MOV X0, X21
+	0x029322B4 BL 0x25F4600
+	0x029322B8 B 0x29322CC
+	0x029322BC LDR W9, [X10]
+	0x029322C0 ADD W9, W9, 0xD
+	0x029322C4 ADD X8, X8, W9, 0x4, SXTW
+	0x029322C8 ADD X0, X8, 0x138
+	0x029322CC LDP X8, X1, [X0]
+	0x029322D0 MOV X0, X21
+	0x029322D4 BLR X8
+	0x029322D8 CBZ X0, 0x2932658
+	0x029322DC LDR X8, [X0]
+	0x029322E0 LDR X1, [X28]
+	0x029322E4 MOV X24, X0
+	0x029322E8 LDRH W9, [X8 + 0x12E]
+	0x029322EC CBZ X9, 0x2932310
+	0x029322F0 LDR X10, [X8 + 0xB0]
+	0x029322F4 ADD X10, X10, 0x8
+	0x029322F8 LDUR X11, [X10 - 0x8]
+	0x029322FC CMP X11, X1
+	0x02932300 B.EQ 0x2932320
+	0x02932304 SUBS X9, X9, 0x1
+	0x02932308 ADD X10, X10, 0x10
+	0x0293230C B.NE 0x29322F8
+	0x02932310 MOVZ W2, 0x2
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0x3AF2864]
+	009 Move X23, [0x3698668]
+	010 Move X20, [0x3698670]
+	011 Move X22, [0x3698678]
+	012 Move X21, [0x3698680]
+	013 Move X19, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {28}
+	018 Move X0, [0x3698680]
+	019 Call 0x25A0E10
+	020 Move X0, [0x3698670]
+	021 Call 0x25A0E10
+	022 Move X0, [0x3698668]
+	023 Call 0x25A0E10
+	024 Move X0, [0x3698678]
+	025 Call 0x25A0E10
+	026 Move W8, 1
+	027 Move [X24+2148], W8
+	028 Move X0, X19
+	029 Move X1, X31
+	030 Call Object..ctor, X0
+	031 Move X0, [X23]
+	032 Call 0x25A1098
+	033 Move X1, [X20]
+	034 Move X20, X0
+	035 Call List`1<Boolean>..ctor, X0
+	036 Move X0, X19
+	037 Move [X0+32], X20
+	038 Move X1, X20
+	039 Call 0x25A0DBC
+	040 Move X0, [X22]
+	041 Call 0x25A1098
+	042 Move X1, [X21]
+	043 Move X20, X0
+	044 Call List`1<Object>..ctor, X0
+	045 Move [X19+40], X20
+	046 Move X0, X19
+	047 Move X1, X20
+	048 Move X20, [X31+48]
+	049 Move X19, [X31+56]
+	050 Move X22, [X31+32]
+	051 Move X21, [X31+40]
+	052 Move X24, [X31+16]
+	053 Move X23, [X31+24]
+	054 Move X30, [X31+64]
+	055 Call 0x25A0DBC
+	056 Return 
+
+Method: System.String get_IdProto()
+
+Disassembly:
+	0x02932314 MOV X0, X24
+	0x02932318 BL 0x25F4600
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_IdProto(System.String value)
+
+Disassembly:
+	0x0293231C B 0x2932330
+	0x02932320 LDR W9, [X10]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_LevelProto()
+
+Disassembly:
+	0x02932324 ADD W9, W9, 0x2
+	0x02932328 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_LevelProto(System.Int32 value)
+
+Disassembly:
+	0x0293232C ADD X0, X8, 0x138
+	0x02932330 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Collections.Generic.List`1<System.Boolean> get_FieldProto()
+
+Disassembly:
+	0x02932334 MOV X0, X24
+	0x02932338 BLR X8
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_FieldProto(System.Collections.Generic.List`1<System.Boolean> value)
+
+Disassembly:
+	0x0293233C CBZ X0, 0x2932658
+	0x02932340 LDR X8, [X0]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.List`1<BlackDeck.Data.DataModelTempleRaidingItem> get_ItemsProto()
+
+Disassembly:
+	0x02932344 LDR X1, [X29]
+	0x02932348 MOV X24, X0
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_ItemsProto(System.Collections.Generic.List`1<BlackDeck.Data.DataModelTempleRaidingItem> value)
+
+Disassembly:
+	0x0293234C LDRH W9, [X8 + 0x12E]
+	0x02932350 CBZ X9, 0x2932374
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_EmptyTilesCounterProto()
+
+Disassembly:
+	0x02932354 LDR X10, [X8 + 0xB0]
+	0x02932358 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move W0, [X0+52]
+	002 Return X0
+
+Method: System.Void set_EmptyTilesCounterProto(System.Int32 value)
+
+Disassembly:
+	0x0293235C LDUR X11, [X10 - 0x8]
+	0x02932360 CMP X11, X1
+
+ISIL:
+	001 Move [X0+52], W1
+	002 Return 
+
+Method: System.Int32 get_ClosedTilesCounterProto()
+
+Disassembly:
+	0x02932364 B.EQ 0x2932384
+	0x02932368 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_ClosedTilesCounterProto(System.Int32 value)
+
+Disassembly:
+	0x0293236C ADD X10, X10, 0x10
+	0x02932370 B.NE 0x293235C
+
+ISIL:
+	001 Move [X0+48], W1
+	002 Return 
+
+Method: System.Int32 get_StoneTilesCounterProto()
+
+Disassembly:
+	0x02932374 MOV X0, X24
+	0x02932378 MOV W2, W31
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_StoneTilesCounterProto(System.Int32 value)
+
+Disassembly:
+	0x0293237C BL 0x25F4600
+	0x02932380 B 0x2932390
+
+ISIL:
+	001 Move [X0+56], W1
+	002 Return 
+
+Method: System.Int32 get_RewardTilesCounterProto()
+
+Disassembly:
+	0x02932384 LDRSW X9, [X10]
+	0x02932388 ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Move W0, [X0+60]
+	002 Return X0
+
+Method: System.Void set_RewardTilesCounterProto(System.Int32 value)
+
+Disassembly:
+	0x0293238C ADD X0, X8, 0x138
+	0x02932390 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move [X0+60], W1
+	002 Return 
+

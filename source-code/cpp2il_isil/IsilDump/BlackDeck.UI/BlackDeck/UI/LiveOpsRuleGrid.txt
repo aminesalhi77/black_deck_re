@@ -1,0 +1,99 @@
+Type: BlackDeck.UI.LiveOpsRuleGrid
+
+Method: System.Single get_CellSizeX()
+
+Disassembly:
+	0x030B47B4 MOV X1, X31
+	0x030B47B8 BL 0x59D4B04
+	0x030B47BC ADRP X8, 0x2F38000
+	0x030B47C0 LDR X25, [X20 + 0x110]
+	0x030B47C4 LDR X8, [X8 + 0xF60]
+	0x030B47C8 MOV X26, X0
+	0x030B47CC LDR X8, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+80]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move S0, [X8+104]
+	006 Move X30, [X31+16]
+	007 Return V0
+	008 Call 0x25A10A4
+
+Method: System.Single get_CellSizeY()
+
+Disassembly:
+	0x030B47D0 MOV X0, X8
+	0x030B47D4 BL 0x259D098
+	0x030B47D8 ADRP X8, 0x2F38000
+	0x030B47DC LDR X8, [X8 + 0xF48]
+	0x030B47E0 MOV X27, X0
+	0x030B47E4 LDR X1, [X8]
+	0x030B47E8 BL 0x3A0FFF8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+80]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move S0, [X8+108]
+	006 Move X30, [X31+16]
+	007 Return V0
+	008 Call 0x25A10A4
+
+Method: System.Void SetCellSize(UnityEngine.Vector2 cellSize)
+
+Disassembly:
+	0x030B47EC CBZ X25, 0x30B5ABC
+	0x030B47F0 ADRP X9, 0x2F38000
+	0x030B47F4 LDR X9, [X9 + 0xF28]
+	0x030B47F8 LDR W10, [X25 + 0x1C]
+	0x030B47FC LDR X8, [X25 + 0x10]
+	0x030B4800 LDR X9, [X9]
+	0x030B4804 ADD W10, W10, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+80]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call GridLayoutGroup.set_cellSize, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void SetConstraintCount(System.Int32 count)
+
+Disassembly:
+	0x030B4808 STR W10, [X25 + 0x1C]
+	0x030B480C CBZ X8, 0x30B5ABC
+	0x030B4810 LDRSW X10, [X25 + 0x18]
+	0x030B4814 LDR W11, [X8 + 0x18]
+	0x030B4818 CMP W10, W11
+	0x030B481C B.CS 0x30B483C
+	0x030B4820 ADD W9, W10, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+80]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X2, X31
+	006 Move X30, [X31+16]
+	007 Call GridLayoutGroup.set_constraintCount, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x030B4824 ADD X0, X8, X10, 0x3, LSL
+	0x030B4828 STR W9, [X25 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call PoolElement..ctor, X0
+	003 Return 
+

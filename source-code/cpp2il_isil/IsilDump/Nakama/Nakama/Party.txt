@@ -1,0 +1,128 @@
+Type: Nakama.Party
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x04EC26C0 LDP X24, X23, [X31 + 0x70]
+	0x04EC26C4 LDP X30, X25, [X31 + 0x60]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Id(System.String value)
+
+Disassembly:
+	0x04EC26C8 ADD X31, X31, 0xA0
+	0x04EC26CC RET
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_Open()
+
+Disassembly:
+	0x04EC26D0 BL 0x259D0A4
+	0x04EC26D4 MOV X0, X21
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Open(System.Boolean value)
+
+Disassembly:
+	0x04EC26D8 BL 0x259D09C
+	0x04EC26DC BL 0x259D0A4
+	0x04EC26E0 MOV X0, X22
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Int32 get_MaxSize()
+
+Disassembly:
+	0x04EC26E4 BL 0x259D09C
+	0x04EC26E8 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_MaxSize(System.Int32 value)
+
+Disassembly:
+	0x04EC26EC B 0x4EC26FC
+	0x04EC26F0 B 0x4EC26FC
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: Nakama.UserPresence get_SelfField()
+
+Disassembly:
+	0x04EC26F4 B 0x4EC26FC
+	0x04EC26F8 B 0x4EC26FC
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_SelfField(Nakama.UserPresence value)
+
+Disassembly:
+	0x04EC26FC MOV X24, X1
+	0x04EC2700 MOV X25, X0
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: Nakama.UserPresence get_LeaderField()
+
+Disassembly:
+	0x04EC2704 B 0x4EC2748
+	0x04EC2708 B 0x4EC2710
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_LeaderField(Nakama.UserPresence value)
+
+Disassembly:
+	0x04EC270C B 0x4EC2710
+	0x04EC2710 MOV X25, X0
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.List`1<Nakama.UserPresence> get_PresencesField()
+
+Disassembly:
+	0x04EC2714 CMP W1, 0x1
+	0x04EC2718 B.NE 0x4EC2730
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_PresencesField(System.Collections.Generic.List`1<Nakama.UserPresence> value)
+
+Disassembly:
+	0x04EC271C MOV X0, X25
+	0x04EC2720 BL 0x5C702E0
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

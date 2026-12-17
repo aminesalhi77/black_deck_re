@@ -1,0 +1,79 @@
+Type: BlackDeck.Data.DataEventLootOverflowToMail
+
+Method: System.Boolean get_IsWaitReact()
+
+Disassembly:
+	0x029E44C8 BL 0x259D098
+	0x029E44CC MOV X19, X0
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_IsWaitReact(System.Boolean value)
+
+Disassembly:
+	0x029E44D0 ADRP X0, 0x35E0000
+	0x029E44D4 LDR X0, [X0 + 0xC50]
+	0x029E44D8 BL 0x259CE24
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Boolean get_IsCards()
+
+Disassembly:
+	0x029E44DC MOV X1, X0
+	0x029E44E0 MOV X0, X19
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void set_IsCards(System.Boolean value)
+
+Disassembly:
+	0x029E44E4 MOV X2, X31
+	0x029E44E8 BL 0x4EDD6B0
+	0x029E44EC ADRP X0, 0x35E6000
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+17], W8
+	003 Return 
+
+Method: System.Boolean get_IsEquipments()
+
+Disassembly:
+	0x029E44F0 LDR X0, [X0 + 0x410]
+	0x029E44F4 BL 0x259CE24
+
+ISIL:
+	001 Move W0, [X0+18]
+	002 Return X0
+
+Method: System.Void set_IsEquipments(System.Boolean value)
+
+Disassembly:
+	0x029E44F8 MOV X1, X0
+	0x029E44FC MOV X0, X19
+	0x029E4500 BL 0x259CF74
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+18], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029E4504 BL 0x5C70320
+	0x029E4508 STP X30, X21, [X31 - 0x20]!
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

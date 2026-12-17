@@ -1,0 +1,57 @@
+Type: DG.Tweening.DOTweenModuleUI+<>c__DisplayClass18_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AEA0D8 LDP X30, X21, [X31], #0x20
+	0x02AEA0DC RET
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Vector3 <DOAnchorPos3DY>b__0()
+
+Disassembly:
+	0x02AECDC8 B.NE 0x2AECDB4
+	0x02AECDCC MOVZ W2, 0xB
+	0x02AECDD0 MOV X0, X21
+	0x02AECDD4 BL 0x25F4600
+	0x02AECDD8 B 0x2AECDEC
+	0x02AECDDC LDR W9, [X10]
+	0x02AECDE0 ADD W9, W9, 0xB
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call RectTransform.get_anchoredPosition3D, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOAnchorPos3DY>b__1(UnityEngine.Vector3 x)
+
+Disassembly:
+	0x02AECDE4 ADD X8, X8, W9, 0x4, SXTW
+	0x02AECDE8 ADD X0, X8, 0x138
+	0x02AECDEC LDP X8, X1, [X0]
+	0x02AECDF0 MOV X0, X21
+	0x02AECDF4 BLR X8
+	0x02AECDF8 CBZ X0, 0x2AED60C
+	0x02AECDFC LDR X8, [X0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call RectTransform.set_anchoredPosition3D, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

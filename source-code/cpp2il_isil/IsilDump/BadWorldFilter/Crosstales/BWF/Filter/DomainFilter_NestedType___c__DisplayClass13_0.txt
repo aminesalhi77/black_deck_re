@@ -1,0 +1,46 @@
+Type: Crosstales.BWF.Filter.DomainFilter+<>c__DisplayClass13_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026EBFC8 BLR X8
+	0x026EBFCC MOV X1, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <Contains>b__0(System.Text.RegularExpressions.Regex domainRegex)
+
+Disassembly:
+	0x026EBFD0 ADD X0, X19, 0x110
+	0x026EBFD4 STR X1, [X19 + 0x110]
+	0x026EBFD8 BL 0x259CDBC
+	0x026EBFDC LDRB W8, [X23 + 0xB62]
+	0x026EBFE0 CBNZ W8, 0x26EBFF8
+	0x026EBFE4 ADRP X0, 0x38CB000
+	0x026EBFE8 LDR X0, [X0 + 0xB60]
+	0x026EBFEC BL 0x259CE10
+	0x026EBFF0 MOVZ W8, 0x1
+	0x026EBFF4 STRB W8, [X23 + 0xB62]
+	0x026EBFF8 LDR X0, [X22]
+	0x026EBFFC LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {15}
+	004 Move X8, [X0+16]
+	005 Move X0, X1
+	006 Move X2, X31
+	007 Move X1, X8
+	008 Call Regex.Match, X0, X1
+	009 Compare X0, 0
+	010 JumpIfEqual {15}
+	011 Move X1, X31
+	012 Move X30, [X31+16]
+	013 Call Group.get_Success, X0
+	014 Return X0
+	015 Call 0x25A10A4
+

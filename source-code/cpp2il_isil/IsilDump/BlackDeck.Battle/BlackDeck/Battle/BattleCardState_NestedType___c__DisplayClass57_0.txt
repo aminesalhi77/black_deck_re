@@ -1,0 +1,52 @@
+Type: BlackDeck.Battle.BattleCardState+<>c__DisplayClass57_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0283FC04 CBNZ W0, 0x283E3E8
+	0x0283FC08 STR W31, [X19]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetAbilitiesByType>b__0(BlackDeck.Battle.BattleCardAbilityBase x)
+
+Disassembly:
+	0x0283FC0C LDR V0, [X31 + 0x1]
+	0x0283FC10 ADD X0, X19, 0x28
+	0x0283FC14 STUR V0, [X19 + 0x28]
+	0x0283FC18 MOV X1, X31
+	0x0283FC1C BL 0x259CDBC
+	0x0283FC20 ADRP X8, 0x377F000
+	0x0283FC24 LDR X8, [X8 + 0x438]
+	0x0283FC28 ADD X0, X19, 0x8
+	0x0283FC2C LDR X3, [X8]
+	0x0283FC30 ADD X1, X31, 0x10
+	0x0283FC34 MOV X2, X19
+	0x0283FC38 BL 0x2847F8C
+	0x0283FC3C B 0x283FBCC
+	0x0283FC40 BL 0x259D0A4
+	0x0283FC44 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {18}
+	005 Move X8, [X1]
+	006 Move X19, X0
+	007 Move X0, X1
+	008 Move X9, [X8+664]
+	009 Move X8, [X8+672]
+	010 Move X1, X8
+	011 NotImplemented "Instruction BLR not yet implemented."
+	012 Move W8, [X19+16]
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 NotImplemented "Instruction CSET not yet implemented."
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Return X0
+	018 Call 0x25A10A4
+

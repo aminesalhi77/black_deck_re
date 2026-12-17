@@ -1,0 +1,79 @@
+Type: System.Security.Authentication.AuthenticationException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0569A018 ADD X0, X31, 0xC
+	0x0569A01C MOV X2, X31
+	0x0569A020 LDR X1, [X8]
+	0x0569A024 BL 0x4E0F1D0
+	0x0569A028 ADRP X8, 0x9AB000
+	0x0569A02C LDR X8, [X8 + 0xC30]
+	0x0569A030 MOV X2, X0
+	0x0569A034 MOV X0, X19
+	0x0569A038 MOV X3, X31
+	0x0569A03C LDR X1, [X8]
+	0x0569A040 BL 0x4C7389C
+	0x0569A044 LDR X8, [X19]
+	0x0569A048 MOV X0, X19
+	0x0569A04C LDP X9, X1, [X8 + 0x168]
+	0x0569A050 BLR X9
+	0x0569A054 B 0x5699FBC
+	0x0569A058 BL 0x259D0A4
+	0x0569A05C STP X30, X25, [X31 - 0x40]!
+	0x0569A060 STP X24, X23, [X31 + 0x10]
+	0x0569A064 STP X22, X21, [X31 + 0x20]
+	0x0569A068 STP X20, X19, [X31 + 0x30]
+	0x0569A06C ADRP X25, 0xD96000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xD9A702]
+	006 Move X21, [0x9AFA58]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x9AFA58]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1794], W8
+	016 Move X0, [X21]
+	017 Move X1, X31
+	018 Call Locale.GetText, X0
+	019 Move X1, X0
+	020 Move X0, X19
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X2, X31
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Call SystemException..ctor, X0, X1
+	027 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception innerException)
+
+Disassembly:
+	0x0569A070 ADRP X24, 0x9AB000
+	0x0569A074 ADRP X22, 0x96E000
+
+ISIL:
+	001 Move X3, X31
+	002 Call SystemException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo serializationInfo, System.Runtime.Serialization.StreamingContext streamingContext)
+
+Disassembly:
+	0x0569A078 ADRP X23, 0x96F000
+	0x0569A07C LDRB W8, [X25 + 0x737]
+
+ISIL:
+	001 Move X4, X31
+	002 Call SystemException..ctor, X0, X1, X2
+	003 Return 
+

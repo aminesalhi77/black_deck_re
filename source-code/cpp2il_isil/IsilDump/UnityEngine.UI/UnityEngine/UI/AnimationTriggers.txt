@@ -1,0 +1,238 @@
+Type: UnityEngine.UI.AnimationTriggers
+
+Method: System.String get_normalTrigger()
+
+Disassembly:
+	0x05A74D54 LDR X0, [X0 + 0xFC0]
+	0x05A74D58 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_normalTrigger(System.String value)
+
+Disassembly:
+	0x05A74D5C ADRP X0, 0x5E6000
+	0x05A74D60 LDR X0, [X0 + 0x9E0]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_highlightedTrigger()
+
+Disassembly:
+	0x05A74D64 BL 0x259CE10
+	0x05A74D68 ADRP X0, 0x5E6000
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_highlightedTrigger(System.String value)
+
+Disassembly:
+	0x05A74D6C LDR X0, [X0 + 0x9E8]
+	0x05A74D70 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_pressedTrigger()
+
+Disassembly:
+	0x05A74D74 ADRP X0, 0x5E6000
+	0x05A74D78 LDR X0, [X0 + 0x9F0]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_pressedTrigger(System.String value)
+
+Disassembly:
+	0x05A74D7C BL 0x259CE10
+	0x05A74D80 ADRP X0, 0x542000
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_selectedTrigger()
+
+Disassembly:
+	0x05A74D84 LDR X0, [X0 + 0xEB0]
+	0x05A74D88 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_selectedTrigger(System.String value)
+
+Disassembly:
+	0x05A74D8C ADRP X0, 0x5E6000
+	0x05A74D90 LDR X0, [X0 + 0x9F8]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_disabledTrigger()
+
+Disassembly:
+	0x05A74D94 BL 0x259CE10
+	0x05A74D98 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_disabledTrigger(System.String value)
+
+Disassembly:
+	0x05A74D9C STRB W8, [X20 + 0x7E1]
+	0x05A74DA0 LDR X0, [X27]
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05A74DA4 ADRP X26, 0x54A000
+	0x05A74DA8 ADRP X20, 0x5E6000
+	0x05A74DAC ADRP X21, 0x541000
+	0x05A74DB0 LDR W8, [X0 + 0xE0]
+	0x05A74DB4 LDR X26, [X26 + 0xEF0]
+	0x05A74DB8 LDR X20, [X20 + 0x9D8]
+	0x05A74DBC LDR X21, [X21 + 0xB28]
+	0x05A74DC0 CBNZ W8, 0x5A74DCC
+	0x05A74DC4 BL 0x259CF84
+	0x05A74DC8 LDR X0, [X27]
+	0x05A74DCC LDR X8, [X0 + 0xB8]
+	0x05A74DD0 LDR X0, [X26]
+	0x05A74DD4 MOVZ W1, 0x1
+	0x05A74DD8 LDP S8, S9, [X8 + 0x10]
+	0x05A74DDC BL 0x259CEF4
+	0x05A74DE0 LDR X8, [X21]
+	0x05A74DE4 LDR X21, [X20]
+	0x05A74DE8 MOV X20, X0
+	0x05A74DEC LDR W9, [X8 + 0xE0]
+	0x05A74DF0 CBNZ W9, 0x5A74DFC
+	0x05A74DF4 MOV X0, X8
+	0x05A74DF8 BL 0x259CF84
+	0x05A74DFC MOV X0, X21
+	0x05A74E00 MOV X1, X31
+	0x05A74E04 BL 0x4E209DC
+	0x05A74E08 CBZ X20, 0x5A753A0
+	0x05A74E0C MOV X21, X0
+	0x05A74E10 CBZ X0, 0x5A74E28
+	0x05A74E14 LDR X8, [X20]
+	0x05A74E18 MOV X0, X21
+	0x05A74E1C LDR X1, [X8 + 0x40]
+	0x05A74E20 BL 0x259CF88
+	0x05A74E24 CBZ X0, 0x5A753A8
+	0x05A74E28 LDR W8, [X20 + 0x18]
+	0x05A74E2C CBZ W8, 0x5A753A4
+	0x05A74E30 ADRP X22, 0x542000
+	0x05A74E34 ADRP X28, 0x5E6000
+	0x05A74E38 LDR X22, [X22 + 0xEB0]
+	0x05A74E3C LDR X28, [X28 + 0x990]
+	0x05A74E40 MOV X0, X20
+	0x05A74E44 STR X21, [X0 + 0x20]!
+	0x05A74E48 MOV X1, X21
+	0x05A74E4C BL 0x259CDBC
+	0x05A74E50 LDR X0, [X22]
+	0x05A74E54 MOV V0.16B, V8.16B
+	0x05A74E58 MOV V1.16B, V9.16B
+	0x05A74E5C MOV X1, X20
+	0x05A74E60 BL 0x5A738A8
+	0x05A74E64 LDR X8, [X26]
+	0x05A74E68 MOV X20, X0
+	0x05A74E6C MOVZ W1, 0x1
+	0x05A74E70 MOV X0, X8
+	0x05A74E74 BL 0x259CEF4
+	0x05A74E78 LDR X8, [X28]
+	0x05A74E7C MOV X21, X0
+	0x05A74E80 MOV X1, X31
+	0x05A74E84 MOV X0, X8
+	0x05A74E88 BL 0x4E209DC
+	0x05A74E8C CBZ X21, 0x5A753A0
+	0x05A74E90 MOV X22, X0
+	0x05A74E94 CBZ X0, 0x5A74EAC
+	0x05A74E98 LDR X8, [X21]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W8, [0x9C77AB]
+	010 Move X25, [0x5E6030]
+	011 Move X23, [0x5EA848]
+	012 Move X22, [0x5EA850]
+	013 Move X21, [0x5EA858]
+	014 Move X20, [0x5EA860]
+	015 Move X19, X0
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {32}
+	020 Move X0, [0x5E6030]
+	021 Call 0x25A0E10
+	022 Move X0, [0x5EA850]
+	023 Call 0x25A0E10
+	024 Move X0, [0x5EA860]
+	025 Call 0x25A0E10
+	026 Move X0, [0x5EA848]
+	027 Call 0x25A0E10
+	028 Move X0, [0x5EA858]
+	029 Call 0x25A0E10
+	030 Move W8, 1
+	031 Move [X24+1963], W8
+	032 Move X1, [X25]
+	033 Move X0, X19
+	034 Move [X0+16], X1
+	035 Call 0x25A0DBC
+	036 Move X1, [X23]
+	037 Move X0, X19
+	038 Move [X0+24], X1
+	039 Call 0x25A0DBC
+	040 Move X1, [X22]
+	041 Move X0, X19
+	042 Move [X0+32], X1
+	043 Call 0x25A0DBC
+	044 Move X1, [X21]
+	045 Move X0, X19
+	046 Move [X0+40], X1
+	047 Call 0x25A0DBC
+	048 Move X1, [X20]
+	049 Move X0, X19
+	050 Move [X0+48], X1
+	051 Call 0x25A0DBC
+	052 Move X0, X19
+	053 Move X20, [X31+48]
+	054 Move X19, [X31+56]
+	055 Move X22, [X31+32]
+	056 Move X21, [X31+40]
+	057 Move X24, [X31+16]
+	058 Move X23, [X31+24]
+	059 Move X1, X31
+	060 Move X30, [X31+64]
+	061 Move X25, [X31+72]
+	062 Call Object..ctor, X0
+	063 Return 
+

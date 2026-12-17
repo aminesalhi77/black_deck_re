@@ -1,0 +1,46 @@
+Type: UnityEngine.UI.Extensions.ScrollRectExtensions
+
+Method: System.Void ScrollToTop(UnityEngine.UI.ScrollRect scrollRect)
+
+Disassembly:
+	0x05C60694 BL 0x59E2A70
+	0x05C60698 LDR X8, [X19 + 0x28]
+	0x05C6069C CBZ X8, 0x5C607E0
+	0x05C606A0 LDR X0, [X8 + 0x20]
+	0x05C606A4 CBZ X0, 0x5C607E0
+	0x05C606A8 LDR W8, [X19 + 0x74]
+	0x05C606AC MOV X2, X31
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {8}
+	003 Move S0, W31
+	004 Move S1, 1
+	005 Move X1, X31
+	006 Call ScrollRect.set_normalizedPosition, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+
+Method: System.Void ScrollToBottom(UnityEngine.UI.ScrollRect scrollRect)
+
+Disassembly:
+	0x05C606B0 SUB W1, W8, 0x1
+	0x05C606B4 BL 0x59E6E24
+	0x05C606B8 CBZ X0, 0x5C607E0
+	0x05C606BC MOV X1, X31
+	0x05C606C0 BL 0x59D4B04
+	0x05C606C4 CBZ X0, 0x5C607E0
+	0x05C606C8 MOV X1, X31
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {8}
+	003 Move S0, W31
+	004 Move S1, W31
+	005 Move X1, X31
+	006 Call ScrollRect.set_normalizedPosition, X0, X1
+	007 Return 
+	008 Move [X31-16], X30
+	009 Call 0x25A10A4
+

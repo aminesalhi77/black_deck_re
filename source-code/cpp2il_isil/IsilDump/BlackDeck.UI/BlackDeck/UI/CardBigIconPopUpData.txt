@@ -1,0 +1,160 @@
+Type: BlackDeck.UI.CardBigIconPopUpData
+
+Method: BlackDeck.IDeckCard get_DeckCard()
+
+Disassembly:
+	0x032E3884 B 0x32E38AC
+	0x032E3888 LDR W9, [X10]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_IsShowRewardState()
+
+Disassembly:
+	0x032E388C ADD W9, W9, 0x11
+	0x032E3890 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_IsDefaultCardSprite()
+
+Disassembly:
+	0x032E3894 ADD X0, X8, 0x138
+	0x032E3898 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move W0, [X0+25]
+	002 Return X0
+
+Method: BlackDeck.IConfigCardSkin get_ConfigCardSkin()
+
+Disassembly:
+	0x032E389C MOV X0, X20
+	0x032E38A0 BLR X8
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Boolean get_IsCardState()
+
+Disassembly:
+	0x032E38A4 ORN W8, W31, W0, 0x0
+	0x032E38A8 AND W20, W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.IDeckCard deckCard, System.Boolean isShowRewardState, System.Boolean isDefaultCardSprite)
+
+Disassembly:
+	0x032E38AC LDR X0, [X19 + 0x170]
+	0x032E38B0 CBZ X0, 0x32E3E04
+	0x032E38B4 MOV X1, X31
+	0x032E38B8 BL 0x59D4B40
+	0x032E38BC CBZ X0, 0x32E3E04
+	0x032E38C0 MOV W1, W20
+	0x032E38C4 MOV X2, X31
+	0x032E38C8 BL 0x59D84B4
+	0x032E38CC LDRB W8, [X19 + 0x247]
+	0x032E38D0 CBZ W8, 0x32E38EC
+	0x032E38D4 LDR X0, [X19 + 0x168]
+	0x032E38D8 CBZ X0, 0x32E3E04
+	0x032E38DC CMP W20, 0x0
+	0x032E38E0 CSET W1, EQ
+	0x032E38E4 MOV X2, X31
+	0x032E38E8 BL 0x59D84B4
+	0x032E38EC CBZ W20, 0x32E3914
+	0x032E38F0 LDR X0, [X19 + 0x170]
+	0x032E38F4 CBZ X0, 0x32E3E04
+	0x032E38F8 LDR X4, [X19 + 0x260]
+	0x032E38FC LDRB W3, [X19 + 0x25D]
+	0x032E3900 LDRB W2, [X19 + 0x25C]
+	0x032E3904 LDR X1, [X19 + 0x228]
+	0x032E3908 MOV X5, X31
+	0x032E390C BL 0x32F3F34
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X1
+	007 Move X1, X31
+	008 Move X20, X0
+	009 And W21, W2, 1
+	010 And W22, W3, 1
+	011 Call WindowData..ctor, X0
+	012 Move X0, X20
+	013 Move [X0+16], X19
+	014 Move X1, X19
+	015 Call 0x25A0DBC
+	016 Move [X20+32], X31
+	017 Move X0, X20
+	018 Move X1, X31
+	019 NotImplemented "Instruction STURB not yet implemented."
+	020 Call 0x25A0DBC
+	021 Move W8, 1
+	022 Move [X20+8], W8
+	023 NotImplemented "Instruction STURB not yet implemented."
+	024 Move X20, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move X22, [X31+16]
+	027 Move X21, [X31+24]
+	028 Move X30, [X31+48]
+	029 Return 
+
+Method: System.Void .ctor(BlackDeck.IConfigCardSkin configCardSkin)
+
+Disassembly:
+	0x032E3910 B 0x32E3B58
+	0x032E3914 LDR X20, [X19 + 0x228]
+	0x032E3918 CBZ X20, 0x32E3E04
+	0x032E391C LDR X8, [X20]
+	0x032E3920 LDR X1, [X25]
+	0x032E3924 LDRH W9, [X8 + 0x12E]
+	0x032E3928 CBZ X9, 0x32E394C
+	0x032E392C LDR X10, [X8 + 0xB0]
+	0x032E3930 ADD X10, X10, 0x8
+	0x032E3934 LDUR X11, [X10 - 0x8]
+	0x032E3938 CMP X11, X1
+	0x032E393C B.EQ 0x32E395C
+	0x032E3940 SUBS X9, X9, 0x1
+	0x032E3944 ADD X10, X10, 0x10
+	0x032E3948 B.NE 0x32E3934
+	0x032E394C MOVZ W2, 0x35
+	0x032E3950 MOV X0, X20
+	0x032E3954 BL 0x25F4600
+	0x032E3958 B 0x32E396C
+	0x032E395C LDR W9, [X10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call WindowData..ctor, X0
+	008 Move X0, X20
+	009 Move [X0+16], X31
+	010 Move X1, X31
+	011 Call 0x25A0DBC
+	012 Move [X20+32], X19
+	013 Move X0, X20
+	014 Move X1, X19
+	015 NotImplemented "Instruction STURB not yet implemented."
+	016 Call 0x25A0DBC
+	017 Move [X20+8], W31
+	018 NotImplemented "Instruction STURB not yet implemented."
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+	022 Return 
+

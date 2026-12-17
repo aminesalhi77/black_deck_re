@@ -1,0 +1,51 @@
+Type: BlackDeck.Features.FeatureLogin+<>c__DisplayClass46_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02BA6174 LDR X1, [X28]
+	0x02BA6178 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <Cancel>b__0(BlackDeck.Features.AuthProvider providerCheck)
+
+Disassembly:
+	0x02BA617C CBZ X9, 0x2BA61A0
+	0x02BA6180 LDR X10, [X8 + 0xB0]
+	0x02BA6184 ADD X10, X10, 0x8
+	0x02BA6188 LDUR X11, [X10 - 0x8]
+	0x02BA618C CMP X11, X1
+	0x02BA6190 B.EQ 0x2BA61B0
+	0x02BA6194 SUBS X9, X9, 0x1
+	0x02BA6198 ADD X10, X10, 0x10
+	0x02BA619C B.NE 0x2BA6188
+	0x02BA61A0 MOVZ W2, 0x5
+	0x02BA61A4 MOV X0, X25
+	0x02BA61A8 BL 0x25F4600
+	0x02BA61AC B 0x2BA61C0
+	0x02BA61B0 LDR W9, [X10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {18}
+	005 Move X8, [X1]
+	006 Move X19, X0
+	007 Move X0, X1
+	008 Move X9, [X8+504]
+	009 Move X8, [X8+512]
+	010 Move X1, X8
+	011 NotImplemented "Instruction BLR not yet implemented."
+	012 Move W8, [X19+16]
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 NotImplemented "Instruction CSET not yet implemented."
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Return X0
+	018 Call 0x25A10A4
+

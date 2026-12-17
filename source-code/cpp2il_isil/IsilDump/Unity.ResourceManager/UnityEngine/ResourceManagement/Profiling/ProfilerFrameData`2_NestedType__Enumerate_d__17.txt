@@ -1,0 +1,505 @@
+Type: UnityEngine.ResourceManagement.Profiling.ProfilerFrameData`2+<Enumerate>d__17
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x043BC5AC TBNZ X8, 0x0, 0x43BC5C4
+	0x043BC5B0 ADRP X0, 0x1C44000
+	0x043BC5B4 LDR X0, [X0 + 0x218]
+	0x043BC5B8 BL 0x259CE10
+	0x043BC5BC MOVZ W8, 0x1
+	0x043BC5C0 STRB W8, [X22 + 0x6D0]
+	0x043BC5C4 LDR X8, [X20 + 0x20]
+	0x043BC5C8 MOVN W2, 0x0
+	0x043BC5CC MOV X0, X19
+	0x043BC5D0 LDR X8, [X8 + 0xC0]
+	0x043BC5D4 LDR X8, [X8]
+	0x043BC5D8 LDR X1, [X8 + 0x80]
+	0x043BC5DC BL 0x22EE548
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move X0, X31
+	009 Move [X20+16], W19
+	010 Call Environment.get_CurrentManagedThreadId
+	011 Move [X20+56], W0
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x043BC5E0 LDR X8, [X20 + 0x20]
+	0x043BC5E4 MOV X0, X19
+	0x043BC5E8 LDR X8, [X8 + 0xC0]
+	0x043BC5EC LDR X8, [X8]
+	0x043BC5F0 LDR X8, [X8 + 0x80]
+	0x043BC5F4 ADD X1, X8, 0x80
+	0x043BC5F8 BL 0x259CE30
+	0x043BC5FC LDR X1, [X21]
+	0x043BC600 LDP X20, X19, [X31 + 0x20]
+	0x043BC604 LDP X22, X21, [X31 + 0x10]
+	0x043BC608 LDR X30, [X31], #0x30
+	0x043BC60C B 0x47B9804
+	0x043BC610 STP X29, X30, [X31 - 0x30]!
+	0x043BC614 STP X22, X21, [X31 + 0x10]
+	0x043BC618 STP X20, X19, [X31 + 0x20]
+	0x043BC61C ADD X29, X31, 0x0
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Add W31, W8, 3
+	004 Move X8, [X1+32]
+	005 Move TEMP, 0
+	006 Not TEMP
+	007 Move W9, TEMP
+	008 Move X8, [X8+192]
+	009 Move X8, [X8+8]
+	010 Move [X0+16], W9
+	011 Add X0, X0, 72
+	012 Move X8, [X8+32]
+	013 Move X8, [X8+192]
+	014 Move X1, [X8+88]
+	015 Call Enumerator<Hash128, CatalogFrameData>.Dispose, X0
+	016 Return 
+	017 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x043BC620 SUB X31, X31, 0x10
+	0x043BC624 MRS X22, 0xC000
+	0x043BC628 LDR X8, [X22 + 0x28]
+	0x043BC62C MOV X19, X1
+	0x043BC630 STUR X8, [X29 - 0x8]
+	0x043BC634 LDR X8, [X2 + 0x20]
+	0x043BC638 LDR X8, [X8 + 0xC0]
+	0x043BC63C LDR X9, [X8 + 0x10]
+	0x043BC640 LDR W20, [X9 + 0xFC]
+	0x043BC644 ADD X9, X31, 0x0
+	0x043BC648 ADD X10, X20, 0xF
+	0x043BC64C AND X10, X10, 0x1FFFFFFFF
+	0x043BC650 SUB X21, X9, X10
+	0x043BC654 ADD X31, X21, 0x0
+	0x043BC658 LDR X8, [X8]
+	0x043BC65C LDR X8, [X8 + 0x80]
+	0x043BC660 ADD X1, X8, 0x20
+	0x043BC664 BL 0x259CE30
+	0x043BC668 MOV X1, X0
+	0x043BC66C MOV X0, X21
+	0x043BC670 MOV X2, X20
+	0x043BC674 BL 0x5C70370
+	0x043BC678 MOV X0, X19
+	0x043BC67C MOV X1, X21
+	0x043BC680 MOV X2, X20
+	0x043BC684 BL 0x5C70370
+	0x043BC688 LDR X8, [X22 + 0x28]
+	0x043BC68C LDUR X9, [X29 - 0x8]
+	0x043BC690 CMP X8, X9
+	0x043BC694 B.NE 0x43BC6AC
+	0x043BC698 ADD X31, X29, 0x0
+	0x043BC69C LDP X20, X19, [X31 + 0x20]
+	0x043BC6A0 LDP X22, X21, [X31 + 0x10]
+	0x043BC6A4 LDP X29, X30, [X31], #0x30
+	0x043BC6A8 RET
+	0x043BC6AC BL 0x5C70320
+	0x043BC6B0 STR X30, [X31 - 0x20]!
+	0x043BC6B4 STP X20, X19, [X31 + 0x10]
+	0x043BC6B8 ADRP X0, 0x1BFA000
+	0x043BC6BC LDR X0, [X0 + 0x400]
+	0x043BC6C0 MOV X19, X1
+	0x043BC6C4 BL 0x259CE24
+	0x043BC6C8 BL 0x259D098
+	0x043BC6CC MOV X1, X31
+	0x043BC6D0 MOV X20, X0
+	0x043BC6D4 BL 0x4E1435C
+	0x043BC6D8 MOV X0, X20
+	0x043BC6DC MOV X1, X19
+	0x043BC6E0 BL 0x259CF74
+	0x043BC6E4 STP X29, X30, [X31 - 0x30]!
+	0x043BC6E8 STP X22, X21, [X31 + 0x10]
+	0x043BC6EC STP X20, X19, [X31 + 0x20]
+	0x043BC6F0 ADD X29, X31, 0x0
+	0x043BC6F4 SUB X31, X31, 0x10
+	0x043BC6F8 MRS X22, 0xC000
+	0x043BC6FC LDR X8, [X22 + 0x28]
+	0x043BC700 MOV X19, X1
+	0x043BC704 STUR X8, [X29 - 0x8]
+	0x043BC708 LDR X8, [X1 + 0x20]
+	0x043BC70C LDR X8, [X8 + 0xC0]
+	0x043BC710 LDR X9, [X8 + 0x10]
+	0x043BC714 LDR W20, [X9 + 0xFC]
+	0x043BC718 ADD X9, X31, 0x0
+	0x043BC71C ADD X10, X20, 0xF
+	0x043BC720 AND X10, X10, 0x1FFFFFFFF
+	0x043BC724 SUB X21, X9, X10
+	0x043BC728 ADD X31, X21, 0x0
+	0x043BC72C LDR X8, [X8]
+	0x043BC730 LDR X8, [X8 + 0x80]
+	0x043BC734 ADD X1, X8, 0x20
+	0x043BC738 BL 0x259CE30
+	0x043BC73C MOV X1, X0
+	0x043BC740 MOV X0, X21
+	0x043BC744 MOV X2, X20
+	0x043BC748 BL 0x5C70370
+	0x043BC74C LDR X8, [X19 + 0x20]
+	0x043BC750 MOV X1, X21
+	0x043BC754 LDR X8, [X8 + 0xC0]
+	0x043BC758 LDR X0, [X8 + 0x10]
+	0x043BC75C BL 0x259CF8C
+	0x043BC760 LDR X8, [X22 + 0x28]
+	0x043BC764 LDUR X9, [X29 - 0x8]
+	0x043BC768 CMP X8, X9
+	0x043BC76C B.NE 0x43BC784
+	0x043BC770 ADD X31, X29, 0x0
+	0x043BC774 LDP X20, X19, [X31 + 0x20]
+	0x043BC778 LDP X22, X21, [X31 + 0x10]
+	0x043BC77C LDP X29, X30, [X31], #0x30
+	0x043BC780 RET
+	0x043BC784 BL 0x5C70320
+	0x043BC788 STP X30, X21, [X31 - 0x20]!
+	0x043BC78C STP X20, X19, [X31 + 0x10]
+	0x043BC790 LDR X8, [X1 + 0x20]
+	0x043BC794 MOV X19, X1
+	0x043BC798 MOV X20, X0
+	0x043BC79C LDR X8, [X8 + 0xC0]
+	0x043BC7A0 LDR X8, [X8]
+	0x043BC7A4 LDR X1, [X8 + 0x80]
+	0x043BC7A8 BL 0x259CE30
+	0x043BC7AC LDR W8, [X0]
+	0x043BC7B0 ADDS W31, W8, 0x2
+	0x043BC7B4 B.NE 0x43BC808
+	0x043BC7B8 LDR X8, [X19 + 0x20]
+	0x043BC7BC MOV X0, X20
+	0x043BC7C0 LDR X8, [X8 + 0xC0]
+
+ISIL:
+	001 Subtract X31, X31, 176
+	002 Move [X31+160], X30
+	003 Move [X31+168], X19
+	004 Add X8, X31, 152
+	005 Add X9, X31, 144
+	006 Move [X31+144], X1
+	007 Move [X31+152], X0
+	008 Move [X31+128], X8
+	009 Move [X31+136], X9
+	010 Move W8, [X0+16]
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Compare W8, 0
+	013 JumpIfNotEqual {96}
+	014 Move X8, [X0+64]
+	015 Move TEMP, 0
+	016 Not TEMP
+	017 Move W9, TEMP
+	018 Move [X0+16], W9
+	019 Compare X8, 0
+	020 JumpIfEqual {87}
+	021 Move X0, [X8+16]
+	022 Compare X0, 0
+	023 JumpIfEqual {88}
+	024 Move X8, [X1+32]
+	025 Move X8, [X8+192]
+	026 Move X1, [X8+32]
+	027 Add X8, X31, 8
+	028 Call Dictionary`2<Hash128, CatalogFrameData>.GetEnumerator, X0
+	029 Move X9, [X31+152]
+	030 NotImplemented "Instruction LDUR not yet implemented."
+	031 NotImplemented "Instruction LDUR not yet implemented."
+	032 NotImplemented "Instruction LDUR not yet implemented."
+	033 Move X8, [X31+56]
+	034 Add X0, X9, 72
+	035 Move [X31+64], V0
+	036 Move [X31+72], V1
+	037 Move [X31+6], V2
+	038 Move [X31+112], X8
+	039 Move [X9+120], X8
+	040 Move [X9+104], V2
+	041 Move [X9+88], V1
+	042 Move [X9+72], V0
+	043 Move X1, X31
+	044 Call 0x25A0DBC
+	045 Move X1, [X31+144]
+	046 Move X0, [X31+152]
+	047 Move TEMP, 2
+	048 Not TEMP
+	049 Move W8, TEMP
+	050 Move [X0+16], W8
+	051 Move X8, [X1+32]
+	052 Add X0, X0, 72
+	053 Move X8, [X8+192]
+	054 Move X1, [X8+72]
+	055 Call Enumerator<Hash128, CatalogFrameData>.MoveNext, X0
+	056 Move X8, [X31+152]
+	057 Move TEMP, X0
+	058 And TEMP, TEMP, 1
+	059 Compare TEMP, 1
+	060 JumpIfNotEqual {67}
+	061 NotImplemented "Instruction LDUR not yet implemented."
+	062 NotImplemented "Instruction LDUR not yet implemented."
+	063 Move W0, 1
+	064 Move [X8+16], W0
+	065 Move [X8+24], V0
+	066 Move [X8+40], V1
+	067 Move X9, [X31+144]
+	068 Move TEMP, 0
+	069 Not TEMP
+	070 Move W10, TEMP
+	071 Add X0, X8, 72
+	072 Move X9, [X9+32]
+	073 Move X9, [X9+192]
+	074 Move X9, [X9+8]
+	075 Move [X8+16], W10
+	076 Move X9, [X9+32]
+	077 Move X9, [X9+192]
+	078 Move X1, [X9+88]
+	079 Call Enumerator<Hash128, CatalogFrameData>.Dispose, X0
+	080 Move X8, [X31+152]
+	081 NotImplemented "Instruction MOVI not yet implemented."
+	082 Move W0, W31
+	083 Move [X8+120], X31
+	084 Move [X8+104], V0
+	085 Move [X8+88], V0
+	086 Move [X8+72], V0
+	087 Call 0x25A10A4
+	088 Call 0x25A10A4
+	089 NotImplemented "Instruction CMP not yet implemented."
+	090 Call 0x5C742E0
+	091 Move X19, [X0]
+	092 Move [X31+120], X19
+	093 Call 0x5C742F0
+	094 Compare X19, 0
+	095 JumpIfNotEqual {101}
+	096 Move W0, W31
+	097 Move X30, [X31+160]
+	098 Move X19, [X31+168]
+	099 Add X31, X31, 176
+	100 Return X0
+	101 Add X8, X31, 120
+	102 Add X0, X8, 8
+	103 Call 0x2333A10
+	104 Move X0, X19
+	105 Call 0x25A109C
+	106 Compare X19, 0
+	107 JumpIfNotEqual {109}
+	108 Call 0x2686F48
+	109 Move X8, [X31+144]
+	110 Move X0, [X31+152]
+	111 Move X8, [X8+32]
+	112 Move X8, [X8+192]
+	113 Move X1, [X8+80]
+	114 Call 0x43BC5E0, X0
+	115 Move X0, X19
+	116 Call 0x25A109C
+	117 Call 0x22DE5F4
+
+Method: System.Void <>m__Finally1()
+
+Disassembly:
+	0x043BC7C4 LDR X8, [X8]
+	0x043BC7C8 LDR X8, [X8 + 0x80]
+	0x043BC7CC ADD X1, X8, 0x40
+	0x043BC7D0 BL 0x259CE30
+	0x043BC7D4 LDR W21, [X0]
+	0x043BC7D8 MOV X0, X31
+	0x043BC7DC BL 0x4E59E5C
+
+ISIL:
+	001 Move TEMP, 0
+	002 Not TEMP
+	003 Move W8, TEMP
+	004 Move [X0+16], W8
+	005 Move X8, [X1+32]
+	006 Add X0, X0, 72
+	007 Move X8, [X8+192]
+	008 Move X1, [X8+88]
+	009 Call Enumerator<Hash128, CatalogFrameData>.Dispose, X0
+	010 Return 
+
+Method: System.Collections.Generic.KeyValuePair`2<T1, T2> System.Collections.Generic.IEnumerator<System.Collections.Generic.KeyValuePair<T1,T2>>.get_Current()
+
+Disassembly:
+	0x043BC7E0 CMP W21, W0
+	0x043BC7E4 B.NE 0x43BC808
+	0x043BC7E8 LDR X8, [X19 + 0x20]
+	0x043BC7EC MOV X0, X20
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 Move [X8], V1
+	004 Move [X8+8], V0
+	005 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x043BC7F0 MOV W2, W31
+	0x043BC7F4 LDR X8, [X8 + 0xC0]
+	0x043BC7F8 LDR X8, [X8]
+	0x043BC7FC LDR X1, [X8 + 0x80]
+	0x043BC800 BL 0x22EE548
+	0x043BC804 B 0x43BC884
+	0x043BC808 LDR X8, [X19 + 0x20]
+	0x043BC80C LDR X8, [X8 + 0xC0]
+	0x043BC810 LDR X0, [X8]
+	0x043BC814 LDRB W8, [X0 + 0x135]
+	0x043BC818 TBNZ X8, 0x0, 0x43BC820
+	0x043BC81C BL 0x25F44FC
+	0x043BC820 BL 0x259D098
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X0, [0x1BFE400]
+	005 Move X19, X1
+	006 Call 0x25A0E24
+	007 Call 0x25A1098
+	008 Move X1, X31
+	009 Move X20, X0
+	010 Call NotSupportedException..ctor, X0
+	011 Move X0, X20
+	012 Move X1, X19
+	013 Call 0x25A0F74
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x043BC824 LDR X8, [X19 + 0x20]
+	0x043BC828 MOV W1, W31
+	0x043BC82C MOV X21, X0
+	0x043BC830 LDR X8, [X8 + 0xC0]
+	0x043BC834 LDR X2, [X8 + 0x20]
+	0x043BC838 LDR X8, [X2]
+	0x043BC83C BLR X8
+	0x043BC840 LDR X8, [X19 + 0x20]
+	0x043BC844 MOV X0, X20
+	0x043BC848 LDR X8, [X8 + 0xC0]
+	0x043BC84C LDR X8, [X8]
+	0x043BC850 LDR X8, [X8 + 0x80]
+	0x043BC854 ADD X1, X8, 0x60
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction LDUR not yet implemented."
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Move [X31], V1
+	006 Move [X31+8], V0
+	007 Move X8, [X1+32]
+	008 Add X1, X31, 0
+	009 Move X8, [X8+192]
+	010 Move X0, [X8+64]
+	011 Call 0x25A0F8C
+	012 Move X30, [X31+32]
+	013 Add X31, X31, 48
+	014 Return X0
+
+Method: System.Collections.Generic.IEnumerator`1<System.Collections.Generic.KeyValuePair`2<T1, T2>> System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<T1,T2>>.GetEnumerator()
+
+Disassembly:
+	0x043BC858 BL 0x259CE30
+	0x043BC85C CBZ X21, 0x43BC894
+	0x043BC860 LDR X8, [X19 + 0x20]
+	0x043BC864 LDR X2, [X0]
+	0x043BC868 MOV X0, X21
+	0x043BC86C LDR X8, [X8 + 0xC0]
+	0x043BC870 LDR X8, [X8]
+	0x043BC874 LDR X8, [X8 + 0x80]
+	0x043BC878 ADD X1, X8, 0x60
+	0x043BC87C BL 0x22EE590
+	0x043BC880 MOV X20, X21
+	0x043BC884 MOV X0, X20
+	0x043BC888 LDP X20, X19, [X31 + 0x10]
+	0x043BC88C LDP X30, X21, [X31], #0x20
+	0x043BC890 RET
+	0x043BC894 BL 0x259D0A4
+	0x043BC898 LDR X8, [X1 + 0x20]
+	0x043BC89C LDR X8, [X8 + 0xC0]
+	0x043BC8A0 LDR X1, [X8 + 0x30]
+	0x043BC8A4 LDR X2, [X1]
+	0x043BC8A8 BR X2
+	0x043BC8AC STR X30, [X31 - 0x20]!
+	0x043BC8B0 STP X20, X19, [X31 + 0x10]
+	0x043BC8B4 MOV W19, W1
+	0x043BC8B8 MOV X1, X31
+	0x043BC8BC MOV X20, X0
+	0x043BC8C0 BL 0x4E560C0
+	0x043BC8C4 MOV X0, X31
+	0x043BC8C8 STR W19, [X20 + 0x10]
+	0x043BC8CC BL 0x4E59E5C
+	0x043BC8D0 STR W0, [X20 + 0x18]
+	0x043BC8D4 LDP X20, X19, [X31 + 0x10]
+	0x043BC8D8 LDR X30, [X31], #0x20
+	0x043BC8DC RET
+	0x043BC8E0 RET
+	0x043BC8E4 STP X30, X23, [X31 - 0x30]!
+	0x043BC8E8 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [X0+16]
+	006 Move X19, X0
+	007 Move X20, X1
+	008 Add W31, W8, 2
+	009 Move W21, [X19+56]
+	010 Move X0, X31
+	011 Call Environment.get_CurrentManagedThreadId
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 Move [X19+16], W31
+	014 Move X8, [X20+32]
+	015 Move X8, [X8+192]
+	016 Move X0, [X8]
+	017 Move W8, [X0+309]
+	018 Move TEMP, X8
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfEqual {23}
+	022 Call 0x25F84FC
+	023 Call 0x25A1098
+	024 Move X1, X31
+	025 Move X20, X0
+	026 Call Object..ctor, X0
+	027 Move X0, X31
+	028 Move [X20+16], W31
+	029 Call Environment.get_CurrentManagedThreadId
+	030 Move [X20+56], W0
+	031 Move X1, [X19+64]
+	032 Move X0, X20
+	033 Move [X0+64], X1
+	034 Call 0x25A0DBC
+	035 Move X19, X20
+	036 Move X0, X19
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X30, [X31+32]
+	040 Move X21, [X31+40]
+	041 Return X0
+
+Method: System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+
+Disassembly:
+	0x043BC8EC STP X20, X19, [X31 + 0x20]
+	0x043BC8F0 ADRP X21, 0x206C000
+	0x043BC8F4 LDRB W8, [X21 + 0x6D1]
+	0x043BC8F8 MOV X20, X1
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move X8, [X8+192]
+	003 Move X1, [X8+112]
+	004 Call 0x43BC858, X0
+	005 Return X0
+

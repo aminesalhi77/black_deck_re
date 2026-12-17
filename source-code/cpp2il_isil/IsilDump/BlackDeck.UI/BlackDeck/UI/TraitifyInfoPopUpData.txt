@@ -1,0 +1,45 @@
+Type: BlackDeck.UI.TraitifyInfoPopUpData
+
+Method: BlackDeck.IDeckCard get_DeckCard()
+
+Disassembly:
+	0x0309ECE8 LDR X21, [X21 + 0x970]
+	0x0309ECEC MOV X1, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.IDeckCard deckCard)
+
+Disassembly:
+	0x0309ECF0 BL 0x59DC888
+	0x0309ECF4 MOV X1, X0
+	0x0309ECF8 MOV X0, X19
+	0x0309ECFC STR X1, [X0 + 0x98]!
+	0x0309ED00 BL 0x259CDBC
+	0x0309ED04 LDR X1, [X20]
+	0x0309ED08 MOV X0, X19
+	0x0309ED0C BL 0x3647674
+	0x0309ED10 LDR X8, [X21]
+	0x0309ED14 MOV X20, X0
+	0x0309ED18 LDR W9, [X8 + 0xE0]
+	0x0309ED1C CBNZ W9, 0x309ED28
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call WindowData..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

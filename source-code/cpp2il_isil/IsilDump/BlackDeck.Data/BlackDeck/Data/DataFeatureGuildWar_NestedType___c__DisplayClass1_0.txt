@@ -1,0 +1,104 @@
+Type: BlackDeck.Data.DataFeatureGuildWar+<>c__DisplayClass1_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A18AE0 LDR X1, [X10]
+	0x02A18AE4 CBZ X9, 0x2A18B08
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetActiveChampions>b__0(BlackDeck.NetworkGuildWarChampion c)
+
+Disassembly:
+	0x02A190C4 ADRP X21, 0x3A07000
+	0x02A190C8 LDRB W8, [X21 + 0xD31]
+	0x02A190CC MOV X20, X1
+	0x02A190D0 MOV X19, X0
+	0x02A190D4 TBNZ X8, 0x0, 0x2A190EC
+	0x02A190D8 ADRP X0, 0x35A1000
+	0x02A190DC LDR X0, [X0 + 0xA00]
+	0x02A190E0 BL 0x259CE10
+	0x02A190E4 MOVZ W8, 0x1
+	0x02A190E8 STRB W8, [X21 + 0xD31]
+	0x02A190EC CBZ X20, 0x2A19168
+	0x02A190F0 ADRP X10, 0x35A1000
+	0x02A190F4 LDR X8, [X20]
+	0x02A190F8 LDR X10, [X10 + 0xA00]
+	0x02A190FC LDRH W9, [X8 + 0x12E]
+	0x02A19100 LDR X1, [X10]
+	0x02A19104 CBZ X9, 0x2A19128
+	0x02A19108 LDR X10, [X8 + 0xB0]
+	0x02A1910C ADD X10, X10, 0x8
+	0x02A19110 LDUR X11, [X10 - 0x8]
+	0x02A19114 CMP X11, X1
+	0x02A19118 B.EQ 0x2A19138
+	0x02A1911C SUBS X9, X9, 0x1
+	0x02A19120 ADD X10, X10, 0x10
+	0x02A19124 B.NE 0x2A19110
+	0x02A19128 MOVZ W2, 0x27
+	0x02A1912C MOV X0, X20
+	0x02A19130 BL 0x25F4600
+	0x02A19134 B 0x2A19148
+	0x02A19138 LDR W9, [X10]
+	0x02A1913C ADD W9, W9, 0x27
+	0x02A19140 ADD X8, X8, W9, 0x4, SXTW
+	0x02A19144 ADD X0, X8, 0x138
+	0x02A19148 LDP X8, X1, [X0]
+	0x02A1914C MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {50}
+	006 Move W8, [X1+60]
+	007 Move X20, X1
+	008 Compare W8, 0
+	009 JumpIfEqual {45}
+	010 Move X19, X0
+	011 Move X0, [X0+16]
+	012 Move X1, X31
+	013 Call String.IsNullOrEmpty, X0
+	014 Move TEMP, X0
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfNotEqual {27}
+	018 Move X0, X20
+	019 Move X1, X31
+	020 Call NetworkGuildWarChampion.get_WarId, X0
+	021 Move X1, X31
+	022 Call String.IsNullOrEmpty, X0
+	023 Move TEMP, X0
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfEqual {37}
+	027 Move X0, X20
+	028 Move X1, X31
+	029 Call NetworkGuildWarChampion.get_WarId, X0
+	030 Move X1, [X19+16]
+	031 Move X2, X31
+	032 Call String.op_Equality, X0, X1
+	033 Move TEMP, X0
+	034 And TEMP, TEMP, 1
+	035 Compare TEMP, 1
+	036 JumpIfNotEqual {45}
+	037 Move X0, [X20+32]
+	038 Move X1, [X19+24]
+	039 Move X20, [X31+16]
+	040 Move X19, [X31+24]
+	041 Move X2, X31
+	042 Move X30, [X31+32]
+	043 Call String.op_Equality, X0, X1
+	044 Return X0
+	045 Move X20, [X31+16]
+	046 Move X19, [X31+24]
+	047 Move W0, W31
+	048 Move X30, [X31+32]
+	049 Return X0
+	050 Call 0x25A10A4
+

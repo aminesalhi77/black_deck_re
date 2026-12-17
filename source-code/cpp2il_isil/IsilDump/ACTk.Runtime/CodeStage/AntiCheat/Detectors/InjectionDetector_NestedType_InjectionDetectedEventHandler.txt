@@ -1,0 +1,150 @@
+Type: CodeStage.AntiCheat.Detectors.InjectionDetector+InjectionDetectedEventHandler
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x026A3C8C MOV W2, W19
+	0x026A3C90 BL 0x26A1910
+	0x026A3C94 STR X0, [X20 + 0x18]!
+	0x026A3C98 MOV X1, X0
+	0x026A3C9C MOV X0, X20
+	0x026A3CA0 BL 0x259CDBC
+	0x026A3CA4 MOVZ W0, 0x1
+	0x026A3CA8 STUR W0, [X20 - 0x8]
+	0x026A3CAC B 0x26A3C20
+	0x026A3CB0 BL 0x259D0AC
+	0x026A3CB4 BL 0x259D0A4
+	0x026A3CB8 LDR X0, [X0 + 0x18]
+	0x026A3CBC RET
+	0x026A3CC0 STP X30, X19, [X31 - 0x10]!
+	0x026A3CC4 ADRP X0, 0x3913000
+	0x026A3CC8 LDR X0, [X0 + 0x400]
+	0x026A3CCC BL 0x259CE24
+	0x026A3CD0 BL 0x259D098
+	0x026A3CD4 MOV X1, X31
+	0x026A3CD8 MOV X19, X0
+	0x026A3CDC BL 0x4E1435C
+	0x026A3CE0 ADRP X0, 0x3913000
+	0x026A3CE4 LDR X0, [X0 + 0x408]
+	0x026A3CE8 BL 0x259CE24
+	0x026A3CEC MOV X1, X0
+	0x026A3CF0 MOV X0, X19
+	0x026A3CF4 BL 0x259CF74
+	0x026A3CF8 LDR X0, [X0 + 0x18]
+	0x026A3CFC RET
+	0x026A3D00 RET
+	0x026A3D04 STR X30, [X31 - 0x20]!
+	0x026A3D08 STP X20, X19, [X31 + 0x10]
+	0x026A3D0C ADRP X20, 0x3D7C000
+	0x026A3D10 LDRB W8, [X20 + 0xA90]
+	0x026A3D14 MOV X19, X0
+	0x026A3D18 TBNZ X8, 0x0, 0x26A3D54
+	0x026A3D1C ADRP X0, 0x3912000
+	0x026A3D20 LDR X0, [X0 + 0x928]
+	0x026A3D24 BL 0x259CE10
+	0x026A3D28 ADRP X0, 0x3913000
+	0x026A3D2C LDR X0, [X0 + 0x200]
+	0x026A3D30 BL 0x259CE10
+	0x026A3D34 ADRP X0, 0x3913000
+	0x026A3D38 LDR X0, [X0 + 0x410]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X2+8]
+	007 Move X19, X0
+	008 Move [X0+40], X2
+	009 Move X21, X2
+	010 Move [X0+16], X8
+	011 Move [X0+32], X1
+	012 Move X20, X1
+	013 Call 0x25A0DBC
+	014 Move W22, [X21+82]
+	015 Move X0, X21
+	016 Move [X19+64], X19
+	017 Call 0x25A0F0C
+	018 Move TEMP, X0
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfNotEqual {24}
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Add X8, X8, 3684
+	024 Compare W22, 0
+	025 Invalid "Jump target not found in method."
+	026 Compare X20, 0
+	027 Invalid "Jump target not found in method."
+	028 Move X8, [X19+16]
+	029 Move X9, [X19+32]
+	030 Move [X19+24], X8
+	031 Move [X19+64], X9
+	032 Add X8, X8, 3652
+	033 Move [X19+24], X8
+	034 Add X8, X8, 3580
+	035 Move [X19+56], X8
+	036 Move X20, [X31+32]
+	037 Move X19, [X31+40]
+	038 Move X22, [X31+16]
+	039 Move X21, [X31+24]
+	040 Move X30, [X31+48]
+	041 Return 
+	042 Add X1, X1, 3928
+	043 Move X0, X31
+	044 Call 0x25A10C0
+	045 Move X1, X31
+	046 Call 0x25A0F74
+
+Method: System.Void Invoke(System.String reason)
+
+Disassembly:
+	0x026A3D3C BL 0x259CE10
+	0x026A3D40 ADRP X0, 0x3913000
+	0x026A3D44 LDR X0, [X0 + 0x2F8]
+	0x026A3D48 BL 0x259CE10
+	0x026A3D4C MOVZ W8, 0x1
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X3, [X0+24]
+	003 Move X2, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X3
+
+Method: System.IAsyncResult BeginInvoke(System.String reason, System.AsyncCallback callback, System.Object object)
+
+Disassembly:
+	0x026A3D50 STRB W8, [X20 + 0xA90]
+	0x026A3D54 LDR W8, [X19 + 0x10]
+	0x026A3D58 LDR X20, [X19 + 0x20]
+	0x026A3D5C SUB W9, W8, 0x1
+	0x026A3D60 CMP W9, 0x2
+	0x026A3D64 B.CS 0x26A3DBC
+	0x026A3D68 MOVN W8, 0x0
+	0x026A3D6C STR W8, [X19 + 0x10]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move [X31], X1
+	005 Add X1, X31, 0
+	006 Call 0x25A0DCC
+	007 Move X30, [X31+16]
+	008 Add X31, X31, 32
+	009 Return X0
+
+Method: System.Void EndInvoke(System.IAsyncResult result)
+
+Disassembly:
+	0x026A3D70 CBZ X20, 0x26A3E94
+	0x026A3D74 LDRB W8, [X20 + 0x80]
+	0x026A3D78 CBZ W8, 0x26A3E1C
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call 0x25A0DD0
+	004 Return 
+

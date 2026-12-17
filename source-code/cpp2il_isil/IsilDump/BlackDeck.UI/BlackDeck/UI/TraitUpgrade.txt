@@ -1,0 +1,236 @@
+Type: BlackDeck.UI.TraitUpgrade
+
+Method: System.Void Setup(System.Int32 traitLevel, System.Int32 traitLevelMax)
+
+Disassembly:
+	0x02F6637C STP X20, X19, [X31 + 0x10]
+	0x02F66380 ADRP X20, 0x34BC000
+	0x02F66384 LDRB W8, [X20 + 0xF4F]
+	0x02F66388 MOV X19, X0
+	0x02F6638C TBNZ X8, 0x0, 0x2F663A4
+	0x02F66390 ADRP X0, 0x3053000
+	0x02F66394 LDR X0, [X0 + 0xF18]
+	0x02F66398 BL 0x259CE10
+	0x02F6639C MOVZ W8, 0x1
+	0x02F663A0 STRB W8, [X20 + 0xF4F]
+	0x02F663A4 LDR X19, [X19 + 0x150]
+	0x02F663A8 CBZ X19, 0x2F66418
+	0x02F663AC ADRP X10, 0x3053000
+	0x02F663B0 LDR X8, [X19]
+	0x02F663B4 LDR X10, [X10 + 0xF18]
+	0x02F663B8 LDRH W9, [X8 + 0x12E]
+	0x02F663BC LDR X1, [X10]
+	0x02F663C0 CBZ X9, 0x2F663E4
+	0x02F663C4 LDR X10, [X8 + 0xB0]
+	0x02F663C8 ADD X10, X10, 0x8
+	0x02F663CC LDUR X11, [X10 - 0x8]
+	0x02F663D0 CMP X11, X1
+	0x02F663D4 B.EQ 0x2F663F4
+	0x02F663D8 SUBS X9, X9, 0x1
+	0x02F663DC ADD X10, X10, 0x10
+	0x02F663E0 B.NE 0x2F663CC
+	0x02F663E4 MOVZ W2, 0xC
+	0x02F663E8 MOV X0, X19
+	0x02F663EC BL 0x25F4600
+	0x02F663F0 B 0x2F66404
+	0x02F663F4 LDR W9, [X10]
+	0x02F663F8 ADD W9, W9, 0xC
+	0x02F663FC ADD X8, X8, W9, 0x4, SXTW
+	0x02F66400 ADD X0, X8, 0x138
+	0x02F66404 LDP X2, X1, [X0]
+	0x02F66408 MOV X0, X19
+	0x02F6640C LDP X20, X19, [X31 + 0x10]
+	0x02F66410 LDR X30, [X31], #0x20
+	0x02F66414 BR X2
+	0x02F66418 BL 0x259D0A4
+	0x02F6641C SUB X31, X31, 0xA0
+	0x02F66420 STP X29, X30, [X31 + 0x40]
+	0x02F66424 STP X28, X27, [X31 + 0x50]
+	0x02F66428 STP X26, X25, [X31 + 0x60]
+	0x02F6642C STP X24, X23, [X31 + 0x70]
+	0x02F66430 STP X22, X21, [X31 + 0x80]
+	0x02F66434 STP X20, X19, [X31 + 0x90]
+	0x02F66438 ADRP X20, 0x34BC000
+	0x02F6643C LDRB W8, [X20 + 0xF51]
+	0x02F66440 MOV X21, X1
+	0x02F66444 MOV X19, X0
+	0x02F66448 TBNZ X8, 0x0, 0x2F664B4
+	0x02F6644C ADRP X0, 0x3081000
+	0x02F66450 LDR X0, [X0 + 0xB68]
+	0x02F66454 BL 0x259CE10
+	0x02F66458 ADRP X0, 0x3081000
+	0x02F6645C LDR X0, [X0 + 0xB70]
+	0x02F66460 BL 0x259CE10
+	0x02F66464 ADRP X0, 0x3081000
+	0x02F66468 LDR X0, [X0 + 0xB78]
+	0x02F6646C BL 0x259CE10
+	0x02F66470 ADRP X0, 0x3081000
+	0x02F66474 LDR X0, [X0 + 0xB80]
+	0x02F66478 BL 0x259CE10
+	0x02F6647C ADRP X0, 0x3081000
+	0x02F66480 LDR X0, [X0 + 0xB60]
+	0x02F66484 BL 0x259CE10
+	0x02F66488 ADRP X0, 0x3081000
+	0x02F6648C LDR X0, [X0 + 0xB88]
+	0x02F66490 BL 0x259CE10
+	0x02F66494 ADRP X0, 0x3081000
+	0x02F66498 LDR X0, [X0 + 0xB90]
+	0x02F6649C BL 0x259CE10
+	0x02F664A0 ADRP X0, 0x3081000
+	0x02F664A4 LDR X0, [X0 + 0xB98]
+	0x02F664A8 BL 0x259CE10
+	0x02F664AC MOVZ W8, 0x1
+	0x02F664B0 STRB W8, [X20 + 0xF51]
+	0x02F664B4 ADD X20, X19, 0x170
+	0x02F664B8 MOV X0, X20
+	0x02F664BC MOV X1, X21
+	0x02F664C0 STP X31, X31, [X31 + 0x20]
+	0x02F664C4 STR X31, [X31 + 0x30]
+	0x02F664C8 STR X21, [X19 + 0x170]
+	0x02F664CC BL 0x259CDBC
+	0x02F664D0 LDR X21, [X19 + 0x148]
+	0x02F664D4 CBZ X21, 0x2F66708
+	0x02F664D8 ADRP X9, 0x3081000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x34C0F3D]
+	008 Move W19, W2
+	009 Move W20, W1
+	010 Move X21, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {21}
+	015 Move X0, [0x3085A20]
+	016 Call 0x25A0E10
+	017 Move X0, [0x3085A28]
+	018 Call 0x25A0E10
+	019 Move W8, 1
+	020 Move [X22+3901], W8
+	021 Move X0, [X21+48]
+	022 Compare X0, 0
+	023 JumpIfEqual {89}
+	024 Move W1, W20
+	025 Call TraitIcon.Setup, X0, X1
+	026 Move X8, [X21+80]
+	027 Compare X8, 0
+	028 JumpIfEqual {89}
+	029 Move X0, [X21+56]
+	030 Compare X0, 0
+	031 JumpIfEqual {89}
+	032 Move W22, [X8+24]
+	033 Move X2, X31
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 NotImplemented "Instruction CSET not yet implemented."
+	036 Call GameObject.SetActive, X0, X1
+	037 Move X0, [X21+64]
+	038 Compare X0, 0
+	039 JumpIfEqual {89}
+	040 NotImplemented "Instruction CMP not yet implemented."
+	041 NotImplemented "Instruction CSET not yet implemented."
+	042 Move X2, X31
+	043 Call GameObject.SetActive, X0, X1
+	044 NotImplemented "Instruction CMP not yet implemented."
+	045 Move X0, [X21+80]
+	046 Compare X0, 0
+	047 JumpIfEqual {89}
+	048 Move X23, [0x3085A28]
+	049 Move W22, W31
+	050 NotImplemented "Instruction CMP not yet implemented."
+	051 Move W8, [X0+24]
+	052 NotImplemented "Instruction CMP not yet implemented."
+	053 Move X2, [X23]
+	054 Move W1, W22
+	055 Call List`1<Object>.get_Item, X0, X1
+	056 Compare X0, 0
+	057 JumpIfEqual {89}
+	058 NotImplemented "Instruction CMP not yet implemented."
+	059 NotImplemented "Instruction CSET not yet implemented."
+	060 NotImplemented "Instruction CMP not yet implemented."
+	061 NotImplemented "Instruction CSET not yet implemented."
+	062 Call TraitUpgradeLevel.Setup, X0, X1, X2
+	063 Move X0, [X21+80]
+	064 Add W22, W22, 1
+	065 Compare X0, 0
+	066 JumpIfNotEqual {50}
+	067 Move X0, [X21+72]
+	068 Compare X0, 0
+	069 JumpIfEqual {89}
+	070 Move X23, [0x3085A28]
+	071 Move W22, W31
+	072 NotImplemented "Instruction CMP not yet implemented."
+	073 Move W8, [X0+24]
+	074 NotImplemented "Instruction CMP not yet implemented."
+	075 Move X2, [X23]
+	076 Move W1, W22
+	077 Call List`1<Object>.get_Item, X0, X1
+	078 Compare X0, 0
+	079 JumpIfEqual {89}
+	080 NotImplemented "Instruction CMP not yet implemented."
+	081 NotImplemented "Instruction CSET not yet implemented."
+	082 NotImplemented "Instruction CMP not yet implemented."
+	083 NotImplemented "Instruction CSET not yet implemented."
+	084 Call TraitUpgradeLevel.Setup, X0, X1, X2
+	085 Move X0, [X21+72]
+	086 Add W22, W22, 1
+	087 Compare X0, 0
+	088 JumpIfNotEqual {72}
+	089 Call 0x25A10A4
+	090 Move X20, [X31+32]
+	091 Move X19, [X31+40]
+	092 Move X22, [X31+16]
+	093 Move X21, [X31+24]
+	094 Move X30, [X31+48]
+	095 Move X23, [X31+56]
+	096 Return 
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x02F6654C MOVZ W2, 0x1
+	0x02F66550 MOV X0, X21
+	0x02F66554 MOV X1, X22
+	0x02F66558 BLR X8
+	0x02F6655C LDR X0, [X20]
+	0x02F66560 CBZ X0, 0x2F66708
+	0x02F66564 ADRP X8, 0x3081000
+	0x02F66568 LDR X8, [X8 + 0xB90]
+	0x02F6656C ADRP X26, 0x3081000
+	0x02F66570 ADRP X27, 0x3081000
+	0x02F66574 LDR X26, [X26 + 0xB70]
+	0x02F66578 LDR X27, [X27 + 0xB80]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call BaseElement.ResetElement, X0
+	006 Move X0, [X19+48]
+	007 Compare X0, 0
+	008 JumpIfEqual {15}
+	009 Move X8, [X0]
+	010 Move X2, [X8+520]
+	011 Move X1, [X8+528]
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 CallNoReturn X2
+	015 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F6657C LDR X1, [X8]
+	0x02F66580 ADRP X28, 0x3081000
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseElement..ctor, X0
+	003 Return 
+

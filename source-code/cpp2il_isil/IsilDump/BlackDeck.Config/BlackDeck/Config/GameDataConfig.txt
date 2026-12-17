@@ -1,0 +1,43 @@
+Type: BlackDeck.Config.GameDataConfig
+
+Method: BlackDeck.IConfigFightAnimationData get_FightAnimationDataConfig()
+
+Disassembly:
+	0x02875ED0 BL 0x25F4600
+	0x02875ED4 B 0x2875EE4
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: BlackDeck.IAdConfig get_AdConfig()
+
+Disassembly:
+	0x02875ED8 LDRSW X9, [X10]
+	0x02875EDC ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.IArenaPresetConfig get_ArenaPresetConfig()
+
+Disassembly:
+	0x02875EE0 ADD X0, X8, 0x138
+	0x02875EE4 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02875EE8 MOV X0, X20
+	0x02875EEC BLR X8
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseConfig..ctor, X0
+	003 Return 
+

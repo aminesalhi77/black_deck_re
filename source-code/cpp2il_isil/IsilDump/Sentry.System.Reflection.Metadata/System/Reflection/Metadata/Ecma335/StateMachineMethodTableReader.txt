@@ -1,0 +1,55 @@
+Type: System.Reflection.Metadata.Ecma335.StateMachineMethodTableReader
+
+Method: System.Void .ctor(System.Int32 numberOfRows, System.Boolean declaredSorted, System.Int32 methodRefSize, System.Reflection.Internal.MemoryBlock containingBlock, System.Int32 containingBlockOffset)
+
+Disassembly:
+	0x050D1E20 MOV X0, X19
+	0x050D1E24 MOV X1, X31
+	0x050D1E28 BL 0x4E209DC
+	0x050D1E2C MOV X1, X31
+	0x050D1E30 BL 0x4D2B538
+	0x050D1E34 CBZ X0, 0x50D2318
+	0x050D1E38 ADRP X9, 0xF56000
+	0x050D1E3C LDR X8, [X0]
+	0x050D1E40 LDR X9, [X9 + 0x7A8]
+	0x050D1E44 LDR X2, [X8 + 0x9A0]
+	0x050D1E48 LDR X1, [X9]
+	0x050D1E4C LDR X9, [X8 + 0x998]
+	0x050D1E50 BLR X9
+	0x050D1E54 CBZ X0, 0x50D2318
+	0x050D1E58 ADRP X10, 0xF56000
+	0x050D1E5C LDR X8, [X0]
+	0x050D1E60 LDR X10, [X10 + 0x770]
+	0x050D1E64 MOV X19, X0
+	0x050D1E68 LDRH W9, [X8 + 0x12E]
+	0x050D1E6C LDR X1, [X10]
+	0x050D1E70 CBZ X9, 0x50D1E94
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W9, W3
+	003 ShiftRight W9, 31
+	004 And W9, W9, 0x3FFFFFFF
+	005 Multiply W8, W9, W1
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Add X11, X8, W6
+	008 NotImplemented "Instruction CSET not yet implemented."
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move [X0+4], W10
+	011 Move [X0], W1
+	012 Move [X0+8], W3
+	013 Move [X0+12], W9
+	014 Add X9, X4, W6
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Move [X0+16], X9
+	017 Move [X0+24], X8
+	018 Move TEMP, X2
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfNotEqual {25}
+	022 Move X30, [X31+16]
+	023 Return 
+	024 Call Throw.OutOfBounds
+	025 Move W0, 54
+	026 Call Throw.TableNotSorted, X0
+

@@ -1,0 +1,289 @@
+Type: BlackDeck.NetworkGuildWarMetadataLeaderboard
+
+Method: System.Int32 get_Position()
+
+Disassembly:
+	0x0337D188 LDR X0, [X19 + 0x78]
+	0x0337D18C LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+GuildWarLeague get_League()
+
+Disassembly:
+	0x0337D190 MOV X2, X31
+	0x0337D194 LDR X1, [X8]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Boolean get_IsUp()
+
+Disassembly:
+	0x0337D198 LDR X30, [X31], #0x20
+	0x0337D19C B 0x4C557BC
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_IsDown()
+
+Disassembly:
+	0x0337D1A0 LDR X0, [X0 + 0x10]
+	0x0337D1A4 RET
+
+ISIL:
+	001 Move W0, [X0+25]
+	002 Return X0
+
+Method: System.Boolean get_IsStay()
+
+Disassembly:
+	0x0337D1A8 LDR W0, [X0 + 0x18]
+	0x0337D1AC RET
+
+ISIL:
+	001 Move W0, [X0+26]
+	002 Return X0
+
+Method: System.Int32 get_Week()
+
+Disassembly:
+	0x0337D1B0 LDRB W0, [X0 + 0x1C]
+	0x0337D1B4 RET
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Int32 get_Points()
+
+Disassembly:
+	0x0337D1B8 STP X30, X21, [X31 - 0x20]!
+	0x0337D1BC STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x0337D1C0 ADRP X20, 0x30A7000
+	0x0337D1C4 ADRP X21, 0x2C38000
+	0x0337D1C8 LDRB W8, [X20 + 0x83E]
+	0x0337D1CC LDR X21, [X21 + 0xA30]
+	0x0337D1D0 MOV X19, X0
+	0x0337D1D4 TBNZ X8, 0x0, 0x337D1EC
+	0x0337D1D8 ADRP X0, 0x2C38000
+	0x0337D1DC LDR X0, [X0 + 0xA30]
+	0x0337D1E0 BL 0x259CE10
+	0x0337D1E4 MOVZ W8, 0x1
+	0x0337D1E8 STRB W8, [X20 + 0x83E]
+	0x0337D1EC LDR X8, [X21]
+	0x0337D1F0 MOV X0, X19
+	0x0337D1F4 LDR X8, [X8 + 0xB8]
+	0x0337D1F8 LDR X1, [X8]
+	0x0337D1FC STR X1, [X0 + 0x10]!
+	0x0337D200 BL 0x259CDBC
+	0x0337D204 MOV X0, X19
+	0x0337D208 LDP X20, X19, [X31 + 0x10]
+	0x0337D20C MOV X1, X31
+	0x0337D210 LDP X30, X21, [X31], #0x20
+	0x0337D214 B 0x4E560C0
+	0x0337D218 STR X30, [X31 - 0x40]!
+	0x0337D21C STP X24, X23, [X31 + 0x10]
+	0x0337D220 STP X22, X21, [X31 + 0x20]
+	0x0337D224 STP X20, X19, [X31 + 0x30]
+	0x0337D228 ADRP X24, 0x30A7000
+	0x0337D22C ADRP X23, 0x2C38000
+	0x0337D230 LDRB W8, [X24 + 0x83F]
+	0x0337D234 LDR X23, [X23 + 0xA30]
+	0x0337D238 MOV W22, W3
+	0x0337D23C MOV W19, W2
+	0x0337D240 MOV X21, X1
+	0x0337D244 MOV X20, X0
+	0x0337D248 TBNZ X8, 0x0, 0x337D260
+	0x0337D24C ADRP X0, 0x2C38000
+	0x0337D250 LDR X0, [X0 + 0xA30]
+	0x0337D254 BL 0x259CE10
+	0x0337D258 MOVZ W8, 0x1
+	0x0337D25C STRB W8, [X24 + 0x83F]
+	0x0337D260 LDR X8, [X23]
+	0x0337D264 AND W23, W22, 0x1
+	0x0337D268 MOV X22, X20
+	0x0337D26C LDR X8, [X8 + 0xB8]
+	0x0337D270 LDR X1, [X8]
+	0x0337D274 STR X1, [X22 + 0x10]!
+	0x0337D278 MOV X0, X22
+	0x0337D27C BL 0x259CDBC
+	0x0337D280 MOV X0, X20
+	0x0337D284 MOV X1, X31
+	0x0337D288 BL 0x4E560C0
+	0x0337D28C MOV X0, X22
+	0x0337D290 MOV X1, X21
+	0x0337D294 STR X21, [X22]
+	0x0337D298 BL 0x259CDBC
+	0x0337D29C STR W19, [X20 + 0x18]
+	0x0337D2A0 STRB W23, [X20 + 0x1C]
+	0x0337D2A4 LDP X20, X19, [X31 + 0x30]
+	0x0337D2A8 LDP X22, X21, [X31 + 0x20]
+	0x0337D2AC LDP X24, X23, [X31 + 0x10]
+	0x0337D2B0 LDR X30, [X31], #0x40
+	0x0337D2B4 RET
+	0x0337D2B8 LDR W0, [X0 + 0x10]
+	0x0337D2BC RET
+	0x0337D2C0 LDR W0, [X0 + 0x14]
+	0x0337D2C4 RET
+	0x0337D2C8 LDR W0, [X0 + 0x18]
+	0x0337D2CC RET
+	0x0337D2D0 MOV X1, X31
+	0x0337D2D4 B 0x4E560C0
+	0x0337D2D8 STR X30, [X31 - 0x20]!
+	0x0337D2DC STP X20, X19, [X31 + 0x10]
+	0x0337D2E0 MOV X20, X1
+	0x0337D2E4 MOV X1, X31
+	0x0337D2E8 MOV X19, X0
+	0x0337D2EC BL 0x4E560C0
+	0x0337D2F0 CBZ X20, 0x337D310
+	0x0337D2F4 LDR D0, [X20 + 0x10]
+	0x0337D2F8 STR D0, [X19 + 0x10]
+	0x0337D2FC LDR W8, [X20 + 0x18]
+	0x0337D300 STR W8, [X19 + 0x18]
+	0x0337D304 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x30AB812]
+	007 Move X19, X1
+	008 Move X20, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {19}
+	013 Move X0, [0x2C7EEC8]
+	014 Call 0x25A0E10
+	015 Move X0, [0x2C3CB28]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X21+2066], W8
+	019 Compare X19, 0
+	020 JumpIfEqual {73}
+	021 Move X22, [0x2C3CB28]
+	022 Move X0, X19
+	023 Move X1, X31
+	024 Call "il2cpp_vm_object_is_inst", X0
+	025 Move X21, X0
+	026 Move X0, X20
+	027 Move X1, X31
+	028 Call "il2cpp_vm_object_is_inst", X0
+	029 Move X8, [X22]
+	030 Move X22, X0
+	031 Move W9, [X8+224]
+	032 Compare W9, 0
+	033 JumpIfNotEqual {36}
+	034 Move X0, X8
+	035 Call 0x25A0F84
+	036 Move X0, X21
+	037 Move X1, X22
+	038 Move X2, X31
+	039 Call Type.op_Inequality, X0, X1
+	040 Move TEMP, X0
+	041 And TEMP, TEMP, 1
+	042 Compare TEMP, 1
+	043 JumpIfEqual {73}
+	044 Move X9, [0x2C7EEC8]
+	045 Move X8, [X19]
+	046 Move X1, [X9]
+	047 Move W10, [X8+304]
+	048 Move W9, [X1+304]
+	049 NotImplemented "Instruction CMP not yet implemented."
+	050 Move X8, [X8+200]
+	051 Add X8, X8, X9
+	052 NotImplemented "Instruction LDUR not yet implemented."
+	053 NotImplemented "Instruction CMP not yet implemented."
+	054 Move W8, [X20+16]
+	055 Move W9, [X19+16]
+	056 NotImplemented "Instruction CMP not yet implemented."
+	057 Move W8, [X20+20]
+	058 Move W9, [X19+20]
+	059 NotImplemented "Instruction CMP not yet implemented."
+	060 Move W8, [X20+24]
+	061 Move W9, [X19+24]
+	062 NotImplemented "Instruction CMP not yet implemented."
+	063 Move W8, [X20+26]
+	064 Move W9, [X19+26]
+	065 NotImplemented "Instruction CMP not yet implemented."
+	066 Move W8, [X20+28]
+	067 Move W9, [X19+28]
+	068 NotImplemented "Instruction CMP not yet implemented."
+	069 Move W8, [X20+32]
+	070 Move W9, [X19+32]
+	071 NotImplemented "Instruction CMP not yet implemented."
+	072 NotImplemented "Instruction CSET not yet implemented."
+	073 Move W0, W31
+	074 Move X20, [X31+32]
+	075 Move X19, [X31+40]
+	076 Move X22, [X31+16]
+	077 Move X21, [X31+24]
+	078 Move X30, [X31+48]
+	079 Return X0
+	080 Move X0, X19
+	081 Call 0x25A1440
+
+Method: System.Void UpdateGuildWardLeaderboard(BlackDeck.NetworkGuildWarMetadataLeaderboard leaderboard)
+
+Disassembly:
+	0x0337D308 LDR X30, [X31], #0x20
+	0x0337D30C RET
+	0x0337D310 BL 0x259D0A4
+	0x0337D314 STR X30, [X31 - 0x30]!
+	0x0337D318 STP X22, X21, [X31 + 0x10]
+	0x0337D31C STP X20, X19, [X31 + 0x20]
+	0x0337D320 MOV W21, W1
+	0x0337D324 MOV X1, X31
+	0x0337D328 MOV W19, W3
+	0x0337D32C MOV W20, W2
+	0x0337D330 MOV X22, X0
+	0x0337D334 BL 0x4E560C0
+	0x0337D338 STP W21, W20, [X22 + 0x10]
+	0x0337D33C STR W19, [X22 + 0x18]
+	0x0337D340 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {16}
+	004 Move D0, [X1+16]
+	005 Move [X0+16], D0
+	006 Move W8, [X1+24]
+	007 Move [X0+24], W8
+	008 Move W8, [X1+25]
+	009 Move [X0+25], W8
+	010 Move W8, [X1+26]
+	011 Move [X0+26], W8
+	012 Move W8, [X1+32]
+	013 Move [X0+32], W8
+	014 Move X30, [X31+16]
+	015 Return 
+	016 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0337D344 LDP X22, X21, [X31 + 0x10]
+	0x0337D348 LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

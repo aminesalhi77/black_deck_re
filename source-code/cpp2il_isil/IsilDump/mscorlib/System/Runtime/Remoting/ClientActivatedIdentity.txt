@@ -1,0 +1,378 @@
+Type: System.Runtime.Remoting.ClientActivatedIdentity
+
+Method: System.Void .ctor(System.String objectUri, System.Type objectType)
+
+Disassembly:
+	0x04CD665C ADD X10, X10, 0x8
+	0x04CD6660 LDUR X11, [X10 - 0x8]
+	0x04CD6664 CMP X11, X1
+	0x04CD6668 B.EQ 0x4CD6688
+
+ISIL:
+	001 Move X3, X2
+	002 Move X2, X31
+	003 Move X4, X31
+	004 Call ServerIdentity..ctor, X0, X1, X2, X3
+	005 Return 
+
+Method: System.MarshalByRefObject GetServerObject()
+
+Disassembly:
+	0x04CD666C SUBS X9, X9, 0x1
+	0x04CD6670 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void SetClientProxy(System.MarshalByRefObject obj)
+
+Disassembly:
+	0x04CD6674 B.NE 0x4CD6660
+	0x04CD6678 MOVZ W2, 0x2
+
+ISIL:
+	001 Move [X0+112], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void OnLifetimeExpired()
+
+Disassembly:
+	0x04CD667C MOV X0, X22
+	0x04CD6680 BL 0x25F4600
+	0x04CD6684 B 0x4CD6698
+	0x04CD6688 LDR W9, [X10]
+	0x04CD668C ADD W9, W9, 0x2
+	0x04CD6690 ADD X8, X8, W9, 0x4, SXTW
+	0x04CD6694 ADD X0, X8, 0x138
+	0x04CD6698 LDP X8, X1, [X0]
+	0x04CD669C MOV X0, X22
+	0x04CD66A0 BLR X8
+	0x04CD66A4 CBZ X0, 0x4CD6A94
+	0x04CD66A8 BL 0x4CD7664
+	0x04CD66AC TBZ X0, 0x0, 0x4CD6740
+	0x04CD66B0 MOV X0, X31
+	0x04CD66B4 BL 0x4E81614
+	0x04CD66B8 CBZ X0, 0x4CD6A94
+	0x04CD66BC MOV X1, X31
+	0x04CD66C0 BL 0x4E81670
+	0x04CD66C4 CBZ X0, 0x4CD6A94
+	0x04CD66C8 MOV X1, X31
+	0x04CD66CC BL 0x4E7FB20
+	0x04CD66D0 LDR X8, [X22]
+	0x04CD66D4 LDR X1, [X28]
+	0x04CD66D8 MOV X23, X0
+	0x04CD66DC LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x1758AF7]
+	006 Move X20, [0x133A4F0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x133A4F0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2807], W8
+	016 Move X0, X19
+	017 Move X1, X31
+	018 Call ServerIdentity.OnLifetimeExpired, X0
+	019 Move X0, [X20]
+	020 Move W8, [X0+224]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0x25A0F84
+	024 Move X0, X19
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X1, X31
+	028 Move X30, [X31+32]
+	029 Move X21, [X31+40]
+	030 Call RemotingServices.DisposeIdentity, X0
+	031 Return 
+
+Method: System.Runtime.Remoting.Messaging.IMessage SyncObjectProcessMessage(System.Runtime.Remoting.Messaging.IMessage msg)
+
+Disassembly:
+	0x04CD66E0 CBZ X9, 0x4CD6704
+	0x04CD66E4 LDR X10, [X8 + 0xB0]
+	0x04CD66E8 ADD X10, X10, 0x8
+	0x04CD66EC LDUR X11, [X10 - 0x8]
+	0x04CD66F0 CMP X11, X1
+	0x04CD66F4 B.EQ 0x4CD6714
+	0x04CD66F8 SUBS X9, X9, 0x1
+	0x04CD66FC ADD X10, X10, 0x10
+	0x04CD6700 B.NE 0x4CD66EC
+	0x04CD6704 MOVZ W2, 0x2
+	0x04CD6708 MOV X0, X22
+	0x04CD670C BL 0x25F4600
+	0x04CD6710 B 0x4CD6724
+	0x04CD6714 LDR W9, [X10]
+	0x04CD6718 ADD W9, W9, 0x2
+	0x04CD671C ADD X8, X8, W9, 0x4, SXTW
+	0x04CD6720 ADD X0, X8, 0x138
+	0x04CD6724 LDP X8, X1, [X0]
+	0x04CD6728 MOV X0, X22
+	0x04CD672C BLR X8
+	0x04CD6730 CBZ X23, 0x4CD6A94
+	0x04CD6734 MOV X1, X0
+	0x04CD6738 MOV X0, X23
+	0x04CD673C BL 0x4CD76C4
+	0x04CD6740 LDR X8, [X22]
+	0x04CD6744 LDR X1, [X27]
+	0x04CD6748 LDRH W9, [X8 + 0x12E]
+	0x04CD674C CBZ X9, 0x4CD6770
+	0x04CD6750 LDR X10, [X8 + 0xB0]
+	0x04CD6754 ADD X10, X10, 0x8
+	0x04CD6758 LDUR X11, [X10 - 0x8]
+	0x04CD675C CMP X11, X1
+	0x04CD6760 B.EQ 0x4CD6780
+	0x04CD6764 SUBS X9, X9, 0x1
+	0x04CD6768 ADD X10, X10, 0x10
+	0x04CD676C B.NE 0x4CD6758
+	0x04CD6770 MOV X0, X22
+	0x04CD6774 MOV W2, W31
+	0x04CD6778 BL 0x25F4600
+	0x04CD677C B 0x4CD678C
+	0x04CD6780 LDRSW X9, [X10]
+	0x04CD6784 ADD X8, X8, X9, 0x4, LSL
+	0x04CD6788 ADD X0, X8, 0x138
+	0x04CD678C LDP X8, X1, [X0]
+	0x04CD6790 MOV X0, X22
+	0x04CD6794 BLR X8
+	0x04CD6798 MOV X1, X0
+	0x04CD679C STR X0, [X21]
+	0x04CD67A0 MOV X0, X21
+	0x04CD67A4 BL 0x259CDBC
+	0x04CD67A8 LDR X8, [X21]
+	0x04CD67AC CBNZ X8, 0x4CD6944
+	0x04CD67B0 ADRP X8, 0x1336000
+	0x04CD67B4 LDR X8, [X8 + 0xA20]
+	0x04CD67B8 MOV X0, X22
+	0x04CD67BC LDR X1, [X8]
+	0x04CD67C0 BL 0x259CF88
+	0x04CD67C4 CBZ X0, 0x4CD6810
+	0x04CD67C8 LDR X8, [X19]
+	0x04CD67CC CBNZ X8, 0x4CD68C8
+	0x04CD67D0 LDR X8, [X22]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x1758AF8]
+	007 Move X19, X1
+	008 Move X21, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x133A958]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X20+2808], W8
+	017 Move X22, X21
+	018 Add X22, X22, 88
+	019 Move X20, [X22]
+	020 Compare X20, 0
+	021 Invalid "Jump target not found in method."
+	022 Move X0, [X21+96]
+	023 Compare X0, 0
+	024 JumpIfEqual {68}
+	025 Move X8, [X21+112]
+	026 Move W9, 80
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move W8, 112
+	029 NotImplemented "Instruction CSEL not yet implemented."
+	030 Move X1, [X21]
+	031 NotImplemented "Instruction CSET not yet implemented."
+	032 Call Context.CreateServerObjectSinkChain, X0, X1, X2
+	033 Move X1, X0
+	034 Move [X21+88], X0
+	035 Move X0, X22
+	036 Call 0x25A0DBC
+	037 Move X20, [X21+88]
+	038 Compare X20, 0
+	039 JumpIfEqual {68}
+	040 Move X8, [X20]
+	041 Move X10, [0x133A958]
+	042 NotImplemented "Instruction LDRH not yet implemented."
+	043 Move X1, [X10]
+	044 Compare X9, 0
+	045 JumpIfEqual {52}
+	046 Move X10, [X8+176]
+	047 Add X10, X10, 8
+	048 NotImplemented "Instruction LDUR not yet implemented."
+	049 NotImplemented "Instruction CMP not yet implemented."
+	050 Subtract X9, X9, 1
+	051 Add X10, X10, 16
+	052 Move X0, X20
+	053 Move W2, W31
+	054 Call 0x25F8600
+	055 NotImplemented "Instruction LDRSW not yet implemented."
+	056 Add X8, X8, X9
+	057 Add X0, X8, 312
+	058 Move X3, [X0]
+	059 Move X2, [X0+8]
+	060 Move X0, X20
+	061 Move X1, X19
+	062 Move X20, [X31+32]
+	063 Move X19, [X31+40]
+	064 Move X22, [X31+16]
+	065 Move X21, [X31+24]
+	066 Move X30, [X31+48]
+	067 CallNoReturn X3
+	068 Call 0x25A10A4
+
+Method: System.Runtime.Remoting.Messaging.IMessageCtrl AsyncObjectProcessMessage(System.Runtime.Remoting.Messaging.IMessage msg, System.Runtime.Remoting.Messaging.IMessageSink replySink)
+
+Disassembly:
+	0x04CD6998 MOV X25, X20
+	0x04CD699C B 0x4CD69A4
+	0x04CD69A0 MOV X22, X0
+	0x04CD69A4 CMP W1, 0x1
+	0x04CD69A8 B.NE 0x4CD6AC8
+	0x04CD69AC MOV X0, X22
+	0x04CD69B0 BL 0x5C702E0
+	0x04CD69B4 MOV X22, X0
+	0x04CD69B8 ADRP X0, 0x12DF000
+	0x04CD69BC LDR X0, [X0 + 0x918]
+	0x04CD69C0 BL 0x259CE24
+	0x04CD69C4 LDR X8, [X22]
+	0x04CD69C8 LDR X1, [X8]
+	0x04CD69CC BL 0x259D4D0
+	0x04CD69D0 TBZ X0, 0x0, 0x4CD6A98
+	0x04CD69D4 LDR X24, [X22]
+	0x04CD69D8 BL 0x5C702F0
+	0x04CD69DC CMP W23, 0x1
+	0x04CD69E0 B.NE 0x4CD6AB8
+	0x04CD69E4 ADRP X0, 0x1336000
+	0x04CD69E8 LDR X22, [X20 + 0x48]
+	0x04CD69EC LDR X0, [X0 + 0x860]
+	0x04CD69F0 BL 0x259CE24
+	0x04CD69F4 BL 0x259D098
+	0x04CD69F8 MOV X23, X0
+	0x04CD69FC ADRP X0, 0x1336000
+	0x04CD6A00 LDR X0, [X0 + 0xA28]
+	0x04CD6A04 BL 0x259CE24
+	0x04CD6A08 MOV X1, X0
+	0x04CD6A0C MOV X0, X25
+	0x04CD6A10 BL 0x259CF88
+	0x04CD6A14 MOV X2, X0
+	0x04CD6A18 MOV X0, X23
+	0x04CD6A1C MOV X1, X24
+	0x04CD6A20 BL 0x4CD7328
+	0x04CD6A24 CBZ X22, 0x4CD6A94
+	0x04CD6A28 LDR X8, [X22]
+	0x04CD6A2C MOV X0, X22
+	0x04CD6A30 MOV X1, X23
+	0x04CD6A34 LDR X9, [X8 + 0x288]
+	0x04CD6A38 LDR X2, [X8 + 0x290]
+	0x04CD6A3C BLR X9
+	0x04CD6A40 ADRP X0, 0x1336000
+	0x04CD6A44 LDR X0, [X0 + 0x860]
+	0x04CD6A48 BL 0x259CE24
+	0x04CD6A4C BL 0x259D098
+	0x04CD6A50 MOV X22, X0
+	0x04CD6A54 ADRP X0, 0x1336000
+	0x04CD6A58 LDR X0, [X0 + 0xA28]
+	0x04CD6A5C BL 0x259CE24
+	0x04CD6A60 MOV X1, X0
+	0x04CD6A64 MOV X0, X25
+	0x04CD6A68 BL 0x259CF88
+	0x04CD6A6C MOV X5, X0
+	0x04CD6A70 MOV X0, X22
+	0x04CD6A74 MOV X1, X31
+	0x04CD6A78 MOV X2, X31
+	0x04CD6A7C MOV W3, W31
+	0x04CD6A80 MOV X4, X31
+	0x04CD6A84 BL 0x4CD749C
+	0x04CD6A88 ADRP X27, 0x1336000
+	0x04CD6A8C LDR X27, [X27 + 0xA30]
+	0x04CD6A90 CBNZ X22, 0x4CD65E8
+	0x04CD6A94 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x1758AF9]
+	008 Move X19, X2
+	009 Move X20, X1
+	010 Move X22, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {19}
+	015 Move X0, [0x133A958]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X21+2809], W8
+	019 Move X23, X22
+	020 Add X23, X23, 88
+	021 Move X21, [X23]
+	022 Compare X21, 0
+	023 Invalid "Jump target not found in method."
+	024 Move X0, [X22+96]
+	025 Compare X0, 0
+	026 JumpIfEqual {73}
+	027 Move X8, [X22+112]
+	028 Move W9, 80
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 Move W8, 112
+	031 NotImplemented "Instruction CSEL not yet implemented."
+	032 Move X1, [X22]
+	033 NotImplemented "Instruction CSET not yet implemented."
+	034 Call Context.CreateServerObjectSinkChain, X0, X1, X2
+	035 Move X1, X0
+	036 Move [X22+88], X0
+	037 Move X0, X23
+	038 Call 0x25A0DBC
+	039 Move X21, [X22+88]
+	040 Compare X21, 0
+	041 JumpIfEqual {73}
+	042 Move X8, [X21]
+	043 Move X10, [0x133A958]
+	044 NotImplemented "Instruction LDRH not yet implemented."
+	045 Move X1, [X10]
+	046 Compare X9, 0
+	047 JumpIfEqual {54}
+	048 Move X10, [X8+176]
+	049 Add X10, X10, 8
+	050 NotImplemented "Instruction LDUR not yet implemented."
+	051 NotImplemented "Instruction CMP not yet implemented."
+	052 Subtract X9, X9, 1
+	053 Add X10, X10, 16
+	054 Move W2, 1
+	055 Move X0, X21
+	056 Call 0x25F8600
+	057 Move W9, [X10]
+	058 Add W9, W9, 1
+	059 Add X8, X8, W9
+	060 Add X0, X8, 312
+	061 Move X4, [X0]
+	062 Move X3, [X0+8]
+	063 Move X0, X21
+	064 Move X1, X20
+	065 Move X2, X19
+	066 Move X20, [X31+32]
+	067 Move X19, [X31+40]
+	068 Move X22, [X31+16]
+	069 Move X21, [X31+24]
+	070 Move X30, [X31+48]
+	071 Move X23, [X31+56]
+	072 CallNoReturn X4
+	073 Call 0x25A10A4
+

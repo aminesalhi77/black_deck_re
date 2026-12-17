@@ -1,0 +1,209 @@
+Type: System.Data.ZeroOpNode
+
+Method: System.Void .ctor(System.Int32 op)
+
+Disassembly:
+	0x05346930 ADD X10, X10, 0x8
+	0x05346934 LDUR X11, [X10 - 0x8]
+	0x05346938 CMP X11, X1
+	0x0534693C B.EQ 0x534695C
+	0x05346940 SUBS X9, X9, 0x1
+	0x05346944 ADD X10, X10, 0x10
+	0x05346948 B.NE 0x5346934
+	0x0534694C MOV X0, X20
+	0x05346950 MOV W2, W31
+	0x05346954 BL 0x25F4600
+	0x05346958 B 0x5346968
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X2, X31
+	007 Move X20, X0
+	008 Call ExpressionNode..ctor, X0, X1
+	009 Move [X20+24], W19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Return 
+
+Method: System.Void Bind(System.Data.DataTable table, System.Collections.Generic.List`1<System.Data.DataColumn> list)
+
+Disassembly:
+	0x0534695C LDRSW X9, [X10]
+
+ISIL:
+	001 Return 
+
+Method: System.Object Eval()
+
+Disassembly:
+	0x05346960 ADD X8, X8, X9, 0x4, LSL
+	0x05346964 ADD X0, X8, 0x138
+	0x05346968 LDP X8, X1, [X0]
+	0x0534696C MOV X0, X20
+	0x05346970 BLR X8
+	0x05346974 TBZ X0, 0x0, 0x5346A10
+	0x05346978 LDR X8, [X20]
+	0x0534697C LDR X1, [X21]
+	0x05346980 LDRH W9, [X8 + 0x12E]
+	0x05346984 CBZ X9, 0x53469A8
+	0x05346988 LDR X10, [X8 + 0xB0]
+	0x0534698C ADD X10, X10, 0x8
+	0x05346990 LDUR X11, [X10 - 0x8]
+	0x05346994 CMP X11, X1
+	0x05346998 B.EQ 0x53469B8
+	0x0534699C SUBS X9, X9, 0x1
+	0x053469A0 ADD X10, X10, 0x10
+	0x053469A4 B.NE 0x5346990
+	0x053469A8 MOVZ W2, 0x1
+	0x053469AC MOV X0, X20
+	0x053469B0 BL 0x25F4600
+	0x053469B4 B 0x53469C8
+	0x053469B8 LDR W9, [X10]
+	0x053469BC ADD W9, W9, 0x1
+	0x053469C0 ADD X8, X8, W9, 0x4, SXTW
+	0x053469C4 ADD X0, X8, 0x138
+	0x053469C8 LDP X8, X1, [X0]
+	0x053469CC MOV X0, X20
+	0x053469D0 BLR X8
+	0x053469D4 CBZ X0, 0x5346BC4
+	0x053469D8 LDR X8, [X0]
+	0x053469DC LDR X1, [X22]
+	0x053469E0 LDRB W10, [X8 + 0x130]
+	0x053469E4 LDRB W9, [X1 + 0x130]
+	0x053469E8 CMP W10, W9
+	0x053469EC B.CC 0x5346B4C
+	0x053469F0 LDR X8, [X8 + 0xC8]
+	0x053469F4 ADD X8, X8, X9, 0x3, LSL
+	0x053469F8 LDUR X8, [X8 - 0x8]
+	0x053469FC CMP X8, X1
+	0x05346A00 B.NE 0x5346B4C
+	0x05346A04 MOV X1, X31
+	0x05346A08 BL 0x52F3998
+	0x05346A0C B 0x534691C
+	0x05346A10 MOV X21, X31
+	0x05346A14 MOVZ W22, 0x16
+	0x05346A18 ADRP X23, 0xC70000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x10ECA94]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0xC73B78]
+	011 Call 0x25A0E10
+	012 Move X0, [0xCCCFA8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2708], W8
+	016 Move W8, [X19+24]
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Move X8, [0xC73B78]
+	021 Add X1, X31, 12
+	022 Move X0, [X8]
+	023 Move W8, 1
+	024 Move [X31+12], W8
+	025 Move X19, [0xCCCFA8]
+	026 Move X0, [X19]
+	027 Move W8, [X0+224]
+	028 Compare W8, 0
+	029 JumpIfNotEqual {32}
+	030 Call 0x25A0F84
+	031 Move X0, [X19]
+	032 Move X8, [X0+184]
+	033 Move X0, [X8]
+	034 Move X8, [0xC73B78]
+	035 Add X1, X31, 8
+	036 Move [X31+8], W31
+	037 Move X0, [X8]
+	038 Call 0x25A0F8C
+	039 Move X20, [X31+16]
+	040 Move X19, [X31+24]
+	041 Move X30, [X31+32]
+	042 Return X0
+
+Method: System.Object Eval(System.Data.DataRow row, System.Data.DataRowVersion version)
+
+Disassembly:
+	0x05346A1C LDR X23, [X23 + 0x88]
+	0x05346A20 MOV X0, X20
+	0x05346A24 LDR X1, [X23]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X2, [X8+408]
+	003 Move X1, [X8+416]
+	004 CallNoReturn X2
+
+Method: System.Object Eval(System.Int32[] recordNos)
+
+Disassembly:
+	0x05346A28 BL 0x259CF88
+	0x05346A2C CBZ X0, 0x5346A8C
+	0x05346A30 LDR X8, [X0]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X2, [X8+408]
+	003 Move X1, [X8+416]
+	004 CallNoReturn X2
+
+Method: System.Boolean IsConstant()
+
+Disassembly:
+	0x05346A34 LDR X1, [X23]
+	0x05346A38 MOV X20, X0
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Boolean IsTableConstant()
+
+Disassembly:
+	0x05346A3C LDRH W9, [X8 + 0x12E]
+	0x05346A40 CBZ X9, 0x5346A64
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Boolean HasLocalAggregate()
+
+Disassembly:
+	0x05346A44 LDR X10, [X8 + 0xB0]
+	0x05346A48 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean HasRemoteAggregate()
+
+Disassembly:
+	0x05346A4C LDUR X11, [X10 - 0x8]
+	0x05346A50 CMP X11, X1
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Data.ExpressionNode Optimize()
+
+Disassembly:
+	0x05346A54 B.EQ 0x5346A74
+
+ISIL:
+	001 Return X0
+

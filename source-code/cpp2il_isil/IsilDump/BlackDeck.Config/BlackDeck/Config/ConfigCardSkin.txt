@@ -1,0 +1,118 @@
+Type: BlackDeck.Config.ConfigCardSkin
+
+Method: System.String get_SkinId()
+
+Disassembly:
+	0x02870408 MOV X20, X0
+	0x0287040C BL 0x4E560C0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String get_CardId()
+
+Disassembly:
+	0x02870410 MOV X0, X31
+	0x02870414 STR W31, [X20 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.String get_SpriteId()
+
+Disassembly:
+	0x02870418 BL 0x4E59E5C
+	0x0287041C STR W0, [X20 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Int32 get_AvatarId()
+
+Disassembly:
+	0x02870420 LDR X1, [X19 + 0x20]
+	0x02870424 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.DateTime get_UnlockTime()
+
+Disassembly:
+	0x02870428 STR X1, [X0 + 0x20]!
+	0x0287042C BL 0x259CDBC
+	0x02870430 LDR X1, [X19 + 0x30]
+	0x02870434 MOV X0, X20
+	0x02870438 STR X1, [X0 + 0x28]!
+	0x0287043C BL 0x259CDBC
+	0x02870440 LDR W8, [X19 + 0x3C]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+56]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+16]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: BlackDeck.ConfigEnums+RarityType get_RarityType()
+
+Disassembly:
+	0x02870444 MOV X0, X20
+	0x02870448 STR W8, [X20 + 0x38]
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCardSkinStatLevel> get_StatLevels()
+
+Disassembly:
+	0x0287044C LDP X20, X19, [X31 + 0x10]
+	0x02870450 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02870454 RET
+	0x02870458 B 0x287039C
+	0x0287045C MOV X1, X31
+	0x02870460 B 0x4E560C0
+	0x02870464 MOV X1, X31
+	0x02870468 B 0x4E560C0
+	0x0287046C LDR W0, [X0 + 0x14]
+	0x02870470 RET
+	0x02870474 LDR W0, [X0 + 0x18]
+	0x02870478 RET
+	0x0287047C LDR S0, [X0 + 0x1C]
+	0x02870480 RET
+	0x02870484 LDR S0, [X0 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X31
+	005 Move X1, X31
+	006 Call SerializableDateTimeUtc.op_Implicit, X0
+	007 Move X1, X0
+	008 Move X0, X19
+	009 Move [X0+56], X1
+	010 Call 0x25A0DBC
+	011 Move X0, X19
+	012 Move X1, X31
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Call BaseConfig..ctor, X0
+	016 Return 
+

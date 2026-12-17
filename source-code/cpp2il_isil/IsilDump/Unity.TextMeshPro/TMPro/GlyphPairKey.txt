@@ -1,0 +1,45 @@
+Type: TMPro.GlyphPairKey
+
+Method: System.Void .ctor(System.UInt32 firstGlyphIndex, System.UInt32 secondGlyphIndex)
+
+Disassembly:
+	0x0593D59C STP X30, X23, [X31 - 0x30]!
+	0x0593D5A0 STP X22, X21, [X31 + 0x10]
+	0x0593D5A4 STP X20, X19, [X31 + 0x20]
+	0x0593D5A8 LDR X8, [X0 + 0x138]
+
+ISIL:
+	001 Or W8, W1, W2
+	002 Move [X0], W1
+	003 Move [X0+4], W2
+	004 Move [X0+8], W8
+	005 Return 
+
+Method: System.Void .ctor(TMPro.TMP_GlyphPairAdjustmentRecord record)
+
+Disassembly:
+	0x05934CE8 MOV X3, X31
+	0x05934CEC BL 0x4E35418
+	0x05934CF0 LDR X0, [X20 + 0x200]
+	0x05934CF4 CBZ X0, 0x5935698
+	0x05934CF8 LDR X1, [X21]
+	0x05934CFC BL 0x49B0354
+	0x05934D00 LDR X8, [X20 + 0x208]
+	0x05934D04 CBZ X8, 0x5935698
+	0x05934D08 LDR W9, [X8 + 0x1C]
+	0x05934D0C ADD W9, W9, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {12}
+	004 Move W8, [X1+16]
+	005 Move [X0], W8
+	006 Move W9, [X1+36]
+	007 Or W8, W8, W9
+	008 Move [X0+4], W9
+	009 Move [X0+8], W8
+	010 Move X30, [X31+16]
+	011 Return 
+	012 Call 0x25A10A4
+

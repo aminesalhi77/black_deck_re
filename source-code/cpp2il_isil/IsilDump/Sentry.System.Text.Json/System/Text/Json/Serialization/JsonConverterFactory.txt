@@ -1,0 +1,337 @@
+Type: System.Text.Json.Serialization.JsonConverterFactory
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x051258CC TBNZ X8, 0x0, 0x51258F0
+	0x051258D0 ADRP X0, 0xED8000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Text.Json.ConverterStrategy get_ConverterStrategy()
+
+Disassembly:
+	0x05126128 BL 0x259CDBC
+	0x0512612C CMP X20, 0x0
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Text.Json.Serialization.JsonConverter CreateConverter(System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Text.Json.Serialization.Metadata.JsonPropertyInfo CreateJsonPropertyInfo()
+
+Disassembly:
+	0x05126130 CSEL X0, X31, X19, EQ
+	0x05126134 CBZ X20, 0x5126160
+	0x05126138 CBZ X0, 0x51261A8
+	0x0512613C STR X20, [X0 + 0x78]!
+	0x05126140 MOV X1, X20
+	0x05126144 BL 0x259CDBC
+	0x05126148 STR X31, [X19 + 0x88]!
+	0x0512614C MOV X0, X19
+	0x05126150 LDP X20, X19, [X31 + 0x10]
+	0x05126154 MOV X1, X31
+	0x05126158 LDP X30, X21, [X31], #0x20
+	0x0512615C B 0x259CDBC
+	0x05126160 ADRP X0, 0xE8F000
+	0x05126164 LDR X0, [X0 + 0xA80]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xE94F70]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call InvalidOperationException..ctor, X0
+	009 Move X0, [0xF069B8]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Text.Json.Serialization.Metadata.JsonParameterInfo CreateJsonParameterInfo()
+
+Disassembly:
+	0x05126168 BL 0x259CE24
+	0x0512616C BL 0x259D098
+	0x05126170 MOV X19, X0
+	0x05126174 ADRP X0, 0xEDB000
+	0x05126178 LDR X0, [X0 + 0x380]
+	0x0512617C BL 0x259CE24
+	0x05126180 MOV X1, X0
+	0x05126184 MOV X0, X19
+	0x05126188 MOV X2, X31
+	0x0512618C BL 0x4D4EE6C
+	0x05126190 ADRP X0, 0xF02000
+	0x05126194 LDR X0, [X0 + 0xCA8]
+	0x05126198 BL 0x259CE24
+	0x0512619C MOV X1, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xE94F70]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call InvalidOperationException..ctor, X0
+	009 Move X0, [0xF069C0]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Type get_KeyType()
+
+Disassembly:
+	0x051261A0 MOV X0, X19
+	0x051261A4 BL 0x259CF74
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Type get_ElementType()
+
+Disassembly:
+	0x051261A8 BL 0x259D0A4
+	0x051261AC SUB X31, X31, 0x40
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Text.Json.Serialization.JsonConverter GetConverterInternal(System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
+
+Disassembly:
+	0x051261B0 STP X30, X23, [X31 + 0x10]
+	0x051261B4 STP X22, X21, [X31 + 0x20]
+	0x051261B8 STP X20, X19, [X31 + 0x30]
+	0x051261BC ADRP X23, 0x1307000
+	0x051261C0 ADRP X22, 0xED7000
+	0x051261C4 LDRB W8, [X23 + 0x58F]
+	0x051261C8 LDR X22, [X22 + 0x760]
+	0x051261CC MOV X19, X2
+	0x051261D0 MOV X20, X1
+	0x051261D4 MOV X21, X0
+	0x051261D8 TBNZ X8, 0x0, 0x51261F0
+	0x051261DC ADRP X0, 0xED7000
+	0x051261E0 LDR X0, [X0 + 0x760]
+	0x051261E4 BL 0x259CE10
+	0x051261E8 MOVZ W8, 0x1
+	0x051261EC STRB W8, [X23 + 0x58F]
+	0x051261F0 LDR X0, [X22]
+	0x051261F4 STR X31, [X31 + 0x8]
+	0x051261F8 LDR W8, [X0 + 0xE0]
+	0x051261FC CBNZ W8, 0x5126204
+	0x05126200 BL 0x259CF84
+	0x05126204 ADD X3, X31, 0x8
+	0x05126208 MOV X0, X20
+	0x0512620C MOV X1, X31
+	0x05126210 MOV X2, X31
+	0x05126214 MOV X4, X19
+	0x05126218 BL 0x5125898
+	0x0512621C LDR X3, [X31 + 0x8]
+	0x05126220 MOV X2, X0
+	0x05126224 MOV X0, X21
+	0x05126228 MOV X1, X20
+	0x0512622C MOV X4, X19
+	0x05126230 BL 0x5126248
+	0x05126234 LDP X20, X19, [X31 + 0x30]
+	0x05126238 LDP X22, X21, [X31 + 0x20]
+	0x0512623C LDP X30, X23, [X31 + 0x10]
+	0x05126240 ADD X31, X31, 0x40
+	0x05126244 RET
+	0x05126248 SUB X31, X31, 0xA0
+	0x0512624C STP X29, X30, [X31 + 0x40]
+	0x05126250 STP X28, X27, [X31 + 0x50]
+	0x05126254 STP X26, X25, [X31 + 0x60]
+	0x05126258 STP X24, X23, [X31 + 0x70]
+	0x0512625C STP X22, X21, [X31 + 0x80]
+	0x05126260 STP X20, X19, [X31 + 0x90]
+	0x05126264 ADRP X19, 0x1307000
+	0x05126268 LDRB W8, [X19 + 0x590]
+	0x0512626C MOV X23, X4
+	0x05126270 MOV X24, X3
+	0x05126274 MOV X22, X2
+	0x05126278 MOV X21, X1
+	0x0512627C MOV X26, X0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x130B55A]
+	007 Move X19, X2
+	008 Move X21, X1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xF06430]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+1370], W8
+	018 Move X8, [X20]
+	019 Move X0, X20
+	020 Move X1, X21
+	021 Move X2, X19
+	022 Move X9, [X8+616]
+	023 Move X3, [X8+624]
+	024 NotImplemented "Instruction BLR not yet implemented."
+	025 Move X19, X0
+	026 Compare X0, 0
+	027 JumpIfEqual {43}
+	028 Move X8, [0xF06430]
+	029 Move X9, [X19]
+	030 Move X8, [X8]
+	031 Move W11, [X9+304]
+	032 Move W10, [X8+304]
+	033 NotImplemented "Instruction CMP not yet implemented."
+	034 Move X9, [X9+200]
+	035 Add X9, X9, X10
+	036 NotImplemented "Instruction LDUR not yet implemented."
+	037 NotImplemented "Instruction CMP not yet implemented."
+	038 Move X0, X20
+	039 Move X1, X31
+	040 Call "il2cpp_vm_object_is_inst", X0
+	041 Move X1, X31
+	042 Call ThrowHelper.ThrowInvalidOperationException_SerializerConverterFactoryReturnsJsonConverterFactorty, X0
+	043 Move X0, X20
+	044 Move X1, X31
+	045 Call "il2cpp_vm_object_is_inst", X0
+	046 Move X1, X31
+	047 Call ThrowHelper.ThrowInvalidOperationException_SerializerConverterFactoryReturnsNull, X0
+	048 Move X0, X19
+	049 Move X20, [X31+32]
+	050 Move X19, [X31+40]
+	051 Move X22, [X31+16]
+	052 Move X21, [X31+24]
+	053 Move X30, [X31+48]
+	054 Return X0
+
+Method: System.Boolean TryWriteAsObject(System.Text.Json.Utf8JsonWriter writer, System.Object value, System.Text.Json.JsonSerializerOptions options, ref System.Text.Json.WriteStack state)
+
+Disassembly:
+	0x05126280 TBNZ X8, 0x0, 0x512631C
+	0x05126284 ADRP X0, 0xF02000
+	0x05126288 LDR X0, [X0 + 0xCB0]
+	0x0512628C BL 0x259CE10
+	0x05126290 ADRP X0, 0xF02000
+	0x05126294 LDR X0, [X0 + 0xC60]
+	0x05126298 BL 0x259CE10
+	0x0512629C ADRP X0, 0xED8000
+	0x051262A0 LDR X0, [X0 + 0xCA0]
+	0x051262A4 BL 0x259CE10
+	0x051262A8 ADRP X0, 0xF02000
+	0x051262AC LDR X0, [X0 + 0xC68]
+	0x051262B0 BL 0x259CE10
+	0x051262B4 ADRP X0, 0xEDB000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xE94F70]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call InvalidOperationException..ctor, X0
+	009 Move X0, [0xF069C8]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Type get_TypeToConvert()
+
+Disassembly:
+	0x051262B8 LDR X0, [X0 + 0x360]
+	0x051262BC BL 0x259CE10
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Boolean WriteCoreAsObject(System.Text.Json.Utf8JsonWriter writer, System.Object value, System.Text.Json.JsonSerializerOptions options, ref System.Text.Json.WriteStack state)
+
+Disassembly:
+	0x051262C0 ADRP X0, 0xEDB000
+	0x051262C4 LDR X0, [X0 + 0x368]
+	0x051262C8 BL 0x259CE10
+	0x051262CC ADRP X0, 0xED7000
+	0x051262D0 LDR X0, [X0 + 0x760]
+	0x051262D4 BL 0x259CE10
+	0x051262D8 ADRP X0, 0xF02000
+	0x051262DC LDR X0, [X0 + 0xCB8]
+	0x051262E0 BL 0x259CE10
+	0x051262E4 ADRP X0, 0xEDB000
+	0x051262E8 LDR X0, [X0 + 0x370]
+	0x051262EC BL 0x259CE10
+	0x051262F0 ADRP X0, 0xE8F000
+	0x051262F4 LDR X0, [X0 + 0xB28]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xE94F70]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call InvalidOperationException..ctor, X0
+	009 Move X0, [0xF069D0]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Void WriteAsPropertyNameCoreAsObject(System.Text.Json.Utf8JsonWriter writer, System.Object value, System.Text.Json.JsonSerializerOptions options, System.Boolean isWritingExtensionDataProperty)
+
+Disassembly:
+	0x051262F8 BL 0x259CE10
+	0x051262FC ADRP X0, 0xF02000
+	0x05126300 LDR X0, [X0 + 0xCC0]
+	0x05126304 BL 0x259CE10
+	0x05126308 ADRP X0, 0xF02000
+	0x0512630C LDR X0, [X0 + 0xCC8]
+	0x05126310 BL 0x259CE10
+	0x05126314 MOVZ W8, 0x1
+	0x05126318 STRB W8, [X19 + 0x590]
+	0x0512631C MOV X0, X26
+	0x05126320 MOV X1, X31
+	0x05126324 STR X31, [X31 + 0x38]
+	0x05126328 STRB W31, [X31 + 0x34]
+	0x0512632C BL 0x4E560C0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xE94F70]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call InvalidOperationException..ctor, X0
+	009 Move X0, [0xF069D8]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+

@@ -1,0 +1,50 @@
+Type: System.Runtime.Serialization.Formatters.Binary.BinaryCrossAppDomainMap
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04D0578C MOV X1, X0
+	0x04D05790 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void Read(System.Runtime.Serialization.Formatters.Binary.__BinaryParser input)
+
+Disassembly:
+	0x04D05794 ADD X0, X8, 0x148
+	0x04D05798 STR X1, [X8 + 0x148]
+	0x04D0579C BL 0x259CDBC
+	0x04D057A0 ADRP X8, 0x1308000
+	0x04D057A4 LDR X8, [X8 + 0x7C0]
+	0x04D057A8 MOV X1, X31
+	0x04D057AC LDR X0, [X8]
+	0x04D057B0 BL 0x4E209DC
+	0x04D057B4 LDR X8, [X20]
+	0x04D057B8 MOV X1, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {13}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call __BinaryParser.ReadInt32, X0
+	009 Move [X19+16], W0
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Return 
+	013 Call 0x25A10A4
+
+Method: System.Void Dump()
+
+Disassembly:
+	0x04D057BC LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Return 
+

@@ -1,0 +1,73 @@
+Type: System.Threading.Semaphore
+
+Method: System.IntPtr CreateSemaphore_internal(System.Int32 initialCount, System.Int32 maximumCount, System.String name, out System.Int32 errorCode)
+
+Disassembly:
+	0x056762E8 MOV X3, X31
+	0x056762EC BL 0x4D56518
+	0x056762F0 ADRP X0, 0x9CE000
+	0x056762F4 LDR X0, [X0 + 0x918]
+	0x056762F8 BL 0x259CE24
+	0x056762FC MOV X1, X0
+	0x05676300 MOV X0, X19
+	0x05676304 BL 0x259CF74
+	0x05676308 MOV X0, X20
+	0x0567630C BL 0x259D09C
+	0x05676310 MOV X21, X0
+	0x05676314 MOV X26, X31
+	0x05676318 B 0x5676320
+	0x0567631C MOV X21, X0
+	0x05676320 CMP W1, 0x1
+	0x05676324 B.NE 0x5676340
+	0x05676328 MOV X0, X21
+	0x0567632C BL 0x5C702E0
+	0x05676330 LDR X20, [X0]
+	0x05676334 BL 0x5C702F0
+	0x05676338 MOV X21, X31
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X3
+	007 Move W20, W1
+	008 Move W21, W0
+	009 Compare X2, 0
+	010 JumpIfEqual {16}
+	011 Move X0, X31
+	012 Move X22, X2
+	013 Call RuntimeHelpers.get_OffsetToStringData
+	014 Move W3, [X22+16]
+	015 Add X2, X22, W0
+	016 Move W3, W31
+	017 Move W0, W21
+	018 Move W1, W20
+	019 Move X4, X19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X22, [X31+16]
+	023 Move X21, [X31+24]
+	024 Move X30, [X31+48]
+	025 Call 0x25A8DC8
+	026 Return X0
+
+Method: System.IntPtr CreateSemaphore_icall(System.Int32 initialCount, System.Int32 maximumCount, System.Char* name, System.Int32 name_length, out System.Int32 errorCode)
+
+Disassembly:
+	0x0567633C B 0x56761DC
+
+ISIL:
+	001 Call 0x25A8DC8
+	002 Return X0
+
+Method: System.Boolean ReleaseSemaphore_internal(System.IntPtr handle, System.Int32 releaseCount, out System.Int32 previousCount)
+
+Disassembly:
+	0x05676340 MOV X20, X31
+
+ISIL:
+	001 Call 0x25A8DC0
+	002 Return X0
+

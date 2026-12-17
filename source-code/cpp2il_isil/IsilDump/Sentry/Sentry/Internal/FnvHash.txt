@@ -1,0 +1,152 @@
+Type: Sentry.Internal.FnvHash
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0517ECE8 ADD X8, X8, X9, 0x4, LSL
+	0x0517ECEC ADD X0, X8, 0x138
+	0x0517ECF0 LDP X8, X1, [X0]
+	0x0517ECF4 MOV X0, X24
+
+ISIL:
+	001 Move W8, 0x9DC5
+	002 NotImplemented "Instruction MOVK not yet implemented."
+	003 Move [X0], W8
+	004 Return 
+
+Method: System.Int32 get_HashCode()
+
+Disassembly:
+	0x0517ECF8 BLR X8
+	0x0517ECFC TBZ X0, 0x0, 0x517F084
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void set_HashCode(System.Int32 value)
+
+Disassembly:
+	0x0517ED00 LDR X8, [X24]
+	0x0517ED04 ADRP X10, 0xE3C000
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Void Combine(System.Byte data)
+
+Disassembly:
+	0x0517ED08 LDRH W9, [X8 + 0x12E]
+	0x0517ED0C LDR X10, [X10 + 0x5D8]
+	0x0517ED10 LDR X1, [X10]
+	0x0517ED14 CBZ X9, 0x517ED38
+	0x0517ED18 LDR X10, [X8 + 0xB0]
+	0x0517ED1C ADD X10, X10, 0x8
+	0x0517ED20 LDUR X11, [X10 - 0x8]
+	0x0517ED24 CMP X11, X1
+
+ISIL:
+	001 Move W8, [X0]
+	002 And W9, W1, 255
+	003 Xor W8, W8, W9
+	004 Move W9, 403
+	005 NotImplemented "Instruction MOVK not yet implemented."
+	006 Multiply W8, W8, W9
+	007 Move [X0], W8
+	008 Return 
+
+Method: System.Int32 ComputeHash(System.Byte[] data)
+
+Disassembly:
+	0x0517ED28 B.EQ 0x517ED48
+	0x0517ED2C SUBS X9, X9, 0x1
+	0x0517ED30 ADD X10, X10, 0x10
+	0x0517ED34 B.NE 0x517ED20
+	0x0517ED38 MOV X0, X24
+	0x0517ED3C MOV W2, W31
+	0x0517ED40 BL 0x25F4600
+	0x0517ED44 B 0x517ED54
+	0x0517ED48 LDRSW X9, [X10]
+	0x0517ED4C ADD X8, X8, X9, 0x4, LSL
+	0x0517ED50 ADD X0, X8, 0x138
+	0x0517ED54 LDP X8, X1, [X0]
+	0x0517ED58 MOV X0, X24
+	0x0517ED5C BLR X8
+	0x0517ED60 ADRP X8, 0xE7F000
+	0x0517ED64 LDR X8, [X8 + 0x30]
+	0x0517ED68 MOV X25, X0
+	0x0517ED6C MOV X26, X1
+	0x0517ED70 LDR X0, [X8]
+	0x0517ED74 LDR W8, [X0 + 0xE0]
+	0x0517ED78 CBNZ W8, 0x517ED80
+	0x0517ED7C BL 0x259CF84
+	0x0517ED80 ADRP X8, 0xEA8000
+	0x0517ED84 LDR X8, [X8 + 0xA8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {28}
+	004 Move W9, [X0+24]
+	005 Move X8, X0
+	006 Move W0, 0x9DC5
+	007 NotImplemented "Instruction MOVK not yet implemented."
+	008 Move X10, X9
+	009 ShiftRight X10, 32
+	010 And X10, X10, 0x7FFFFFFF
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Move W11, 403
+	013 Move X10, W9
+	014 Add X8, X8, 32
+	015 NotImplemented "Instruction MOVK not yet implemented."
+	016 Compare X9, 0
+	017 JumpIfEqual {27}
+	018 Move W12, [X8+1]
+	019 Subtract X10, X10, 1
+	020 Subtract X9, X9, 1
+	021 Xor W12, W0, W12
+	022 Multiply W0, W12, W11
+	023 Compare X10, 0
+	024 JumpIfNotEqual {16}
+	025 Move X30, [X31+16]
+	026 Return X0
+	027 Call 0x25A10AC
+	028 Call 0x25A10A4
+
+Method: System.Int32 ComputeHash(System.String data)
+
+Disassembly:
+	0x0517ED88 LDR X4, [X8]
+	0x0517ED8C ADD X2, X31, 0x48
+	0x0517ED90 ADD X3, X31, 0x40
+	0x0517ED94 MOV X0, X25
+	0x0517ED98 MOV X1, X26
+	0x0517ED9C BL 0x374AFD4
+	0x0517EDA0 LDR X25, [X31 + 0x48]
+	0x0517EDA4 CBZ X25, 0x517F218
+	0x0517EDA8 ADRP X8, 0xEAD000
+	0x0517EDAC LDR X8, [X8 + 0x620]
+	0x0517EDB0 LDR X8, [X8]
+	0x0517EDB4 CBZ X8, 0x517F220
+	0x0517EDB8 LDR X26, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X31
+	005 Call Encoding.get_UTF8
+	006 Compare X0, 0
+	007 JumpIfEqual {17}
+	008 Move X8, [X0]
+	009 Move X1, X19
+	010 Move X9, [X8+616]
+	011 Move X2, [X8+624]
+	012 NotImplemented "Instruction BLR not yet implemented."
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Call FnvHash.ComputeHash, X0
+	016 Return X0
+	017 Call 0x25A10A4
+

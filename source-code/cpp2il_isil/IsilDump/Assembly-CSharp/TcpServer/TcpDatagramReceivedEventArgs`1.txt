@@ -1,0 +1,160 @@
+Type: TcpServer.TcpDatagramReceivedEventArgs`1
+
+Method: System.Void .ctor(TcpServer.TcpClientState tcpClientState, T datagram)
+
+Disassembly:
+	0x03E5E1C0 FMOV S0, 5
+	0x03E5E1C4 FADD S0, S9, S0
+	0x03E5E1C8 FCMP S10, S0
+	0x03E5E1CC MOV V12.16B, V9.16B
+	0x03E5E1D0 B.PL 0x3E5E1F4
+	0x03E5E1D4 FMOV S0, -5
+	0x03E5E1D8 FADD S0, S10, S0
+	0x03E5E1DC B 0x3E5E1EC
+	0x03E5E1E0 FADD S0, S10, S14
+	0x03E5E1E4 FSUB S0, S0, S13
+	0x03E5E1E8 FRINTP S0, S0
+	0x03E5E1EC FMOV S1, W31
+	0x03E5E1F0 FMAXNM S12, S0, S1
+	0x03E5E1F4 LDR X0, [X19 + 0x3C8]
+	0x03E5E1F8 CBZ X0, 0x3E5E458
+	0x03E5E1FC MOV X1, X31
+	0x03E5E200 BL 0x5AB8A84
+	0x03E5E204 CBZ X0, 0x3E5E458
+	0x03E5E208 ADRP X10, 0x21A1000
+	0x03E5E20C LDR X8, [X0]
+	0x03E5E210 LDR X10, [X10 + 0x2F0]
+	0x03E5E214 MOV X20, X0
+	0x03E5E218 LDRH W9, [X8 + 0x12E]
+	0x03E5E21C LDR X1, [X10]
+	0x03E5E220 CBZ X9, 0x3E5E244
+	0x03E5E224 LDR X10, [X8 + 0xB0]
+	0x03E5E228 ADD X10, X10, 0x8
+	0x03E5E22C LDUR X11, [X10 - 0x8]
+	0x03E5E230 CMP X11, X1
+	0x03E5E234 B.EQ 0x3E5E254
+	0x03E5E238 SUBS X9, X9, 0x1
+	0x03E5E23C ADD X10, X10, 0x10
+	0x03E5E240 B.NE 0x3E5E22C
+	0x03E5E244 MOV X0, X20
+	0x03E5E248 MOV W2, W31
+	0x03E5E24C BL 0x25F4600
+	0x03E5E250 B 0x3E5E260
+	0x03E5E254 LDRSW X9, [X10]
+	0x03E5E258 ADD X8, X8, X9, 0x4, LSL
+	0x03E5E25C ADD X0, X8, 0x138
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x25CBD87]
+	008 Move X23, [0x215CF00]
+	009 Move X19, X2
+	010 Move X21, X1
+	011 Move X20, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x215CF00]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X22+3463], W8
+	020 Move X0, [X23]
+	021 Move W8, [X0+224]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {25}
+	024 Call 0x25A0F84
+	025 Move X0, X20
+	026 Move X1, X31
+	027 Call EventArgs..ctor, X0
+	028 Move X0, X20
+	029 Move [X0+16], X21
+	030 Move X1, X21
+	031 Call 0x25A0DBC
+	032 Compare X21, 0
+	033 JumpIfEqual {49}
+	034 Move X1, [X21+16]
+	035 Move X0, X20
+	036 Move [X0+24], X1
+	037 Call 0x25A0DBC
+	038 Move [X20+32], X19
+	039 Move X0, X20
+	040 Move X1, X19
+	041 Move X20, [X31+32]
+	042 Move X19, [X31+40]
+	043 Move X22, [X31+16]
+	044 Move X21, [X31+24]
+	045 Move X30, [X31+48]
+	046 Move X23, [X31+56]
+	047 Call 0x25A0DBC
+	048 Return 
+	049 Call 0x25A10A4
+
+Method: TcpServer.TcpClientState get_Client()
+
+Disassembly:
+	0x03E5E260 LDP X8, X1, [X0]
+	0x03E5E264 MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Client(TcpServer.TcpClientState value)
+
+Disassembly:
+	0x03E5E268 BLR X8
+	0x03E5E26C MOV V13.16B, V8.16B
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Net.Sockets.TcpClient get_TcpClient()
+
+Disassembly:
+	0x03E5E270 TBZ X0, 0x0, 0x3E5E3CC
+	0x03E5E274 LDR X0, [X22]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_TcpClient(System.Net.Sockets.TcpClient value)
+
+Disassembly:
+	0x03E5E278 LDR S13, [X19 + 0x3F4]
+	0x03E5E27C LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: T get_Datagram()
+
+Disassembly:
+	0x03E5E280 CBNZ W8, 0x3E5E288
+	0x03E5E284 BL 0x259CF84
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_Datagram(T value)
+
+Disassembly:
+	0x03E5E288 FABD S0, S13, S13
+	0x03E5E28C FCMP S0, S15
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

@@ -1,0 +1,667 @@
+Type: Cysharp.Net.Http.NativeClientSettings
+
+Method: System.Nullable`1<System.TimeSpan> get_PoolIdleTimeout()
+
+Disassembly:
+	0x033B0408 B 0x33B0410
+	0x033B040C B 0x33B0440
+	0x033B0410 MOV X23, X1
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Move X1, [X0+24]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_PoolIdleTimeout(System.Nullable`1<System.TimeSpan> value)
+
+Disassembly:
+	0x033B0414 CMP W23, 0x1
+	0x033B0418 STR X0, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Move [X0+24], X2
+	003 Return 
+
+Method: System.Nullable`1<System.UInt64> get_MaxIdlePerHost()
+
+Disassembly:
+	0x033B041C B.NE 0x33B054C
+	0x033B0420 LDR X0, [X31 + 0x10]
+	0x033B0424 BL 0x5C702E0
+
+ISIL:
+	001 Move X8, [X0+32]
+	002 Move X1, [X0+40]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_MaxIdlePerHost(System.Nullable`1<System.UInt64> value)
+
+Disassembly:
+	0x033B0428 LDR X26, [X0]
+	0x033B042C BL 0x5C702F0
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Move [X0+40], X2
+	003 Return 
+
+Method: System.Nullable`1<System.Boolean> get_Http2Only()
+
+Disassembly:
+	0x033B0430 MOV W23, W31
+	0x033B0434 CBNZ X24, 0x33B0078
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Void set_Http2Only(System.Nullable`1<System.Boolean> value)
+
+Disassembly:
+	0x033B0438 B 0x33B00D8
+	0x033B043C B 0x33B0440
+
+ISIL:
+	001 NotImplemented "Instruction STRH not yet implemented."
+	002 Return 
+
+Method: System.Nullable`1<System.Boolean> get_SkipCertificateVerification()
+
+Disassembly:
+	0x033B0440 MOV X23, X1
+	0x033B0444 CMP W23, 0x1
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Void set_SkipCertificateVerification(System.Nullable`1<System.Boolean> value)
+
+Disassembly:
+	0x033B0448 B.NE 0x33B04F4
+	0x033B044C BL 0x5C702E0
+
+ISIL:
+	001 NotImplemented "Instruction STRH not yet implemented."
+	002 Return 
+
+Method: Cysharp.Net.Http.ServerCertificateVerificationHandler get_OnVerifyServerCertificate()
+
+Disassembly:
+	0x033B0450 LDR X24, [X0]
+	0x033B0454 BL 0x5C702F0
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_OnVerifyServerCertificate(Cysharp.Net.Http.ServerCertificateVerificationHandler value)
+
+Disassembly:
+	0x033B0458 B 0x33B0310
+	0x033B045C LDR X20, [X31 + 0x58]
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_RootCertificates()
+
+Disassembly:
+	0x033B0460 MOV X22, X31
+	0x033B0464 MOVZ W23, 0xB
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_RootCertificates(System.String value)
+
+Disassembly:
+	0x033B0468 CBNZ X20, 0x33B047C
+	0x033B046C B 0x33B04DC
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_OverrideServerName()
+
+Disassembly:
+	0x033B0470 LDR X20, [X31 + 0x58]
+	0x033B0474 MOV X22, X31
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_OverrideServerName(System.String value)
+
+Disassembly:
+	0x033B0478 CBZ X20, 0x33B04DC
+	0x033B047C LDR X8, [X20]
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_ClientAuthCertificates()
+
+Disassembly:
+	0x033B0480 ADRP X10, 0x2C06000
+	0x033B0484 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_ClientAuthCertificates(System.String value)
+
+Disassembly:
+	0x033B0488 LDR X10, [X10 + 0x88]
+	0x033B048C LDR X1, [X10]
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_ClientAuthKey()
+
+Disassembly:
+	0x033B0490 CBZ X9, 0x33B04B4
+	0x033B0494 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move X0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_ClientAuthKey(System.String value)
+
+Disassembly:
+	0x033B0498 ADD X10, X10, 0x8
+	0x033B049C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X0+88], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Nullable`1<System.UInt32> get_Http2InitialStreamWindowSize()
+
+Disassembly:
+	0x033B04A0 CMP X11, X1
+	0x033B04A4 B.EQ 0x33B04C4
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_Http2InitialStreamWindowSize(System.Nullable`1<System.UInt32> value)
+
+Disassembly:
+	0x033B04A8 SUBS X9, X9, 0x1
+	0x033B04AC ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X0+96], X1
+	002 Return 
+
+Method: System.Nullable`1<System.UInt32> get_Http2InitialConnectionWindowSize()
+
+Disassembly:
+	0x033B04B0 B.NE 0x33B049C
+	0x033B04B4 MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_Http2InitialConnectionWindowSize(System.Nullable`1<System.UInt32> value)
+
+Disassembly:
+	0x033B04B8 MOV W2, W31
+	0x033B04BC BL 0x25F4600
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Return 
+
+Method: System.Nullable`1<System.Boolean> get_Http2AdaptiveWindow()
+
+Disassembly:
+	0x033B04C0 B 0x33B04D0
+	0x033B04C4 LDRSW X9, [X10]
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Void set_Http2AdaptiveWindow(System.Nullable`1<System.Boolean> value)
+
+Disassembly:
+	0x033B04C8 ADD X8, X8, X9, 0x4, LSL
+	0x033B04CC ADD X0, X8, 0x138
+
+ISIL:
+	001 NotImplemented "Instruction STRH not yet implemented."
+	002 Return 
+
+Method: System.Nullable`1<System.UInt32> get_Http2MaxFrameSize()
+
+Disassembly:
+	0x033B04D0 LDP X8, X1, [X0]
+	0x033B04D4 MOV X0, X20
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Return X0
+
+Method: System.Void set_Http2MaxFrameSize(System.Nullable`1<System.UInt32> value)
+
+Disassembly:
+	0x033B04D8 BLR X8
+	0x033B04DC CBNZ X22, 0x33B0608
+
+ISIL:
+	001 Move [X0+116], X1
+	002 Return 
+
+Method: System.Nullable`1<System.TimeSpan> get_ConnectTimeout()
+
+Disassembly:
+	0x033B04E0 CMP W23, 0xB
+	0x033B04E4 B.EQ 0x33B07F8
+	0x033B04E8 CBNZ W23, 0x33B0904
+
+ISIL:
+	001 Move X8, [X0+128]
+	002 Move X1, [X0+136]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_ConnectTimeout(System.Nullable`1<System.TimeSpan> value)
+
+Disassembly:
+	0x033B04EC LDR X20, [X19 + 0x38]
+	0x033B04F0 B 0x33B0724
+
+ISIL:
+	001 Move [X0+128], X1
+	002 Move [X0+136], X2
+	003 Return 
+
+Method: System.Nullable`1<System.TimeSpan> get_Http2KeepAliveInterval()
+
+Disassembly:
+	0x033B04F4 STR X0, [X31 + 0x10]
+	0x033B04F8 MOV X24, X31
+	0x033B04FC LDR X20, [X31 + 0x58]
+
+ISIL:
+	001 Move X8, [X0+144]
+	002 Move X1, [X0+152]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_Http2KeepAliveInterval(System.Nullable`1<System.TimeSpan> value)
+
+Disassembly:
+	0x033B0500 CBZ X22, 0x33B05B8
+	0x033B0504 LDR X8, [X22]
+
+ISIL:
+	001 Move [X0+144], X1
+	002 Move [X0+152], X2
+	003 Return 
+
+Method: System.Nullable`1<System.TimeSpan> get_Http2KeepAliveTimeout()
+
+Disassembly:
+	0x033B0508 ADRP X10, 0x2C06000
+	0x033B050C LDRH W9, [X8 + 0x12E]
+	0x033B0510 LDR X10, [X10 + 0x88]
+
+ISIL:
+	001 Move X8, [X0+160]
+	002 Move X1, [X0+168]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_Http2KeepAliveTimeout(System.Nullable`1<System.TimeSpan> value)
+
+Disassembly:
+	0x033B0514 LDR X1, [X10]
+	0x033B0518 CBZ X9, 0x33B053C
+
+ISIL:
+	001 Move [X0+160], X1
+	002 Move [X0+168], X2
+	003 Return 
+
+Method: System.Nullable`1<System.Boolean> get_Http2KeepAliveWhileIdle()
+
+Disassembly:
+	0x033B051C LDR X10, [X8 + 0xB0]
+	0x033B0520 ADD X10, X10, 0x8
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Void set_Http2KeepAliveWhileIdle(System.Nullable`1<System.Boolean> value)
+
+Disassembly:
+	0x033B0524 LDUR X11, [X10 - 0x8]
+	0x033B0528 CMP X11, X1
+
+ISIL:
+	001 NotImplemented "Instruction STRH not yet implemented."
+	002 Return 
+
+Method: System.Nullable`1<System.UInt64> get_Http2MaxConcurrentResetStreams()
+
+Disassembly:
+	0x033B052C B.EQ 0x33B05A0
+	0x033B0530 SUBS X9, X9, 0x1
+	0x033B0534 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X8, [X0+184]
+	002 Move X1, [X0+192]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_Http2MaxConcurrentResetStreams(System.Nullable`1<System.UInt64> value)
+
+Disassembly:
+	0x033B0538 B.NE 0x33B0524
+	0x033B053C MOV X0, X22
+
+ISIL:
+	001 Move [X0+184], X1
+	002 Move [X0+192], X2
+	003 Return 
+
+Method: System.Nullable`1<System.UInt64> get_Http2MaxSendBufferSize()
+
+Disassembly:
+	0x033B0540 MOV W2, W31
+	0x033B0544 BL 0x25F4600
+	0x033B0548 B 0x33B05AC
+
+ISIL:
+	001 Move X8, [X0+200]
+	002 Move X1, [X0+208]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_Http2MaxSendBufferSize(System.Nullable`1<System.UInt64> value)
+
+Disassembly:
+	0x033B054C MOV X26, X31
+	0x033B0550 LDR X20, [X31 + 0x58]
+
+ISIL:
+	001 Move [X0+200], X1
+	002 Move [X0+208], X2
+	003 Return 
+
+Method: System.Nullable`1<System.UInt64> get_Http2InitialMaxSendStreams()
+
+Disassembly:
+	0x033B0554 CBZ X24, 0x33B05DC
+	0x033B0558 LDR X8, [X24]
+	0x033B055C ADRP X10, 0x2C06000
+
+ISIL:
+	001 Move X8, [X0+216]
+	002 Move X1, [X0+224]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_Http2InitialMaxSendStreams(System.Nullable`1<System.UInt64> value)
+
+Disassembly:
+	0x033B0560 LDRH W9, [X8 + 0x12E]
+	0x033B0564 LDR X10, [X10 + 0x88]
+
+ISIL:
+	001 Move [X0+216], X1
+	002 Move [X0+224], X2
+	003 Return 
+
+Method: System.String get_UnixDomainSocketPath()
+
+Disassembly:
+	0x033B0568 LDR X1, [X10]
+	0x033B056C CBZ X9, 0x33B0590
+
+ISIL:
+	001 Move X0, [X0+232]
+	002 Return X0
+
+Method: System.Void set_UnixDomainSocketPath(System.String value)
+
+Disassembly:
+	0x033B0570 LDR X10, [X8 + 0xB0]
+	0x033B0574 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X0+232], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.IO.Pipelines.PipeOptions get_ResponsePipeOptions()
+
+Disassembly:
+	0x033B0578 LDUR X11, [X10 - 0x8]
+	0x033B057C CMP X11, X1
+
+ISIL:
+	001 Move X0, [X0+240]
+	002 Return X0
+
+Method: System.Void set_ResponsePipeOptions(System.IO.Pipelines.PipeOptions value)
+
+Disassembly:
+	0x033B0580 B.EQ 0x33B05C4
+	0x033B0584 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X0+240], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: Cysharp.Net.Http.NativeClientSettings Clone()
+
+Disassembly:
+	0x033B0088 LDR X1, [X10]
+	0x033B008C CBZ X9, 0x33B00B0
+	0x033B0090 LDR X10, [X8 + 0xB0]
+	0x033B0094 ADD X10, X10, 0x8
+	0x033B0098 LDUR X11, [X10 - 0x8]
+	0x033B009C CMP X11, X1
+	0x033B00A0 B.EQ 0x33B00C0
+	0x033B00A4 SUBS X9, X9, 0x1
+	0x033B00A8 ADD X10, X10, 0x10
+	0x033B00AC B.NE 0x33B0098
+	0x033B00B0 MOV X0, X24
+	0x033B00B4 MOV W2, W31
+	0x033B00B8 BL 0x25F4600
+	0x033B00BC B 0x33B00CC
+	0x033B00C0 LDRSW X9, [X10]
+	0x033B00C4 ADD X8, X8, X9, 0x4, LSL
+	0x033B00C8 ADD X0, X8, 0x138
+	0x033B00CC LDP X8, X1, [X0]
+	0x033B00D0 MOV X0, X24
+	0x033B00D4 BLR X8
+	0x033B00D8 CBNZ X26, 0x33B05F4
+	0x033B00DC CMP W23, 0x7
+	0x033B00E0 B.EQ 0x33B00E8
+	0x033B00E4 CBNZ W23, 0x33B0470
+	0x033B00E8 LDR X8, [X22]
+	0x033B00EC ADRP X26, 0x2C49000
+	0x033B00F0 LDRH W9, [X8 + 0x12E]
+	0x033B00F4 LDR X26, [X26 + 0xC88]
+	0x033B00F8 LDR X1, [X26]
+	0x033B00FC CBZ X9, 0x33B0120
+	0x033B0100 LDR X10, [X8 + 0xB0]
+	0x033B0104 ADD X10, X10, 0x8
+	0x033B0108 LDUR X11, [X10 - 0x8]
+	0x033B010C CMP X11, X1
+	0x033B0110 B.EQ 0x33B0130
+	0x033B0114 SUBS X9, X9, 0x1
+	0x033B0118 ADD X10, X10, 0x10
+	0x033B011C B.NE 0x33B0108
+	0x033B0120 MOV X0, X22
+	0x033B0124 MOV W2, W31
+	0x033B0128 BL 0x25F4600
+	0x033B012C B 0x33B013C
+	0x033B0130 LDRSW X9, [X10]
+	0x033B0134 ADD X8, X8, X9, 0x4, LSL
+	0x033B0138 ADD X0, X8, 0x138
+	0x033B013C LDP X8, X1, [X0]
+	0x033B0140 MOV X0, X22
+	0x033B0144 BLR X8
+	0x033B0148 MOV X22, X0
+	0x033B014C CBZ X0, 0x33B05FC
+	0x033B0150 LDR X8, [X22]
+	0x033B0154 ADRP X10, 0x2C49000
+	0x033B0158 LDRH W9, [X8 + 0x12E]
+	0x033B015C LDR X10, [X10 + 0xC70]
+	0x033B0160 LDR X1, [X10]
+	0x033B0164 CBZ X9, 0x33B0188
+	0x033B0168 LDR X10, [X8 + 0xB0]
+	0x033B016C ADD X10, X10, 0x8
+	0x033B0170 LDUR X11, [X10 - 0x8]
+	0x033B0174 CMP X11, X1
+	0x033B0178 B.EQ 0x33B0198
+	0x033B017C SUBS X9, X9, 0x1
+	0x033B0180 ADD X10, X10, 0x10
+	0x033B0184 B.NE 0x33B0170
+	0x033B0188 MOV X0, X22
+	0x033B018C MOV W2, W31
+	0x033B0190 BL 0x25F4600
+	0x033B0194 B 0x33B01A4
+	0x033B0198 LDRSW X9, [X10]
+	0x033B019C ADD X8, X8, X9, 0x4, LSL
+	0x033B01A0 ADD X0, X8, 0x138
+	0x033B01A4 LDP X8, X1, [X0]
+	0x033B01A8 MOV X0, X22
+	0x033B01AC BLR X8
+	0x033B01B0 MOV X22, X0
+	0x033B01B4 CBZ X0, 0x33B03D4
+	0x033B01B8 LDR X8, [X22]
+	0x033B01BC LDR X1, [X25]
+	0x033B01C0 LDRH W9, [X8 + 0x12E]
+	0x033B01C4 CBZ X9, 0x33B01E8
+	0x033B01C8 LDR X10, [X8 + 0xB0]
+	0x033B01CC ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3078C20]
+	006 Move X21, [0x2C4DBB0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2C4DBB0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3104], W8
+	016 Move X0, [X21]
+	017 Call 0x25A1098
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call Object..ctor, X0
+	021 Compare X20, 0
+	022 JumpIfEqual {87}
+	023 Move V0, [X19+1]
+	024 Move X0, X20
+	025 Move [X20+1], V0
+	026 Move V0, [X19+2]
+	027 Move [X20+2], V0
+	028 NotImplemented "Instruction LDRH not yet implemented."
+	029 NotImplemented "Instruction STRH not yet implemented."
+	030 NotImplemented "Instruction LDRH not yet implemented."
+	031 NotImplemented "Instruction STRH not yet implemented."
+	032 Move X1, [X19+56]
+	033 Move [X0+56], X1
+	034 Call 0x25A0DBC
+	035 Move X1, [X19+64]
+	036 Move X0, X20
+	037 Move [X0+64], X1
+	038 Call 0x25A0DBC
+	039 Move X1, [X19+72]
+	040 Move X0, X20
+	041 Move [X0+72], X1
+	042 Call 0x25A0DBC
+	043 Move X1, [X19+80]
+	044 Move X0, X20
+	045 Move [X0+80], X1
+	046 Call 0x25A0DBC
+	047 Move X1, [X19+88]
+	048 Move X0, X20
+	049 Move [X0+88], X1
+	050 Call 0x25A0DBC
+	051 Move X8, [X19+96]
+	052 Move X0, X20
+	053 Move [X20+96], X8
+	054 Move X8, [X19+104]
+	055 Move [X20+104], X8
+	056 NotImplemented "Instruction LDRH not yet implemented."
+	057 NotImplemented "Instruction STRH not yet implemented."
+	058 NotImplemented "Instruction LDUR not yet implemented."
+	059 Move [X20+116], X8
+	060 Move V0, [X19+8]
+	061 Move [X20+8], V0
+	062 Move V0, [X19+9]
+	063 Move [X20+9], V0
+	064 Move V0, [X19+10]
+	065 Move [X20+10], V0
+	066 NotImplemented "Instruction LDRH not yet implemented."
+	067 NotImplemented "Instruction STRH not yet implemented."
+	068 NotImplemented "Instruction LDUR not yet implemented."
+	069 Move [X20+184], V0
+	070 NotImplemented "Instruction LDUR not yet implemented."
+	071 Move [X20+200], V0
+	072 NotImplemented "Instruction LDUR not yet implemented."
+	073 Move [X20+216], V0
+	074 Move X1, [X19+232]
+	075 Move [X0+232], X1
+	076 Call 0x25A0DBC
+	077 Move X1, [X19+240]
+	078 Move X0, X20
+	079 Move [X0+240], X1
+	080 Call 0x25A0DBC
+	081 Move X0, X20
+	082 Move X20, [X31+16]
+	083 Move X19, [X31+24]
+	084 Move X30, [X31+32]
+	085 Move X21, [X31+40]
+	086 Return X0
+	087 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033B0338 CMP X11, X1
+	0x033B033C B.EQ 0x33B035C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

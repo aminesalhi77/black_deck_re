@@ -1,0 +1,67 @@
+Type: BlackDeck.NetworkChatMessageContent
+
+Method: System.String get_Message()
+
+Disassembly:
+	0x0337BC20 STR X1, [X0 + 0x58]!
+	0x0337BC24 BL 0x259CDBC
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.NetworkUserInfo get_UserInfo()
+
+Disassembly:
+	0x0337BC28 LDR X1, [X20 + 0x60]
+	0x0337BC2C MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.String message, BlackDeck.NetworkUserInfo userInfo)
+
+Disassembly:
+	0x0337BC30 STR X1, [X0 + 0x60]!
+	0x0337BC34 BL 0x259CDBC
+	0x0337BC38 LDR X1, [X20 + 0x68]
+	0x0337BC3C MOV X0, X19
+	0x0337BC40 STR X1, [X0 + 0x68]!
+	0x0337BC44 BL 0x259CDBC
+	0x0337BC48 LDR X1, [X20 + 0x70]
+	0x0337BC4C MOV X0, X19
+	0x0337BC50 STR X1, [X0 + 0x70]!
+	0x0337BC54 BL 0x259CDBC
+	0x0337BC58 LDR X1, [X20 + 0x78]
+	0x0337BC5C MOV X0, X19
+	0x0337BC60 STR X1, [X0 + 0x78]!
+	0x0337BC64 BL 0x259CDBC
+	0x0337BC68 LDR X1, [X20 + 0x80]
+	0x0337BC6C MOV X0, X19
+	0x0337BC70 STR X1, [X0 + 0x80]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move X0, X21
+	011 Move [X0+16], X20
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+24], X19
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X0, X21
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call 0x25A0DBC
+	022 Return 
+

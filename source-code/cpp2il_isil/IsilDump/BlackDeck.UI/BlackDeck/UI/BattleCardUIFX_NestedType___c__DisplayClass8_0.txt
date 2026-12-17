@@ -1,0 +1,98 @@
+Type: BlackDeck.UI.BattleCardUIFX+<>c__DisplayClass8_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x032C3AC4 ADRP X0, 0x2D31000
+	0x032C3AC8 LDR X0, [X0 + 0x760]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Single <StatusEffectUpdate>b__0()
+
+Disassembly:
+	0x032C3DB0 BL 0x259D0A4
+	0x032C3DB4 MOV X1, X31
+	0x032C3DB8 B 0x2F0C510
+	0x032C3DBC STR X30, [X31 - 0x30]!
+	0x032C3DC0 STP X22, X21, [X31 + 0x10]
+	0x032C3DC4 STP X20, X19, [X31 + 0x20]
+	0x032C3DC8 ADRP X20, 0x3161000
+	0x032C3DCC LDRB W8, [X20 + 0x2AE]
+	0x032C3DD0 MOV X19, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Move X8, [X8+32]
+	006 Compare X8, 0
+	007 JumpIfEqual {11}
+	008 Move S0, [X8+92]
+	009 Move X30, [X31+16]
+	010 Return V0
+	011 Call 0x25A10A4
+
+Method: System.Void <StatusEffectUpdate>b__1(System.Single x)
+
+Disassembly:
+	0x032C3DD4 TBNZ X8, 0x0, 0x32C3E10
+	0x032C3DD8 ADRP X0, 0x2CF6000
+	0x032C3DDC LDR X0, [X0 + 0x3F0]
+	0x032C3DE0 BL 0x259CE10
+	0x032C3DE4 ADRP X0, 0x2CF7000
+	0x032C3DE8 LDR X0, [X0 + 0xF98]
+	0x032C3DEC BL 0x259CE10
+	0x032C3DF0 ADRP X0, 0x2CF6000
+	0x032C3DF4 LDR X0, [X0 + 0xB18]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {12}
+	005 Move X0, [X8+32]
+	006 Compare X0, 0
+	007 JumpIfEqual {12}
+	008 Move X1, X31
+	009 Move X30, [X31+16]
+	010 Call UIDissolve.set_effectFactor, X0, V0
+	011 Return 
+	012 Call 0x25A10A4
+
+Method: System.Void <StatusEffectUpdate>g__Action|2()
+
+Disassembly:
+	0x032C3DF8 BL 0x259CE10
+	0x032C3DFC ADRP X0, 0x2CF3000
+	0x032C3E00 LDR X0, [X0 + 0xB60]
+	0x032C3E04 BL 0x259CE10
+	0x032C3E08 MOVZ W8, 0x1
+	0x032C3E0C STRB W8, [X20 + 0x2AE]
+	0x032C3E10 LDR X21, [X19 + 0x60]
+	0x032C3E14 CBZ X21, 0x32C3FAC
+	0x032C3E18 ADRP X10, 0x2CF7000
+	0x032C3E1C LDR X8, [X21]
+	0x032C3E20 LDR X10, [X10 + 0xF98]
+	0x032C3E24 LDR X20, [X19 + 0x48]
+	0x032C3E28 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move S0, [X0+24]
+	003 Move S1, [36661172]
+	004 NotImplemented "Instruction FCMP not yet implemented."
+	005 Move X30, [X31+16]
+	006 Return 
+	007 Move X0, [X0+16]
+	008 Compare X0, 0
+	009 JumpIfEqual {13}
+	010 Move X30, [X31+16]
+	011 Call BattleCardUIFX.StatusEffectReset, X0
+	012 Return 
+	013 Call 0x25A10A4
+

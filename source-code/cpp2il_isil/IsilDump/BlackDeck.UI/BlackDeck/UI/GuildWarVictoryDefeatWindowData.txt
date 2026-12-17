@@ -1,0 +1,79 @@
+Type: BlackDeck.UI.GuildWarVictoryDefeatWindowData
+
+Method: System.Collections.Generic.List`1<BlackDeck.IDeckCard> get_EnemyDeckCards()
+
+Disassembly:
+	0x03058DC8 BL 0x25F4600
+	0x03058DCC B 0x3058DE0
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void .ctor(System.Boolean isVictory, System.String warId, System.Collections.Generic.List`1<BlackDeck.IDeckCard> enemyDeckCards, System.Collections.Generic.Dictionary`2<System.String, BlackDeck.ICardLevelProgress> cardProgresses)
+
+Disassembly:
+	0x03058DD0 LDR W9, [X10]
+	0x03058DD4 ADD W9, W9, 0x1
+	0x03058DD8 ADD X8, X8, W9, 0x4, SXTW
+	0x03058DDC ADD X0, X8, 0x138
+	0x03058DE0 LDP X8, X2, [X0]
+	0x03058DE4 MOV X0, X20
+	0x03058DE8 MOV X1, X21
+	0x03058DEC BLR X8
+	0x03058DF0 TBZ X0, 0x0, 0x3058E38
+	0x03058DF4 ADRP X8, 0x2F69000
+	0x03058DF8 LDR X8, [X8 + 0xAE8]
+	0x03058DFC MOVN X9, 0x0
+	0x03058E00 MOVZ W10, 0x3
+	0x03058E04 ADD X0, X31, 0x8
+	0x03058E08 LDR X8, [X8]
+	0x03058E0C MOV X1, X31
+	0x03058E10 STR W10, [X31 + 0x18]
+	0x03058E14 STP X8, X9, [X31 + 0x8]
+	0x03058E18 BL 0x4E49300
+	0x03058E1C MOV X1, X31
+	0x03058E20 BL 0x2EF5C18
+	0x03058E24 LDP X20, X19, [X31 + 0x40]
+	0x03058E28 LDP X22, X21, [X31 + 0x30]
+	0x03058E2C LDR X30, [X31 + 0x20]
+	0x03058E30 ADD X31, X31, 0x50
+	0x03058E34 RET
+	0x03058E38 ADRP X8, 0x2F5D000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call VictoryDefeatWindowData..ctor, X0
+	014 And W8, W22, 1
+	015 Move X0, X23
+	016 Move [X23+32], W8
+	017 Move [X0+96], X21
+	018 Move X1, X21
+	019 Call 0x25A0DBC
+	020 Move X0, X23
+	021 Move [X0+104], X20
+	022 Move X1, X20
+	023 Call 0x25A0DBC
+	024 Move [X23+48], X19
+	025 Move X1, X19
+	026 Move X20, [X31+32]
+	027 Move X19, [X31+40]
+	028 Move X22, [X31+16]
+	029 Move X21, [X31+24]
+	030 Move X0, X23
+	031 Move X30, [X31+48]
+	032 Move X23, [X31+56]
+	033 Call 0x25A0DBC
+	034 Return 
+

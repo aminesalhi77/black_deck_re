@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass43_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033CD8B4 STR S1, [X22 + 0x18]
+	0x033CD8B8 LDR X0, [X25]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Quaternion <DOLocalRotateQuaternion>b__0()
+
+Disassembly:
+	0x033D363C CMP W24, W8
+	0x033D3640 B.CS 0x33D3A14
+	0x033D3644 SXTW X8, W24
+	0x033D3648 MOVZ W9, 0xC
+	0x033D364C MADD X9, X8, X9, X21
+	0x033D3650 MOV V9.16B, V0.16B
+	0x033D3654 LDR S0, [X9 + 0x24]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.get_localRotation, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOLocalRotateQuaternion>b__1(UnityEngine.Quaternion x)
+
+Disassembly:
+	0x033D3658 MOVZ W10, 0xC
+	0x033D365C MADD X8, X8, X10, X25
+	0x033D3660 MOV S2, V2.S[1]
+	0x033D3664 LDR S1, [X8 + 0x24]
+	0x033D3668 FADD S0, S2, S0
+	0x033D366C LDR V2, [X31]
+	0x033D3670 FMUL S1, S2, S1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.set_localRotation, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

@@ -1,0 +1,83 @@
+Type: UnityEngine.UIElements.BindableElement
+
+Method: UnityEngine.UIElements.IBinding get_binding()
+
+Disassembly:
+	0x05A8F694 MOV X1, X19
+	0x05A8F698 LDR W2, [X8 + 0x8]
+
+ISIL:
+	001 Move X0, [X0+968]
+	002 Return X0
+
+Method: System.Void set_bindingPath(System.String value)
+
+Disassembly:
+	0x05A8F69C LDP X4, X3, [X9 + 0x1D8]
+	0x05A8F6A0 LDP X20, X19, [X31 + 0x20]
+	0x05A8F6A4 LDP X30, X21, [X31 + 0x10]
+	0x05A8F6A8 MOV V0.16B, V9.16B
+
+ISIL:
+	001 Add X8, X0, 976
+	002 Move [X0+976], X1
+	003 Move X0, X8
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05A8F6AC MOV V1.16B, V8.16B
+	0x05A8F6B0 LDP D9, D8, [X31], #0x30
+	0x05A8F6B4 BR X4
+	0x05A8F6B8 LDP X20, X19, [X31 + 0x20]
+	0x05A8F6BC LDP X30, X21, [X31 + 0x10]
+	0x05A8F6C0 LDP D9, D8, [X31], #0x30
+	0x05A8F6C4 RET
+	0x05A8F6C8 BL 0x259D0A4
+	0x05A8F6CC STP X30, X21, [X31 - 0x20]!
+	0x05A8F6D0 STP X20, X19, [X31 + 0x10]
+	0x05A8F6D4 ADRP X21, 0x9A8000
+	0x05A8F6D8 LDRB W8, [X21 + 0xAD5]
+	0x05A8F6DC MOV X19, X1
+	0x05A8F6E0 MOV X20, X0
+	0x05A8F6E4 TBNZ X8, 0x0, 0x5A8F6FC
+	0x05A8F6E8 ADRP X0, 0x56F000
+	0x05A8F6EC LDR X0, [X0 + 0xB98]
+	0x05A8F6F0 BL 0x259CE10
+	0x05A8F6F4 MOVZ W8, 0x1
+	0x05A8F6F8 STRB W8, [X21 + 0xAD5]
+	0x05A8F6FC LDRB W8, [X20 + 0x50]
+	0x05A8F700 CBZ W8, 0x5A8F744
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x9ACAAD]
+	006 Move X21, [0x571F98]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x571F98]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2733], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+224]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0x25A0F84
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X1, X31
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Call VisualElement..ctor, X0
+	028 Return 
+

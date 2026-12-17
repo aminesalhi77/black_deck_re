@@ -1,0 +1,85 @@
+Type: Mono.Net.Security.AsyncReadRequest
+
+Method: System.Void .ctor(Mono.Net.Security.MobileAuthenticatedStream parent, System.Boolean sync, System.Byte[] buffer, System.Int32 offset, System.Int32 size)
+
+Disassembly:
+	0x052D3BE8 BL 0x3794320
+	0x052D3BEC B 0x52D3C38
+
+ISIL:
+	001 And W2, W2, 1
+	002 Call AsyncReadOrWriteRequest..ctor, X0, X1, X2, X3, X4, X5
+	003 Return 
+
+Method: Mono.Net.Security.AsyncOperationStatus Run(Mono.Net.Security.AsyncOperationStatus status)
+
+Disassembly:
+	0x052D3BF0 LDUR V0, [X19 + 0x38]
+	0x052D3BF4 MOVN W8, 0x0
+	0x052D3BF8 STR V0, [X31]
+	0x052D3BFC STP X31, X31, [X19 + 0x38]
+	0x052D3C00 STR W8, [X19]
+	0x052D3C04 B 0x52D3C70
+	0x052D3C08 LDR X8, [X23 + 0x60]
+	0x052D3C0C CBZ X8, 0x52D3DA0
+	0x052D3C10 LDR X0, [X23 + 0x28]
+	0x052D3C14 CBZ X0, 0x52D3DA4
+	0x052D3C18 LDR X9, [X0]
+	0x052D3C1C LDP W11, W10, [X8 + 0x18]
+	0x052D3C20 LDR X1, [X8 + 0x10]
+	0x052D3C24 LDR X4, [X19 + 0x28]
+	0x052D3C28 LDR X8, [X9 + 0x2E8]
+	0x052D3C2C LDR X5, [X9 + 0x2F0]
+	0x052D3C30 ADD W2, W11, W10
+	0x052D3C34 BLR X8
+	0x052D3C38 CBZ X0, 0x52D3D94
+	0x052D3C3C ADRP X8, 0xD3D000
+	0x052D3C40 LDR X8, [X8 + 0x50]
+	0x052D3C44 LDR X2, [X8]
+	0x052D3C48 MOV W1, W31
+	0x052D3C4C BL 0x3E4EB1C
+	0x052D3C50 ADRP X8, 0xD3D000
+	0x052D3C54 LDR X8, [X8 + 0x48]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {40}
+	007 Move X1, [X19+56]
+	008 Call MobileAuthenticatedStream.ProcessRead, X0, X1
+	009 Move TEMP, X0
+	010 And TEMP, TEMP, -2147483648
+	011 Compare TEMP, -2147483648
+	012 JumpIfEqual {32}
+	013 Move W8, [X19+64]
+	014 Move X9, [X19+56]
+	015 Add W8, W8, W0
+	016 Move [X19+64], W8
+	017 Compare X9, 0
+	018 JumpIfEqual {40}
+	019 Move W10, [X9+24]
+	020 Move W11, [X9+28]
+	021 Add W10, W10, W0
+	022 Subtract W11, W11, W0
+	023 Move [X9+24], W10
+	024 Move [X9+28], W11
+	025 Move TEMP, X0
+	026 And TEMP, TEMP, 1
+	027 Compare TEMP, 1
+	028 JumpIfNotEqual {35}
+	029 Compare W8, 0
+	030 JumpIfNotEqual {35}
+	031 Move W0, 1
+	032 Move TEMP, 0
+	033 Not TEMP
+	034 Move W8, TEMP
+	035 Move [X19+28], W8
+	036 Move W0, 3
+	037 Move X30, [X31+16]
+	038 Move X19, [X31+24]
+	039 Return X0
+	040 Call 0x25A10A4
+

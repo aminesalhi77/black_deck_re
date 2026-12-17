@@ -1,0 +1,30 @@
+Type: JetBrains.Annotations.CollectionAccessAttribute
+
+Method: System.Void .ctor(JetBrains.Annotations.CollectionAccessType collectionAccessType)
+
+Disassembly:
+	0x0599682C STR X0, [X20 + 0x750]
+	0x05996830 MOV X0, X19
+	0x05996834 LDP X20, X19, [X31 + 0x10]
+	0x05996838 LDR X30, [X31], #0x20
+	0x0599683C BR X1
+	0x05996840 STP X30, X21, [X31 - 0x20]!
+	0x05996844 STP X20, X19, [X31 + 0x10]
+	0x05996848 CBZ X1, 0x5996894
+	0x0599684C LDR W8, [X1 + 0x18]
+	0x05996850 MOV X19, X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

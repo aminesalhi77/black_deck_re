@@ -1,0 +1,81 @@
+Type: Grpc.Net.Client.Internal.RuntimeHelpers
+
+Method: System.Boolean QueryRuntimeSettingSwitch(System.String switchName, System.Boolean defaultValue)
+
+Disassembly:
+	0x04BDE40C LDP X22, X21, [X31 + 0x10]
+	0x04BDE410 MOV X4, X31
+	0x04BDE414 LDR X30, [X31], #0x30
+	0x04BDE418 BR X6
+	0x04BDE41C LDP X20, X19, [X31 + 0x20]
+	0x04BDE420 LDP X22, X21, [X31 + 0x10]
+	0x04BDE424 LDR X30, [X31], #0x30
+	0x04BDE428 RET
+	0x04BDE42C BL 0x259D0A4
+	0x04BDE430 STR X30, [X31 - 0x20]!
+	0x04BDE434 STP X20, X19, [X31 + 0x10]
+	0x04BDE438 ADRP X20, 0x184C000
+	0x04BDE43C LDRB W8, [X20 + 0x241]
+	0x04BDE440 MOV X19, X0
+	0x04BDE444 TBNZ X8, 0x0, 0x4BDE468
+	0x04BDE448 ADRP X0, 0x1422000
+	0x04BDE44C LDR X0, [X0 + 0x930]
+	0x04BDE450 BL 0x259CE10
+	0x04BDE454 ADRP X0, 0x1420000
+	0x04BDE458 LDR X0, [X0 + 0x838]
+	0x04BDE45C BL 0x259CE10
+	0x04BDE460 MOVZ W8, 0x1
+	0x04BDE464 STRB W8, [X20 + 0x241]
+	0x04BDE468 CBZ X19, 0x4BDE52C
+	0x04BDE46C ADRP X10, 0x1420000
+	0x04BDE470 LDR X8, [X19]
+	0x04BDE474 LDR X10, [X10 + 0x838]
+	0x04BDE478 LDRH W9, [X8 + 0x12E]
+	0x04BDE47C LDR X1, [X10]
+	0x04BDE480 CBZ X9, 0x4BDE4A4
+	0x04BDE484 LDR X10, [X8 + 0xB0]
+	0x04BDE488 ADD X10, X10, 0x8
+	0x04BDE48C LDUR X11, [X10 - 0x8]
+	0x04BDE490 CMP X11, X1
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x185029F]
+	007 Move X21, [0x142CCD8]
+	008 Move W19, W1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x142CCD8]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+671], W8
+	018 Move X0, [X21]
+	019 Move [X31+12], W31
+	020 Move W8, [X0+224]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0x25A0F84
+	024 Add X1, X31, 12
+	025 Move X0, X20
+	026 Move X2, X31
+	027 Call AppContext.TryGetSwitch, X0, X1
+	028 Move W8, [X31+12]
+	029 Move X22, [X31+16]
+	030 Move X21, [X31+24]
+	031 NotImplemented "Instruction CMP not yet implemented."
+	032 NotImplemented "Instruction CSET not yet implemented."
+	033 And W31, W0, 1
+	034 NotImplemented "Instruction CSEL not yet implemented."
+	035 Move X20, [X31+32]
+	036 Move X19, [X31+40]
+	037 And W0, W8, 1
+	038 Move X30, [X31+48]
+	039 Return X0
+

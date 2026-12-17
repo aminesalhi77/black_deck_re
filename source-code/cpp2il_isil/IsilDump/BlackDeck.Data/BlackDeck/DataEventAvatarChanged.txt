@@ -1,0 +1,33 @@
+Type: BlackDeck.DataEventAvatarChanged
+
+Method: System.Int32 get_AvatarIndex()
+
+Disassembly:
+	0x028C9228 B.EQ 0x28C9248
+	0x028C922C SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_AvatarIndex(System.Int32 value)
+
+Disassembly:
+	0x028C9230 ADD X10, X10, 0x10
+	0x028C9234 B.NE 0x28C9220
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028C9238 MOVZ W2, 0x12
+	0x028C923C MOV X0, X25
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,77 @@
+Type: UnityEngine.Experimental.Rendering.RenderGraphModule.ComputeBufferDesc
+
+Method: System.Void .ctor(System.Int32 count, System.Int32 stride)
+
+Disassembly:
+	0x05881E70 CBZ X20, 0x5881DC4
+	0x05881E74 ADRP X8, 0x7CF000
+	0x05881E78 LDR X8, [X8 + 0xAA0]
+	0x05881E7C MOV X0, X20
+	0x05881E80 LDR X1, [X8]
+
+ISIL:
+	001 Move [X0+20], W31
+	002 Move [X0+12], X31
+	003 Move [X0], W1
+	004 Move [X0+4], W2
+	005 Move [X0+8], W31
+	006 Return 
+
+Method: System.Void .ctor(System.Int32 count, System.Int32 stride, UnityEngine.ComputeBufferType type)
+
+Disassembly:
+	0x05881E84 STR X1, [X0 + 0x28]!
+	0x05881E88 BL 0x259CDBC
+	0x05881E8C ADRP X22, 0x77D000
+	0x05881E90 LDR X22, [X22 + 0xD80]
+	0x05881E94 LDR X0, [X22]
+
+ISIL:
+	001 Move [X0+20], W31
+	002 Move [X0+12], X31
+	003 Move [X0], W1
+	004 Move [X0+4], W2
+	005 Move [X0+8], W3
+	006 Return 
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x05881E98 BL 0x259D098
+	0x05881E9C ADRP X8, 0x7CF000
+	0x05881EA0 LDR X8, [X8 + 0xA50]
+	0x05881EA4 MOV X1, X19
+	0x05881EA8 MOV X3, X31
+	0x05881EAC MOV X21, X0
+	0x05881EB0 LDR X2, [X8]
+	0x05881EB4 BL 0x495FB54
+	0x05881EB8 MOV X0, X20
+	0x05881EBC STR X21, [X0 + 0x48]!
+	0x05881EC0 MOV X1, X21
+	0x05881EC4 BL 0x259CDBC
+	0x05881EC8 ADRP X23, 0x738000
+	0x05881ECC LDR X23, [X23 + 0x360]
+	0x05881ED0 LDR X0, [X23]
+	0x05881ED4 BL 0x259D098
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X31
+	005 Call HashFNV1A32.Create
+	006 Move W8, [X19]
+	007 Move W10, [X19+4]
+	008 Move W9, 403
+	009 NotImplemented "Instruction MOVK not yet implemented."
+	010 Move W11, [X19+8]
+	011 Xor W8, W8, W0
+	012 Multiply W8, W8, W9
+	013 Xor W8, W8, W10
+	014 Multiply W8, W8, W9
+	015 Xor W8, W8, W11
+	016 Multiply W0, W8, W9
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Return X0
+

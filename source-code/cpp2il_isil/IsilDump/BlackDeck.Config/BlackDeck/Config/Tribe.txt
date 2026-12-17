@@ -1,0 +1,93 @@
+Type: BlackDeck.Config.Tribe
+
+Method: System.Int32 get_TribeId()
+
+Disassembly:
+	0x0289A0F0 STR D8, [X31 - 0x40]!
+	0x0289A0F4 STR X30, [X31 + 0x8]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.String get_Tag()
+
+Disassembly:
+	0x0289A0F8 STP X24, X23, [X31 + 0x10]
+	0x0289A0FC STP X22, X21, [X31 + 0x20]
+	0x0289A100 STP X20, X19, [X31 + 0x30]
+	0x0289A104 ADRP X24, 0x3B86000
+	0x0289A108 ADRP X23, 0x3727000
+	0x0289A10C ADRP X22, 0x3727000
+	0x0289A110 LDRB W8, [X24 + 0x488]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+16]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.String get_Icon()
+
+Disassembly:
+	0x0289A114 LDR X23, [X23 + 0xE00]
+	0x0289A118 LDR X22, [X22 + 0xE08]
+	0x0289A11C MOV X19, X2
+	0x0289A120 MOV V8.16B, V0.16B
+	0x0289A124 MOV W21, W1
+	0x0289A128 MOV X20, X0
+	0x0289A12C TBNZ X8, 0x0, 0x289A150
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+24]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Void .ctor(System.Int32 id, BlackDeck.Config.ConfigTribe configTribe)
+
+Disassembly:
+	0x0289A0B0 ADRP X0, 0x3727000
+	0x0289A0B4 LDR X0, [X0 + 0xDF8]
+	0x0289A0B8 BL 0x259CE10
+	0x0289A0BC MOVZ W8, 0x1
+	0x0289A0C0 STRB W8, [X20 + 0x487]
+	0x0289A0C4 LDR X0, [X19 + 0x18]
+	0x0289A0C8 CBZ X0, 0x289A0E4
+	0x0289A0CC ADRP X8, 0x3727000
+	0x0289A0D0 LDR X8, [X8 + 0xDF8]
+	0x0289A0D4 LDP X20, X19, [X31 + 0x10]
+	0x0289A0D8 LDR X1, [X8]
+	0x0289A0DC LDR X30, [X31], #0x20
+	0x0289A0E0 B 0x3A12114
+	0x0289A0E4 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X19
+	011 Move [X21+8], W20
+	012 Move X1, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X0, X21
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Call 0x25A0DBC
+	019 Return 
+

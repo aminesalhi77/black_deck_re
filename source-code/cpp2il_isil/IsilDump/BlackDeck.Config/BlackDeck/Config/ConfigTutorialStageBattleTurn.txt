@@ -1,0 +1,43 @@
+Type: BlackDeck.Config.ConfigTutorialStageBattleTurn
+
+Method: System.Int32 BlackDeck.IConfigTutorialStageBattleTurn.get_Turn()
+
+Disassembly:
+	0x0289A138 BL 0x259CE10
+	0x0289A13C ADRP X0, 0x3727000
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IConfigTutorialStageBattleTurn.get_SlotSelected()
+
+Disassembly:
+	0x0289A140 LDR X0, [X0 + 0xE00]
+	0x0289A144 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IConfigTutorialStageBattleTurn.get_SlotAttacked()
+
+Disassembly:
+	0x0289A148 MOVZ W8, 0x1
+	0x0289A14C STRB W8, [X24 + 0x488]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0289A150 MOV X0, X20
+	0x0289A154 MOV X1, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,1177 @@
+Type: GooglePlayGames.BasicApi.DummyClient
+
+Method: System.Void Authenticate(System.Action`1<GooglePlayGames.BasicApi.SignInStatus> callback)
+
+Disassembly:
+	0x04B672DC MOV X1, X31
+	0x04B672E0 BL 0x259CDBC
+	0x04B672E4 CBNZ X20, 0x4B67304
+	0x04B672E8 LDP X20, X19, [X31 + 0xC0]
+	0x04B672EC LDP X22, X21, [X31 + 0xB0]
+	0x04B672F0 LDP X24, X23, [X31 + 0xA0]
+	0x04B672F4 LDR X30, [X31 + 0x90]
+	0x04B672F8 ADD X31, X31, 0xD0
+	0x04B672FC RET
+	0x04B67300 BL 0x259D0A4
+	0x04B67304 MOV X0, X20
+	0x04B67308 BL 0x259D09C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X1
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, 2
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void ManuallyAuthenticate(System.Action`1<GooglePlayGames.BasicApi.SignInStatus> callback)
+
+Disassembly:
+	0x04B67370 STP X22, X21, [X31 + 0x10]
+	0x04B67374 STP X20, X19, [X31 + 0x20]
+	0x04B67378 ADRP X20, 0x18C2000
+	0x04B6737C ADRP X22, 0x1479000
+	0x04B67380 LDRB W8, [X20 + 0xC95]
+	0x04B67384 LDR X22, [X22 + 0x748]
+	0x04B67388 MOV X21, X1
+	0x04B6738C MOV X19, X0
+	0x04B67390 TBNZ X8, 0x0, 0x4B673B4
+	0x04B67394 ADRP X0, 0x1479000
+	0x04B67398 LDR X0, [X0 + 0x748]
+	0x04B6739C BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X1
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, 2
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Boolean IsAuthenticated()
+
+Disassembly:
+	0x04B673A0 ADRP X0, 0x1479000
+	0x04B673A4 LDR X0, [X0 + 0x750]
+	0x04B673A8 BL 0x259CE10
+	0x04B673AC MOVZ W8, 0x1
+	0x04B673B0 STRB W8, [X20 + 0xC95]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call DummyClient.LogUsage
+	003 Move W0, W31
+	004 Move X30, [X31+16]
+	005 Return X0
+
+Method: System.Void RequestServerSideAccess(System.Boolean forceRefreshToken, System.Action`1<System.String> callback)
+
+Disassembly:
+	0x04B673B4 LDR X1, [X22]
+	0x04B673B8 MOV X0, X21
+	0x04B673BC BL 0x259CF88
+	0x04B673C0 CBZ X0, 0x4B67408
+	0x04B673C4 LDR X8, [X0]
+	0x04B673C8 LDR X1, [X22]
+	0x04B673CC MOV X20, X0
+	0x04B673D0 LDRH W9, [X8 + 0x12E]
+	0x04B673D4 CBZ X9, 0x4B673F8
+	0x04B673D8 LDR X10, [X8 + 0xB0]
+	0x04B673DC ADD X10, X10, 0x8
+	0x04B673E0 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X2
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move X1, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.String GetUserId()
+
+Disassembly:
+	0x04B673E4 CMP X11, X1
+	0x04B673E8 B.EQ 0x4B67480
+	0x04B673EC SUBS X9, X9, 0x1
+	0x04B673F0 ADD X10, X10, 0x10
+	0x04B673F4 B.NE 0x4B673E0
+	0x04B673F8 MOV X0, X20
+	0x04B673FC MOV W2, W31
+	0x04B67400 BL 0x25F4600
+	0x04B67404 B 0x4B6748C
+	0x04B67408 LDR X22, [X19 + 0x68]
+	0x04B6740C CBZ X22, 0x4B67500
+	0x04B67410 ADD X20, X19, 0x10
+	0x04B67414 ADD X0, X22, 0x28
+	0x04B67418 MOVZ W2, 0x80
+	0x04B6741C MOV X1, X20
+	0x04B67420 BL 0x5C70380
+	0x04B67424 ADD X0, X22, 0x48
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x18C6B90]
+	005 Move X19, [0x149F9E8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x149F9E8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+2960], W8
+	014 Call DummyClient.LogUsage
+	015 Move X0, [X19]
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X30, [X31+32]
+	019 Return X0
+
+Method: System.Void GetPlayerStats(System.Action`2<GooglePlayGames.BasicApi.CommonStatusCodes, GooglePlayGames.BasicApi.PlayerStats> callback)
+
+Disassembly:
+	0x04B67428 MOV X1, X31
+	0x04B6742C BL 0x259CDBC
+	0x04B67430 CBZ X21, 0x4B67598
+	0x04B67434 ADRP X10, 0x1479000
+	0x04B67438 LDR X8, [X21]
+	0x04B6743C LDR X22, [X19 + 0x68]
+	0x04B67440 LDR X10, [X10 + 0x750]
+	0x04B67444 LDRH W9, [X8 + 0x12E]
+	0x04B67448 LDR X1, [X10]
+	0x04B6744C CBZ X9, 0x4B67470
+	0x04B67450 LDR X10, [X8 + 0xB0]
+	0x04B67454 ADD X10, X10, 0x8
+	0x04B67458 LDUR X11, [X10 - 0x8]
+	0x04B6745C CMP X11, X1
+	0x04B67460 B.EQ 0x4B674A8
+	0x04B67464 SUBS X9, X9, 0x1
+	0x04B67468 ADD X10, X10, 0x10
+	0x04B6746C B.NE 0x4B67458
+	0x04B67470 MOV X0, X21
+	0x04B67474 MOV W2, W31
+	0x04B67478 BL 0x25F4600
+	0x04B6747C B 0x4B674B4
+	0x04B67480 LDRSW X9, [X10]
+	0x04B67484 ADD X8, X8, X9, 0x4, LSL
+	0x04B67488 ADD X0, X8, 0x138
+	0x04B6748C LDP X3, X2, [X0]
+	0x04B67490 MOV X0, X20
+	0x04B67494 MOV X1, X19
+	0x04B67498 LDP X20, X19, [X31 + 0x20]
+	0x04B6749C LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x18C6B91]
+	006 Move X20, [0x149E908]
+	007 Move X19, X1
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x149E908]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2961], W8
+	016 Call DummyClient.LogUsage
+	017 Move X0, [X20]
+	018 Call 0x25A1098
+	019 Move X1, X31
+	020 Move X20, X0
+	021 Call Object..ctor, X0
+	022 Move [X20+16], W31
+	023 Compare X19, 0
+	024 JumpIfEqual {35}
+	025 Move X4, [X19+24]
+	026 Move X0, [X19+64]
+	027 Move X3, [X19+40]
+	028 Move X2, X20
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move W1, 17
+	032 Move X30, [X31+32]
+	033 Move X21, [X31+40]
+	034 CallNoReturn X4
+	035 Call 0x25A10A4
+
+Method: System.String GetUserDisplayName()
+
+Disassembly:
+	0x04B674A0 LDR X30, [X31], #0x30
+	0x04B674A4 BR X3
+	0x04B674A8 LDRSW X9, [X10]
+	0x04B674AC ADD X8, X8, X9, 0x4, LSL
+	0x04B674B0 ADD X0, X8, 0x138
+	0x04B674B4 LDP X8, X2, [X0]
+	0x04B674B8 MOV X0, X21
+	0x04B674BC MOV X1, X22
+	0x04B674C0 BLR X8
+	0x04B674C4 MOV X21, X31
+	0x04B674C8 LDR X8, [X19 + 0x68]
+	0x04B674CC CBZ X8, 0x4B6759C
+	0x04B674D0 ADD X1, X8, 0x28
+	0x04B674D4 MOVZ W2, 0x80
+	0x04B674D8 MOV X0, X20
+	0x04B674DC BL 0x5C70380
+	0x04B674E0 ADD X0, X19, 0x30
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x18C6B92]
+	005 Move X19, [0x1461770]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x1461770]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+2962], W8
+	014 Call DummyClient.LogUsage
+	015 Move X0, [X19]
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X30, [X31+32]
+	019 Return X0
+
+Method: System.String GetUserImageUrl()
+
+Disassembly:
+	0x04B674E4 MOV X1, X31
+	0x04B674E8 BL 0x259CDBC
+	0x04B674EC CBNZ X21, 0x4B675A0
+	0x04B674F0 LDP X20, X19, [X31 + 0x20]
+	0x04B674F4 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call DummyClient.LogUsage
+	003 Move X0, X31
+	004 Move X30, [X31+16]
+	005 Return X0
+
+Method: System.Void LoadUsers(System.String[] userIds, System.Action`1<UnityEngine.SocialPlatforms.IUserProfile[]> callback)
+
+Disassembly:
+	0x04B674F8 LDR X30, [X31], #0x30
+	0x04B674FC RET
+	0x04B67500 MOV X0, X21
+	0x04B67504 BL 0x22DD698
+	0x04B67508 MOV X0, X21
+	0x04B6750C MOV X1, X31
+	0x04B67510 BL 0x4E56888
+	0x04B67514 MOV X19, X0
+	0x04B67518 BL 0x22DD698
+	0x04B6751C LDR X8, [X19]
+	0x04B67520 MOV X0, X19
+	0x04B67524 LDP X9, X1, [X8 + 0x1B8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X2
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move X1, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void LoadAchievements(System.Action`1<GooglePlayGames.BasicApi.Achievement[]> callback)
+
+Disassembly:
+	0x04B67528 BLR X9
+	0x04B6752C MOV X19, X0
+	0x04B67530 ADRP X0, 0x149B000
+	0x04B67534 LDR X0, [X0 + 0xC00]
+	0x04B67538 BL 0x259CE24
+	0x04B6753C MOV X20, X0
+	0x04B67540 ADRP X0, 0x149B000
+	0x04B67544 LDR X0, [X0 + 0xC08]
+	0x04B67548 BL 0x259CE24
+	0x04B6754C MOV X2, X0
+	0x04B67550 MOV X0, X20
+	0x04B67554 MOV X1, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X1
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move X1, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void UnlockAchievement(System.String achId, System.Action`1<System.Boolean> callback)
+
+Disassembly:
+	0x04B67558 MOV X3, X31
+	0x04B6755C BL 0x4C6259C
+	0x04B67560 MOV X19, X0
+	0x04B67564 ADRP X0, 0x1496000
+	0x04B67568 LDR X0, [X0 + 0x590]
+	0x04B6756C BL 0x259CE24
+	0x04B67570 BL 0x259D098
+	0x04B67574 MOV X1, X19
+	0x04B67578 MOV X20, X0
+	0x04B6757C BL 0x4B6C5D8
+	0x04B67580 ADRP X0, 0x149B000
+	0x04B67584 LDR X0, [X0 + 0xC10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X2
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void RevealAchievement(System.String achId, System.Action`1<System.Boolean> callback)
+
+Disassembly:
+	0x04B67588 BL 0x259CE24
+	0x04B6758C MOV X1, X0
+	0x04B67590 MOV X0, X20
+	0x04B67594 BL 0x259CF74
+	0x04B67598 BL 0x259D0A4
+	0x04B6759C BL 0x259D0A4
+	0x04B675A0 MOV X0, X21
+	0x04B675A4 BL 0x259D09C
+	0x04B675A8 CMP W1, 0x1
+	0x04B675AC MOV X22, X0
+	0x04B675B0 B.NE 0x4B675C8
+	0x04B675B4 MOV X0, X22
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X2
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void IncrementAchievement(System.String achId, System.Int32 steps, System.Action`1<System.Boolean> callback)
+
+Disassembly:
+	0x04B675B8 BL 0x5C702E0
+	0x04B675BC LDR X21, [X0]
+	0x04B675C0 BL 0x5C702F0
+	0x04B675C4 B 0x4B674C8
+	0x04B675C8 MOV X21, X31
+	0x04B675CC B 0x4B675D4
+	0x04B675D0 MOV X22, X0
+	0x04B675D4 LDR X8, [X19 + 0x68]
+	0x04B675D8 CBNZ X8, 0x4B675E0
+	0x04B675DC BL 0x259D0A4
+	0x04B675E0 ADD X1, X8, 0x28
+	0x04B675E4 MOVZ W2, 0x80
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X3
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void SetStepsAtLeast(System.String achId, System.Int32 steps, System.Action`1<System.Boolean> callback)
+
+Disassembly:
+	0x04B675E8 MOV X0, X20
+	0x04B675EC BL 0x5C70380
+	0x04B675F0 ADD X0, X19, 0x30
+	0x04B675F4 MOV X1, X31
+	0x04B675F8 BL 0x259CDBC
+	0x04B675FC CBNZ X21, 0x4B67608
+	0x04B67600 MOV X0, X22
+	0x04B67604 BL 0x2682F48
+	0x04B67608 MOV X0, X21
+	0x04B6760C BL 0x259D09C
+	0x04B67610 BL 0x22DA5F4
+	0x04B67614 STP X30, X21, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X3
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void ShowAchievementsUI(System.Action`1<GooglePlayGames.BasicApi.UIStatus> callback)
+
+Disassembly:
+	0x04B67618 STP X20, X19, [X31 + 0x10]
+	0x04B6761C ADRP X20, 0x18C2000
+	0x04B67620 ADRP X21, 0x1477000
+	0x04B67624 LDRB W8, [X20 + 0xBEE]
+	0x04B67628 LDR X21, [X21 + 0x670]
+	0x04B6762C MOV X19, X0
+	0x04B67630 TBNZ X8, 0x0, 0x4B67648
+	0x04B67634 ADRP X0, 0x1477000
+	0x04B67638 LDR X0, [X0 + 0x670]
+	0x04B6763C BL 0x259CE10
+	0x04B67640 MOVZ W8, 0x1
+	0x04B67644 STRB W8, [X20 + 0xBEE]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X1
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {16}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move TEMP, 3
+	011 Not TEMP
+	012 Move W1, TEMP
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 CallNoReturn X3
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Return 
+
+Method: System.Void AskForLoadFriendsResolution(System.Action`1<GooglePlayGames.BasicApi.UIStatus> callback)
+
+Disassembly:
+	0x04B67648 LDR X0, [X21]
+	0x04B6764C LDR W8, [X0 + 0xE0]
+	0x04B67650 CBNZ W8, 0x4B67658
+	0x04B67654 BL 0x259CF84
+	0x04B67658 MOV X0, X19
+	0x04B6765C LDP X20, X19, [X31 + 0x10]
+	0x04B67660 LDP X30, X21, [X31], #0x20
+	0x04B67664 B 0x4B67668
+	0x04B67668 CMP X0, 0x80
+	0x04B6766C B.CS 0x4B67678
+	0x04B67670 MOVZ W0, 0x1
+	0x04B67674 RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X1
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {16}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move TEMP, 3
+	011 Not TEMP
+	012 Move W1, TEMP
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 CallNoReturn X3
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Return 
+
+Method: GooglePlayGames.BasicApi.LoadFriendsStatus GetLastLoadFriendsStatus()
+
+Disassembly:
+	0x04B67678 CMP X0, 0x4000
+	0x04B6767C B.CS 0x4B67688
+	0x04B67680 MOVZ W0, 0x2
+	0x04B67684 RET
+	0x04B67688 CMP X0, 0x200000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call DummyClient.LogUsage
+	003 Move W0, W31
+	004 Move X30, [X31+16]
+	005 Return X0
+
+Method: System.Void LoadFriends(System.Int32 pageSize, System.Boolean forceReload, System.Action`1<GooglePlayGames.BasicApi.LoadFriendsStatus> callback)
+
+Disassembly:
+	0x04B6768C B.CS 0x4B67698
+	0x04B67690 MOVZ W0, 0x3
+	0x04B67694 RET
+	0x04B67698 UBFM X8, X0, 0x1C, 0x3F
+	0x04B6769C CBNZ X8, 0x4B676A8
+	0x04B676A0 MOVZ W0, 0x4
+	0x04B676A4 RET
+	0x04B676A8 UBFM X8, X0, 0x23, 0x3F
+	0x04B676AC CBNZ X8, 0x4B676B8
+	0x04B676B0 MOVZ W0, 0x5
+	0x04B676B4 RET
+	0x04B676B8 UBFM X8, X0, 0x2A, 0x3F
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X3
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void LoadMoreFriends(System.Int32 pageSize, System.Action`1<GooglePlayGames.BasicApi.LoadFriendsStatus> callback)
+
+Disassembly:
+	0x04B676BC CBNZ X8, 0x4B676C8
+	0x04B676C0 MOVZ W0, 0x6
+	0x04B676C4 RET
+	0x04B676C8 UBFM X8, X0, 0x31, 0x3F
+	0x04B676CC CBNZ X8, 0x4B676D8
+	0x04B676D0 MOVZ W0, 0x7
+	0x04B676D4 RET
+	0x04B676D8 UBFM X8, X0, 0x38, 0x3F
+	0x04B676DC CBNZ X8, 0x4B676E8
+	0x04B676E0 MOVZ W0, 0x8
+	0x04B676E4 RET
+	0x04B676E8 CMP X0, 0x0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X2
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void ShowCompareProfileWithAlternativeNameHintsUI(System.String userId, System.String otherPlayerInGameName, System.String currentPlayerInGameName, System.Action`1<GooglePlayGames.BasicApi.UIStatus> callback)
+
+Disassembly:
+	0x04B676EC MOVZ W8, 0x9
+	0x04B676F0 CINC W0, W8, LT
+	0x04B676F4 RET
+	0x04B676F8 STP X30, X21, [X31 - 0x20]!
+	0x04B676FC STP X20, X19, [X31 + 0x10]
+	0x04B67700 ADRP X20, 0x18C2000
+	0x04B67704 ADRP X21, 0x1477000
+	0x04B67708 LDRB W8, [X20 + 0xBEF]
+	0x04B6770C LDR X21, [X21 + 0x670]
+	0x04B67710 MOV X19, X0
+	0x04B67714 TBNZ X8, 0x0, 0x4B6772C
+	0x04B67718 ADRP X0, 0x1477000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X4
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {16}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move TEMP, 3
+	011 Not TEMP
+	012 Move W1, TEMP
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 CallNoReturn X3
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Return 
+
+Method: System.Void GetFriendsListVisibility(System.Boolean forceReload, System.Action`1<GooglePlayGames.BasicApi.FriendsListVisibilityStatus> callback)
+
+Disassembly:
+	0x04B6771C LDR X0, [X0 + 0x670]
+	0x04B67720 BL 0x259CE10
+	0x04B67724 MOVZ W8, 0x1
+	0x04B67728 STRB W8, [X20 + 0xBEF]
+	0x04B6772C LDR X0, [X21]
+	0x04B67730 LDR W8, [X0 + 0xE0]
+	0x04B67734 CBNZ W8, 0x4B6773C
+	0x04B67738 BL 0x259CF84
+	0x04B6773C MOV X0, X19
+	0x04B67740 LDP X20, X19, [X31 + 0x10]
+	0x04B67744 LDP X30, X21, [X31], #0x20
+	0x04B67748 B 0x4B67668
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X2
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void ShowLeaderboardUI(System.String leaderboardId, GooglePlayGames.BasicApi.LeaderboardTimeSpan span, System.Action`1<GooglePlayGames.BasicApi.UIStatus> callback)
+
+Disassembly:
+	0x04B6774C STR X30, [X31 - 0x20]!
+	0x04B67750 STP X20, X19, [X31 + 0x10]
+	0x04B67754 ADRP X20, 0x18C2000
+	0x04B67758 LDRB W8, [X20 + 0xBF0]
+	0x04B6775C MOV W19, W0
+	0x04B67760 TBNZ X8, 0x0, 0x4B67778
+	0x04B67764 ADRP X0, 0x1477000
+	0x04B67768 LDR X0, [X0 + 0x670]
+	0x04B6776C BL 0x259CE10
+	0x04B67770 MOVZ W8, 0x1
+	0x04B67774 STRB W8, [X20 + 0xBF0]
+	0x04B67778 TBNZ X19, 0x1F, 0x4B677A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X3
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {16}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move TEMP, 3
+	011 Not TEMP
+	012 Move W1, TEMP
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 CallNoReturn X3
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Return 
+
+Method: System.Int32 LeaderboardMaxResults()
+
+Disassembly:
+	0x04B6777C ADRP X8, 0x1477000
+	0x04B67780 LDR X8, [X8 + 0x670]
+
+ISIL:
+	001 Move W0, 25
+	002 Return X0
+
+Method: System.Void LoadScores(System.String leaderboardId, GooglePlayGames.BasicApi.LeaderboardStart start, System.Int32 rowCount, GooglePlayGames.BasicApi.LeaderboardCollection collection, GooglePlayGames.BasicApi.LeaderboardTimeSpan timeSpan, System.Action`1<GooglePlayGames.BasicApi.LeaderboardScoreData> callback)
+
+Disassembly:
+	0x04B67784 LDR X0, [X8]
+	0x04B67788 LDR W8, [X0 + 0xE0]
+	0x04B6778C CBNZ W8, 0x4B67794
+	0x04B67790 BL 0x259CF84
+	0x04B67794 CMP W19, 0x80
+	0x04B67798 B.CS 0x4B677AC
+	0x04B6779C MOVZ W0, 0x1
+	0x04B677A0 B 0x4B677DC
+	0x04B677A4 MOVZ W0, 0xA
+	0x04B677A8 B 0x4B677DC
+	0x04B677AC CMP W19, 0x4000
+	0x04B677B0 B.CS 0x4B677BC
+	0x04B677B4 MOVZ W0, 0x2
+	0x04B677B8 B 0x4B677DC
+	0x04B677BC CMP W19, 0x200000
+	0x04B677C0 B.CS 0x4B677CC
+	0x04B677C4 MOVZ W0, 0x3
+	0x04B677C8 B 0x4B677DC
+	0x04B677CC UBFM W8, W19, 0x1C, 0x1F
+	0x04B677D0 CMP W8, 0x0
+	0x04B677D4 MOVZ W8, 0x4
+	0x04B677D8 CINC W0, W8, NE
+	0x04B677DC LDP X20, X19, [X31 + 0x10]
+	0x04B677E0 LDR X30, [X31], #0x20
+	0x04B677E4 RET
+	0x04B677E8 CMP W0, 0x80
+	0x04B677EC B.CS 0x4B677F8
+	0x04B677F0 MOVZ W0, 0x1
+	0x04B677F4 RET
+	0x04B677F8 CMP W0, 0x4000
+	0x04B677FC B.CS 0x4B67808
+	0x04B67800 MOVZ W0, 0x2
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x18C6B93]
+	006 Move X19, X6
+	007 Move X20, X1
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x149EAE8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2963], W8
+	016 Call DummyClient.LogUsage
+	017 Compare X19, 0
+	018 JumpIfEqual {37}
+	019 Move X8, [0x149EAE8]
+	020 Move X0, [X8]
+	021 Call 0x25A1098
+	022 Move TEMP, 0
+	023 Not TEMP
+	024 Move W2, TEMP
+	025 Move X1, X20
+	026 Move X21, X0
+	027 Call LeaderboardScoreData..ctor, X0, X1, X2
+	028 Move X3, [X19+24]
+	029 Move X0, [X19+64]
+	030 Move X2, [X19+40]
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X1, X21
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 CallNoReturn X3
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X30, [X31+32]
+	040 Move X21, [X31+40]
+	041 Return 
+
+Method: System.Void LoadMoreScores(GooglePlayGames.BasicApi.ScorePageToken token, System.Int32 rowCount, System.Action`1<GooglePlayGames.BasicApi.LeaderboardScoreData> callback)
+
+Disassembly:
+	0x04B67804 RET
+	0x04B67808 CMP W0, 0x200000
+	0x04B6780C B.CS 0x4B67818
+	0x04B67810 MOVZ W0, 0x3
+	0x04B67814 RET
+	0x04B67818 UBFM W8, W0, 0x1C, 0x1F
+	0x04B6781C CMP W8, 0x0
+	0x04B67820 MOVZ W8, 0x4
+	0x04B67824 CINC W0, W8, NE
+	0x04B67828 RET
+	0x04B6782C MOVZ W0, 0x8
+	0x04B67830 RET
+	0x04B67834 MOVZ W0, 0x4
+	0x04B67838 RET
+	0x04B6783C STP X30, X21, [X31 - 0x20]!
+	0x04B67840 STP X20, X19, [X31 + 0x10]
+	0x04B67844 ADRP X21, 0x18C2000
+	0x04B67848 ADRP X20, 0x1497000
+	0x04B6784C LDRB W8, [X21 + 0xBF1]
+	0x04B67850 LDR X20, [X20 + 0xB00]
+	0x04B67854 MOV X19, X0
+	0x04B67858 TBNZ X8, 0x0, 0x4B6787C
+	0x04B6785C ADRP X0, 0x1477000
+	0x04B67860 LDR X0, [X0 + 0x670]
+	0x04B67864 BL 0x259CE10
+	0x04B67868 ADRP X0, 0x1497000
+	0x04B6786C LDR X0, [X0 + 0xB00]
+	0x04B67870 BL 0x259CE10
+	0x04B67874 MOVZ W8, 0x1
+	0x04B67878 STRB W8, [X21 + 0xBF1]
+	0x04B6787C LDR X0, [X20]
+	0x04B67880 LDR W8, [X0 + 0xE0]
+	0x04B67884 CBNZ W8, 0x4B67890
+	0x04B67888 BL 0x259CF84
+	0x04B6788C LDR X0, [X20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x18C6B94]
+	006 Move X19, X3
+	007 Move X20, X1
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x149EAE8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2964], W8
+	016 Call DummyClient.LogUsage
+	017 Compare X19, 0
+	018 JumpIfEqual {40}
+	019 Compare X20, 0
+	020 JumpIfEqual {45}
+	021 Move X8, [0x149EAE8]
+	022 Move X20, [X20+16]
+	023 Move X0, [X8]
+	024 Call 0x25A1098
+	025 Move TEMP, 0
+	026 Not TEMP
+	027 Move W2, TEMP
+	028 Move X1, X20
+	029 Move X21, X0
+	030 Call LeaderboardScoreData..ctor, X0, X1, X2
+	031 Move X3, [X19+24]
+	032 Move X0, [X19+64]
+	033 Move X2, [X19+40]
+	034 Move X20, [X31+16]
+	035 Move X19, [X31+24]
+	036 Move X1, X21
+	037 Move X30, [X31+32]
+	038 Move X21, [X31+40]
+	039 CallNoReturn X3
+	040 Move X20, [X31+16]
+	041 Move X19, [X31+24]
+	042 Move X30, [X31+32]
+	043 Move X21, [X31+40]
+	044 Return 
+	045 Call 0x25A10A4
+
+Method: System.Void SubmitScore(System.String leaderboardId, System.Int64 score, System.Action`1<System.Boolean> callback)
+
+Disassembly:
+	0x04B67890 LDR X8, [X0 + 0xB8]
+	0x04B67894 LDR X0, [X8]
+	0x04B67898 CBZ X0, 0x4B678E4
+	0x04B6789C LDR X8, [X0]
+	0x04B678A0 ADRP X20, 0x1477000
+	0x04B678A4 MOV X1, X19
+	0x04B678A8 LDP X9, X2, [X8 + 0x1F8]
+	0x04B678AC LDR X20, [X20 + 0x670]
+	0x04B678B0 BLR X9
+	0x04B678B4 LDR X8, [X20]
+	0x04B678B8 MOV W19, W0
+	0x04B678BC LDR W9, [X8 + 0xE0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X3
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: System.Void SubmitScore(System.String leaderboardId, System.Int64 score, System.String metadata, System.Action`1<System.Boolean> callback)
+
+Disassembly:
+	0x04B678C0 CBNZ W9, 0x4B678CC
+	0x04B678C4 MOV X0, X8
+	0x04B678C8 BL 0x259CF84
+	0x04B678CC MOV W0, W19
+	0x04B678D0 BL 0x4B678E8
+	0x04B678D4 ADD W0, W0, W19
+	0x04B678D8 LDP X20, X19, [X31 + 0x10]
+	0x04B678DC LDP X30, X21, [X31], #0x20
+	0x04B678E0 RET
+	0x04B678E4 BL 0x259D0A4
+	0x04B678E8 STP X30, X21, [X31 - 0x20]!
+	0x04B678EC STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X4
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Return 
+
+Method: GooglePlayGames.BasicApi.SavedGame.ISavedGameClient GetSavedGameClient()
+
+Disassembly:
+	0x04B678F0 ADRP X20, 0x18C2000
+	0x04B678F4 ADRP X21, 0x1477000
+	0x04B678F8 LDRB W8, [X20 + 0xBF6]
+	0x04B678FC LDR X21, [X21 + 0x670]
+	0x04B67900 MOV W19, W0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call DummyClient.LogUsage
+	003 Move X0, X31
+	004 Move X30, [X31+16]
+	005 Return X0
+
+Method: GooglePlayGames.BasicApi.Events.IEventsClient GetEventsClient()
+
+Disassembly:
+	0x04B67904 TBNZ X8, 0x0, 0x4B6791C
+	0x04B67908 ADRP X0, 0x1477000
+	0x04B6790C LDR X0, [X0 + 0x670]
+	0x04B67910 BL 0x259CE10
+	0x04B67914 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call DummyClient.LogUsage
+	003 Move X0, X31
+	004 Move X30, [X31+16]
+	005 Return X0
+
+Method: System.Void LoadFriends(System.Action`1<System.Boolean> callback)
+
+Disassembly:
+	0x04B67918 STRB W8, [X20 + 0xBF6]
+	0x04B6791C LDR X0, [X21]
+	0x04B67920 LDR W8, [X0 + 0xE0]
+	0x04B67924 CBNZ W8, 0x4B6792C
+	0x04B67928 BL 0x259CF84
+	0x04B6792C CMP W19, 0x80
+	0x04B67930 B.CS 0x4B6793C
+	0x04B67934 MOVZ W0, 0x1
+	0x04B67938 B 0x4B6796C
+	0x04B6793C CMP W19, 0x4000
+	0x04B67940 B.CS 0x4B6794C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X1
+	004 Call DummyClient.LogUsage
+	005 Compare X19, 0
+	006 JumpIfEqual {14}
+	007 Move X3, [X19+24]
+	008 Move X0, [X19+64]
+	009 Move X2, [X19+40]
+	010 Move W1, W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 CallNoReturn X3
+	014 Call 0x25A10A4
+
+Method: UnityEngine.SocialPlatforms.IUserProfile[] GetFriends()
+
+Disassembly:
+	0x04B67944 MOVZ W0, 0x2
+	0x04B67948 B 0x4B6796C
+	0x04B6794C CMP W19, 0x200000
+	0x04B67950 B.CS 0x4B6795C
+	0x04B67954 MOVZ W0, 0x3
+	0x04B67958 B 0x4B6796C
+	0x04B6795C UBFM W8, W19, 0x1C, 0x1F
+	0x04B67960 CMP W8, 0x0
+	0x04B67964 MOVZ W8, 0x4
+	0x04B67968 CINC W0, W8, NE
+	0x04B6796C LDP X20, X19, [X31 + 0x10]
+	0x04B67970 LDP X30, X21, [X31], #0x20
+	0x04B67974 RET
+	0x04B67978 STR X30, [X31 - 0x20]!
+	0x04B6797C STP X20, X19, [X31 + 0x10]
+	0x04B67980 ADRP X20, 0x18C2000
+	0x04B67984 LDRB W8, [X20 + 0xBF2]
+	0x04B67988 MOV X19, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x18C6B95]
+	005 Move X19, [0x149E8C8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x149E8C8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+2965], W8
+	014 Call DummyClient.LogUsage
+	015 Move X0, [X19]
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move W1, W31
+	019 Move X30, [X31+32]
+	020 Call 0x25A0EF4
+	021 Return X0
+
+Method: System.Void LogUsage()
+
+Disassembly:
+	0x04B6730C CMP W1, 0x1
+	0x04B67310 MOV X23, X0
+	0x04B67314 B.NE 0x4B6732C
+	0x04B67318 MOV X0, X23
+	0x04B6731C BL 0x5C702E0
+	0x04B67320 LDR X20, [X0]
+	0x04B67324 BL 0x5C702F0
+	0x04B67328 B 0x4B672C8
+	0x04B6732C MOV X20, X31
+	0x04B67330 B 0x4B67338
+	0x04B67334 MOV X23, X0
+	0x04B67338 MOVZ W2, 0x80
+	0x04B6733C MOV X0, X21
+	0x04B67340 MOV X1, X22
+	0x04B67344 BL 0x5C70370
+	0x04B67348 ADD X0, X19, 0x48
+	0x04B6734C MOV X1, X31
+	0x04B67350 BL 0x259CDBC
+	0x04B67354 CBNZ X20, 0x4B67360
+	0x04B67358 MOV X0, X23
+	0x04B6735C BL 0x2682F48
+	0x04B67360 MOV X0, X20
+	0x04B67364 BL 0x259D09C
+	0x04B67368 BL 0x22DA5F4
+	0x04B6736C STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x18C6B96]
+	005 Move X19, [0x149E7E8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x149E7E8]
+	011 Call 0x25A0E10
+	012 Move X0, [0x149F9E0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2966], W8
+	016 Move X0, [X19]
+	017 Move W8, [X0+224]
+	018 Move X19, [0x149F9E0]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0x25A0F84
+	022 Move X0, [X19]
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Call Logger.d, X0
+	027 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04B46968 MOV X22, X1
+	0x04B4696C MOV X21, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

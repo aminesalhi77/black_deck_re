@@ -1,0 +1,42 @@
+Type: BlackDeck.Data.EquipOrUnEquipEquipmentsRequestHandler+<>c__DisplayClass0_1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A726AC STR W0, [X31 + 0x60]
+	0x02A726B0 ADD X0, X31, 0x50
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__1(BlackDeck.Data.DataModelCard modelCard)
+
+Disassembly:
+	0x02A7274C LDR X1, [X21]
+	0x02A72750 ADD W23, W0, 0x1
+	0x02A72754 MOVZ W3, 0x1
+	0x02A72758 MOV X0, X22
+	0x02A7275C MOV W2, W23
+	0x02A72760 MOV X4, X31
+	0x02A72764 BL 0x29CE8DC
+	0x02A72768 LDR X8, [X19]
+	0x02A7276C CBZ X8, 0x2A729F8
+	0x02A72770 LDR X8, [X8 + 0x30]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move X8, [X0+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {13}
+	007 Move X0, [X1+16]
+	008 Move X1, [X8+16]
+	009 Move X2, X31
+	010 Move X30, [X31+16]
+	011 Call String.op_Inequality, X0, X1
+	012 Return X0
+	013 Call 0x25A10A4
+

@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass16_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033CA7A4 B.LT 0x33CA7D4
+	0x033CA7A8 ADRP X8, 0x2BEB000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Color <DOColor>b__0()
+
+Disassembly:
+	0x033D2F64 CMP W13, W12
+	0x033D2F68 B.CS 0x33D3004
+	0x033D2F6C LDR X12, [X1 + 0x128]
+	0x033D2F70 CBZ X12, 0x33D3000
+	0x033D2F74 LDR W13, [X12 + 0x18]
+	0x033D2F78 CMP X9, X13
+	0x033D2F7C B.CS 0x33D3004
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Material.get_color, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOColor>b__1(UnityEngine.Color x)
+
+Disassembly:
+	0x033D2F80 ADD X11, X11, X8
+	0x033D2F84 LDUR V0, [X11 + 0x14]
+	0x033D2F88 LDR S1, [X11 + 0x1C]
+	0x033D2F8C ADD X11, X12, X8
+	0x033D2F90 STR D0, [X11 + 0x20]
+	0x033D2F94 STR S1, [X11 + 0x28]
+	0x033D2F98 LDR X11, [X1 + 0x128]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Material.set_color, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

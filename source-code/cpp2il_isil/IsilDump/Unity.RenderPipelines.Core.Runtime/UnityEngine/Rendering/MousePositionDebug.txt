@@ -1,0 +1,167 @@
+Type: UnityEngine.Rendering.MousePositionDebug
+
+Method: UnityEngine.Rendering.MousePositionDebug get_instance()
+
+Disassembly:
+	0x0589A8BC LDR W10, [X31 + 0x18]
+	0x0589A8C0 MUL W9, W9, W10
+	0x0589A8C4 STP W9, W8, [X31 + 0x38]
+	0x0589A8C8 STR X0, [X31 + 0x48]
+	0x0589A8CC ADRP X8, 0x7B7000
+	0x0589A8D0 LDR X8, [X8 + 0x808]
+	0x0589A8D4 LDR X0, [X8]
+	0x0589A8D8 LDR X8, [X31 + 0x30]
+	0x0589A8DC LDR W9, [X0 + 0xE0]
+	0x0589A8E0 ADD X8, X8, W29, 0x4, SXTW
+	0x0589A8E4 LDP X24, X21, [X8]
+	0x0589A8E8 CBNZ W9, 0x589A8F0
+	0x0589A8EC BL 0x259CF84
+	0x0589A8F0 LDR X8, [X31 + 0x40]
+	0x0589A8F4 CBZ X8, 0x589ADE4
+	0x0589A8F8 LDR X3, [X8 + 0x10]
+	0x0589A8FC MOV X1, X24
+	0x0589A900 MOV X2, X21
+	0x0589A904 MOV X22, X8
+	0x0589A908 BL 0x5899AD8
+	0x0589A90C LDR X0, [X22 + 0x18]
+	0x0589A910 CBZ X0, 0x589ADE4
+	0x0589A914 ADRP X9, 0x7B7000
+	0x0589A918 LDR W10, [X0 + 0x1C]
+	0x0589A91C LDR X8, [X0 + 0x10]
+	0x0589A920 LDR X9, [X9 + 0x978]
+	0x0589A924 ADD W10, W10, 0x1
+	0x0589A928 LDR X9, [X9]
+	0x0589A92C STR W10, [X0 + 0x1C]
+	0x0589A930 CBZ X8, 0x589ADE4
+	0x0589A934 LDR X10, [X31 + 0x48]
+	0x0589A938 LDR W13, [X31 + 0x38]
+	0x0589A93C LDRSW X11, [X0 + 0x18]
+	0x0589A940 LDR W12, [X8 + 0x18]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xB9BA3B]
+	005 Move X20, [0x7BB698]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x7BB698]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+2619], W8
+	014 Move X0, [X20]
+	015 Move X8, [X0+184]
+	016 Move X8, [X8]
+	017 Compare X8, 0
+	018 JumpIfNotEqual {33}
+	019 Call 0x25A1098
+	020 Move X1, X31
+	021 Move X19, X0
+	022 Call Object..ctor, X0
+	023 Move X8, [X20]
+	024 Move X1, X19
+	025 Move X8, [X8+184]
+	026 Move [X8], X19
+	027 Move X8, [X20]
+	028 Move X0, [X8+184]
+	029 Call 0x25A0DBC
+	030 Move X8, [X20]
+	031 Move X8, [X8+184]
+	032 Move X8, [X8]
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X0, X8
+	036 Move X30, [X31+32]
+	037 Return X0
+
+Method: System.Void Build()
+
+Disassembly:
+	0x0589A94C UBFM W13, W13, 0x1C, 0x1F
+
+ISIL:
+	001 Return 
+
+Method: System.Void Cleanup()
+
+Disassembly:
+	0x0589A950 CMP W11, W12
+
+ISIL:
+	001 Return 
+
+Method: UnityEngine.Vector2 GetMousePosition(System.Single ScreenHeight, System.Boolean sceneView)
+
+Disassembly:
+	0x0589A954 BFM W10, W13, 0x4, 0x2
+	0x0589A958 B.CS 0x589A978
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_mousePosition
+	003 Return X0
+
+Method: UnityEngine.Vector2 GetInputMousePosition()
+
+Disassembly:
+	0x0589A95C MOVZ W12, 0x14
+	0x0589A960 ADD W9, W11, 0x1
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_mousePosition
+	003 Return X0
+
+Method: UnityEngine.Vector2 GetMouseClickPosition(System.Single ScreenHeight)
+
+Disassembly:
+	0x0589A964 MADD X8, X11, X12, X8
+	0x0589A968 STR W9, [X0 + 0x18]
+	0x0589A96C STP X24, X21, [X8 + 0x20]
+	0x0589A970 STR W10, [X8 + 0x30]
+	0x0589A974 B 0x589A994
+	0x0589A978 LDR X8, [X9 + 0x20]
+	0x0589A97C ADD X1, X31, 0x88
+	0x0589A980 LDR X8, [X8 + 0xC0]
+	0x0589A984 LDR X2, [X8 + 0x70]
+	0x0589A988 STP X24, X21, [X31 + 0x88]
+	0x0589A98C STR W10, [X31 + 0x98]
+	0x0589A990 BL 0x3AE4F6C
+	0x0589A994 LDR X8, [X31 + 0x40]
+	0x0589A998 LDR X0, [X8 + 0x10]
+	0x0589A99C CBZ X0, 0x589ADE4
+	0x0589A9A0 ADRP X8, 0x7B7000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [0xB89A34]
+	004 Compare W8, 0
+	005 Invalid "Jump target not found in method."
+	006 Move X0, [0x71FA60]
+	007 Call 0x25A0E10
+	008 Move W8, 1
+	009 Move [X19+2612], W8
+	010 Move X8, [0x71FA60]
+	011 Move X8, [X8]
+	012 Move X8, [X8+184]
+	013 Move S0, [X8]
+	014 Move S1, [X8+4]
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0589A944 ADD W10, W10, W13
+	0x0589A948 UBFM X13, X21, 0x4, 0x3F
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

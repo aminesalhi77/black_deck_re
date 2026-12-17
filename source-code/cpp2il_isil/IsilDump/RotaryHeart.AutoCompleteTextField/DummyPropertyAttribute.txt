@@ -1,0 +1,84 @@
+Type: DummyPropertyAttribute
+
+Method: System.Boolean get_DrawName()
+
+Disassembly:
+	0x05047230 LDR W8, [X0 + 0xE0]
+	0x05047234 CBNZ W8, 0x5047240
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_AllowCustom()
+
+Disassembly:
+	0x05047238 BL 0x259CF84
+	0x0504723C LDR X0, [X22]
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void .ctor(System.Boolean drawName)
+
+Disassembly:
+	0x05047240 LDR X8, [X0 + 0xB8]
+	0x05047244 MOV X1, X19
+	0x05047248 STR X19, [X8]
+	0x0504724C LDR X8, [X22]
+	0x05047250 LDR X0, [X8 + 0xB8]
+	0x05047254 BL 0x259CDBC
+	0x05047258 LDR X8, [X22]
+	0x0504725C LDR X8, [X8 + 0xB8]
+	0x05047260 LDR X0, [X8]
+	0x05047264 CBZ X0, 0x504742C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 And W20, W1, 1
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call PropertyAttribute..ctor, X0
+	008 Move [X19+16], W20
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void .ctor(System.Boolean drawName, System.Boolean allowCustom)
+
+Disassembly:
+	0x05047268 MOV X1, X31
+	0x0504726C BL 0x59D4B40
+	0x05047270 LDR X8, [X20]
+	0x05047274 MOV X19, X0
+	0x05047278 LDR W9, [X8 + 0xE0]
+	0x0504727C CBNZ W9, 0x5047288
+	0x05047280 MOV X0, X8
+	0x05047284 BL 0x259CF84
+	0x05047288 MOV X0, X19
+	0x0504728C MOV X1, X31
+	0x05047290 BL 0x59DD690
+	0x05047294 LDR X8, [X22]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 And W20, W1, 1
+	006 Move X1, X31
+	007 Move X19, X0
+	008 And W21, W2, 1
+	009 Call PropertyAttribute..ctor, X0
+	010 Move [X19+16], W20
+	011 Move [X19+17], W21
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

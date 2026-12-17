@@ -1,0 +1,140 @@
+Type: Spine.Unity.SkeletonMecanim+MecanimTranslator+AnimationClipEqualityComparer
+
+Method: System.Boolean Equals(UnityEngine.AnimationClip x, UnityEngine.AnimationClip y)
+
+Disassembly:
+	0x051FDA60 CBZ X22, 0x51FDAC8
+	0x051FDA64 MOV X19, X0
+	0x051FDA68 MOV X23, X31
+	0x051FDA6C ADD X24, X22, 0x20
+	0x051FDA70 AND W20, W2, 0x1
+	0x051FDA74 LDR W8, [X22 + 0x18]
+	0x051FDA78 CMP X23, X8
+	0x051FDA7C B.CS 0x51FDAC4
+	0x051FDA80 LDP V1, V0, [X24 + 0x10]
+	0x051FDA84 LDR V2, [X24], #0x30
+	0x051FDA88 ADD X1, X31, 0x0
+	0x051FDA8C MOV X0, X19
+	0x051FDA90 MOV W2, W20
+	0x051FDA94 STP V1, V0, [X31 + 0x10]
+	0x051FDA98 STR V2, [X31]
+	0x051FDA9C BL 0x51FB414
+	0x051FDAA0 ADD X23, X23, 0x1
+	0x051FDAA4 CMP X21, X23
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {22}
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Move X19, X2
+	009 Call Object.GetInstanceID, X0
+	010 Compare X19, 0
+	011 JumpIfEqual {22}
+	012 Move W20, W0
+	013 Move X0, X19
+	014 Move X1, X31
+	015 Call Object.GetInstanceID, X0
+	016 NotImplemented "Instruction CMP not yet implemented."
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 NotImplemented "Instruction CSET not yet implemented."
+	020 Move X30, [X31+32]
+	021 Return X0
+	022 Call 0x25A10A4
+
+Method: System.Int32 GetHashCode(UnityEngine.AnimationClip o)
+
+Disassembly:
+	0x051FDAA8 B.NE 0x51FDA74
+	0x051FDAAC LDP X20, X19, [X31 + 0x60]
+	0x051FDAB0 LDP X22, X21, [X31 + 0x50]
+	0x051FDAB4 LDP X24, X23, [X31 + 0x40]
+	0x051FDAB8 LDR X30, [X31 + 0x30]
+	0x051FDABC ADD X31, X31, 0x70
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {7}
+	003 Move X0, X1
+	004 Move X1, X31
+	005 Call Object.GetInstanceID, X0
+	006 Return X0
+	007 Move [X31-16], X30
+	008 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x051FDAC0 RET
+	0x051FDAC4 BL 0x259D0AC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x051FDAC8 BL 0x259D0A4
+	0x051FDACC SUB X31, X31, 0x50
+	0x051FDAD0 STP X30, X21, [X31 + 0x30]
+	0x051FDAD4 STP X20, X19, [X31 + 0x40]
+	0x051FDAD8 MOVI V0.2D, 0x0
+	0x051FDADC STR X31, [X31 + 0x20]
+	0x051FDAE0 STP V0, V0, [X31]
+	0x051FDAE4 LDR X9, [X0 + 0x20]
+	0x051FDAE8 CBZ X9, 0x51FDB74
+	0x051FDAEC MOV X19, X8
+	0x051FDAF0 LDR W8, [X9 + 0x18]
+	0x051FDAF4 ADD X21, X31, 0x0
+	0x051FDAF8 MOV X20, X0
+	0x051FDAFC ORR X0, X21, 0xF
+	0x051FDB00 STR W8, [X31]
+	0x051FDB04 LDR X1, [X9 + 0x10]
+	0x051FDB08 STR X1, [X31 + 0x8]
+	0x051FDB0C BL 0x259CDBC
+	0x051FDB10 LDR X8, [X20 + 0x28]
+	0x051FDB14 CBZ X8, 0x51FDB74
+	0x051FDB18 LDR X1, [X8 + 0x10]
+	0x051FDB1C ADD X0, X21, 0x10
+	0x051FDB20 STR X1, [X31 + 0x10]
+	0x051FDB24 BL 0x259CDBC
+	0x051FDB28 LDR X8, [X20 + 0x30]
+	0x051FDB2C CBZ X8, 0x51FDB74
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x1234D67]
+	005 Move X20, [0xE353B8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xE353B8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+3431], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+

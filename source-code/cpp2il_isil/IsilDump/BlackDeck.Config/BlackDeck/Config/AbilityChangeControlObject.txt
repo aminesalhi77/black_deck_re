@@ -1,0 +1,43 @@
+Type: BlackDeck.Config.AbilityChangeControlObject
+
+Method: BlackDeck.ConfigEnums+AbilityType get_AbilityType()
+
+Disassembly:
+	0x0286C40C RET
+	0x0286C410 LDR X0, [X0 + 0x20]
+
+ISIL:
+	001 Move W0, 36
+	002 Return X0
+
+Method: System.Boolean get_Exchange()
+
+Disassembly:
+	0x0286C414 RET
+	0x0286C418 LDR X0, [X0 + 0x28]
+
+ISIL:
+	001 Move W0, [X0+232]
+	002 Return X0
+
+Method: System.Boolean get_AllowDeck()
+
+Disassembly:
+	0x0286C41C RET
+	0x0286C420 LDR W0, [X0 + 0x30]
+
+ISIL:
+	001 Move W0, [X0+233]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0286C424 RET
+	0x0286C428 STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Move X1, X31
+	002 Call AbilityBaseObject..ctor, X0
+	003 Return 
+

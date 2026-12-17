@@ -1,0 +1,57 @@
+Type: BlackDeck.Data.DataEventCardCollectionLimitReached
+
+Method: System.Boolean get_IsUnitCardsLimitReached()
+
+Disassembly:
+	0x029E37DC MOV X19, X1
+	0x029E37E0 TBNZ X8, 0x0, 0x29E381C
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_IsUnitCardsLimitReached(System.Boolean value)
+
+Disassembly:
+	0x029E37E4 ADRP X0, 0x35E4000
+	0x029E37E8 LDR X0, [X0 + 0x718]
+	0x029E37EC BL 0x259CE10
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Boolean get_IsHeroCardsLimitReached()
+
+Disassembly:
+	0x029E37F0 ADRP X0, 0x35D2000
+	0x029E37F4 LDR X0, [X0 + 0xB48]
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void set_IsHeroCardsLimitReached(System.Boolean value)
+
+Disassembly:
+	0x029E37F8 BL 0x259CE10
+	0x029E37FC ADRP X0, 0x35D4000
+	0x029E3800 LDR X0, [X0 + 0x200]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+17], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029E3804 BL 0x259CE10
+	0x029E3808 ADRP X0, 0x35D2000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

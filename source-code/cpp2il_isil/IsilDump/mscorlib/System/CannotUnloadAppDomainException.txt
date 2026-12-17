@@ -1,0 +1,89 @@
+Type: System.CannotUnloadAppDomainException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04E381C0 ADD X0, X31, 0x0
+	0x04E381C4 MOV W1, W20
+	0x04E381C8 MOV W2, W19
+	0x04E381CC MOV X3, X31
+	0x04E381D0 BL 0x4E3A318
+	0x04E381D4 B 0x4E38200
+	0x04E381D8 ADD X0, X31, 0x18
+	0x04E381DC MOV X1, X24
+	0x04E381E0 MOV X3, X21
+	0x04E381E4 MOV X4, X31
+	0x04E381E8 BL 0x4E38F80
+	0x04E381EC ADD X0, X31, 0x18
+	0x04E381F0 MOV W1, W20
+	0x04E381F4 MOV W2, W19
+	0x04E381F8 MOV X3, X31
+	0x04E381FC BL 0x4E3942C
+	0x04E38200 LDP X20, X19, [X31 + 0x60]
+	0x04E38204 LDP X22, X21, [X31 + 0x50]
+	0x04E38208 LDP X24, X23, [X31 + 0x40]
+	0x04E3820C LDP X30, X25, [X31 + 0x30]
+	0x04E38210 ADD X31, X31, 0x70
+	0x04E38214 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x15F780D]
+	006 Move X21, [0x11E1320]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x11E1320]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2061], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Call SystemException..ctor, X0, X1
+	019 Move W8, 0x1015
+	020 NotImplemented "Instruction MOVK not yet implemented."
+	021 Move [X19+96], W8
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x04E38218 STP X30, X21, [X31 - 0x20]!
+	0x04E3821C STP X20, X19, [X31 + 0x10]
+	0x04E38220 ADRP X20, 0x15F3000
+	0x04E38224 ADRP X21, 0x11DD000
+	0x04E38228 LDRB W8, [X20 + 0x822]
+	0x04E3822C LDR X21, [X21 + 0x5E0]
+	0x04E38230 MOV X19, X0
+	0x04E38234 TBNZ X8, 0x0, 0x4E3824C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call SystemException..ctor, X0, X1
+	005 Move W8, 0x1015
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 Move [X19+96], W8
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x04E38238 ADRP X0, 0x11DD000
+
+ISIL:
+	001 Call SystemException..ctor, X0, X1, X2
+	002 Return 
+

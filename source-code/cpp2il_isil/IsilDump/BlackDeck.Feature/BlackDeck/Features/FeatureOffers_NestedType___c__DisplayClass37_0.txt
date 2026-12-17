@@ -1,0 +1,69 @@
+Type: BlackDeck.Features.FeatureOffers+<>c__DisplayClass37_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02BE404C CBZ X9, 0x2BE4070
+	0x02BE4050 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetActiveOffers>b__0(BlackDeck.IDataOfferActive o)
+
+Disassembly:
+	0x02BEC6B4 ADRP X10, 0x33DB000
+	0x02BEC6B8 LDR X8, [X0]
+	0x02BEC6BC LDR X10, [X10 + 0x158]
+	0x02BEC6C0 CMP W19, 0x0
+	0x02BEC6C4 MOV X20, X0
+	0x02BEC6C8 LDRH W9, [X8 + 0x12E]
+	0x02BEC6CC LDR X1, [X10]
+	0x02BEC6D0 SUB W10, W19, 0x1
+	0x02BEC6D4 CSEL W19, W31, W10, EQ
+	0x02BEC6D8 CBZ X9, 0x2BEC6FC
+	0x02BEC6DC LDR X10, [X8 + 0xB0]
+	0x02BEC6E0 ADD X10, X10, 0x8
+	0x02BEC6E4 LDUR X11, [X10 - 0x8]
+	0x02BEC6E8 CMP X11, X1
+	0x02BEC6EC B.EQ 0x2BEC70C
+	0x02BEC6F0 SUBS X9, X9, 0x1
+	0x02BEC6F4 ADD X10, X10, 0x10
+	0x02BEC6F8 B.NE 0x2BEC6E4
+	0x02BEC6FC MOV X0, X20
+	0x02BEC700 MOV W2, W31
+	0x02BEC704 BL 0x25F4600
+	0x02BEC708 B 0x2BEC718
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3839584]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x33ECC30]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1412], W8
+	016 Move X0, [X20+16]
+	017 Compare X0, 0
+	018 JumpIfEqual {28}
+	019 Move X8, [0x33ECC30]
+	020 Move X1, X19
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X2, [X8]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Call List`1<Object>.Contains, X0, X1
+	027 Return X0
+	028 Call 0x25A10A4
+

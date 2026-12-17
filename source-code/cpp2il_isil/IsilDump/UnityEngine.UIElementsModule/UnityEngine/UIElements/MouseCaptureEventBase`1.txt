@@ -1,0 +1,41 @@
+Type: UnityEngine.UIElements.MouseCaptureEventBase`1
+
+Method: System.Void Init()
+
+Disassembly:
+	0x03B83268 RET
+	0x03B8326C STP X30, X21, [X31 - 0x20]!
+	0x03B83270 STP X20, X19, [X31 + 0x10]
+	0x03B83274 CBZ X1, 0x3B83330
+	0x03B83278 MOV X19, X0
+	0x03B8327C LDR X0, [X2 + 0x20]
+	0x03B83280 MOV X20, X2
+	0x03B83284 MOV X21, X1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {10}
+	004 Move X8, [X1+32]
+	005 Move X8, [X8+192]
+	006 Move X1, [X8]
+	007 Move X30, [X31+16]
+	008 Call 0x3C51EE4, X0
+	009 Return 
+	010 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03B83288 LDRB W8, [X0 + 0x135]
+	0x03B8328C TBNZ X8, 0x0, 0x3B83294
+	0x03B83290 BL 0x25F44FC
+	0x03B83294 LDR X8, [X0 + 0xC0]
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move X8, [X8+192]
+	003 Move X1, [X8+8]
+	004 Call 0x3C52078, X0
+	005 Return 
+

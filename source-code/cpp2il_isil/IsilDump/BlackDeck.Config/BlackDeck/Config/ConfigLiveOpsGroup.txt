@@ -1,0 +1,242 @@
+Type: BlackDeck.Config.ConfigLiveOpsGroup
+
+Method: System.String get_GroupId()
+
+Disassembly:
+	0x0288FB6C STR W8, [X0 + 0x10]
+	0x0288FB70 BL 0x4E560C0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_GroupPanelTag()
+
+Disassembly:
+	0x0288FB74 STP W20, W19, [X21 + 0x10]
+	0x0288FB78 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String get_BackgroundImage()
+
+Disassembly:
+	0x0288FB7C LDP X30, X21, [X31], #0x20
+	0x0288FB80 RET
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.String get_TabButtonImage()
+
+Disassembly:
+	0x0288FB84 LDR X0, [X0 + 0x10]
+	0x0288FB88 RET
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.String get_IconName()
+
+Disassembly:
+	0x0288FB8C LDR X0, [X0 + 0x18]
+	0x0288FB90 RET
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Int32 get_Priority()
+
+Disassembly:
+	0x0288FB94 LDR X0, [X0 + 0x20]
+	0x0288FB98 RET
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Boolean get_NeedShowSingleButton()
+
+Disassembly:
+	0x0288FB9C LDR W0, [X0 + 0x38]
+	0x0288FBA0 RET
+
+ISIL:
+	001 Move W0, [X0+60]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.ConfigEnums+LiveOpsEventType> get_BlockAlertsTypes()
+
+Disassembly:
+	0x0288FBA4 LDRB W0, [X0 + 0x18]
+	0x0288FBA8 RET
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void .ctor(System.String groupId, System.String groupPanelTag, System.String backgroundImage, System.String tabButtonImage, System.String eventButtonImage, System.Int32 priority, System.Boolean needShowSingleButton, System.Collections.Generic.List`1<BlackDeck.ConfigEnums+LiveOpsEventType> blockAlertsTypes)
+
+Disassembly:
+	0x0288C754 BR X2
+	0x0288C758 LDR X0, [X0 + 0x18]
+	0x0288C75C RET
+	0x0288C760 STP X30, X19, [X31 - 0x10]!
+	0x0288C764 ADRP X0, 0x372A000
+	0x0288C768 LDR X0, [X0 + 0x400]
+	0x0288C76C BL 0x259CE24
+	0x0288C770 BL 0x259D098
+	0x0288C774 MOV X1, X31
+	0x0288C778 MOV X19, X0
+	0x0288C77C BL 0x4E1435C
+	0x0288C780 ADRP X0, 0x3735000
+	0x0288C784 LDR X0, [X0 + 0x5D0]
+	0x0288C788 BL 0x259CE24
+	0x0288C78C MOV X1, X0
+	0x0288C790 MOV X0, X19
+	0x0288C794 BL 0x259CF74
+	0x0288C798 LDR X0, [X0 + 0x18]
+	0x0288C79C RET
+	0x0288C7A0 STR X30, [X31 - 0x20]!
+	0x0288C7A4 STP X20, X19, [X31 + 0x10]
+	0x0288C7A8 ADRP X20, 0x3B94000
+	0x0288C7AC LDRB W8, [X20 + 0x417]
+	0x0288C7B0 MOV X19, X0
+	0x0288C7B4 TBNZ X8, 0x0, 0x288C7CC
+	0x0288C7B8 ADRP X0, 0x3735000
+	0x0288C7BC LDR X0, [X0 + 0x598]
+	0x0288C7C0 BL 0x259CE10
+	0x0288C7C4 MOVZ W8, 0x1
+	0x0288C7C8 STRB W8, [X20 + 0x417]
+	0x0288C7CC LDR W8, [X19 + 0x10]
+	0x0288C7D0 ADDS W31, W8, 0x2
+	0x0288C7D4 B.NE 0x288C7F8
+	0x0288C7D8 LDR W20, [X19 + 0x20]
+	0x0288C7DC MOV X0, X31
+	0x0288C7E0 BL 0x4E59E5C
+	0x0288C7E4 CMP W20, W0
+	0x0288C7E8 B.NE 0x288C7F8
+	0x0288C7EC STR W31, [X19 + 0x10]
+	0x0288C7F0 MOV X20, X19
+	0x0288C7F4 B 0x288C824
+	0x0288C7F8 ADRP X8, 0x3735000
+	0x0288C7FC LDR X8, [X8 + 0x598]
+	0x0288C800 LDR X0, [X8]
+	0x0288C804 BL 0x259D098
+	0x0288C808 MOV X1, X31
+	0x0288C80C MOV X20, X0
+	0x0288C810 BL 0x4E560C0
+	0x0288C814 MOV X0, X31
+	0x0288C818 STR W31, [X20 + 0x10]
+	0x0288C81C BL 0x4E59E5C
+	0x0288C820 STR W0, [X20 + 0x20]
+	0x0288C824 LDR X1, [X19 + 0x40]
+	0x0288C828 MOV X0, X20
+	0x0288C82C STR X1, [X0 + 0x38]!
+	0x0288C830 BL 0x259CDBC
+	0x0288C834 LDR X1, [X19 + 0x30]
+	0x0288C838 MOV X0, X20
+	0x0288C83C STR X1, [X0 + 0x28]!
+	0x0288C840 BL 0x259CDBC
+	0x0288C844 MOV X0, X20
+	0x0288C848 LDP X20, X19, [X31 + 0x10]
+	0x0288C84C LDR X30, [X31], #0x20
+	0x0288C850 RET
+	0x0288C854 B 0x288C7A0
+	0x0288C858 SUB X31, X31, 0x90
+	0x0288C85C STR X30, [X31 + 0x40]
+	0x0288C860 STP X26, X25, [X31 + 0x50]
+	0x0288C864 STP X24, X23, [X31 + 0x60]
+	0x0288C868 STP X22, X21, [X31 + 0x70]
+	0x0288C86C STP X20, X19, [X31 + 0x80]
+	0x0288C870 ADRP X20, 0x3B94000
+
+ISIL:
+	001 Move [X31-96], X30
+	002 Move [X31+16], X28
+	003 Move [X31+24], X27
+	004 Move [X31+32], X26
+	005 Move [X31+40], X25
+	006 Move [X31+48], X24
+	007 Move [X31+56], X23
+	008 Move [X31+64], X22
+	009 Move [X31+72], X21
+	010 Move [X31+80], X20
+	011 Move [X31+88], X19
+	012 Move W8, [0x3B9840F]
+	013 Move X20, [X31+96]
+	014 Move W21, W6
+	015 Move X22, X5
+	016 Move X23, X4
+	017 Move X24, X3
+	018 Move X25, X2
+	019 Move X26, X1
+	020 Move X19, X0
+	021 And W27, W7, 1
+	022 Move TEMP, X8
+	023 And TEMP, TEMP, 1
+	024 Compare TEMP, 1
+	025 JumpIfEqual {32}
+	026 Move X0, [0x37391D8]
+	027 Call 0x25A0E10
+	028 Move X0, [0x37391D0]
+	029 Call 0x25A0E10
+	030 Move W8, 1
+	031 Move [X28+1039], W8
+	032 Move X0, X19
+	033 Move X1, X31
+	034 Call Object..ctor, X0
+	035 Move X0, X19
+	036 Move [X0+16], X26
+	037 Move X1, X26
+	038 Call 0x25A0DBC
+	039 Move X0, X19
+	040 Move [X0+24], X25
+	041 Move X1, X25
+	042 Call 0x25A0DBC
+	043 Move X0, X19
+	044 Move [X0+32], X24
+	045 Move X1, X24
+	046 Call 0x25A0DBC
+	047 Move X0, X19
+	048 Move [X0+40], X23
+	049 Move X1, X23
+	050 Call 0x25A0DBC
+	051 Move X23, X19
+	052 Move [X23+48], X22
+	053 Move X0, X23
+	054 Move X1, X22
+	055 Call 0x25A0DBC
+	056 Move [X23+8], W21
+	057 Move [X23+12], W27
+	058 Compare X20, 0
+	059 JumpIfNotEqual {67}
+	060 Move X8, [0x37391D0]
+	061 Move X0, [X8]
+	062 Call 0x25A1098
+	063 Move X8, [0x37391D8]
+	064 Move X20, X0
+	065 Move X1, [X8]
+	066 Call List`1<Int32Enum>..ctor, X0
+	067 Move [X19+64], X20
+	068 Move X0, X19
+	069 Move X1, X20
+	070 Move X20, [X31+80]
+	071 Move X19, [X31+88]
+	072 Move X22, [X31+64]
+	073 Move X21, [X31+72]
+	074 Move X24, [X31+48]
+	075 Move X23, [X31+56]
+	076 Move X26, [X31+32]
+	077 Move X25, [X31+40]
+	078 Move X28, [X31+16]
+	079 Move X27, [X31+24]
+	080 Move X30, [X31+96]
+	081 Call 0x25A0DBC
+	082 Return 
+

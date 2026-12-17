@@ -1,0 +1,88 @@
+Type: Lofelt.NiceVibrations.GamepadRumbler
+
+Method: System.Void Init()
+
+Disassembly:
+	0x04C06CA4 LDR X23, [X23 + 0x968]
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean CanPlay()
+
+Disassembly:
+	0x04C06CA8 LDR X21, [X21 + 0x380]
+	0x04C06CAC CBNZ W10, 0x4C06CBC
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void SetCurrentGamepad(System.Int32 gamepadID)
+
+Disassembly:
+	0x04C06CB0 MOV X0, X8
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean IsConnected()
+
+Disassembly:
+	0x04C06CB4 BL 0x259CF84
+	0x04C06CB8 LDR X8, [X24]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void Load(Lofelt.NiceVibrations.GamepadRumble rumble)
+
+Disassembly:
+	0x04C06CBC LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Play()
+
+Disassembly:
+	0x04C06CC0 LDR X0, [X23]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Stop()
+
+Disassembly:
+	0x04C06CC4 LDR X20, [X8]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Unload()
+
+Disassembly:
+	0x04C06CC8 BL 0x259D098
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean IncreaseRumbleIndex()
+
+Disassembly:
+	0x04C06CCC LDR X2, [X21]
+	0x04C06CD0 MOV X1, X20
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void ProcessNextRumble()
+
+Disassembly:
+	0x04C06CD4 MOV X3, X31
+
+ISIL:
+	001 Return 
+

@@ -1,0 +1,75 @@
+Type: BlackDeck.Config.DungeonChapter
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x0287B4B8 MOVZ W8, 0x7F800000
+	0x0287B4BC FMUL S0, S11, S0
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.String get_MapIconId()
+
+Disassembly:
+	0x0287B4C0 LDP X30, X19, [X31 + 0x40]
+	0x0287B4C4 LDP D9, D8, [X31 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: UnityEngine.Color get_MapIconColor()
+
+Disassembly:
+	0x0287B4C8 LDP D11, D10, [X31 + 0x20]
+	0x0287B4CC FMOV S1, W8
+	0x0287B4D0 FCVTZS W8, S0
+
+ISIL:
+	001 Move S0, [X0+80]
+	002 Move S1, [X0+84]
+	003 Move S2, [X0+88]
+	004 Move S3, [X0+92]
+	005 Return X0
+
+Method: System.String get_HubId()
+
+Disassembly:
+	0x0287B4D4 FCMP S0, S1
+	0x0287B4D8 MOVZ W9, 0x80000000
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<System.String> get_CardTags()
+
+Disassembly:
+	0x0287B4DC CSEL W0, W9, W8, EQ
+	0x0287B4E0 ADD X31, X31, 0x50
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+ResourceType get_Energy()
+
+Disassembly:
+	0x0287B4E4 RET
+	0x0287B4E8 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+112]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0287B4EC MOV X1, X31
+
+ISIL:
+	001 Call CampaignChapter..ctor, X0
+	002 Return 
+

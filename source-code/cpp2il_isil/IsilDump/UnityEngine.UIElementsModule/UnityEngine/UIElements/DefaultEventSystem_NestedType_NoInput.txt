@@ -1,0 +1,170 @@
+Type: UnityEngine.UIElements.DefaultEventSystem+NoInput
+
+Method: System.Boolean GetButtonDown(System.String button)
+
+Disassembly:
+	0x05B5192C LDR W9, [X10]
+	0x05B51930 ADD W9, W9, 0x1
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Single GetAxisRaw(System.String axis)
+
+Disassembly:
+	0x05B51934 ADD X8, X8, W9, 0x4, SXTW
+	0x05B51938 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move S0, W31
+	002 Return V0
+
+Method: System.Int32 get_touchCount()
+
+Disassembly:
+	0x05B5193C LDP X8, X1, [X0]
+	0x05B51940 MOV X0, X19
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: UnityEngine.Touch GetTouch(System.Int32 index)
+
+Disassembly:
+	0x05B51944 MOV V0.16B, V10.16B
+	0x05B51948 MOV V1.16B, V9.16B
+	0x05B5194C MOV V2.16B, V8.16B
+	0x05B51950 BLR X8
+	0x05B51954 LDP X20, X19, [X31 + 0x70]
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Move [X8+64], W31
+	003 Move [X8+32], V0
+	004 Move [X8+40], V0
+	005 Move [X8], V0
+	006 Move [X8+8], V0
+	007 Return X0
+
+Method: System.Void ClearLastPenContactEvent()
+
+Disassembly:
+	0x05B51958 LDP X22, X21, [X31 + 0x60]
+
+ISIL:
+	001 Return 
+
+Method: UnityEngine.PenData GetLastPenContactEvent()
+
+Disassembly:
+	0x05B5195C LDR X30, [X31 + 0x58]
+	0x05B51960 LDP D9, D8, [X31 + 0x48]
+	0x05B51964 LDR D10, [X31 + 0x40]
+	0x05B51968 ADD X31, X31, 0x80
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Move [X8+32], X31
+	003 Move [X8], V0
+	004 Move [X8+8], V0
+	005 Return X0
+
+Method: System.Boolean get_mousePresent()
+
+Disassembly:
+	0x05B5196C RET
+	0x05B51970 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean GetMouseButtonDown(System.Int32 button)
+
+Disassembly:
+	0x05B51974 SUB X31, X31, 0xB0
+	0x05B51978 STP D9, D8, [X31 + 0x80]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean GetMouseButtonUp(System.Int32 button)
+
+Disassembly:
+	0x05B5197C STP X30, X21, [X31 + 0x90]
+	0x05B51980 STP X20, X19, [X31 + 0xA0]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: UnityEngine.Vector3 get_mousePosition()
+
+Disassembly:
+	0x05B51984 ADRP X20, 0x8E7000
+	0x05B51988 LDRB W8, [X20 + 0x328]
+	0x05B5198C MOV X21, X1
+	0x05B51990 MOV V8.16B, V1.16B
+
+ISIL:
+	001 Move S0, W31
+	002 Move S1, W31
+	003 Move S2, W31
+	004 Return X0
+
+Method: System.Int32 get_mouseButtonCount()
+
+Disassembly:
+	0x05B51994 MOV V9.16B, V0.16B
+	0x05B51998 MOV X19, X0
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean get_anyKey()
+
+Disassembly:
+	0x05B5199C TBNZ X8, 0x0, 0x5B519C0
+	0x05B519A0 ADRP X0, 0x510000
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Single get_unscaledTime()
+
+Disassembly:
+	0x05B519A4 LDR X0, [X0 + 0xE8]
+	0x05B519A8 BL 0x259CE10
+
+ISIL:
+	001 Move S0, W31
+	002 Return V0
+
+Method: System.Single get_doubleClickTime()
+
+Disassembly:
+	0x05B519AC ADRP X0, 0x510000
+	0x05B519B0 LDR X0, [X0 + 0xE0]
+	0x05B519B4 BL 0x259CE10
+
+ISIL:
+	001 Move W8, 0x7F800000
+	002 Move S0, W8
+	003 Return V0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05B519B8 MOVZ W8, 0x1
+	0x05B519BC STRB W8, [X20 + 0x328]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

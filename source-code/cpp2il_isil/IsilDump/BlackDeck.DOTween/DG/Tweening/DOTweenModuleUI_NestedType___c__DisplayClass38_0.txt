@@ -1,0 +1,106 @@
+Type: DG.Tweening.DOTweenModuleUI+<>c__DisplayClass38_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AEC628 STP X20, X19, [X31 + 0x60]
+	0x02AEC62C ADRP X25, 0x3935000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Color <DOBlendableColor>b__0()
+
+Disassembly:
+	0x02AED4C8 LDR X0, [X26]
+	0x02AED4CC MOV X23, X1
+	0x02AED4D0 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Move S1, [X0+20]
+	003 Move S2, [X0+24]
+	004 Move S3, [X0+28]
+	005 Return X0
+
+Method: System.Void <DOBlendableColor>b__1(UnityEngine.Color x)
+
+Disassembly:
+	0x02AED4D4 CBNZ W8, 0x2AED4DC
+	0x02AED4D8 BL 0x259CF84
+	0x02AED4DC MOV X0, X22
+	0x02AED4E0 MOV X1, X23
+	0x02AED4E4 MOV X2, X31
+	0x02AED4E8 BL 0x28A4E44
+	0x02AED4EC MOVZ X8, 0x7FF00000
+	0x02AED4F0 FMOV D1, X8
+	0x02AED4F4 FCVTZS W9, D0
+	0x02AED4F8 FCMP D0, D1
+	0x02AED4FC MOVZ W8, 0x80000000
+	0x02AED500 CSEL W8, W8, W9, EQ
+	0x02AED504 STR W8, [X19 + 0x58]
+	0x02AED508 CBNZ W8, 0x2AED578
+	0x02AED50C LDR X8, [X21]
+	0x02AED510 LDR X1, [X25]
+	0x02AED514 LDRH W9, [X8 + 0x12E]
+	0x02AED518 CBZ X9, 0x2AED53C
+	0x02AED51C LDR X10, [X8 + 0xB0]
+	0x02AED520 ADD X10, X10, 0x8
+	0x02AED524 LDUR X11, [X10 - 0x8]
+	0x02AED528 CMP X11, X1
+	0x02AED52C B.EQ 0x2AED54C
+	0x02AED530 SUBS X9, X9, 0x1
+	0x02AED534 ADD X10, X10, 0x10
+	0x02AED538 B.NE 0x2AED524
+	0x02AED53C MOVZ W2, 0x20
+	0x02AED540 MOV X0, X21
+	0x02AED544 BL 0x25F4600
+	0x02AED548 B 0x2AED55C
+	0x02AED54C LDR W9, [X10]
+
+ISIL:
+	001 Move [X31-48], D11
+	002 Move [X31-40], D10
+	003 Move [X31+16], D9
+	004 Move [X31+24], D8
+	005 Move [X31+32], X30
+	006 Move [X31+40], X19
+	007 Move S4, [X0+16]
+	008 Move S5, [X0+20]
+	009 Move S6, [X0+24]
+	010 Move S7, [X0+28]
+	011 Move X19, [X0+32]
+	012 Move [X0+16], S0
+	013 Move [X0+24], S1
+	014 Move [X0+24], S2
+	015 Move [X0+32], S3
+	016 Compare X19, 0
+	017 JumpIfEqual {42}
+	018 Move X8, [X19]
+	019 Move X0, X19
+	020 Subtract S8, S3, S7
+	021 Subtract S9, S2, S6
+	022 Move X9, [X8+664]
+	023 Move X1, [X8+672]
+	024 Subtract S10, S1, S5
+	025 Subtract S11, S0, S4
+	026 NotImplemented "Instruction BLR not yet implemented."
+	027 Move X8, [X19]
+	028 Add S2, S9, S2
+	029 Add S3, S8, S3
+	030 Move X0, X19
+	031 Move X2, [X8+680]
+	032 Move X1, [X8+688]
+	033 Move X30, [X31+32]
+	034 Move X19, [X31+40]
+	035 Move D9, [X31+16]
+	036 Move D8, [X31+24]
+	037 Add S0, S11, S0
+	038 Add S1, S10, S1
+	039 Move D11, [X31+48]
+	040 Move D10, [X31+56]
+	041 CallNoReturn X2
+	042 Call 0x25A10A4
+

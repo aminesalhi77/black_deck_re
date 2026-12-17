@@ -1,0 +1,45 @@
+Type: System.Configuration.SettingsManageabilityAttribute
+
+Method: System.Void .ctor(System.Configuration.SettingsManageability manageability)
+
+Disassembly:
+	0x0566B7BC CMP W8, 0x7
+
+ISIL:
+	001 Return 
+
+Method: System.Configuration.SettingsManageability get_Manageability()
+
+Disassembly:
+	0x0566B7C0 B.LS 0x566B830
+	0x0566B7C4 LDR X1, [X19 + 0x30]
+	0x0566B7C8 MOV X20, X21
+	0x0566B7CC STR X1, [X20 + 0x58]!
+	0x0566B7D0 MOV X0, X20
+	0x0566B7D4 BL 0x259CDBC
+	0x0566B7D8 LDUR W8, [X20 - 0x40]
+	0x0566B7DC CMP W8, 0x8
+	0x0566B7E0 B.LS 0x566B830
+	0x0566B7E4 LDR X1, [X19 + 0x40]
+	0x0566B7E8 MOV X20, X21
+	0x0566B7EC STR X1, [X20 + 0x60]!
+	0x0566B7F0 MOV X0, X20
+	0x0566B7F4 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xDC957F]
+	005 Move X20, [0x9DD360]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x9DD360]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1407], W8
+	014 Move X0, [X20]
+	015 Call 0x25A0F24
+

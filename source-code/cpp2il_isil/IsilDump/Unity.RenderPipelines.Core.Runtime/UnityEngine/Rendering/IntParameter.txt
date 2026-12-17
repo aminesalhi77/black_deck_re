@@ -1,0 +1,95 @@
+Type: UnityEngine.Rendering.IntParameter
+
+Method: System.Void .ctor(System.Int32 value, System.Boolean overrideState = False)
+
+Disassembly:
+	0x058DDE7C BL 0x259CF84
+	0x058DDE80 MOV X0, X21
+	0x058DDE84 MOV X1, X31
+	0x058DDE88 BL 0x58C886C
+	0x058DDE8C B 0x58DDD7C
+	0x058DDE90 MOV X21, X31
+	0x058DDE94 LDR X1, [X22]
+	0x058DDE98 MOV X0, X20
+	0x058DDE9C BL 0x259CF88
+	0x058DDEA0 CBZ X0, 0x58DDF00
+	0x058DDEA4 LDR X8, [X0]
+	0x058DDEA8 LDR X1, [X22]
+	0x058DDEAC MOV X20, X0
+	0x058DDEB0 LDRH W9, [X8 + 0x12E]
+	0x058DDEB4 CBZ X9, 0x58DDED8
+	0x058DDEB8 LDR X10, [X8 + 0xB0]
+	0x058DDEBC ADD X10, X10, 0x8
+	0x058DDEC0 LDUR X11, [X10 - 0x8]
+	0x058DDEC4 CMP X11, X1
+	0x058DDEC8 B.EQ 0x58DDEE8
+	0x058DDECC SUBS X9, X9, 0x1
+	0x058DDED0 ADD X10, X10, 0x10
+	0x058DDED4 B.NE 0x58DDEC0
+	0x058DDED8 MOV X0, X20
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0xB58C85]
+	008 Move X23, [0x77A220]
+	009 Move W20, W2
+	010 Move W19, W1
+	011 Move X21, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x77A220]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X22+3205], W8
+	020 Move X3, [X23]
+	021 And W2, W20, 1
+	022 Move X0, X21
+	023 Move W1, W19
+	024 Move X20, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move X22, [X31+16]
+	027 Move X21, [X31+24]
+	028 Move X30, [X31+48]
+	029 Move X23, [X31+56]
+	030 Call VolumeParameter`1<Int32>..ctor, X0, X1, X2
+	031 Return 
+
+Method: System.Void Interp(System.Int32 from, System.Int32 to, System.Single t)
+
+Disassembly:
+	0x058DDEDC MOV W2, W31
+	0x058DDEE0 BL 0x25F4600
+	0x058DDEE4 B 0x58DDEF4
+	0x058DDEE8 LDRSW X9, [X10]
+	0x058DDEEC ADD X8, X8, X9, 0x4, LSL
+	0x058DDEF0 ADD X0, X8, 0x138
+	0x058DDEF4 LDP X8, X1, [X0]
+	0x058DDEF8 MOV X0, X20
+	0x058DDEFC BLR X8
+	0x058DDF00 CBNZ X21, 0x58DDF2C
+	0x058DDF04 MOV X0, X19
+	0x058DDF08 LDP X20, X19, [X31 + 0x30]
+	0x058DDF0C LDP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Subtract W8, W2, W1
+	002 NotImplemented "Instruction SCVTF not yet implemented."
+	003 NotImplemented "Instruction SCVTF not yet implemented."
+	004 Move W9, 0x7F800000
+	005 Multiply S0, S2, S0
+	006 Move S2, W9
+	007 Add S0, S0, S1
+	008 NotImplemented "Instruction FCVTZS not yet implemented."
+	009 NotImplemented "Instruction FCMP not yet implemented."
+	010 Move W9, 0x80000000
+	011 NotImplemented "Instruction CSEL not yet implemented."
+	012 Move [X0+20], W8
+	013 Return 
+

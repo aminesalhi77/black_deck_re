@@ -1,0 +1,110 @@
+Type: Nakama.Ninja.WebSockets.Internal.WebSocketReadCursor
+
+Method: Nakama.Ninja.WebSockets.Internal.WebSocketFrame get_WebSocketFrame()
+
+Disassembly:
+	0x04EDCE50 B.EQ 0x4EDCE70
+	0x04EDCE54 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_WebSocketFrame(Nakama.Ninja.WebSockets.Internal.WebSocketFrame value)
+
+Disassembly:
+	0x04EDCE58 ADD X10, X10, 0x10
+	0x04EDCE5C B.NE 0x4EDCE48
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_NumBytesRead()
+
+Disassembly:
+	0x04EDCE60 MOV X0, X19
+	0x04EDCE64 MOV W2, W31
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_NumBytesRead(System.Int32 value)
+
+Disassembly:
+	0x04EDCE68 BL 0x25F4600
+	0x04EDCE6C B 0x4EDCE7C
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Int32 get_NumBytesLeftToRead()
+
+Disassembly:
+	0x04EDCE70 LDRSW X9, [X10]
+	0x04EDCE74 ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_NumBytesLeftToRead(System.Int32 value)
+
+Disassembly:
+	0x04EDCE78 ADD X0, X8, 0x138
+	0x04EDCE7C LDP X8, X1, [X0]
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: System.Void .ctor(Nakama.Ninja.WebSockets.Internal.WebSocketFrame frame, System.Int32 numBytesRead, System.Int32 numBytesLeftToRead)
+
+Disassembly:
+	0x04ED6898 LDR X8, [X22]
+	0x04ED689C LDRSW X9, [X31 + 0x20]
+	0x04ED68A0 ADD X10, X31, 0x8
+	0x04ED68A4 STR X8, [X10, X9, LSL #3]
+	0x04ED68A8 ADD W8, W9, 0x1
+	0x04ED68AC STR W8, [X31 + 0x20]
+	0x04ED68B0 BL 0x5C702F0
+	0x04ED68B4 SUB W8, W24, 0x18
+	0x04ED68B8 CMP W8, 0x4
+	0x04ED68BC B.HI 0x4ED699C
+	0x04ED68C0 ADRP X9, 0xFFFFFFFFFC1E1000
+	0x04ED68C4 ADD X9, X9, 0xDEE
+	0x04ED68C8 ADR X10, 0x10
+	0x04ED68CC LDRB W11, [X9, X8, LSL]
+	0x04ED68D0 ADD X10, X10, X11, 0x2, LSL
+	0x04ED68D4 BR X10
+	0x04ED68D8 LDR W8, [X31 + 0x20]
+	0x04ED68DC ADD X9, X31, 0x8
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move X0, X22
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+8], W20
+	017 Move [X22+12], W19
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Return 
+

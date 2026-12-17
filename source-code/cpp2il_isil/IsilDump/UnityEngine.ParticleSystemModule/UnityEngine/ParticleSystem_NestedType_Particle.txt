@@ -1,0 +1,335 @@
+Type: UnityEngine.ParticleSystem+Particle
+
+Method: System.Void set_lifetime(System.Single value)
+
+Disassembly:
+	0x05A2ADF0 ADD X0, X0, 0x690
+	0x05A2ADF4 BL 0x259CDD4
+
+ISIL:
+	001 Move [X0+108], S0
+	002 Return 
+
+Method: UnityEngine.Vector3 get_position()
+
+Disassembly:
+	0x05A2F700 MOV X1, X0
+	0x05A2F704 STR X0, [X20 + 0x290]
+	0x05A2F708 MOV X0, X19
+
+ISIL:
+	001 Move S0, [X0]
+	002 Move S1, [X0+4]
+	003 Move S2, [X0+8]
+	004 Return X0
+
+Method: System.Void set_position(UnityEngine.Vector3 value)
+
+Disassembly:
+	0x05A2ADD8 STP X20, X19, [X31 + 0x10]
+	0x05A2ADDC ADRP X20, 0xA0C000
+	0x05A2ADE0 LDR X1, [X20 + 0xF50]
+
+ISIL:
+	001 Move [X0], S0
+	002 Move [X0+8], S1
+	003 Move [X0+8], S2
+	004 Return 
+
+Method: System.Void set_velocity(UnityEngine.Vector3 value)
+
+Disassembly:
+	0x05A2ADE4 MOV X19, X0
+	0x05A2ADE8 CBNZ X1, 0x5A2AE00
+	0x05A2ADEC ADRP X0, 0xFFFFFFFFFB5C7000
+
+ISIL:
+	001 Move [X0+12], S0
+	002 Move [X0+20], S1
+	003 Move [X0+20], S2
+	004 Return 
+
+Method: System.Single get_remainingLifetime()
+
+Disassembly:
+	0x05A2F70C LDP X20, X19, [X31 + 0x10]
+	0x05A2F710 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move S0, [X0+108]
+	002 Return V0
+
+Method: System.Void set_remainingLifetime(System.Single value)
+
+Disassembly:
+	0x05A2F6F8 ADD X0, X0, 0x1BE
+	0x05A2F6FC BL 0x259CDD4
+
+ISIL:
+	001 Move [X0+108], S0
+	002 Return 
+
+Method: System.Single get_startLifetime()
+
+Disassembly:
+	0x05A2F714 BR X1
+	0x05A2F718 MOVZ W8, 0x1
+
+ISIL:
+	001 Move S0, [X0+112]
+	002 Return V0
+
+Method: System.Void set_startLifetime(System.Single value)
+
+Disassembly:
+	0x05A2ADF8 MOV X1, X0
+	0x05A2ADFC STR X0, [X20 + 0xF50]
+
+ISIL:
+	001 Move [X0+112], S0
+	002 Return 
+
+Method: System.Void set_startColor(UnityEngine.Color32 value)
+
+Disassembly:
+	0x05A2AE64 MOV X19, X0
+	0x05A2AE68 CBNZ X1, 0x5A2AE80
+
+ISIL:
+	001 Move [X0+96], W1
+	002 Return 
+
+Method: System.UInt32 get_randomSeed()
+
+Disassembly:
+	0x05A2F71C STR W1, [X0 + 0x8]
+	0x05A2F720 STRB W8, [X0 + 0x1]
+
+ISIL:
+	001 Move W0, [X0+100]
+	002 Return X0
+
+Method: System.Void set_randomSeed(System.UInt32 value)
+
+Disassembly:
+	0x05A2AE6C ADRP X0, 0xFFFFFFFFFB5CE000
+	0x05A2AE70 ADD X0, X0, 0x615
+
+ISIL:
+	001 Move [X0+100], W1
+	002 Return 
+
+Method: System.Void set_startSize(System.Single value)
+
+Disassembly:
+	0x05A2AE00 MOV X0, X19
+	0x05A2AE04 LDP X20, X19, [X31 + 0x10]
+	0x05A2AE08 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move [X0+84], S0
+	002 Move [X0+92], S0
+	003 Move [X0+92], S0
+	004 Return 
+
+Method: System.Single get_rotation()
+
+Disassembly:
+	0x05A2F724 RET
+	0x05A2F728 STR X30, [X31 - 0x20]!
+	0x05A2F72C STP X20, X19, [X31 + 0x10]
+	0x05A2F730 MOVZ W8, 0x1
+	0x05A2F734 STP S0, S1, [X0 + 0xC]
+
+ISIL:
+	001 Move S0, [X0+68]
+	002 Move S1, [77997840]
+	003 Multiply S0, S0, S1
+	004 Return V0
+
+Method: UnityEngine.Vector3 get_rotation3D()
+
+Disassembly:
+	0x05A2F738 STRB W8, [X0 + 0x2]
+	0x05A2F73C ADRP X20, 0xA08000
+	0x05A2F740 LDR X1, [X20 + 0x290]
+	0x05A2F744 MOV X19, X0
+	0x05A2F748 CBNZ X1, 0x5A2F760
+	0x05A2F74C ADRP X0, 0xFFFFFFFFFB5CB000
+	0x05A2F750 ADD X0, X0, 0x1BE
+	0x05A2F754 BL 0x259CDD4
+
+ISIL:
+	001 Move S2, [77997840]
+	002 Move S0, [X0+60]
+	003 Move S1, [X0+64]
+	004 Move S3, [X0+68]
+	005 Multiply S0, S0, S2
+	006 Multiply S1, S1, S2
+	007 Multiply S2, S3, S2
+	008 Return X0
+
+Method: System.Void set_rotation3D(UnityEngine.Vector3 value)
+
+Disassembly:
+	0x05A2AE0C BR X1
+	0x05A2AE10 STP X30, X21, [X31 - 0x20]!
+	0x05A2AE14 STP X20, X19, [X31 + 0x10]
+	0x05A2AE18 ADRP X21, 0xA0C000
+	0x05A2AE1C LDR X2, [X21 + 0xF58]
+	0x05A2AE20 MOV W19, W1
+	0x05A2AE24 MOV X20, X0
+	0x05A2AE28 CBNZ X2, 0x5A2AE40
+	0x05A2AE2C ADRP X0, 0xFFFFFFFFFB5CC000
+	0x05A2AE30 ADD X0, X0, 0x52F
+	0x05A2AE34 BL 0x259CDD4
+
+ISIL:
+	001 Move W9, [X0+128]
+	002 Move S3, [77977936]
+	003 Or W8, W9, 2
+	004 Multiply S0, S0, S3
+	005 Multiply S1, S1, S3
+	006 Multiply S2, S2, S3
+	007 Move [X0+60], S0
+	008 Move [X0+68], S1
+	009 Move [X0+68], S2
+	010 Move [X0+128], W8
+	011 Return 
+
+Method: System.Void set_angularVelocity3D(UnityEngine.Vector3 value)
+
+Disassembly:
+	0x05A2AE38 MOV X2, X0
+	0x05A2AE3C STR X0, [X21 + 0xF58]
+	0x05A2AE40 AND W1, W19, 0x1
+	0x05A2AE44 MOV X0, X20
+	0x05A2AE48 LDP X20, X19, [X31 + 0x10]
+	0x05A2AE4C LDP X30, X21, [X31], #0x20
+	0x05A2AE50 BR X2
+	0x05A2AE54 STR X30, [X31 - 0x20]!
+	0x05A2AE58 STP X20, X19, [X31 + 0x10]
+	0x05A2AE5C ADRP X20, 0xA0C000
+	0x05A2AE60 LDR X1, [X20 + 0xF60]
+
+ISIL:
+	001 Move W9, [X0+128]
+	002 Move S3, [77977936]
+	003 Or W8, W9, 2
+	004 Multiply S0, S0, S3
+	005 Multiply S1, S1, S3
+	006 Multiply S2, S2, S3
+	007 Move [X0+72], S0
+	008 Move [X0+80], S1
+	009 Move [X0+80], S2
+	010 Move [X0+128], W8
+	011 Return 
+
+Method: System.Single GetCurrentSize(UnityEngine.ParticleSystem system)
+
+Disassembly:
+	0x05A2F758 MOV X1, X0
+	0x05A2F75C STR X0, [X20 + 0x290]
+	0x05A2F760 MOV X0, X19
+	0x05A2F764 LDP X20, X19, [X31 + 0x10]
+	0x05A2F768 LDR X30, [X31], #0x20
+	0x05A2F76C BR X1
+	0x05A2F770 LDP S0, S1, [X0 + 0x8]
+	0x05A2F774 RET
+	0x05A2F778 LDP S0, S1, [X0 + 0x10]
+	0x05A2F77C RET
+	0x05A2F780 LDR S0, [X0 + 0x18]
+	0x05A2F784 RET
+	0x05A2F788 STP X30, X21, [X31 - 0x20]!
+	0x05A2F78C STP X20, X19, [X31 + 0x10]
+	0x05A2F790 ADRP X21, 0xA08000
+	0x05A2F794 ADRP X20, 0x586000
+	0x05A2F798 LDRB W8, [X21 + 0x299]
+	0x05A2F79C LDR X20, [X20 + 0x970]
+	0x05A2F7A0 MOV X19, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {23}
+	007 Move X2, [0xA0BD08]
+	008 Move X20, X1
+	009 Move X19, X0
+	010 Compare X2, 0
+	011 JumpIfNotEqual {16}
+	012 Add X0, X0, 2096
+	013 Call 0x25A0DD4
+	014 Move X2, X0
+	015 Move [X21+3336], X0
+	016 Move X0, X20
+	017 Move X1, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 CallNoReturn X2
+	023 Call 0x25A10A4
+
+Method: UnityEngine.Color32 GetCurrentColor(UnityEngine.ParticleSystem system)
+
+Disassembly:
+	0x05A2F7A4 TBNZ X8, 0x0, 0x5A2F7C8
+	0x05A2F7A8 ADRP X0, 0x62A000
+	0x05A2F7AC LDR X0, [X0 + 0x3A0]
+	0x05A2F7B0 BL 0x259CE10
+	0x05A2F7B4 ADRP X0, 0x586000
+	0x05A2F7B8 LDR X0, [X0 + 0x970]
+	0x05A2F7BC BL 0x259CE10
+	0x05A2F7C0 MOVZ W8, 0x1
+	0x05A2F7C4 STRB W8, [X21 + 0x299]
+	0x05A2F7C8 LDR X0, [X20]
+	0x05A2F7CC LDR W19, [X19 + 0x20]
+	0x05A2F7D0 LDR W8, [X0 + 0xE0]
+	0x05A2F7D4 CBNZ W8, 0x5A2F7DC
+	0x05A2F7D8 BL 0x259CF84
+	0x05A2F7DC MOV W0, W19
+	0x05A2F7E0 MOV X1, X31
+	0x05A2F7E4 BL 0x59DE1F0
+	0x05A2F7E8 CBZ X0, 0x5A2F828
+	0x05A2F7EC ADRP X8, 0x62A000
+	0x05A2F7F0 LDR X8, [X8 + 0x3A0]
+	0x05A2F7F4 LDR X9, [X0]
+	0x05A2F7F8 LDR X8, [X8]
+	0x05A2F7FC LDRB W11, [X9 + 0x130]
+	0x05A2F800 LDRB W10, [X8 + 0x130]
+	0x05A2F804 CMP W11, W10
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Compare X1, 0
+	007 JumpIfEqual {29}
+	008 Move X8, [0xA0BE08]
+	009 Move X19, X1
+	010 Move X20, X0
+	011 Move [X31+8], W31
+	012 Compare X8, 0
+	013 JumpIfNotEqual {18}
+	014 Add X0, X0, 1328
+	015 Call 0x25A0DD4
+	016 Move X8, X0
+	017 Move [X21+3592], X0
+	018 Add X2, X31, 8
+	019 Move X0, X19
+	020 Move X1, X20
+	021 NotImplemented "Instruction BLR not yet implemented."
+	022 Move W0, [X31+8]
+	023 Move X20, [X31+32]
+	024 Move X19, [X31+40]
+	025 Move X30, [X31+16]
+	026 Move X21, [X31+24]
+	027 Add X31, X31, 48
+	028 Return X0
+	029 Call 0x25A10A4
+

@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.ConfigCompensationCard
+
+Method: System.String get_CardId()
+
+Disassembly:
+	0x02870708 TBNZ X8, 0x0, 0x287072C
+	0x0287070C ADRP X0, 0x374F000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCompensationCardSkill> get_SkillCompensations()
+
+Disassembly:
+	0x02870710 LDR X0, [X0 + 0xF50]
+	0x02870714 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02870718 ADRP X0, 0x374F000
+	0x0287071C LDR X0, [X0 + 0xF48]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

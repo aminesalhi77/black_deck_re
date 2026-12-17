@@ -1,0 +1,209 @@
+Type: Crosstales.BWF.Filter.DomainFilter+<>c__DisplayClass14_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026EC000 CBNZ W8, 0x26EC00C
+	0x026EC004 BL 0x259CF84
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Text.RegularExpressions.MatchCollection <GetAll>b__5(System.Text.RegularExpressions.Regex domainRegex)
+
+Disassembly:
+	0x026EC008 LDR X0, [X22]
+	0x026EC00C LDR X8, [X0 + 0xB8]
+	0x026EC010 LDR X20, [X8 + 0x30]
+	0x026EC014 CBZ X20, 0x26ECAC0
+	0x026EC018 ADRP X9, 0x38CD000
+	0x026EC01C LDR X9, [X9 + 0x488]
+	0x026EC020 LDR X8, [X20]
+	0x026EC024 ADRP X25, 0x38CD000
+	0x026EC028 ADRP X24, 0x38CD000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X0+16]
+	005 Move X0, X1
+	006 Move X2, X31
+	007 Move X1, X8
+	008 Move X30, [X31+16]
+	009 Call Regex.Matches, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+
+Method: System.Boolean <GetAll>b__10(<>f__AnonymousType4`2<<>f__AnonymousType3`2<System.Text.RegularExpressions.MatchCollection, System.Text.RegularExpressions.Match>, System.Text.RegularExpressions.Capture> <>h__TransparentIdentifier1)
+
+Disassembly:
+	0x026EC02C LDR X21, [X9]
+	0x026EC030 LDRH W9, [X8 + 0x12E]
+	0x026EC034 LDR X1, [X21 + 0x20]
+	0x026EC038 LDRH W2, [X21 + 0x50]
+	0x026EC03C LDR X25, [X25 + 0x338]
+	0x026EC040 LDR X24, [X24 + 0x3B8]
+	0x026EC044 CBZ X9, 0x26EC068
+	0x026EC048 LDR X10, [X8 + 0xB0]
+	0x026EC04C ADD X10, X10, 0x8
+	0x026EC050 LDUR X11, [X10 - 0x8]
+	0x026EC054 CMP X11, X1
+	0x026EC058 B.EQ 0x26EC074
+	0x026EC05C SUBS X9, X9, 0x1
+	0x026EC060 ADD X10, X10, 0x10
+	0x026EC064 B.NE 0x26EC050
+	0x026EC068 MOV X0, X20
+	0x026EC06C BL 0x25F4600
+	0x026EC070 B 0x26EC084
+	0x026EC074 LDR W9, [X10]
+	0x026EC078 ADD W9, W9, W2
+	0x026EC07C ADD X8, X8, W9, 0x4, SXTW
+	0x026EC080 ADD X0, X8, 0x138
+	0x026EC084 LDR X0, [X0 + 0x8]
+	0x026EC088 MOV X1, X21
+	0x026EC08C BL 0x259CF80
+	0x026EC090 LDR X8, [X0 + 0x8]
+	0x026EC094 MOV X1, X0
+	0x026EC098 MOV X0, X20
+	0x026EC09C BLR X8
+	0x026EC0A0 MOV X1, X0
+	0x026EC0A4 ADD X0, X19, 0x118
+	0x026EC0A8 STR X1, [X19 + 0x118]
+	0x026EC0AC BL 0x259CDBC
+	0x026EC0B0 LDR X0, [X25]
+	0x026EC0B4 LDR X20, [X19 + 0xA0]
+	0x026EC0B8 BL 0x259D098
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3D37D14]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x38CED30]
+	013 Call 0x25A0E10
+	014 Move X0, [0x38D0578]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+3348], W8
+	018 Move X8, [X20+24]
+	019 Compare X8, 0
+	020 JumpIfEqual {43}
+	021 Compare X19, 0
+	022 JumpIfEqual {43}
+	023 Move X0, [X19+24]
+	024 Compare X0, 0
+	025 JumpIfEqual {43}
+	026 Move X19, [X8+32]
+	027 Move X1, X31
+	028 Call Capture.get_Value, X0
+	029 Compare X19, 0
+	030 JumpIfEqual {43}
+	031 Move X8, [0x38CED30]
+	032 Move X1, X0
+	033 Move X0, X19
+	034 Move X2, [X8]
+	035 Call List`1<Object>.Contains, X0, X1
+	036 Move X20, [X31+16]
+	037 Move X19, [X31+24]
+	038 NotImplemented "Instruction ORN not yet implemented."
+	039 And W0, W8, 1
+	040 Move X30, [X31+32]
+	041 Move X21, [X31+40]
+	042 Return X0
+	043 Call 0x25A10A4
+
+Method: System.Boolean <GetAll>b__14(<>f__AnonymousType5`2<System.Text.RegularExpressions.Match, System.Text.RegularExpressions.Capture> <>h__TransparentIdentifier0)
+
+Disassembly:
+	0x026EC0BC LDR X2, [X24]
+	0x026EC0C0 MOV X1, X19
+	0x026EC0C4 MOV X3, X31
+	0x026EC0C8 MOV X21, X0
+	0x026EC0CC BL 0x4729D0C
+	0x026EC0D0 CBZ X20, 0x26ECAC0
+	0x026EC0D4 ADRP X10, 0x38CD000
+	0x026EC0D8 LDR X8, [X20]
+	0x026EC0DC LDR X10, [X10 + 0x418]
+	0x026EC0E0 LDRH W9, [X8 + 0x12E]
+	0x026EC0E4 LDR X1, [X10]
+	0x026EC0E8 CBZ X9, 0x26EC10C
+	0x026EC0EC LDR X10, [X8 + 0xB0]
+	0x026EC0F0 ADD X10, X10, 0x8
+	0x026EC0F4 LDUR X11, [X10 - 0x8]
+	0x026EC0F8 CMP X11, X1
+	0x026EC0FC B.EQ 0x26EC11C
+	0x026EC100 SUBS X9, X9, 0x1
+	0x026EC104 ADD X10, X10, 0x10
+	0x026EC108 B.NE 0x26EC0F4
+	0x026EC10C MOV X0, X20
+	0x026EC110 MOV W2, W31
+	0x026EC114 BL 0x25F4600
+	0x026EC118 B 0x26EC128
+	0x026EC11C LDRSW X9, [X10]
+	0x026EC120 ADD X8, X8, X9, 0x4, LSL
+	0x026EC124 ADD X0, X8, 0x138
+	0x026EC128 LDP X8, X2, [X0]
+	0x026EC12C MOV X0, X20
+	0x026EC130 MOV X1, X21
+	0x026EC134 BLR X8
+	0x026EC138 LDRB W8, [X23 + 0xB62]
+	0x026EC13C CBNZ W8, 0x26EC154
+	0x026EC140 ADRP X0, 0x38CA000
+	0x026EC144 LDR X0, [X0 + 0xB60]
+	0x026EC148 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3D37D15]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x38CED30]
+	013 Call 0x25A0E10
+	014 Move X0, [0x38D0580]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+3349], W8
+	018 Move X8, [X20+24]
+	019 Compare X8, 0
+	020 JumpIfEqual {43}
+	021 Compare X19, 0
+	022 JumpIfEqual {43}
+	023 Move X0, [X19+24]
+	024 Compare X0, 0
+	025 JumpIfEqual {43}
+	026 Move X19, [X8+32]
+	027 Move X1, X31
+	028 Call Capture.get_Value, X0
+	029 Compare X19, 0
+	030 JumpIfEqual {43}
+	031 Move X8, [0x38CED30]
+	032 Move X1, X0
+	033 Move X0, X19
+	034 Move X2, [X8]
+	035 Call List`1<Object>.Contains, X0, X1
+	036 Move X20, [X31+16]
+	037 Move X19, [X31+24]
+	038 NotImplemented "Instruction ORN not yet implemented."
+	039 And W0, W8, 1
+	040 Move X30, [X31+32]
+	041 Move X21, [X31+40]
+	042 Return X0
+	043 Call 0x25A10A4
+

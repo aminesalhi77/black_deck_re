@@ -1,0 +1,134 @@
+Type: UnityEngine.Experimental.Rendering.RenderGraphModule.RenderGraph+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x05880204 MOVZ W8, 0x1
+	0x05880208 STRB W8, [X20 + 0x955]
+	0x0588020C ADRP X8, 0x7D0000
+	0x05880210 LDR X8, [X8 + 0x2F0]
+	0x05880214 LDR X8, [X8]
+	0x05880218 LDR X8, [X8 + 0xB8]
+	0x0588021C LDR X0, [X8]
+	0x05880220 CBZ X0, 0x5880280
+	0x05880224 ADD X8, X31, 0x0
+	0x05880228 ADD X1, X31, 0x18
+	0x0588022C BL 0x5878210
+	0x05880230 LDR X8, [X31 + 0x10]
+	0x05880234 LDR V0, [X31]
+	0x05880238 STR X8, [X19 + 0x10]
+	0x0588023C B 0x588026C
+	0x05880240 ADRP X20, 0x7D0000
+	0x05880244 LDR X20, [X20 + 0x658]
+	0x05880248 LDR X0, [X20]
+	0x0588024C LDR W8, [X0 + 0xE0]
+	0x05880250 CBNZ W8, 0x588025C
+	0x05880254 BL 0x259CF84
+	0x05880258 LDR X0, [X20]
+	0x0588025C LDR X8, [X0 + 0xB8]
+	0x05880260 LDR X9, [X8 + 0x10]
+	0x05880264 LDR V0, [X8]
+	0x05880268 STR X9, [X19 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xBB58CB]
+	005 Move X20, [0x7D4508]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x7D4508]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+2251], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0588026C STR V0, [X19]
+	0x05880270 LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <BeginProfilingSampler>b__62_0(UnityEngine.Experimental.Rendering.RenderGraphModule.RenderGraph+ProfilingScopePassData data, UnityEngine.Experimental.Rendering.RenderGraphModule.RenderGraphContext ctx)
+
+Disassembly:
+	0x05880274 LDP X30, X21, [X31 + 0x20]
+	0x05880278 ADD X31, X31, 0x40
+	0x0588027C RET
+	0x05880280 BL 0x259D0A4
+	0x05880284 LDRB W0, [X0]
+	0x05880288 RET
+	0x0588028C LDR W0, [X0 + 0x4]
+	0x05880290 RET
+	0x05880294 STR W1, [X0 + 0x4]
+	0x05880298 RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {14}
+	004 Compare X2, 0
+	005 JumpIfEqual {14}
+	006 Move X0, [X1+16]
+	007 Compare X0, 0
+	008 JumpIfEqual {14}
+	009 Move X1, [X2+24]
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Call ProfilingSampler.Begin, X0, X1
+	013 Return 
+	014 Call 0x25A10A4
+
+Method: System.Void <EndProfilingSampler>b__63_0(UnityEngine.Experimental.Rendering.RenderGraphModule.RenderGraph+ProfilingScopePassData data, UnityEngine.Experimental.Rendering.RenderGraphModule.RenderGraphContext ctx)
+
+Disassembly:
+	0x0588029C STR X30, [X31 - 0x20]!
+	0x058802A0 STP X20, X19, [X31 + 0x10]
+	0x058802A4 ADRP X19, 0xBB1000
+	0x058802A8 ADRP X20, 0x7D0000
+	0x058802AC LDRB W8, [X19 + 0x92F]
+	0x058802B0 LDR X20, [X20 + 0x428]
+	0x058802B4 TBNZ X8, 0x0, 0x58802CC
+	0x058802B8 ADRP X0, 0x7D0000
+	0x058802BC LDR X0, [X0 + 0x428]
+	0x058802C0 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {14}
+	004 Compare X2, 0
+	005 JumpIfEqual {14}
+	006 Move X0, [X1+16]
+	007 Compare X0, 0
+	008 JumpIfEqual {14}
+	009 Move X1, [X2+24]
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Call ProfilingSampler.End, X0, X1
+	013 Return 
+	014 Call 0x25A10A4
+

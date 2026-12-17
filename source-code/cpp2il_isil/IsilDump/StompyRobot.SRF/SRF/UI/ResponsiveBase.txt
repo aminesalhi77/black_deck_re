@@ -1,0 +1,143 @@
+Type: SRF.UI.ResponsiveBase
+
+Method: UnityEngine.RectTransform get_RectTransform()
+
+Disassembly:
+	0x0523FD4C BL 0x259CE10
+	0x0523FD50 ADRP X0, 0xDF1000
+	0x0523FD54 LDR X0, [X0 + 0x250]
+	0x0523FD58 BL 0x259CE10
+	0x0523FD5C MOVZ W8, 0x1
+	0x0523FD60 STRB W8, [X20 + 0x20]
+	0x0523FD64 LDR X0, [X19 + 0xA8]
+	0x0523FD68 CBZ X0, 0x523FDE4
+	0x0523FD6C ADRP X23, 0xDF1000
+	0x0523FD70 ADRP X24, 0xDF1000
+	0x0523FD74 LDR X23, [X23 + 0x250]
+	0x0523FD78 LDR X24, [X24 + 0x210]
+	0x0523FD7C MOV W20, W31
+	0x0523FD80 LDR W8, [X0 + 0x18]
+	0x0523FD84 CMP W20, W8
+	0x0523FD88 B.GE 0x523FDE8
+	0x0523FD8C LDR X2, [X23]
+	0x0523FD90 MOV W1, W20
+	0x0523FD94 BL 0x3DADB2C
+	0x0523FD98 LDR X8, [X19 + 0xA8]
+	0x0523FD9C CBZ X8, 0x523FDE4
+	0x0523FDA0 LDR X2, [X23]
+	0x0523FDA4 LDR X22, [X19 + 0x60]
+	0x0523FDA8 MOV X21, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x11F2FF6]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xD87600]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+4086], W8
+	014 Move X0, X19
+	015 Call SRMonoBehaviour.get_CachedTransform, X0
+	016 Compare X0, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0xD87600]
+	019 Move X1, [X8]
+	020 Move X8, [X0]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Return X0
+	026 Call 0x25A1440
+
+Method: System.Void OnEnable()
+
+Disassembly:
+	0x0523FDAC MOV X0, X8
+	0x0523FDB0 MOV W1, W20
+	0x0523FDB4 BL 0x3DADB2C
+
+ISIL:
+	001 Move W8, 1
+	002 Move [X0+48], W8
+	003 Return 
+
+Method: System.Void OnRectTransformDimensionsChange()
+
+Disassembly:
+	0x0523FDB8 CBZ X0, 0x523FDE4
+	0x0523FDBC CBZ X22, 0x523FDE4
+	0x0523FDC0 LDR X1, [X0 + 0x10]
+
+ISIL:
+	001 Move W8, 1
+	002 Move [X0+48], W8
+	003 Return 
+
+Method: System.Void Update()
+
+Disassembly:
+	0x0523FDC4 LDR X2, [X24]
+	0x0523FDC8 MOV X0, X22
+	0x0523FDCC BL 0x3DAD868
+	0x0523FDD0 CBZ X21, 0x523FDE4
+	0x0523FDD4 STR W0, [X21 + 0x18]
+	0x0523FDD8 LDR X0, [X19 + 0xA8]
+	0x0523FDDC ADD W20, W20, 0x1
+	0x0523FDE0 CBNZ X0, 0x523FD80
+	0x0523FDE4 BL 0x259D0A4
+	0x0523FDE8 LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+48]
+	004 Compare W8, 0
+	005 JumpIfEqual {12}
+	006 Move X8, [X0]
+	007 Move X19, X0
+	008 Move X9, [X8+376]
+	009 Move X1, [X8+384]
+	010 NotImplemented "Instruction BLR not yet implemented."
+	011 Move [X19+48], W31
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return 
+
+Method: System.Void Refresh()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void DoRefresh()
+
+Disassembly:
+	0x0523FDEC LDP X22, X21, [X31 + 0x20]
+	0x0523FDF0 LDP X24, X23, [X31 + 0x10]
+	0x0523FDF4 LDR X30, [X31], #0x40
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X2, [X8+376]
+	003 Move X1, [X8+384]
+	004 CallNoReturn X2
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0523FDF8 RET
+	0x0523FDFC STR X30, [X31 - 0x50]!
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

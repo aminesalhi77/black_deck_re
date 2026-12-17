@@ -1,0 +1,77 @@
+Type: BlackDeck.CreatePackageLetterRequest
+
+Method: BlackDeck.SourceData get_Source()
+
+Disassembly:
+	0x03375174 BL 0x259CE10
+	0x03375178 MOVZ W8, 0x1
+	0x0337517C STRB W8, [X25 + 0x7E6]
+
+ISIL:
+	001 Move X8, [X0+104]
+	002 Move X1, [X0+112]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_Source(BlackDeck.SourceData value)
+
+Disassembly:
+	0x03375180 LDR X0, [X26]
+	0x03375184 LDR X25, [X28]
+	0x03375188 BL 0x259D098
+	0x0337518C AND W4, W23, 0x1
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Move X1, X31
+	003 Move [X0+8], X2
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03375190 MOV X1, X24
+	0x03375194 MOV X2, X22
+	0x03375198 MOV X3, X21
+	0x0337519C MOV X26, X0
+	0x033751A0 BL 0x33751F0
+	0x033751A4 LDR X1, [X27]
+	0x033751A8 LDR X9, [X20]
+	0x033751AC LDRH W8, [X1 + 0x50]
+	0x033751B0 ADD X8, X9, X8, 0x4, LSL
+	0x033751B4 LDR X0, [X8 + 0x140]
+	0x033751B8 BL 0x259CF80
+	0x033751BC MOV X4, X0
+	0x033751C0 LDR X5, [X0 + 0x8]
+	0x033751C4 MOV X0, X20
+	0x033751C8 MOV X1, X25
+	0x033751CC MOV X2, X26
+	0x033751D0 MOV X3, X19
+	0x033751D4 LDP X20, X19, [X31 + 0x50]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x30B3782]
+	006 Move X21, [0x2C86A70]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2C86A70]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1922], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call 0x439F6D0, X0
+	023 Return 
+

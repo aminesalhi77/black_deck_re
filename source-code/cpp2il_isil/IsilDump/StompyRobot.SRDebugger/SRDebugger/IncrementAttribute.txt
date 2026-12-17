@@ -1,0 +1,30 @@
+Type: SRDebugger.IncrementAttribute
+
+Method: System.Void .ctor(System.Double increment)
+
+Disassembly:
+	0x052111C0 BL 0x259CE24
+	0x052111C4 BL 0x259D098
+	0x052111C8 MOV X1, X31
+	0x052111CC MOV X19, X0
+	0x052111D0 BL 0x4E1435C
+	0x052111D4 ADRP X0, 0xE1D000
+	0x052111D8 LDR X0, [X0 + 0xE38]
+	0x052111DC BL 0x259CE24
+	0x052111E0 MOV X1, X0
+	0x052111E4 MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X1, X31
+	005 Move V8, V0
+	006 Move X19, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X19+16], D8
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move V8, [X31+32]
+	012 Return 
+

@@ -1,0 +1,53 @@
+Type: UnityEngine.HashUnsafeUtilities
+
+Method: System.Void ComputeHash128(System.Void* data, System.UInt64 dataSize, System.UInt64* hash1, System.UInt64* hash2)
+
+Disassembly:
+	0x059C9924 LDR X0, [X9]
+
+ISIL:
+No ISIL was generated
+Method: System.Void ComputeHash128(System.Void* data, System.UInt64 dataSize, UnityEngine.Hash128* hash)
+
+Disassembly:
+	0x059C98E4 MOV X19, X0
+	0x059C98E8 TBNZ X8, 0x0, 0x59C9900
+	0x059C98EC ADRP X0, 0x62F000
+	0x059C98F0 LDR X0, [X0 + 0xFE8]
+	0x059C98F4 BL 0x259CE10
+	0x059C98F8 MOVZ W8, 0x1
+	0x059C98FC STRB W8, [X21 + 0x179]
+	0x059C9900 CBZ X20, 0x59C9948
+	0x059C9904 CMP X19, X20
+	0x059C9908 B.EQ 0x59C9940
+	0x059C990C ADRP X9, 0x62F000
+	0x059C9910 LDR X8, [X20 + 0x10]
+	0x059C9914 LDR X9, [X9 + 0xFE8]
+	0x059C9918 ADD X1, X31, 0x8
+	0x059C991C ADD X21, X19, 0x10
+	0x059C9920 STR X8, [X31 + 0x8]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Compare X2, 0
+	005 JumpIfEqual {22}
+	006 Move X9, [X2]
+	007 Move X8, [X2+8]
+	008 Move X19, X2
+	009 Add X2, X31, 8
+	010 Add X3, X31, 0
+	011 Move [X31], X8
+	012 Move [X31+8], X9
+	013 Call SpookyHash.Hash, X0, X1, X2, X3
+	014 Move X9, [X31]
+	015 Move X8, [X31+8]
+	016 Move [X19], X8
+	017 Move [X19+8], X9
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Add X31, X31, 32
+	021 Return 
+	022 Call 0x25A10A4
+

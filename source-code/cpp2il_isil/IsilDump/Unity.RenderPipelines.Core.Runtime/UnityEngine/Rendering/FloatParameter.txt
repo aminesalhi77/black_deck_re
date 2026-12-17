@@ -1,0 +1,81 @@
+Type: UnityEngine.Rendering.FloatParameter
+
+Method: System.Void .ctor(System.Single value, System.Boolean overrideState = False)
+
+Disassembly:
+	0x058DE204 STP D11, D10, [X31 - 0x40]!
+	0x058DE208 STP D9, D8, [X31 + 0x10]
+	0x058DE20C STP X30, X21, [X31 + 0x20]
+	0x058DE210 STP X20, X19, [X31 + 0x30]
+	0x058DE214 ADRP X21, 0xB53000
+	0x058DE218 ADRP X20, 0x6D7000
+	0x058DE21C LDRB W8, [X21 + 0xD0F]
+	0x058DE220 LDR X20, [X20 + 0x970]
+	0x058DE224 MOV X19, X0
+	0x058DE228 TBNZ X8, 0x0, 0x58DE24C
+	0x058DE22C ADRP X0, 0x6D8000
+	0x058DE230 LDR X0, [X0 + 0xD58]
+	0x058DE234 BL 0x259CE10
+	0x058DE238 ADRP X0, 0x6D7000
+	0x058DE23C LDR X0, [X0 + 0x970]
+	0x058DE240 BL 0x259CE10
+	0x058DE244 MOVZ W8, 0x1
+	0x058DE248 STRB W8, [X21 + 0xD0F]
+	0x058DE24C LDR X0, [X20]
+	0x058DE250 LDR X20, [X19 + 0x58]
+	0x058DE254 LDR W8, [X0 + 0xE0]
+	0x058DE258 CBNZ W8, 0x58DE260
+	0x058DE25C BL 0x259CF84
+	0x058DE260 MOV X0, X20
+	0x058DE264 MOV X1, X31
+	0x058DE268 MOV X2, X31
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0xB57C8A]
+	008 Move X22, [0x779228]
+	009 Move W19, W1
+	010 Move V8, V0
+	011 Move X20, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x779228]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X21+3210], W8
+	020 Move X2, [X22]
+	021 And W1, W19, 1
+	022 Move X0, X20
+	023 Move X20, [X31+32]
+	024 Move X19, [X31+40]
+	025 Move X22, [X31+16]
+	026 Move X21, [X31+24]
+	027 Move X30, [X31+8]
+	028 Move V0, V8
+	029 Move V8, [X31+48]
+	030 Call VolumeParameter`1<Single>..ctor, X0, V0, X1
+	031 Return 
+
+Method: System.Void Interp(System.Single from, System.Single to, System.Single t)
+
+Disassembly:
+	0x058DE26C BL 0x59D9670
+	0x058DE270 TBZ X0, 0x0, 0x58DE288
+	0x058DE274 LDP X20, X19, [X31 + 0x30]
+	0x058DE278 LDP X30, X21, [X31 + 0x20]
+	0x058DE27C LDP D9, D8, [X31 + 0x10]
+
+ISIL:
+	001 Subtract S1, S1, S0
+	002 Multiply S1, S1, S2
+	003 Add S0, S1, S0
+	004 Move [X0+20], S0
+	005 Return 
+

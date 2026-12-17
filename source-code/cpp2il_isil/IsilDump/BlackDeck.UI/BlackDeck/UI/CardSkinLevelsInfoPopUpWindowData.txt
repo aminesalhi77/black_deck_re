@@ -1,0 +1,86 @@
+Type: BlackDeck.UI.CardSkinLevelsInfoPopUpWindowData
+
+Method: BlackDeck.IDeckCard get_DeckCard()
+
+Disassembly:
+	0x03312DB8 ADD W9, W9, W2
+	0x03312DBC ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.IConfigCardSkin get_CardSkin()
+
+Disassembly:
+	0x03312DC0 ADD X0, X8, 0x138
+	0x03312DC4 LDR X0, [X0 + 0x8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_IsInfoState()
+
+Disassembly:
+	0x03312DC8 MOV X1, X23
+	0x03312DCC BL 0x259CF80
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.IDeckCard deckCard, BlackDeck.IConfigCardSkin cardSkin, System.Boolean isInfoState)
+
+Disassembly:
+	0x03312DD0 LDR X8, [X0 + 0x8]
+	0x03312DD4 MOV X3, X0
+	0x03312DD8 MOV X0, X20
+	0x03312DDC MOV X1, X22
+	0x03312DE0 MOV X2, X21
+	0x03312DE4 BLR X8
+	0x03312DE8 LDR X8, [X19 + 0x118]
+	0x03312DEC CBZ X8, 0x3312E24
+	0x03312DF0 MOV X20, X0
+	0x03312DF4 CBZ X0, 0x3312E24
+	0x03312DF8 LDR X1, [X8 + 0x10]
+	0x03312DFC MOV X0, X20
+	0x03312E00 MOV X2, X31
+	0x03312E04 BL 0x3318FD8
+	0x03312E08 ADD X0, X19, 0x198
+	0x03312E0C STR X20, [X19 + 0x198]
+	0x03312E10 MOV X1, X20
+	0x03312E14 LDP X20, X19, [X31 + 0x20]
+	0x03312E18 LDP X22, X21, [X31 + 0x10]
+	0x03312E1C LDP X30, X23, [X31], #0x30
+	0x03312E20 B 0x259CDBC
+	0x03312E24 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X20, X1
+	007 Move X1, X31
+	008 Move X19, X2
+	009 Move X21, X0
+	010 And W22, W3, 1
+	011 Call WindowData..ctor, X0
+	012 Move X0, X21
+	013 Move [X0+16], X20
+	014 Move X1, X20
+	015 Call 0x25A0DBC
+	016 Move [X21+24], X19
+	017 Move X0, X21
+	018 Move X1, X19
+	019 Call 0x25A0DBC
+	020 Move [X21+8], W22
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X30, [X31+48]
+	026 Return 
+

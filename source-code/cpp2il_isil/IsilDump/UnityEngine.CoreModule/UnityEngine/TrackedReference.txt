@@ -1,0 +1,189 @@
+Type: UnityEngine.TrackedReference
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x059E00F0 BR X0
+	0x059E00F4 STP X30, X19, [X31 - 0x10]!
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean op_Equality(UnityEngine.TrackedReference x, UnityEngine.TrackedReference y)
+
+Disassembly:
+	0x059E00F8 ADRP X19, 0xA55000
+	0x059E00FC LDR X0, [X19 + 0x940]
+	0x059E0100 CBNZ X0, 0x59E0114
+	0x059E0104 ADRP X0, 0xFFFFFFFFFB5F3000
+	0x059E0108 ADD X0, X0, 0x3F
+	0x059E010C BL 0x259CDD4
+	0x059E0110 STR X0, [X19 + 0x940]
+	0x059E0114 LDP X30, X19, [X31], #0x10
+	0x059E0118 BR X0
+	0x059E011C STP X30, X19, [X31 - 0x10]!
+	0x059E0120 ADRP X19, 0xA55000
+	0x059E0124 LDR X0, [X19 + 0x940]
+	0x059E0128 CBNZ X0, 0x59E013C
+	0x059E012C ADRP X0, 0xFFFFFFFFFB5F3000
+	0x059E0130 ADD X0, X0, 0x3F
+	0x059E0134 BL 0x259CDD4
+	0x059E0138 STR X0, [X19 + 0x940]
+	0x059E013C LDP X30, X19, [X31], #0x10
+	0x059E0140 BR X0
+	0x059E0144 STP X30, X19, [X31 - 0x10]!
+	0x059E0148 ADRP X19, 0xA55000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Or X9, X0, X1
+	003 Compare X9, 0
+	004 JumpIfEqual {11}
+	005 Move X8, X1
+	006 Compare X1, 0
+	007 JumpIfEqual {14}
+	008 Compare X0, 0
+	009 JumpIfEqual {17}
+	010 Move X1, [X8+16]
+	011 Move W0, 1
+	012 Move X30, [X31+16]
+	013 Return X0
+	014 Compare X0, 0
+	015 JumpIfEqual {24}
+	016 Move X1, X31
+	017 Move X1, X31
+	018 Move X0, X8
+	019 Move X0, [X0+16]
+	020 Move X2, X31
+	021 Move X30, [X31+16]
+	022 Call IntPtr.op_Equality, X0, X1
+	023 Return X0
+	024 Call 0x25A10A4
+
+Method: System.Boolean op_Inequality(UnityEngine.TrackedReference x, UnityEngine.TrackedReference y)
+
+Disassembly:
+	0x059E014C LDR X0, [X19 + 0x948]
+	0x059E0150 CBNZ X0, 0x59E0164
+	0x059E0154 ADRP X0, 0xFFFFFFFFFB619000
+	0x059E0158 ADD X0, X0, 0x85A
+	0x059E015C BL 0x259CDD4
+	0x059E0160 STR X0, [X19 + 0x948]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call TrackedReference.op_Equality, X0, X1
+	003 NotImplemented "Instruction ORN not yet implemented."
+	004 And W0, W8, 1
+	005 Move X30, [X31+16]
+	006 Return X0
+
+Method: System.Boolean Equals(System.Object o)
+
+Disassembly:
+	0x059E0164 LDP X30, X19, [X31], #0x10
+	0x059E0168 BR X0
+	0x059E016C STP X30, X19, [X31 - 0x10]!
+	0x059E0170 ADRP X19, 0xA55000
+	0x059E0174 LDR X0, [X19 + 0x948]
+	0x059E0178 CBNZ X0, 0x59E018C
+	0x059E017C ADRP X0, 0xFFFFFFFFFB619000
+	0x059E0180 ADD X0, X0, 0x85A
+	0x059E0184 BL 0x259CDD4
+	0x059E0188 STR X0, [X19 + 0x948]
+	0x059E018C LDP X30, X19, [X31], #0x10
+	0x059E0190 BR X0
+	0x059E0194 STP X30, X19, [X31 - 0x10]!
+	0x059E0198 ADRP X19, 0xA55000
+	0x059E019C LDR X0, [X19 + 0x950]
+	0x059E01A0 CBNZ X0, 0x59E01B4
+	0x059E01A4 ADRP X0, 0xFFFFFFFFFB61B000
+	0x059E01A8 ADD X0, X0, 0x2B0
+	0x059E01AC BL 0x259CDD4
+	0x059E01B0 STR X0, [X19 + 0x950]
+	0x059E01B4 LDP X30, X19, [X31], #0x10
+	0x059E01B8 BR X0
+	0x059E01BC STP X30, X19, [X31 - 0x10]!
+	0x059E01C0 ADRP X19, 0xA55000
+	0x059E01C4 LDR X0, [X19 + 0x950]
+	0x059E01C8 CBNZ X0, 0x59E01DC
+	0x059E01CC ADRP X0, 0xFFFFFFFFFB61B000
+	0x059E01D0 ADD X0, X0, 0x2B0
+	0x059E01D4 BL 0x259CDD4
+	0x059E01D8 STR X0, [X19 + 0x950]
+	0x059E01DC LDP X30, X19, [X31], #0x10
+	0x059E01E0 BR X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xA59724]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x67BB18]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1828], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {24}
+	018 Move X8, [0x67BB18]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 Move W11, [X9+304]
+	022 Move W10, [X8+304]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X0, X31
+	025 Move X9, [X9+200]
+	026 Add X9, X9, X10
+	027 NotImplemented "Instruction LDUR not yet implemented."
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 NotImplemented "Instruction CSEL not yet implemented."
+	030 Move X1, X19
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X30, [X31+32]
+	034 Move X21, [X31+40]
+	035 Call TrackedReference.op_Equality, X0, X1
+	036 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x059E01E4 STP X30, X19, [X31 - 0x10]!
+	0x059E01E8 ADRP X19, 0xA55000
+	0x059E01EC LDR X0, [X19 + 0x958]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Move X1, X31
+	003 Call IntPtr.op_Explicit, X0
+	004 Return X0
+
+Method: System.Boolean op_Implicit(UnityEngine.TrackedReference exists)
+
+Disassembly:
+	0x059E01F0 CBNZ X0, 0x59E0204
+	0x059E01F4 ADRP X0, 0xFFFFFFFFFB60A000
+	0x059E01F8 ADD X0, X0, 0x275
+	0x059E01FC BL 0x259CDD4
+	0x059E0200 STR X0, [X19 + 0x958]
+	0x059E0204 LDP X30, X19, [X31], #0x10
+	0x059E0208 BR X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X1, X31
+	003 Call TrackedReference.op_Equality, X0, X1
+	004 NotImplemented "Instruction ORN not yet implemented."
+	005 And W0, W8, 1
+	006 Move X30, [X31+16]
+	007 Return X0
+

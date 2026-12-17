@@ -1,0 +1,43 @@
+Type: BlackDeck.UI.SelectedPanel+<>c__DisplayClass73_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F55810 B.NE 0x2F557FC
+	0x02F55814 MOVZ W2, 0x6
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <FindCard>b__0(BlackDeck.UI.SelectedPanelElement element)
+
+Disassembly:
+	0x02F55F00 LDP X24, X23, [X31 + 0x20]
+	0x02F55F04 LDP X26, X25, [X31 + 0x10]
+	0x02F55F08 ORR W8, W8, W9, 0x0
+	0x02F55F0C CSET W9, NE
+	0x02F55F10 ORR W0, W8, W9, 0x0
+	0x02F55F14 LDR X30, [X31], #0x50
+	0x02F55F18 RET
+	0x02F55F1C STR X30, [X31 - 0x20]!
+	0x02F55F20 STP X20, X19, [X31 + 0x10]
+	0x02F55F24 ADRP X19, 0x34CD000
+	0x02F55F28 ADRP X20, 0x3092000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move X8, [X1+80]
+	005 Compare X8, 0
+	006 JumpIfEqual {13}
+	007 Move X8, [X8+576]
+	008 Move X9, [X0+16]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+

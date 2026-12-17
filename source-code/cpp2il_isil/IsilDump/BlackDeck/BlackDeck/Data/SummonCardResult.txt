@@ -1,0 +1,53 @@
+Type: BlackDeck.Data.SummonCardResult
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.SummonCardItem> get_SummonedItems()
+
+Disassembly:
+	0x03388878 B.CS 0x338893C
+	0x0338887C MOV X1, X0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_SummonedItems(System.Collections.Generic.IReadOnlyList`1<BlackDeck.SummonCardItem> value)
+
+Disassembly:
+	0x03388880 ADD X0, X21, X23
+	0x03388884 MOV X2, X31
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<System.String, System.Int32> get_SummonIndexHistory()
+
+Disassembly:
+	0x03388888 BL 0x59BC420
+	0x0338888C LDR X21, [X31 + 0x168]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_SummonIndexHistory(System.Collections.Generic.IReadOnlyDictionary`2<System.String, System.Int32> value)
+
+Disassembly:
+	0x03388890 CBZ X21, 0x3388938
+	0x03388894 LDR X2, [X22]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03388898 ADD X8, X31, 0x80
+
+ISIL:
+	001 Call BaseResult..ctor, X0
+	002 Return 
+

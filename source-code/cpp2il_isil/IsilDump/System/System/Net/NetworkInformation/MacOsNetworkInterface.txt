@@ -1,0 +1,44 @@
+Type: System.Net.NetworkInformation.MacOsNetworkInterface
+
+Method: System.Void .ctor(System.String name, System.UInt32 ifa_flags)
+
+Disassembly:
+	0x05639FA4 LDP X20, X19, [X31 + 0x10]
+	0x05639FA8 LDP X30, X21, [X31], #0x20
+	0x05639FAC RET
+	0x05639FB0 MOV X0, X20
+	0x05639FB4 MOV X1, X31
+	0x05639FB8 BL 0x4E56888
+	0x05639FBC MOV X19, X0
+	0x05639FC0 BL 0x22DD698
+	0x05639FC4 LDR X8, [X19]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W2
+	005 Move X20, X0
+	006 Call UnixNetworkInterface..ctor, X0, X1
+	007 Move [X20+44], W19
+	008 Move X20, [X31+16]
+	009 Move X19, [X31+24]
+	010 Move X30, [X31+32]
+	011 Return 
+
+Method: System.Net.NetworkInformation.OperationalStatus get_OperationalStatus()
+
+Disassembly:
+	0x0563A0A4 ADRP X0, 0x9C4000
+	0x0563A0A8 LDR X0, [X0 + 0xAA0]
+	0x0563A0AC BL 0x259CE24
+	0x0563A0B0 LDR X8, [X19]
+	0x0563A0B4 LDRB W9, [X0 + 0x130]
+
+ISIL:
+	001 Move W8, [X0+44]
+	002 And W31, W8, 1
+	003 Move W8, 4
+	004 NotImplemented "Instruction CSINC not yet implemented."
+	005 Return X0
+

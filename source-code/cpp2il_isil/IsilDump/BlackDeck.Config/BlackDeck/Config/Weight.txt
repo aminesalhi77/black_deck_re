@@ -1,0 +1,73 @@
+Type: BlackDeck.Config.Weight
+
+Method: System.String get_Type()
+
+Disassembly:
+	0x028A03F0 BL 0x259CDBC
+	0x028A03F4 LDR X0, [X20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Value()
+
+Disassembly:
+	0x028A03F8 BL 0x259D098
+	0x028A03FC MOVZ W1, 0x1
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028A0400 MOVZ W2, 0x1E
+	0x028A0404 MOV W3, W31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String type, System.Int32 value)
+
+Disassembly:
+	0x0289FD7C STR X19, [X0 + 0xB8]!
+	0x0289FD80 BL 0x259CDBC
+	0x0289FD84 LDR X0, [X20]
+	0x0289FD88 BL 0x259D098
+	0x0289FD8C MOVZ W1, 0x1
+	0x0289FD90 MOVZ W2, 0x14
+	0x0289FD94 MOVZ W3, 0x3
+	0x0289FD98 MOV X4, X31
+	0x0289FD9C MOV X19, X0
+	0x0289FDA0 BL 0x4E3133C
+	0x0289FDA4 LDR X8, [X21]
+	0x0289FDA8 MOV X1, X19
+	0x0289FDAC LDR X0, [X8 + 0xB8]
+	0x0289FDB0 STR X19, [X0 + 0xC0]!
+	0x0289FDB4 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move X0, X21
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+8], W19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Move X21, [X31+40]
+	019 Return 
+

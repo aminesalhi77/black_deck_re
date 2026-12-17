@@ -1,0 +1,53 @@
+Type: BlackDeck.Config.ItemCraftingMaterials
+
+Method: BlackDeck.ConfigEnums+ResourceType get_CraftingMaterial()
+
+Disassembly:
+	0x028A0780 MOVZ W2, 0x22
+	0x028A0784 MOV W3, W31
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_CraftingMaterial(BlackDeck.ConfigEnums+ResourceType value)
+
+Disassembly:
+	0x028A0788 MOV X4, X31
+	0x028A078C MOV X19, X0
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_Count()
+
+Disassembly:
+	0x028A0790 BL 0x4E3133C
+	0x028A0794 LDR X8, [X21]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_Count(System.Int32 value)
+
+Disassembly:
+	0x028A0798 MOV X1, X19
+	0x028A079C LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028A07A0 ADD X0, X8, 0x230
+	0x028A07A4 STR X19, [X8 + 0x230]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

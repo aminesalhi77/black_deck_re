@@ -1,0 +1,131 @@
+Type: BlackDeck.Features.UniversalShopInfo
+
+Method: System.String get_IconKey()
+
+Disassembly:
+	0x02D9D7B8 LDR X0, [X0 + 0xB60]
+	0x02D9D7BC BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_LabelKey()
+
+Disassembly:
+	0x02D9D7C0 ADRP X0, 0x3219000
+	0x02D9D7C4 LDR X0, [X0 + 0x50]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Func`1<System.Boolean> get_IsLocked()
+
+Disassembly:
+	0x02D9D7C8 BL 0x259CE10
+	0x02D9D7CC ADRP X0, 0x3221000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Boolean get_OpenSecondaryBeforeUniversal()
+
+Disassembly:
+	0x02D9D7D0 LDR X0, [X0 + 0x9A0]
+	0x02D9D7D4 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Func`1<BlackDeck.UI.IBaseWindow> get_OpenSecondary()
+
+Disassembly:
+	0x02D9D7D8 ADRP X0, 0x323E000
+	0x02D9D7DC LDR X0, [X0 + 0xEA8]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void .ctor(System.String iconKey, System.String labelKey, System.Func`1<System.Boolean> isLocked, System.Boolean openSecondaryBeforeUniversal, System.Func`1<BlackDeck.UI.IBaseWindow> openSecondary)
+
+Disassembly:
+	0x02D94ECC ADRP X0, 0x3247000
+	0x02D94ED0 LDR X0, [X0 + 0xC30]
+	0x02D94ED4 BL 0x259CE10
+	0x02D94ED8 MOVZ W8, 0x1
+	0x02D94EDC STRB W8, [X20 + 0xE4B]
+	0x02D94EE0 LDR X0, [X19]
+	0x02D94EE4 LDR W8, [X0 + 0xE0]
+	0x02D94EE8 CBNZ W8, 0x2D94EF0
+	0x02D94EEC BL 0x259CF84
+	0x02D94EF0 ADRP X20, 0x368B000
+	0x02D94EF4 LDRB W8, [X20 + 0xEA5]
+	0x02D94EF8 CBNZ W8, 0x2D94F10
+	0x02D94EFC ADRP X0, 0x3222000
+	0x02D94F00 LDR X0, [X0 + 0xB60]
+	0x02D94F04 BL 0x259CE10
+	0x02D94F08 MOVZ W8, 0x1
+	0x02D94F0C STRB W8, [X20 + 0xEA5]
+	0x02D94F10 LDR X0, [X19]
+	0x02D94F14 LDR W8, [X0 + 0xE0]
+	0x02D94F18 CBNZ W8, 0x2D94F24
+	0x02D94F1C BL 0x259CF84
+	0x02D94F20 LDR X0, [X19]
+	0x02D94F24 LDR X8, [X0 + 0xB8]
+	0x02D94F28 LDR X19, [X8 + 0x48]
+	0x02D94F2C CBZ X19, 0x2D94FDC
+	0x02D94F30 ADRP X9, 0x3247000
+	0x02D94F34 LDR X9, [X9 + 0xBC0]
+	0x02D94F38 LDR X8, [X19]
+	0x02D94F3C LDR X21, [X9]
+	0x02D94F40 ADRP X9, 0x3247000
+	0x02D94F44 LDR X9, [X9 + 0xC30]
+	0x02D94F48 LDR X1, [X21 + 0x20]
+	0x02D94F4C LDRH W2, [X21 + 0x50]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X22, X1
+	009 Move X1, X31
+	010 Move X19, X5
+	011 Move X20, X3
+	012 Move X21, X2
+	013 Move X23, X0
+	014 And W24, W4, 1
+	015 Call Object..ctor, X0
+	016 Move X0, X23
+	017 Move [X0+16], X22
+	018 Move X1, X22
+	019 Call 0x25A0DBC
+	020 Move X0, X23
+	021 Move [X0+24], X21
+	022 Move X1, X21
+	023 Call 0x25A0DBC
+	024 Move X0, X23
+	025 Move [X0+32], X20
+	026 Move X1, X20
+	027 Call 0x25A0DBC
+	028 Move [X23+48], X19
+	029 NotImplemented "Instruction STURB not yet implemented."
+	030 Move X0, X23
+	031 Move X1, X19
+	032 Move X20, [X31+48]
+	033 Move X19, [X31+56]
+	034 Move X22, [X31+32]
+	035 Move X21, [X31+40]
+	036 Move X24, [X31+16]
+	037 Move X23, [X31+24]
+	038 Move X30, [X31+64]
+	039 Call 0x25A0DBC
+	040 Return 
+

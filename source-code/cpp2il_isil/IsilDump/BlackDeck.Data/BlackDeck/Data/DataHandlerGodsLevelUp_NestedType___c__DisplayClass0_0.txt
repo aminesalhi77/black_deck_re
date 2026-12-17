@@ -1,0 +1,42 @@
+Type: BlackDeck.Data.DataHandlerGodsLevelUp+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A7D7F8 LDR X24, [X24 + 0x648]
+	0x02A7D7FC LDR X26, [X26 + 0xA8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__0(BlackDeck.Data.DataModelCard c)
+
+Disassembly:
+	0x02A7D848 BL 0x2691EBC
+	0x02A7D84C CMP W0, 0x1D
+	0x02A7D850 B.LT 0x2A7D96C
+	0x02A7D854 LDR X8, [X20]
+	0x02A7D858 LDR X1, [X25]
+	0x02A7D85C LDRH W9, [X8 + 0x12E]
+	0x02A7D860 CBZ X9, 0x2A7D884
+	0x02A7D864 LDR X10, [X8 + 0xB0]
+	0x02A7D868 ADD X10, X10, 0x8
+	0x02A7D86C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move X8, [X0+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {13}
+	007 Move X0, [X1+16]
+	008 Move X1, [X8+72]
+	009 Move X2, X31
+	010 Move X30, [X31+16]
+	011 Call String.op_Equality, X0, X1
+	012 Return X0
+	013 Call 0x25A10A4
+

@@ -1,0 +1,104 @@
+Type: System.Diagnostics.ActivityListener
+
+Method: System.Action`1<System.Diagnostics.Activity> get_ActivityStarted()
+
+Disassembly:
+	0x053E1430 BL 0x259CE10
+	0x053E1434 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Action`1<System.Diagnostics.Activity> get_ActivityStopped()
+
+Disassembly:
+	0x053E1438 STRB W8, [X21 + 0xFA3]
+	0x053E143C BL 0x53DF1B8
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Func`2<System.Diagnostics.ActivitySource, System.Boolean> get_ShouldListenTo()
+
+Disassembly:
+	0x053E1440 LDR X8, [X20]
+	0x053E1444 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Diagnostics.SampleActivity`1<System.String> get_SampleUsingParentId()
+
+Disassembly:
+	0x053E1448 LDR X8, [X8 + 0x8]
+	0x053E144C CBZ X8, 0x53E1470
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Diagnostics.SampleActivity`1<System.Diagnostics.ActivityContext> get_Sample()
+
+Disassembly:
+	0x053E1450 LDR W9, [X8 + 0x18]
+	0x053E1454 CMP W9, W19
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x053E1458 B.LS 0x53E1474
+	0x053E145C ADD X8, X8, W19, 0x3, SXTW
+	0x053E1460 LDR X0, [X8 + 0x20]
+	0x053E1464 LDP X20, X19, [X31 + 0x10]
+	0x053E1468 LDP X30, X21, [X31], #0x20
+	0x053E146C RET
+	0x053E1470 BL 0x259D0A4
+	0x053E1474 BL 0x259D0AC
+	0x053E1478 STR X30, [X31 - 0x10]!
+	0x053E147C BL 0x53E148C
+	0x053E1480 UBFM X0, X0, 0x10, 0x3F
+	0x053E1484 LDR X30, [X31], #0x10
+	0x053E1488 RET
+	0x053E148C STR X30, [X31 - 0x10]!
+	0x053E1490 LDRH W8, [X0 + 0x12]
+	0x053E1494 TBNZ X8, 0x1, 0x53E14A4
+	0x053E1498 TBNZ X8, 0x0, 0x53E14AC
+	0x053E149C MOV X0, X31
+	0x053E14A0 B 0x53E14B8
+	0x053E14A4 LDR X0, [X0 + 0x8]
+	0x053E14A8 B 0x53E14B8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x1051F8A]
+	006 Move X21, [0xC2A128]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xC2A128]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3978], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+224]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0x25A0F84
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+

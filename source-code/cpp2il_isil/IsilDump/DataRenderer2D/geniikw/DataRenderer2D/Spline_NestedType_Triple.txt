@@ -1,0 +1,174 @@
+Type: geniikw.DataRenderer2D.Spline+Triple
+
+Method: System.Void .ctor(geniikw.DataRenderer2D.Point p, geniikw.DataRenderer2D.Point c, geniikw.DataRenderer2D.Point n, UnityEngine.Color cl)
+
+Disassembly:
+	0x033B7E38 LDR X10, [X8 + 0xB0]
+	0x033B7E3C ADD X10, X10, 0x8
+	0x033B7E40 LDUR X11, [X10 - 0x8]
+	0x033B7E44 CMP X11, X1
+	0x033B7E48 B.EQ 0x33B7E68
+	0x033B7E4C SUBS X9, X9, 0x1
+	0x033B7E50 ADD X10, X10, 0x10
+	0x033B7E54 B.NE 0x33B7E40
+	0x033B7E58 MOV X0, X19
+	0x033B7E5C MOV W2, W31
+	0x033B7E60 BL 0x25F4600
+	0x033B7E64 B 0x33B7E74
+	0x033B7E68 LDRSW X9, [X10]
+	0x033B7E6C ADD X8, X8, X9, 0x4, LSL
+	0x033B7E70 ADD X0, X8, 0x138
+	0x033B7E74 LDP X9, X1, [X0]
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move V5, [X1]
+	003 Move V4, [X1+16]
+	004 Move [X0+32], X8
+	005 Move [X0], V5
+	006 Move [X0+8], V4
+	007 Move X8, [X2+32]
+	008 Move V5, [X2]
+	009 Move V4, [X2+16]
+	010 Move [X0+72], X8
+	011 Move [X0+56], V4
+	012 Move [X0+40], V5
+	013 Move X8, [X3+32]
+	014 Move V4, [X3]
+	015 Move V5, [X3+16]
+	016 Move [X0+120], S0
+	017 Move [X0+128], S1
+	018 Move [X0+128], S2
+	019 Move [X0+136], S3
+	020 Move [X0+112], X8
+	021 Move [X0+80], V4
+	022 Move [X0+88], V5
+	023 Return 
+
+Method: UnityEngine.Vector3 get_ForwardDirection()
+
+Disassembly:
+	0x033B7E78 ADD X8, X31, 0x238
+	0x033B7E7C MOV X0, X19
+	0x033B7E80 BLR X9
+	0x033B7E84 LDR W8, [X31 + 0x2D8]
+	0x033B7E88 MOVZ W9, 0x20
+	0x033B7E8C ADD X0, X31, 0xF0
+	0x033B7E90 ADD X1, X31, 0x2F0
+	0x033B7E94 CMP W8, 0x0
+	0x033B7E98 MOVZ W8, 0x18
+	0x033B7E9C CSEL X8, X8, X9, EQ
+	0x033B7EA0 LDR X19, [X24, X8, LSL]
+	0x033B7EA4 MOVZ W2, 0x88
+	0x033B7EA8 BL 0x5C70370
+	0x033B7EAC CBZ X19, 0x33B83A0
+	0x033B7EB0 ADRP X8, 0x2C42000
+	0x033B7EB4 LDR X8, [X8 + 0xEA8]
+	0x033B7EB8 ADD X0, X31, 0x68
+	0x033B7EBC ADD X1, X31, 0xF0
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+96], X30
+	003 Move X8, [X0+72]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 NotImplemented "Instruction LDUR not yet implemented."
+	006 Add X1, X31, 0
+	007 Move [X31+80], X8
+	008 Move [X31+48], V1
+	009 Move [X31+56], V0
+	010 Move V1, [X0+80]
+	011 Move V0, [X0+96]
+	012 Move X8, [X0+112]
+	013 Add X0, X31, 48
+	014 Move [X31], V1
+	015 Move [X31+8], V0
+	016 Move S0, W31
+	017 Move [X31+32], X8
+	018 Call Curve.AutoDirection, X0, X1, V0
+	019 Move X30, [X31+96]
+	020 Add X31, X31, 112
+	021 Return X0
+
+Method: UnityEngine.Vector3 get_BackDirection()
+
+Disassembly:
+	0x033B7EC0 MOVZ W2, 0x88
+	0x033B7EC4 LDR X20, [X8]
+	0x033B7EC8 BL 0x5C70370
+	0x033B7ECC LDR X8, [X19]
+	0x033B7ED0 LDRH W9, [X8 + 0x12E]
+	0x033B7ED4 CBZ X9, 0x33B7EF8
+	0x033B7ED8 LDR X10, [X8 + 0xB0]
+	0x033B7EDC ADD X10, X10, 0x8
+	0x033B7EE0 LDUR X11, [X10 - 0x8]
+	0x033B7EE4 CMP X11, X20
+	0x033B7EE8 B.EQ 0x33B7F10
+	0x033B7EEC SUBS X9, X9, 0x1
+	0x033B7EF0 ADD X10, X10, 0x10
+	0x033B7EF4 B.NE 0x33B7EE0
+	0x033B7EF8 MOV X0, X19
+	0x033B7EFC MOV X1, X20
+	0x033B7F00 MOV W2, W31
+	0x033B7F04 BL 0x25F4600
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+96], X30
+	003 Move X8, [X0+32]
+	004 Move V1, [X0]
+	005 Move V0, [X0+16]
+	006 Add X1, X31, 0
+	007 Move [X31+80], X8
+	008 Move [X31+48], V1
+	009 Move [X31+56], V0
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 NotImplemented "Instruction LDUR not yet implemented."
+	012 Move X8, [X0+72]
+	013 Add X0, X31, 48
+	014 Move [X31], V1
+	015 Move [X31+8], V0
+	016 Move S0, 1
+	017 Move [X31+32], X8
+	018 Call Curve.AutoDirection, X0, X1, V0
+	019 Move X30, [X31+96]
+	020 Add X31, X31, 112
+	021 Return X0
+
+Method: UnityEngine.Vector3 get_Position()
+
+Disassembly:
+	0x033B7F08 MOV X20, X0
+	0x033B7F0C B 0x33B7F1C
+	0x033B7F10 LDRSW X9, [X10]
+
+ISIL:
+	001 Move S0, [X0+40]
+	002 Move S1, [X0+44]
+	003 Move S2, [X0+48]
+	004 Return X0
+
+Method: System.Single get_CurrentWidth()
+
+Disassembly:
+	0x033B7F14 ADD X8, X8, X9, 0x4, LSL
+	0x033B7F18 ADD X20, X8, 0x138
+
+ISIL:
+	001 Move S0, [X0+76]
+	002 Return V0
+
+Method: UnityEngine.Color get_CurrentColor()
+
+Disassembly:
+	0x033B7F1C LDR X26, [X20]
+	0x033B7F20 ADD X0, X31, 0x238
+	0x033B7F24 ADD X1, X31, 0x68
+
+ISIL:
+	001 Move S0, [X0+120]
+	002 Move S1, [X0+124]
+	003 Move S2, [X0+128]
+	004 Move S3, [X0+132]
+	005 Return X0
+

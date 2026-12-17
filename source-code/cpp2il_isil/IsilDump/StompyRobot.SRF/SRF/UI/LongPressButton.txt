@@ -1,0 +1,270 @@
+Type: SRF.UI.LongPressButton
+
+Method: UnityEngine.UI.Button+ButtonClickedEvent get_onLongPress()
+
+Disassembly:
+	0x0523FBC0 LDR X0, [X0 + 0x2B8]
+	0x0523FBC4 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+272]
+	002 Return X0
+
+Method: System.Void set_onLongPress(UnityEngine.UI.Button+ButtonClickedEvent value)
+
+Disassembly:
+	0x0523FBC8 ADRP X0, 0xDF1000
+	0x0523FBCC LDR X0, [X0 + 0x2C0]
+	0x0523FBD0 BL 0x259CE10
+	0x0523FBD4 MOVZ W8, 0x1
+
+ISIL:
+	001 Add X8, X0, 272
+	002 Move [X0+272], X1
+	003 Move X0, X8
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Void OnPointerExit(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x0523FBD8 STRB W8, [X20 + 0x1E]
+	0x0523FBDC LDR W8, [X19 + 0x28]
+	0x0523FBE0 CMP W8, 0x8
+	0x0523FBE4 B.HI 0x523FC54
+	0x0523FBE8 MOVZ W9, 0x1
+	0x0523FBEC LSLV W8, W9, W8
+	0x0523FBF0 MOVZ W9, 0x1C7
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X2, X31
+	004 Move X19, X0
+	005 Call Selectable.OnPointerExit, X0, X1
+	006 Move [X19+280], W31
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+
+Method: System.Void OnPointerDown(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x0523FBF4 ANDS W31, W8, W9, 0x0
+	0x0523FBF8 B.EQ 0x523FC54
+	0x0523FBFC LDR X1, [X19 + 0x90]
+	0x0523FC00 CBZ X1, 0x523FC2C
+	0x0523FC04 LDR X0, [X19 + 0x60]
+	0x0523FC08 CBZ X0, 0x523FC98
+	0x0523FC0C ADRP X8, 0xDF1000
+	0x0523FC10 LDR X8, [X8 + 0x2B8]
+	0x0523FC14 LDR X2, [X8]
+	0x0523FC18 BL 0x3DAD710
+	0x0523FC1C TBNZ X0, 0x0, 0x523FC2C
+	0x0523FC20 MOV X0, X19
+	0x0523FC24 MOV X1, X31
+	0x0523FC28 BL 0x523EDA8
+	0x0523FC2C LDRB W8, [X19 + 0x70]
+	0x0523FC30 CBZ W8, 0x523FC48
+	0x0523FC34 STRB W31, [X19 + 0x70]
+	0x0523FC38 MOV X0, X19
+	0x0523FC3C LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X2, X31
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Call Selectable.OnPointerDown, X0, X1
+	008 Compare X20, 0
+	009 JumpIfEqual {23}
+	010 Move W8, [X20+328]
+	011 Compare W8, 0
+	012 JumpIfNotEqual {19}
+	013 Move W8, 1
+	014 Move X0, X31
+	015 Move [X19+280], W8
+	016 Move [X19+264], W31
+	017 Call Time.get_realtimeSinceStartup
+	018 Move [X19+284], S0
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+	022 Return 
+	023 Call 0x25A10A4
+
+Method: System.Void OnPointerUp(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x0523FC40 LDR X30, [X31], #0x20
+	0x0523FC44 B 0x523F778
+	0x0523FC48 LDP X20, X19, [X31 + 0x10]
+	0x0523FC4C LDR X30, [X31], #0x20
+	0x0523FC50 RET
+	0x0523FC54 ADRP X8, 0xD76000
+	0x0523FC58 LDR X8, [X8 + 0x928]
+	0x0523FC5C LDR X0, [X8]
+	0x0523FC60 LDR W8, [X0 + 0xE0]
+	0x0523FC64 CBNZ W8, 0x523FC6C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+264]
+	004 Move X19, X0
+	005 Compare W8, 0
+	006 JumpIfNotEqual {10}
+	007 Move X0, X19
+	008 Move X2, X31
+	009 Call Selectable.OnPointerUp, X0, X1
+	010 Move [X19+280], W31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Return 
+
+Method: System.Void OnPointerClick(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x0523FC68 BL 0x259CF84
+	0x0523FC6C ADRP X8, 0xDF1000
+	0x0523FC70 LDR X8, [X8 + 0x2C0]
+	0x0523FC74 MOV X1, X19
+	0x0523FC78 MOV X2, X31
+
+ISIL:
+	001 Move W8, [X0+264]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move X2, X31
+	006 Call Button.OnPointerClick, X0, X1
+	007 Return 
+
+Method: System.Void Update()
+
+Disassembly:
+	0x0523FC7C LDR X0, [X8]
+	0x0523FC80 BL 0x599C08C
+	0x0523FC84 MOV X0, X19
+	0x0523FC88 MOV W1, W31
+	0x0523FC8C MOV X2, X31
+	0x0523FC90 BL 0x5BE12B8
+	0x0523FC94 B 0x523FBFC
+	0x0523FC98 BL 0x259D0A4
+	0x0523FC9C LDR W8, [X0 + 0x28]
+	0x0523FCA0 SUB W8, W8, 0x6
+	0x0523FCA4 CMP W8, 0x3
+	0x0523FCA8 CSET W0, CC
+	0x0523FCAC RET
+	0x0523FCB0 LDR W8, [X0 + 0x28]
+	0x0523FCB4 CMP W8, 0x3
+	0x0523FCB8 CSET W0, CC
+	0x0523FCBC RET
+	0x0523FCC0 STP X30, X21, [X31 - 0x20]!
+	0x0523FCC4 STP X20, X19, [X31 + 0x10]
+	0x0523FCC8 ADRP X21, 0x11EF000
+	0x0523FCCC LDRB W8, [X21 + 0x2A]
+	0x0523FCD0 MOV X19, X1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+280]
+	004 Compare W8, 0
+	005 JumpIfEqual {13}
+	006 Move X19, X0
+	007 Move X0, X31
+	008 Call Time.get_realtimeSinceStartup
+	009 Move S1, [X19+284]
+	010 Move S2, [X19+288]
+	011 Subtract S0, S0, S1
+	012 NotImplemented "Instruction FCMP not yet implemented."
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Return 
+	016 Move X0, [X19+272]
+	017 Move W8, 1
+	018 Move [X19+280], W31
+	019 Move [X19+264], W8
+	020 Compare X0, 0
+	021 JumpIfEqual {27}
+	022 Move X1, X31
+	023 Move X30, [X31+16]
+	024 Move X19, [X31+24]
+	025 Call UnityEvent.Invoke, X0
+	026 Return 
+	027 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0523FCD4 MOV X20, X0
+	0x0523FCD8 TBNZ X8, 0x0, 0x523FCF0
+	0x0523FCDC ADRP X0, 0xDF1000
+	0x0523FCE0 LDR X0, [X0 + 0x2A8]
+	0x0523FCE4 BL 0x259CE10
+	0x0523FCE8 MOVZ W8, 0x1
+	0x0523FCEC STRB W8, [X21 + 0x2A]
+	0x0523FCF0 LDR X0, [X20 + 0x78]
+	0x0523FCF4 CBZ X0, 0x523FD14
+	0x0523FCF8 ADRP X8, 0xDF1000
+	0x0523FCFC LDR X8, [X8 + 0x2A8]
+	0x0523FD00 MOV X1, X19
+	0x0523FD04 LDP X20, X19, [X31 + 0x10]
+	0x0523FD08 LDR X2, [X8]
+	0x0523FD0C LDP X30, X21, [X31], #0x20
+	0x0523FD10 B 0x3DAD684
+	0x0523FD14 BL 0x259D0A4
+	0x0523FD18 STR X30, [X31 - 0x40]!
+	0x0523FD1C STP X24, X23, [X31 + 0x10]
+	0x0523FD20 STP X22, X21, [X31 + 0x20]
+	0x0523FD24 STP X20, X19, [X31 + 0x30]
+	0x0523FD28 ADRP X20, 0x11EF000
+	0x0523FD2C LDRB W8, [X20 + 0x20]
+	0x0523FD30 MOV X19, X0
+	0x0523FD34 TBNZ X8, 0x0, 0x523FD64
+	0x0523FD38 ADRP X0, 0xDF1000
+	0x0523FD3C LDR X0, [X0 + 0x210]
+	0x0523FD40 BL 0x259CE10
+	0x0523FD44 ADRP X0, 0xDF1000
+	0x0523FD48 LDR X0, [X0 + 0x248]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x11F2FF5]
+	006 Move X21, [0xDF5138]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xDF5138]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+4085], W8
+	016 Move X0, [X21]
+	017 Call 0x25A1098
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call ButtonClickedEvent..ctor, X0
+	021 Add X0, X19, 272
+	022 Move X1, X20
+	023 Move [X19+272], X20
+	024 Call 0x25A0DBC
+	025 Move W8, 0x6666
+	026 NotImplemented "Instruction MOVK not yet implemented."
+	027 Move [X19+288], W8
+	028 Move X0, X19
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X1, X31
+	032 Move X30, [X31+32]
+	033 Move X21, [X31+40]
+	034 Call Button..ctor, X0
+	035 Return 
+

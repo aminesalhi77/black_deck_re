@@ -1,0 +1,42 @@
+Type: System.Decimal+DecCalc+Buf16
+
+Method: System.UInt64 get_Low64()
+
+Disassembly:
+	0x04E7931C ADDS W31, W19, 0x2
+	0x04E79320 B.LE 0x4E79364
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Void set_Low64(System.UInt64 value)
+
+Disassembly:
+	0x04E79324 ADRP X8, 0x1186000
+	0x04E79328 LDR X8, [X8 + 0x120]
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.UInt64 get_High64()
+
+Disassembly:
+	0x04E79314 MOVZ W8, 0x1
+	0x04E79318 STRB W8, [X21 + 0xAA3]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.Void set_High64(System.UInt64 value)
+
+Disassembly:
+	0x04E7A594 CMP W21, 0x1
+	0x04E7A598 B.GT 0x4E7A644
+
+ISIL:
+	001 Move [X0+8], X1
+	002 Return 
+

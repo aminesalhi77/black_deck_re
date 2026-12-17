@@ -1,0 +1,140 @@
+Type: BlackDeck.DataEquipUnEquipEquipmentChanged
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelEquipment> get_EquipEquipmentID()
+
+Disassembly:
+	0x028C91B0 CBZ X9, 0x28C91D4
+	0x028C91B4 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_EquipEquipmentID(System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelEquipment> value)
+
+Disassembly:
+	0x028C91B8 ADD X10, X10, 0x8
+	0x028C91BC LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelEquipment> get_UnEquipEquipmentID()
+
+Disassembly:
+	0x028C91C0 CMP X11, X1
+	0x028C91C4 B.EQ 0x28C91E4
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_UnEquipEquipmentID(System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelEquipment> value)
+
+Disassembly:
+	0x028C91C8 SUBS X9, X9, 0x1
+	0x028C91CC ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_CardId()
+
+Disassembly:
+	0x028C91D0 B.NE 0x28C91BC
+	0x028C91D4 MOVZ W2, 0x3
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_CardId(System.String value)
+
+Disassembly:
+	0x028C91D8 MOV X0, X20
+	0x028C91DC BL 0x25F4600
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_IsDestroy()
+
+Disassembly:
+	0x028C91E0 B 0x28C91F4
+	0x028C91E4 LDR W9, [X10]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_IsDestroy(System.Boolean value)
+
+Disassembly:
+	0x028C91E8 ADD W9, W9, 0x3
+	0x028C91EC ADD X8, X8, W9, 0x4, SXTW
+	0x028C91F0 ADD X0, X8, 0x138
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+40], W8
+	003 Return 
+
+Method: System.Boolean get_IsAll()
+
+Disassembly:
+	0x028C91F4 LDP X8, X1, [X0]
+	0x028C91F8 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+41]
+	002 Return X0
+
+Method: System.Void set_IsAll(System.Boolean value)
+
+Disassembly:
+	0x028C91FC BLR X8
+	0x028C9200 CBZ X0, 0x28C9798
+	0x028C9204 LDR X8, [X0]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+41], W8
+	003 Return 
+
+Method: BlackDeck.ConfigEnums+EquipUnEquipEquipmentEventSource get_Source()
+
+Disassembly:
+	0x028C9208 LDR X1, [X27]
+	0x028C920C MOV X25, X0
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Void set_Source(BlackDeck.ConfigEnums+EquipUnEquipEquipmentEventSource value)
+
+Disassembly:
+	0x028C9210 LDRH W9, [X8 + 0x12E]
+	0x028C9214 CBZ X9, 0x28C9238
+
+ISIL:
+	001 Move [X0+44], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028C9218 LDR X10, [X8 + 0xB0]
+	0x028C921C ADD X10, X10, 0x8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

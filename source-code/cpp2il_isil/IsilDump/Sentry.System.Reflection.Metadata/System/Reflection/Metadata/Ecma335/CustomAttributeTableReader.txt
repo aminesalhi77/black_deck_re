@@ -1,0 +1,211 @@
+Type: System.Reflection.Metadata.Ecma335.CustomAttributeTableReader
+
+Method: System.Void .ctor(System.Int32 numberOfRows, System.Boolean declaredSorted, System.Int32 hasCustomAttributeRefSize, System.Int32 customAttributeTypeRefSize, System.Int32 blobHeapRefSize, System.Reflection.Internal.MemoryBlock containingBlock, System.Int32 containingBlockOffset)
+
+Disassembly:
+	0x050D0F00 BL 0x2682F48
+	0x050D0F04 BL 0x22DA5F4
+	0x050D0F08 STR X30, [X31 - 0x50]!
+	0x050D0F0C STP X26, X25, [X31 + 0x10]
+	0x050D0F10 STP X24, X23, [X31 + 0x20]
+	0x050D0F14 STP X22, X21, [X31 + 0x30]
+	0x050D0F18 STP X20, X19, [X31 + 0x40]
+	0x050D0F1C ADRP X22, 0x135D000
+	0x050D0F20 ADRP X25, 0xEE5000
+	0x050D0F24 LDRB W8, [X22 + 0x270]
+	0x050D0F28 LDR X25, [X25 + 0xC20]
+	0x050D0F2C MOV W19, W2
+	0x050D0F30 MOV X20, X1
+	0x050D0F34 MOV X21, X0
+	0x050D0F38 TBNZ X8, 0x0, 0x50D0F68
+	0x050D0F3C ADRP X0, 0xEE5000
+	0x050D0F40 LDR X0, [X0 + 0x898]
+	0x050D0F44 BL 0x259CE10
+	0x050D0F48 ADRP X0, 0xF2D000
+	0x050D0F4C LDR X0, [X0 + 0x838]
+	0x050D0F50 BL 0x259CE10
+	0x050D0F54 ADRP X0, 0xEE5000
+	0x050D0F58 LDR X0, [X0 + 0xC20]
+	0x050D0F5C BL 0x259CE10
+	0x050D0F60 MOVZ W8, 0x1
+	0x050D0F64 STRB W8, [X22 + 0x270]
+	0x050D0F68 LDR X0, [X25]
+	0x050D0F6C ADRP X22, 0xEE5000
+	0x050D0F70 LDR W8, [X0 + 0xE0]
+	0x050D0F74 LDR X22, [X22 + 0x898]
+	0x050D0F78 CBNZ W8, 0x50D0F80
+	0x050D0F7C BL 0x259CF84
+	0x050D0F80 MOVZ W0, 0x4000
+	0x050D0F84 MOVK W0, 0x10000
+	0x050D0F88 MOV W1, W19
+	0x050D0F8C MOV X2, X31
+	0x050D0F90 BL 0x4E12ADC
+	0x050D0F94 LDR X8, [X22]
+	0x050D0F98 MOV W1, W0
+	0x050D0F9C MOV X0, X8
+	0x050D0FA0 BL 0x259CEF4
+	0x050D0FA4 CMP W19, 0x1
+	0x050D0FA8 B.LT 0x50D1064
+	0x050D0FAC MOV X22, X0
+	0x050D0FB0 CBZ X0, 0x50D107C
+	0x050D0FB4 ADRP X26, 0xF2D000
+	0x050D0FB8 LDR X26, [X26 + 0x838]
+	0x050D0FBC LDR X0, [X25]
+	0x050D0FC0 LDR W8, [X0 + 0xE0]
+	0x050D0FC4 CBNZ W8, 0x50D0FCC
+	0x050D0FC8 BL 0x259CF84
+	0x050D0FCC LDR W1, [X22 + 0x18]
+	0x050D0FD0 MOV W0, W19
+	0x050D0FD4 MOV X2, X31
+	0x050D0FD8 BL 0x4E12ADC
+	0x050D0FDC CBZ X21, 0x50D107C
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [X31+48]
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Add W10, W4, W3
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Add W11, W10, W5
+	013 NotImplemented "Instruction CSET not yet implemented."
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 Move [X0+4], W9
+	016 Multiply W9, W11, W1
+	017 Move [X0+5], W12
+	018 NotImplemented "Instruction CSET not yet implemented."
+	019 Move [X0+6], W12
+	020 Add X12, X9, X8
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move [X0], W1
+	023 Move [X0+8], W31
+	024 Move [X0+12], W3
+	025 Move [X0+16], W10
+	026 Move [X0+20], W11
+	027 Add X8, X6, W8
+	028 Move X23, X0
+	029 Move [X23+24], X8
+	030 Move X22, X23
+	031 Move [X23+8], X9
+	032 Move [X22+16], X31
+	033 Move W20, W1
+	034 Move X19, X0
+	035 Move X0, X22
+	036 Move X1, X31
+	037 Move W21, W2
+	038 Call 0x25A0DBC
+	039 Move TEMP, X21
+	040 And TEMP, TEMP, 1
+	041 Compare TEMP, 1
+	042 JumpIfEqual {49}
+	043 Move X0, X19
+	044 Call CustomAttributeTableReader.CheckSorted, X0
+	045 Move TEMP, X0
+	046 And TEMP, TEMP, 1
+	047 Compare TEMP, 1
+	048 JumpIfNotEqual {56}
+	049 Move X20, [X31+32]
+	050 Move X19, [X31+40]
+	051 Move X22, [X31+16]
+	052 Move X21, [X31+24]
+	053 Move X30, [X31+48]
+	054 Move X23, [X31+56]
+	055 Return 
+	056 Move W2, [X19+20]
+	057 Move W3, [X19+8]
+	058 Move W4, [X19+4]
+	059 Move X0, X23
+	060 Move W1, W20
+	061 Call MemoryBlock.BuildPtrTable, X0, X1, X2, X3, X4
+	062 Move X1, X0
+	063 Move [X19+40], X0
+	064 Move X0, X22
+	065 Move X20, [X31+32]
+	066 Move X19, [X31+40]
+	067 Move X22, [X31+16]
+	068 Move X21, [X31+24]
+	069 Move X30, [X31+48]
+	070 Move X23, [X31+56]
+	071 Call 0x25A0DBC
+	072 Return 
+	073 Call Throw.OutOfBounds
+
+Method: System.Boolean CheckSorted()
+
+Disassembly:
+	0x050D3CC0 BL 0x259D098
+	0x050D3CC4 MOV X1, X19
+	0x050D3CC8 MOV X2, X31
+	0x050D3CCC MOV X20, X0
+	0x050D3CD0 BL 0x4D5AE00
+	0x050D3CD4 ADRP X0, 0xF54000
+	0x050D3CD8 LDR X0, [X0 + 0x8B8]
+	0x050D3CDC BL 0x259CE24
+	0x050D3CE0 MOV X1, X0
+	0x050D3CE4 MOV X0, X20
+	0x050D3CE8 BL 0x259CF74
+	0x050D3CEC STR X30, [X31 - 0x10]!
+	0x050D3CF0 SUB W8, W1, 0x110000
+	0x050D3CF4 MOVZ W9, 0xD800
+	0x050D3CF8 MOVZ W10, 0xFFEF0000
+	0x050D3CFC EOR W8, W8, W9, 0x0
+	0x050D3D00 ORR W9, W10, 0x7FF
+	0x050D3D04 CMP W8, W9
+	0x050D3D08 B.LS 0x50D3D18
+	0x050D3D0C STR W1, [X0]
+	0x050D3D10 LDR X30, [X31], #0x10
+	0x050D3D14 RET
+	0x050D3D18 MOV W0, W31
+	0x050D3D1C BL 0x50D3CA4
+	0x050D3D20 STR W1, [X0]
+	0x050D3D24 RET
+	0x050D3D28 LDR W8, [X0]
+	0x050D3D2C CMP W8, 0x80
+	0x050D3D30 CSET W0, CC
+	0x050D3D34 RET
+	0x050D3D38 LDR W8, [X0]
+	0x050D3D3C CMP W8, 0x10000
+	0x050D3D40 CSET W0, CC
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W19, [X0+8]
+	009 Move W21, [X0+32]
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move W23, [X0+20]
+	012 Move W24, [X0+4]
+	013 Move W22, W31
+	014 Add X20, X0, 24
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 NotImplemented "Instruction CSET not yet implemented."
+	017 Move X0, X20
+	018 Move W1, W19
+	019 Call MemoryBlock.PeekReferenceUnchecked, X0, X1, X2
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 Add W19, W19, W23
+	022 Move W8, W0
+	023 NotImplemented "Instruction CSET not yet implemented."
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move W22, W8
+	027 Move W0, 1
+	028 Move X20, [X31+48]
+	029 Move X19, [X31+56]
+	030 Move X22, [X31+32]
+	031 Move X21, [X31+40]
+	032 Move X24, [X31+16]
+	033 Move X23, [X31+24]
+	034 Move X30, [X31+64]
+	035 Return X0
+

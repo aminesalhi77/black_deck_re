@@ -1,0 +1,56 @@
+Type: BlackDeck.UI.GuildWarLeagueWindowData
+
+Method: BlackDeck.ConfigEnums+GuildWarLeague get_League()
+
+Disassembly:
+	0x03058D28 CMP X11, X1
+	0x03058D2C B.EQ 0x3058D4C
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_ShowRules()
+
+Disassembly:
+	0x03058D30 SUBS X9, X9, 0x1
+	0x03058D34 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.ConfigEnums+GuildWarLeague league, System.Boolean showRules)
+
+Disassembly:
+	0x03058D38 B.NE 0x3058D24
+	0x03058D3C MOVZ W2, 0x39
+	0x03058D40 MOV X0, X20
+	0x03058D44 BL 0x25F4600
+	0x03058D48 B 0x3058D5C
+	0x03058D4C LDR W9, [X10]
+	0x03058D50 ADD W9, W9, 0x39
+	0x03058D54 ADD X8, X8, W9, 0x4, SXTW
+	0x03058D58 ADD X0, X8, 0x138
+	0x03058D5C LDP X8, X1, [X0]
+	0x03058D60 MOV X0, X20
+	0x03058D64 BLR X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W19, W1
+	006 Move X1, X31
+	007 Move X20, X0
+	008 And W21, W2, 1
+	009 Call WindowData..ctor, X0
+	010 Move [X20+16], W19
+	011 Move [X20+20], W21
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

@@ -1,0 +1,90 @@
+Type: System.Reflection.PortableExecutable.CoffHeader
+
+Method: System.Int16 get_NumberOfSections()
+
+Disassembly:
+	0x050C7A50 STR X31, [X31 + 0x88]
+	0x050C7A54 LDR X0, [X26]
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Int32 get_TimeDateStamp()
+
+Disassembly:
+	0x050C7A58 LDP X20, X21, [X31 + 0x50]
+	0x050C7A5C LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(ref System.Reflection.PortableExecutable.PEBinaryReader reader)
+
+Disassembly:
+	0x050C7A60 CBNZ W8, 0x50C7A68
+	0x050C7A64 BL 0x259CF84
+	0x050C7A68 ADD X8, X20, W21, SXTW
+	0x050C7A6C ADD X4, X19, 0xB0
+	0x050C7A70 ADD X1, X31, 0x20
+	0x050C7A74 ADD X2, X31, 0x1C
+	0x050C7A78 ADD X3, X31, 0x10
+	0x050C7A7C MOV X0, X19
+	0x050C7A80 STP X20, X21, [X31 + 0x20]
+	0x050C7A84 STP X8, X20, [X31 + 0x30]
+	0x050C7A88 BL 0x50C98B4
+	0x050C7A8C LDR W8, [X31 + 0x30]
+	0x050C7A90 LDR W9, [X31 + 0x38]
+	0x050C7A94 ADD X0, X31, 0x20
+	0x050C7A98 MOV W1, W31
+	0x050C7A9C SUB W2, W8, W9
+	0x050C7AA0 BL 0x50C8264
+	0x050C7AA4 LDR X4, [X31 + 0x10]
+	0x050C7AA8 LDR X5, [X31 + 0x88]
+	0x050C7AAC LDRB W3, [X31 + 0x1C]
+	0x050C7AB0 MOV X2, X0
+	0x050C7AB4 MOV X6, X1
+	0x050C7AB8 MOV X0, X19
+	0x050C7ABC MOV X1, X2
+	0x050C7AC0 MOV X2, X6
+	0x050C7AC4 BL 0x50C9ADC
+	0x050C7AC8 CBNZ W24, 0x50C7AD8
+	0x050C7ACC LDR W8, [X19 + 0xC0]
+	0x050C7AD0 CMP W8, 0x0
+	0x050C7AD4 B.LE 0x50C7B80
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move X0, X19
+	009 Call PEBinaryReader.ReadUInt16, X0
+	010 NotImplemented "Instruction STRH not yet implemented."
+	011 Move X0, X19
+	012 Call PEBinaryReader.ReadInt16, X0
+	013 NotImplemented "Instruction STRH not yet implemented."
+	014 Move X0, X19
+	015 Call PEBinaryReader.ReadInt32, X0
+	016 Move [X20+20], W0
+	017 Move X0, X19
+	018 Call PEBinaryReader.ReadInt32, X0
+	019 Move [X20+24], W0
+	020 Move X0, X19
+	021 Call PEBinaryReader.ReadInt32, X0
+	022 Move [X20+28], W0
+	023 Move X0, X19
+	024 Call PEBinaryReader.ReadInt16, X0
+	025 NotImplemented "Instruction STRH not yet implemented."
+	026 Move X0, X19
+	027 Call PEBinaryReader.ReadUInt16, X0
+	028 NotImplemented "Instruction STRH not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Return 
+

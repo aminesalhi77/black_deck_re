@@ -1,0 +1,66 @@
+Type: UnityEngine.WaitUntil
+
+Method: System.Boolean get_keepWaiting()
+
+Disassembly:
+	0x059E3024 LDP D11, D10, [X31 + 0x10]
+	0x059E3028 LDP D13, D12, [X31], #0x50
+	0x059E302C RET
+	0x059E3030 STP D15, D14, [X31 - 0x60]!
+	0x059E3034 STP D13, D12, [X31 + 0x10]
+	0x059E3038 STP D11, D10, [X31 + 0x20]
+	0x059E303C STP D9, D8, [X31 + 0x30]
+	0x059E3040 STR X30, [X31 + 0x40]
+	0x059E3044 STP X20, X19, [X31 + 0x50]
+	0x059E3048 MOV V8.16B, V1.16B
+	0x059E304C MOV V9.16B, V0.16B
+	0x059E3050 MOV X19, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {13}
+	005 Move X9, [X8+24]
+	006 Move X0, [X8+64]
+	007 Move X1, [X8+40]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 NotImplemented "Instruction ORN not yet implemented."
+	010 And W0, W8, 1
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Void .ctor(System.Func`1<System.Boolean> predicate)
+
+Disassembly:
+	0x059E3054 BL 0x59E29E0
+	0x059E3058 MOV X0, X19
+	0x059E305C MOV V10.16B, V0.16B
+	0x059E3060 MOV V11.16B, V1.16B
+	0x059E3064 BL 0x59E2AFC
+	0x059E3068 ADRP X20, 0xA3F000
+	0x059E306C LDRB W8, [X20 + 0xD72]
+	0x059E3070 MOV V12.16B, V0.16B
+	0x059E3074 MOV V13.16B, V1.16B
+	0x059E3078 CBNZ W8, 0x59E3090
+	0x059E307C ADRP X0, 0x5D2000
+	0x059E3080 LDR X0, [X0 + 0xA60]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

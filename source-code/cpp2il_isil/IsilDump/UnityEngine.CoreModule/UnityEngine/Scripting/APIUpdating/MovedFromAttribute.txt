@@ -1,0 +1,90 @@
+Type: UnityEngine.Scripting.APIUpdating.MovedFromAttribute
+
+Method: System.Void .ctor(System.Boolean autoUpdateAPI, System.String sourceNamespace = null, System.String sourceAssembly = null, System.String sourceClassName = null)
+
+Disassembly:
+	0x059F0BD0 LDR X30, [X31], #0x20
+	0x059F0BD4 B 0x3F1C900
+	0x059F0BD8 BL 0x259D0A4
+	0x059F0BDC STP X30, X23, [X31 - 0x30]!
+	0x059F0BE0 STP X22, X21, [X31 + 0x10]
+	0x059F0BE4 STP X20, X19, [X31 + 0x20]
+	0x059F0BE8 ADRP X20, 0xA46000
+	0x059F0BEC ADRP X23, 0x668000
+	0x059F0BF0 ADRP X22, 0x5CD000
+	0x059F0BF4 ADRP X21, 0x5CD000
+	0x059F0BF8 LDRB W8, [X20 + 0x14C]
+	0x059F0BFC LDR X23, [X23 + 0x178]
+	0x059F0C00 LDR X22, [X22 + 0x530]
+	0x059F0C04 LDR X21, [X21 + 0x538]
+	0x059F0C08 MOV X19, X0
+	0x059F0C0C TBNZ X8, 0x0, 0x59F0C3C
+	0x059F0C10 ADRP X0, 0x5CD000
+	0x059F0C14 LDR X0, [X0 + 0x538]
+	0x059F0C18 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W22, W1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Attribute..ctor, X0
+	014 And W1, W22, 1
+	015 Move X2, X21
+	016 Move X3, X20
+	017 Move X4, X19
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Add X0, X23, 16
+	023 Move X30, [X31+48]
+	024 Move X23, [X31+56]
+	025 Call MovedFromAttributeData.Set, X0, X1, X2, X3, X4
+	026 Return 
+
+Method: System.Void .ctor(System.String sourceNamespace)
+
+Disassembly:
+	0x059F0C1C ADRP X0, 0x5CD000
+	0x059F0C20 LDR X0, [X0 + 0x530]
+	0x059F0C24 BL 0x259CE10
+	0x059F0C28 ADRP X0, 0x668000
+	0x059F0C2C LDR X0, [X0 + 0x178]
+	0x059F0C30 BL 0x259CE10
+	0x059F0C34 MOVZ W8, 0x1
+	0x059F0C38 STRB W8, [X20 + 0x14C]
+	0x059F0C3C LDR X0, [X23]
+	0x059F0C40 BL 0x259D098
+	0x059F0C44 MOV X20, X0
+	0x059F0C48 BL 0x59F0C98
+	0x059F0C4C MOV X0, X19
+	0x059F0C50 STR X20, [X0 + 0x18]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Add X0, X20, 16
+	009 Move X2, X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move W1, 1
+	013 Move X3, X31
+	014 Move X4, X31
+	015 Move X30, [X31+32]
+	016 Call MovedFromAttributeData.Set, X0, X1, X2, X3, X4
+	017 Return 
+

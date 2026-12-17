@@ -1,0 +1,49 @@
+Type: UnityEngine.Localization.PropertyVariants.TrackedProperties.DoubleTrackedProperty
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05861220 ADD X10, X10, 0x8
+	0x05861224 LDUR X11, [X10 - 0x8]
+	0x05861228 CMP X11, X1
+	0x0586122C B.EQ 0x586124C
+	0x05861230 SUBS X9, X9, 0x1
+	0x05861234 ADD X10, X10, 0x10
+	0x05861238 B.NE 0x5861224
+	0x0586123C MOV X0, X21
+	0x05861240 MOV W2, W31
+	0x05861244 BL 0x25F4600
+	0x05861248 B 0x5861258
+	0x0586124C LDRSW X9, [X10]
+	0x05861250 ADD X8, X8, X9, 0x4, LSL
+	0x05861254 ADD X0, X8, 0x138
+	0x05861258 LDP X8, X1, [X0]
+	0x0586125C MOV X0, X21
+	0x05861260 BLR X8
+	0x05861264 TBZ X0, 0x0, 0x58612E4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xBD47AC]
+	006 Move X21, [0x7F24B0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x7F24B0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1964], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call TrackedProperty`1<Double>..ctor, X0
+	023 Return 
+

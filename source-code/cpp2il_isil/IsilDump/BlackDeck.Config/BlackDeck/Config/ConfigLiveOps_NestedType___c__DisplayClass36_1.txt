@@ -1,0 +1,39 @@
+Type: BlackDeck.Config.ConfigLiveOps+<>c__DisplayClass36_1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0288C874 LDRB W8, [X20 + 0x418]
+	0x0288C878 MOV X19, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <ProcessSeasonEvents>b__3(BlackDeck.Config.ConfigLiveOpsEvent c)
+
+Disassembly:
+	0x0288D01C SUB W0, W8, W9
+	0x0288D020 LDR X30, [X31], #0x10
+	0x0288D024 RET
+	0x0288D028 BL 0x259D0A4
+	0x0288D02C STR X30, [X31 - 0x10]!
+	0x0288D030 CBZ X1, 0x288D04C
+	0x0288D034 CBZ X2, 0x288D04C
+	0x0288D038 LDR W8, [X1 + 0x10]
+	0x0288D03C LDR W9, [X2 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+16]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

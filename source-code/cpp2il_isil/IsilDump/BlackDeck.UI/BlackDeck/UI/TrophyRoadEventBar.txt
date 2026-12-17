@@ -1,0 +1,139 @@
+Type: BlackDeck.UI.TrophyRoadEventBar
+
+Method: System.Void Setup(System.Single progressValue)
+
+Disassembly:
+	0x03215D24 B 0x3215D44
+	0x03215D28 LDP X20, X19, [X31 + 0x10]
+	0x03215D2C LDP X30, X21, [X31], #0x20
+	0x03215D30 RET
+	0x03215D34 LDR W9, [X10]
+	0x03215D38 ADD W9, W9, 0xF
+	0x03215D3C ADD X8, X8, W9, 0x4, SXTW
+	0x03215D40 ADD X0, X8, 0x138
+	0x03215D44 LDP X8, X2, [X0]
+	0x03215D48 MOV X0, X20
+	0x03215D4C MOV X1, X21
+	0x03215D50 BLR X8
+	0x03215D54 MOV X1, X0
+	0x03215D58 MOV X0, X19
+	0x03215D5C LDP X20, X19, [X31 + 0x10]
+	0x03215D60 LDP X30, X21, [X31], #0x20
+	0x03215D64 B 0x3218750
+	0x03215D68 BL 0x259D0A4
+	0x03215D6C SUB X31, X31, 0x60
+	0x03215D70 STR D8, [X31 + 0x10]
+	0x03215D74 STR X30, [X31 + 0x18]
+	0x03215D78 STP X26, X25, [X31 + 0x20]
+	0x03215D7C STP X24, X23, [X31 + 0x30]
+	0x03215D80 STP X22, X21, [X31 + 0x40]
+	0x03215D84 STP X20, X19, [X31 + 0x50]
+	0x03215D88 ADRP X21, 0x320E000
+
+ISIL:
+	001 Move [X31-32], D9
+	002 Move [X31-24], D8
+	003 Move [X31+16], X30
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move X0, [X0+48]
+	007 Compare X0, 0
+	008 JumpIfEqual {34}
+	009 Move X8, [X0]
+	010 Move V8, V0
+	011 Move X9, [X8+1064]
+	012 Move X1, [X8+1072]
+	013 NotImplemented "Instruction BLR not yet implemented."
+	014 Move X0, [X19+56]
+	015 Compare X0, 0
+	016 JumpIfEqual {34}
+	017 Move S9, 1
+	018 NotImplemented "Instruction FCMP not yet implemented."
+	019 NotImplemented "Instruction CSET not yet implemented."
+	020 Move X2, X31
+	021 Call GameObject.SetActive, X0, X1
+	022 Move X0, [X19+64]
+	023 Compare X0, 0
+	024 JumpIfEqual {34}
+	025 Move X30, [X31+16]
+	026 Move X19, [X31+24]
+	027 NotImplemented "Instruction FCMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X2, X31
+	030 Move D9, [X31+32]
+	031 Move D8, [X31+40]
+	032 Call GameObject.SetActive, X0, X1
+	033 Return 
+	034 Call 0x25A10A4
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x03215D8C ADRP X20, 0x2DD2000
+	0x03215D90 LDRB W8, [X21 + 0xEA8]
+	0x03215D94 LDR X20, [X20 + 0xE90]
+	0x03215D98 MOV X19, X0
+	0x03215D9C TBNZ X8, 0x0, 0x3215EC8
+	0x03215DA0 ADRP X0, 0x2DA1000
+	0x03215DA4 LDR X0, [X0 + 0x7F0]
+	0x03215DA8 BL 0x259CE10
+	0x03215DAC ADRP X0, 0x2DA0000
+	0x03215DB0 LDR X0, [X0 + 0x968]
+	0x03215DB4 BL 0x259CE10
+	0x03215DB8 ADRP X0, 0x2DD2000
+	0x03215DBC LDR X0, [X0 + 0xE90]
+	0x03215DC0 BL 0x259CE10
+	0x03215DC4 ADRP X0, 0x2DDD000
+	0x03215DC8 LDR X0, [X0 + 0xE0]
+	0x03215DCC BL 0x259CE10
+	0x03215DD0 ADRP X0, 0x2DA5000
+	0x03215DD4 LDR X0, [X0 + 0xA00]
+	0x03215DD8 BL 0x259CE10
+	0x03215DDC ADRP X0, 0x2DB0000
+	0x03215DE0 LDR X0, [X0 + 0xC90]
+	0x03215DE4 BL 0x259CE10
+	0x03215DE8 ADRP X0, 0x2DA4000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+48]
+	005 Compare X0, 0
+	006 JumpIfEqual {30}
+	007 Move X8, [X0]
+	008 Move S0, W31
+	009 Move X9, [X8+1064]
+	010 Move X1, [X8+1072]
+	011 NotImplemented "Instruction BLR not yet implemented."
+	012 Move X0, [X19+56]
+	013 Compare X0, 0
+	014 JumpIfEqual {30}
+	015 Move W1, 1
+	016 Move X2, X31
+	017 Call GameObject.SetActive, X0, X1
+	018 Move X0, [X19+64]
+	019 Compare X0, 0
+	020 JumpIfEqual {30}
+	021 Move W1, W31
+	022 Move X2, X31
+	023 Call GameObject.SetActive, X0, X1
+	024 Move X0, X19
+	025 Move X1, X31
+	026 Move X30, [X31+16]
+	027 Move X19, [X31+24]
+	028 Call BaseElement.ResetElement, X0
+	029 Return 
+	030 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03215DEC LDR X0, [X0 + 0x558]
+	0x03215DF0 BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseElement..ctor, X0
+	003 Return 
+

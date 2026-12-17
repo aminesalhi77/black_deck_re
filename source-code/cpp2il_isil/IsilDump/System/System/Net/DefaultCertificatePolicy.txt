@@ -1,0 +1,88 @@
+Type: System.Net.DefaultCertificatePolicy
+
+Method: System.Boolean CheckValidationResult(System.Net.ServicePoint point, System.Security.Cryptography.X509Certificates.X509Certificate certificate, System.Net.WebRequest request, System.Int32 certificateProblem)
+
+Disassembly:
+	0x055FB3F8 LDR W8, [X0 + 0xE0]
+	0x055FB3FC CBNZ W8, 0x55FB404
+	0x055FB400 BL 0x259CF84
+	0x055FB404 ADD X0, X31, 0x8
+	0x055FB408 BL 0x2591F80
+	0x055FB40C LDR X8, [X31 + 0x8]
+	0x055FB410 TBZ X0, 0x0, 0x55FB424
+	0x055FB414 LDP X20, X19, [X31 + 0x10]
+	0x055FB418 MOV X0, X8
+	0x055FB41C LDR X30, [X31], #0x20
+	0x055FB420 RET
+	0x055FB424 LDR X0, [X19]
+	0x055FB428 MOV X19, X8
+	0x055FB42C BL 0x22DEE88
+	0x055FB430 MOV X0, X19
+	0x055FB434 BL 0x55FA774
+	0x055FB438 STP X30, X21, [X31 - 0x20]!
+	0x055FB43C STP X20, X19, [X31 + 0x10]
+	0x055FB440 ADRP X20, 0xE34000
+	0x055FB444 LDRB W8, [X20 + 0xFD6]
+	0x055FB448 MOV X19, X0
+	0x055FB44C TBNZ X8, 0x0, 0x55FB464
+	0x055FB450 ADRP X0, 0x9BE000
+	0x055FB454 LDR X0, [X0 + 0x138]
+	0x055FB458 BL 0x259CE10
+	0x055FB45C MOVZ W8, 0x1
+	0x055FB460 STRB W8, [X20 + 0xFD6]
+	0x055FB464 CBZ X19, 0x55FB498
+	0x055FB468 ADRP X21, 0x9BE000
+	0x055FB46C LDR X21, [X21 + 0x138]
+	0x055FB470 LDR X0, [X21]
+	0x055FB474 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xE38FB1]
+	006 Move X21, [0xA11E88]
+	007 Move W19, W4
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xA11E88]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+4017], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+224]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0x25A0F84
+	021 Move X0, X31
+	022 Call ServicePointManager.get_ServerCertificateValidationCallback
+	023 Compare X0, 0
+	024 JumpIfEqual {31}
+	025 Move W0, 1
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X30, [X31+32]
+	029 Move X21, [X31+40]
+	030 Return X0
+	031 Move W8, 257
+	032 NotImplemented "Instruction MOVK not yet implemented."
+	033 NotImplemented "Instruction CMP not yet implemented."
+	034 Move W0, 1
+	035 Compare W19, 0
+	036 JumpIfEqual {26}
+	037 Move W0, W31
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x055FB478 CBNZ W8, 0x55FB480
+	0x055FB47C BL 0x259CF84
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

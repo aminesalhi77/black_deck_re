@@ -1,0 +1,37 @@
+Type: BlackDeck.UI.CardEffectsUI+<>c__DisplayClass18_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0309884C CBZ X9, 0x3098870
+	0x03098850 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <Stop>b__0()
+
+Disassembly:
+	0x03099BE4 MOV X1, X31
+	0x03099BE8 BL 0x59D4B40
+	0x03099BEC LDR X8, [X22]
+	0x03099BF0 MOV X19, X0
+	0x03099BF4 LDR W9, [X8 + 0xE0]
+	0x03099BF8 CBNZ W9, 0x3099C04
+	0x03099BFC MOV X0, X8
+	0x03099C00 BL 0x259CF84
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {10}
+	005 Move X1, [X0+24]
+	006 Move X0, X8
+	007 Move X30, [X31+16]
+	008 Call CardEffectsUI.StopFollowing, X0, X1
+	009 Return 
+	010 Call 0x25A10A4
+

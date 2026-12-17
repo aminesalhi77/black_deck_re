@@ -1,0 +1,43 @@
+Type: BlackDeck.Features.FeatureGuilds+<>c__DisplayClass165_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02DB770C BL 0x259CE10
+	0x02DB7710 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <UpdateInfoGuildBosses>b__0(BlackDeck.NetworkGuildBossInfo b)
+
+Disassembly:
+	0x02DBB62C B.NE 0x2DBB618
+	0x02DBB630 MOVZ W2, 0x25
+	0x02DBB634 MOV X0, X21
+	0x02DBB638 BL 0x25F4600
+	0x02DBB63C B 0x2DBB674
+	0x02DBB640 LDR X8, [X19 + 0x48]
+	0x02DBB644 LDUR V0, [X19 + 0x38]
+	0x02DBB648 MOVN W9, 0x0
+	0x02DBB64C STR X8, [X31 + 0x50]
+	0x02DBB650 STR V0, [X31 + 0x4]
+	0x02DBB654 STP X31, X31, [X19 + 0x40]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move X8, [X0+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {13}
+	007 Move W9, [X1+16]
+	008 Move W8, [X8+16]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+

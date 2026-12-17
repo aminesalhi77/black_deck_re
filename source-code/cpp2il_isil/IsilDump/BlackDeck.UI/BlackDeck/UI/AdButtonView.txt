@@ -1,0 +1,110 @@
+Type: BlackDeck.UI.AdButtonView
+
+Method: System.Void Setup(System.Boolean isEnable, System.Boolean isAdTicketAvailable)
+
+Disassembly:
+	0x030A6434 BL 0x496A884
+	0x030A6438 LDR X0, [X21]
+	0x030A643C LDR W8, [X0 + 0xE0]
+	0x030A6440 CBNZ W8, 0x30A6448
+	0x030A6444 BL 0x259CF84
+	0x030A6448 MOV X0, X31
+	0x030A644C BL 0x28B4BDC
+	0x030A6450 LDR X8, [X22]
+	0x030A6454 MOV X19, X0
+	0x030A6458 LDR W9, [X8 + 0xE0]
+	0x030A645C CBNZ W9, 0x30A6468
+	0x030A6460 MOV X0, X8
+	0x030A6464 BL 0x259CF84
+	0x030A6468 MOV X0, X20
+	0x030A646C MOV X1, X19
+	0x030A6470 LDP X20, X19, [X31 + 0x20]
+	0x030A6474 LDP X22, X21, [X31 + 0x10]
+	0x030A6478 MOV X2, X31
+	0x030A647C LDP X30, X23, [X31], #0x30
+	0x030A6480 B 0x57D07BC
+	0x030A6484 STR X30, [X31 - 0x20]!
+	0x030A6488 STP X20, X19, [X31 + 0x10]
+	0x030A648C ADRP X19, 0x337D000
+	0x030A6490 ADRP X20, 0x2F46000
+	0x030A6494 LDRB W8, [X19 + 0x677]
+	0x030A6498 LDR X20, [X20 + 0xBC8]
+	0x030A649C TBNZ X8, 0x0, 0x30A64B4
+	0x030A64A0 ADRP X0, 0x2F46000
+	0x030A64A4 LDR X0, [X0 + 0xBC8]
+	0x030A64A8 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X0
+	006 Move X0, [X0+32]
+	007 Compare X0, 0
+	008 JumpIfEqual {39}
+	009 Move W19, W2
+	010 Move W21, W1
+	011 And W1, W1, 1
+	012 Move X2, X31
+	013 Call GameObject.SetActive, X0, X1
+	014 Move X0, [X20+40]
+	015 Compare X0, 0
+	016 JumpIfEqual {39}
+	017 NotImplemented "Instruction ORN not yet implemented."
+	018 And W1, W8, 1
+	019 Move X2, X31
+	020 Call GameObject.SetActive, X0, X1
+	021 Move X0, [X20+48]
+	022 Compare X0, 0
+	023 JumpIfEqual {39}
+	024 NotImplemented "Instruction ORN not yet implemented."
+	025 And W1, W8, 1
+	026 Move X2, X31
+	027 Call GameObject.SetActive, X0, X1
+	028 Move X0, [X20+56]
+	029 Compare X0, 0
+	030 JumpIfEqual {39}
+	031 And W1, W19, 1
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X2, X31
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Call GameObject.SetActive, X0, X1
+	038 Return 
+	039 Call 0x25A10A4
+
+Method: System.Boolean get_IsEnable()
+
+Disassembly:
+	0x030A64AC MOVZ W8, 0x1
+	0x030A64B0 STRB W8, [X19 + 0x677]
+	0x030A64B4 LDR X0, [X20]
+	0x030A64B8 BL 0x259D098
+	0x030A64BC MOV X1, X31
+	0x030A64C0 MOV X19, X0
+	0x030A64C4 BL 0x4E560C0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+32]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call GameObject.get_activeSelf, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x030A64C8 LDR X8, [X20]
+	0x030A64CC MOV X1, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

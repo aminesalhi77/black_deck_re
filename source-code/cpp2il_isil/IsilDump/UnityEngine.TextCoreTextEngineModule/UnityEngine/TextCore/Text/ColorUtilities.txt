@@ -1,0 +1,126 @@
+Type: UnityEngine.TextCore.Text.ColorUtilities
+
+Method: System.Boolean CompareColors(UnityEngine.Color32 a, UnityEngine.Color32 b)
+
+Disassembly:
+	0x05A407D8 BL 0x259CE10
+	0x05A407DC ADRP X0, 0x619000
+	0x05A407E0 LDR X0, [X0 + 0xC88]
+	0x05A407E4 BL 0x259CE10
+
+ISIL:
+	001 Xor W8, W1, W0
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: UnityEngine.Color32 MultiplyColors(UnityEngine.Color32 c1, UnityEngine.Color32 c2)
+
+Disassembly:
+	0x05A407E8 ADRP X0, 0x619000
+	0x05A407EC LDR X0, [X0 + 0xC90]
+	0x05A407F0 BL 0x259CE10
+	0x05A407F4 ADRP X0, 0x575000
+	0x05A407F8 LDR X0, [X0 + 0x970]
+	0x05A407FC BL 0x259CE10
+	0x05A40800 MOVZ W8, 0x1
+	0x05A40804 STRB W8, [X23 + 0x5DE]
+	0x05A40808 STR X31, [X31 + 0x8]
+	0x05A4080C LDR X0, [X21 + 0x130]
+	0x05A40810 CBNZ X0, 0x5A40824
+	0x05A40814 MOV X0, X21
+	0x05A40818 BL 0x5A3C9EC
+	0x05A4081C LDR X0, [X21 + 0x130]
+	0x05A40820 CBZ X0, 0x5A40980
+	0x05A40824 ADRP X8, 0x619000
+	0x05A40828 LDR X8, [X8 + 0xA28]
+	0x05A4082C MOV W1, W20
+	0x05A40830 LDR X2, [X8]
+	0x05A40834 BL 0x46D5710
+	0x05A40838 TBZ X0, 0x0, 0x5A40844
+	0x05A4083C MOVZ W24, 0x1
+	0x05A40840 B 0x5A40984
+	0x05A40844 TBZ X19, 0x0, 0x5A4087C
+	0x05A40848 LDR W8, [X21 + 0xA8]
+	0x05A4084C SUB W8, W8, 0x1
+	0x05A40850 CMP W8, 0x1
+	0x05A40854 B.HI 0x5A4087C
+	0x05A40858 ADD X2, X31, 0x8
+	0x05A4085C MOV X0, X21
+	0x05A40860 MOV W1, W20
+	0x05A40864 MOV W3, W31
+	0x05A40868 BL 0x5A3FE68
+	0x05A4086C MOV W24, W0
+	0x05A40870 TBNZ X0, 0x0, 0x5A40984
+	0x05A40874 TBNZ X22, 0x0, 0x5A40880
+	0x05A40878 B 0x5A40984
+	0x05A4087C TBZ X22, 0x0, 0x5A40980
+	0x05A40880 LDR X0, [X21 + 0x178]
+	0x05A40884 CBZ X0, 0x5A40980
+	0x05A40888 LDR W8, [X0 + 0x18]
+	0x05A4088C CMP W8, 0x1
+	0x05A40890 B.LT 0x5A40980
+	0x05A40894 ADRP X25, 0x619000
+	0x05A40898 ADRP X26, 0x575000
+	0x05A4089C ADRP X27, 0x619000
+
+ISIL:
+	001 And W8, W0, 255
+	002 And W12, W1, 255
+	003 NotImplemented "Instruction UCVTF not yet implemented."
+	004 Move W8, 0x437F0000
+	005 Move S1, W8
+	006 NotImplemented "Instruction UCVTF not yet implemented."
+	007 Move W9, W0
+	008 ShiftRight W9, 8
+	009 And W9, W9, 0x7FFF
+	010 Move W10, W0
+	011 ShiftRight W10, 16
+	012 And W10, W10, 0x7FFFFF
+	013 Move W13, W1
+	014 ShiftRight W13, 8
+	015 And W13, W13, 0x7FFF
+	016 Move W14, W1
+	017 ShiftRight W14, 16
+	018 And W14, W14, 0x7FFFFF
+	019 NotImplemented "Instruction FDIV not yet implemented."
+	020 NotImplemented "Instruction FDIV not yet implemented."
+	021 NotImplemented "Instruction UCVTF not yet implemented."
+	022 NotImplemented "Instruction UCVTF not yet implemented."
+	023 NotImplemented "Instruction UCVTF not yet implemented."
+	024 Multiply S0, S0, S2
+	025 NotImplemented "Instruction UCVTF not yet implemented."
+	026 Move X11, X0
+	027 ShiftRight X11, 24
+	028 And X11, X11, 0x7FFFFFFF
+	029 Move X15, X1
+	030 ShiftRight X15, 24
+	031 And X15, X15, 0x7FFFFFFF
+	032 NotImplemented "Instruction FDIV not yet implemented."
+	033 NotImplemented "Instruction FDIV not yet implemented."
+	034 NotImplemented "Instruction FDIV not yet implemented."
+	035 NotImplemented "Instruction FDIV not yet implemented."
+	036 Multiply S3, S3, S4
+	037 NotImplemented "Instruction UCVTF not yet implemented."
+	038 Multiply S2, S5, S2
+	039 NotImplemented "Instruction UCVTF not yet implemented."
+	040 NotImplemented "Instruction FDIV not yet implemented."
+	041 NotImplemented "Instruction FDIV not yet implemented."
+	042 Multiply S4, S4, S5
+	043 Multiply S0, S0, S1
+	044 Multiply S3, S3, S1
+	045 Multiply S2, S2, S1
+	046 Multiply S1, S4, S1
+	047 NotImplemented "Instruction FCVTZS not yet implemented."
+	048 NotImplemented "Instruction FCVTZS not yet implemented."
+	049 NotImplemented "Instruction FCVTZS not yet implemented."
+	050 NotImplemented "Instruction FCVTZS not yet implemented."
+	051 Move W0, W8
+	052 Move W8, W9
+	053 Move W9, W10
+	054 Move W10, W11
+	055 NotImplemented "Instruction BFM not yet implemented."
+	056 NotImplemented "Instruction BFM not yet implemented."
+	057 NotImplemented "Instruction BFM not yet implemented."
+	058 Return X0
+

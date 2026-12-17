@@ -1,0 +1,578 @@
+Type: UnityEngine.UI.Extensions.StepperSide
+
+Method: UnityEngine.UI.Selectable get_button()
+
+Disassembly:
+	0x05C2A50C MOV X1, X31
+	0x05C2A510 MOV X21, X0
+	0x05C2A514 BL 0x5C006D8
+	0x05C2A518 CBZ X21, 0x5C2A6B8
+	0x05C2A51C MOVZ W8, 0x1
+	0x05C2A520 STR W8, [X21 + 0x10]
+	0x05C2A524 LDR X0, [X26]
+	0x05C2A528 LDR X22, [X21 + 0x18]
+	0x05C2A52C BL 0x259D098
+	0x05C2A530 ADRP X8, 0x43B000
+	0x05C2A534 LDR X8, [X8 + 0x2E0]
+	0x05C2A538 MOV X1, X19
+	0x05C2A53C MOV X3, X31
+	0x05C2A540 MOV X23, X0
+	0x05C2A544 LDR X2, [X8]
+	0x05C2A548 BL 0x3F1ADAC
+	0x05C2A54C CBZ X22, 0x5C2A6B8
+	0x05C2A550 LDR X2, [X27]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x81309D]
+	006 Move X21, [0x40A1D0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x40A1D0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+157], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call 0x364B674, X0
+	023 Return X0
+
+Method: UnityEngine.UI.Extensions.Stepper get_stepper()
+
+Disassembly:
+	0x05C2A554 MOV X0, X22
+	0x05C2A558 MOV X1, X23
+	0x05C2A55C BL 0x3F1D060
+	0x05C2A560 MOV X0, X20
+	0x05C2A564 MOV X1, X31
+	0x05C2A568 BL 0x5C00444
+	0x05C2A56C CBZ X0, 0x5C2A6B8
+	0x05C2A570 LDR W10, [X0 + 0x1C]
+	0x05C2A574 LDR X8, [X0 + 0x10]
+	0x05C2A578 LDR X9, [X24]
+	0x05C2A57C ADD W10, W10, 0x1
+	0x05C2A580 STR W10, [X0 + 0x1C]
+	0x05C2A584 CBZ X8, 0x5C2A6B8
+	0x05C2A588 LDRSW X10, [X0 + 0x18]
+	0x05C2A58C LDR W11, [X8 + 0x18]
+	0x05C2A590 CMP W10, W11
+	0x05C2A594 B.CS 0x5C2A5B8
+	0x05C2A598 ADD W9, W10, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x81309E]
+	006 Move X21, [0x43F1F0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x43F1F0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+158], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call 0x364BD30, X0
+	023 Return X0
+
+Method: System.Boolean get_leftmost()
+
+Disassembly:
+	0x05C2A59C ADD X8, X8, X10, 0x3, LSL
+	0x05C2A5A0 STR W9, [X0 + 0x18]
+	0x05C2A5A4 STR X21, [X8 + 0x20]!
+	0x05C2A5A8 MOV X0, X8
+	0x05C2A5AC MOV X1, X21
+	0x05C2A5B0 BL 0x259CDBC
+	0x05C2A5B4 B 0x5C2A5CC
+	0x05C2A5B8 LDR X8, [X9 + 0x20]
+	0x05C2A5BC MOV X1, X21
+	0x05C2A5C0 LDR X8, [X8 + 0xC0]
+	0x05C2A5C4 LDR X2, [X8 + 0x70]
+	0x05C2A5C8 BL 0x3A1082C
+	0x05C2A5CC LDR X0, [X25]
+	0x05C2A5D0 BL 0x259D098
+	0x05C2A5D4 MOV X1, X31
+	0x05C2A5D8 MOV X21, X0
+	0x05C2A5DC BL 0x5C006D8
+	0x05C2A5E0 CBZ X21, 0x5C2A6B8
+	0x05C2A5E4 MOVZ W8, 0x5
+	0x05C2A5E8 STR W8, [X21 + 0x10]
+	0x05C2A5EC LDR X0, [X26]
+	0x05C2A5F0 LDR X22, [X21 + 0x18]
+	0x05C2A5F4 BL 0x259D098
+	0x05C2A5F8 ADRP X8, 0x43B000
+	0x05C2A5FC LDR X8, [X8 + 0x2E8]
+	0x05C2A600 MOV X1, X19
+	0x05C2A604 MOV X3, X31
+	0x05C2A608 MOV X23, X0
+	0x05C2A60C LDR X2, [X8]
+	0x05C2A610 BL 0x3F1ADAC
+	0x05C2A614 CBZ X22, 0x5C2A6B8
+	0x05C2A618 LDR X2, [X27]
+	0x05C2A61C MOV X0, X22
+	0x05C2A620 MOV X1, X23
+	0x05C2A624 BL 0x3F1D060
+	0x05C2A628 MOV X0, X20
+	0x05C2A62C MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x81309F]
+	005 Move X20, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x38F970]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+159], W8
+	014 Move X0, X20
+	015 Call StepperSide.get_button, X0
+	016 Move X19, X0
+	017 Move X0, X20
+	018 Call StepperSide.get_stepper, X0
+	019 Compare X0, 0
+	020 JumpIfEqual {43}
+	021 Call Stepper.get_sides, X0
+	022 Compare X0, 0
+	023 JumpIfEqual {43}
+	024 Move W8, [X0+24]
+	025 Compare W8, 0
+	026 JumpIfEqual {44}
+	027 Move X8, [0x38F970]
+	028 Move X20, [X0+32]
+	029 Move X8, [X8]
+	030 Move W9, [X8+224]
+	031 Compare W9, 0
+	032 JumpIfNotEqual {35}
+	033 Move X0, X8
+	034 Call 0x25A0F84
+	035 Move X0, X19
+	036 Move X1, X20
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X2, X31
+	040 Move X30, [X31+32]
+	041 Call Object.op_Equality, X0, X1
+	042 Return X0
+	043 Call 0x25A10A4
+	044 Call 0x25A10AC
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05C2A630 BL 0x5C00444
+	0x05C2A634 CBZ X0, 0x5C2A6B8
+
+ISIL:
+	001 Move X1, X31
+	002 Call UIBehaviour..ctor, X0
+	003 Return 
+
+Method: System.Void OnPointerClick(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x05C2A638 LDR W10, [X0 + 0x1C]
+	0x05C2A63C LDR X8, [X0 + 0x10]
+	0x05C2A640 LDR X9, [X24]
+	0x05C2A644 ADD W10, W10, 0x1
+	0x05C2A648 STR W10, [X0 + 0x1C]
+	0x05C2A64C CBZ X8, 0x5C2A6B8
+	0x05C2A650 LDRSW X10, [X0 + 0x18]
+	0x05C2A654 LDR W11, [X8 + 0x18]
+	0x05C2A658 CMP W10, W11
+	0x05C2A65C B.CS 0x5C2A690
+	0x05C2A660 ADD W9, W10, 0x1
+	0x05C2A664 ADD X8, X8, X10, 0x3, LSL
+	0x05C2A668 STR W9, [X0 + 0x18]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {19}
+	005 Move W8, [X1+328]
+	006 Compare W8, 0
+	007 JumpIfEqual {11}
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+	011 Move X19, X0
+	012 Call StepperSide.Press, X0
+	013 Move X0, X19
+	014 Move W1, W31
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Call StepperSide.AdjustSprite, X0, X1
+	018 Return 
+	019 Call 0x25A10A4
+
+Method: System.Void OnSubmit(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x05C2A808 MOV X1, X31
+	0x05C2A80C BL 0x59E3BA4
+	0x05C2A810 B 0x5C2A848
+	0x05C2A814 MOV X0, X31
+	0x05C2A818 BL 0x599912C
+	0x05C2A81C MOV X20, X0
+	0x05C2A820 MOV X0, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call StepperSide.Press, X0
+	005 Move W1, 1
+	006 Move X0, X19
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Call StepperSide.AdjustSprite, X0, X1
+	010 Return 
+
+Method: System.Void OnPointerEnter(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x05C2A824 MOV X1, X31
+	0x05C2A828 BL 0x59D4B04
+
+ISIL:
+	001 Move W1, W31
+	002 Call StepperSide.AdjustSprite, X0, X1
+	003 Return 
+
+Method: System.Void OnPointerExit(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x05C2A82C CBZ X0, 0x5C2AA90
+	0x05C2A830 MOV X1, X31
+
+ISIL:
+	001 Move W1, 1
+	002 Call StepperSide.AdjustSprite, X0, X1
+	003 Return 
+
+Method: System.Void OnPointerDown(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x05C2A834 BL 0x59E3BA4
+	0x05C2A838 CBZ X20, 0x5C2AA90
+
+ISIL:
+	001 Move W1, W31
+	002 Call StepperSide.AdjustSprite, X0, X1
+	003 Return 
+
+Method: System.Void OnPointerUp(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x05C2A83C MOV X0, X20
+	0x05C2A840 MOV X1, X31
+
+ISIL:
+	001 Move W1, W31
+	002 Call StepperSide.AdjustSprite, X0, X1
+	003 Return 
+
+Method: System.Void OnSelect(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x05C2A844 BL 0x5998878
+	0x05C2A848 FSUB S2, S8, S0
+
+ISIL:
+	001 Move W1, W31
+	002 Call StepperSide.AdjustSprite, X0, X1
+	003 Return 
+
+Method: System.Void OnDeselect(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x05C2A84C FSUB S0, S9, S1
+	0x05C2A850 MOV V1.16B, V2.16B
+
+ISIL:
+	001 Move W1, 1
+	002 Call StepperSide.AdjustSprite, X0, X1
+	003 Return 
+
+Method: System.Void Press()
+
+Disassembly:
+	0x05C2A66C STR X21, [X8 + 0x20]!
+	0x05C2A670 MOV X1, X21
+	0x05C2A674 LDP X20, X19, [X31 + 0x40]
+	0x05C2A678 LDP X22, X21, [X31 + 0x30]
+	0x05C2A67C LDP X24, X23, [X31 + 0x20]
+	0x05C2A680 LDP X26, X25, [X31 + 0x10]
+	0x05C2A684 MOV X0, X8
+	0x05C2A688 LDP X30, X27, [X31], #0x50
+	0x05C2A68C B 0x259CDBC
+	0x05C2A690 LDR X8, [X9 + 0x20]
+	0x05C2A694 MOV X1, X21
+	0x05C2A698 LDP X20, X19, [X31 + 0x40]
+	0x05C2A69C LDP X22, X21, [X31 + 0x30]
+	0x05C2A6A0 LDR X8, [X8 + 0xC0]
+	0x05C2A6A4 LDP X24, X23, [X31 + 0x20]
+	0x05C2A6A8 LDP X26, X25, [X31 + 0x10]
+	0x05C2A6AC LDR X2, [X8 + 0x70]
+	0x05C2A6B0 LDP X30, X27, [X31], #0x50
+	0x05C2A6B4 B 0x3A1082C
+	0x05C2A6B8 BL 0x259D0A4
+	0x05C2A6BC STRB W31, [X0 + 0x160]
+	0x05C2A6C0 RET
+	0x05C2A6C4 MOVZ W8, 0x1
+	0x05C2A6C8 STRB W8, [X0 + 0x160]
+	0x05C2A6CC RET
+	0x05C2A6D0 STRB W31, [X0 + 0x160]
+	0x05C2A6D4 RET
+	0x05C2A6D8 STP D9, D8, [X31 - 0x30]!
+	0x05C2A6DC STR X30, [X31 + 0x10]
+	0x05C2A6E0 STP X20, X19, [X31 + 0x20]
+	0x05C2A6E4 MOVZ W8, 0x1
+	0x05C2A6E8 MOV X2, X31
+	0x05C2A6EC MOV X20, X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Call StepperSide.get_button, X0
+	006 Compare X0, 0
+	007 JumpIfEqual {50}
+	008 Move X8, [X0]
+	009 Move X9, [X8+456]
+	010 Move X1, [X8+464]
+	011 NotImplemented "Instruction BLR not yet implemented."
+	012 Move TEMP, X0
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfNotEqual {46}
+	016 Move X0, X19
+	017 Call StepperSide.get_button, X0
+	018 Compare X0, 0
+	019 JumpIfEqual {50}
+	020 Move X8, [X0]
+	021 Move X9, [X8+696]
+	022 Move X1, [X8+704]
+	023 NotImplemented "Instruction BLR not yet implemented."
+	024 Move TEMP, X0
+	025 And TEMP, TEMP, 1
+	026 Compare TEMP, 1
+	027 JumpIfNotEqual {46}
+	028 Move X0, X19
+	029 Call StepperSide.get_leftmost, X0
+	030 Move W20, W0
+	031 Move X0, X19
+	032 Call StepperSide.get_stepper, X0
+	033 Compare X0, 0
+	034 JumpIfEqual {50}
+	035 Move W1, [X0+52]
+	036 Move TEMP, X20
+	037 And TEMP, TEMP, 1
+	038 Compare TEMP, 1
+	039 JumpIfNotEqual {41}
+	040 Subtract W1, W31, W1
+	041 Move X20, [X31+16]
+	042 Move X19, [X31+24]
+	043 Move X30, [X31+32]
+	044 Call Stepper.Step, X0, X1
+	045 Return 
+	046 Move X20, [X31+16]
+	047 Move X19, [X31+24]
+	048 Move X30, [X31+32]
+	049 Return 
+	050 Call 0x25A10A4
+
+Method: System.Void AdjustSprite(System.Boolean restore)
+
+Disassembly:
+	0x05C2A6F0 MOV X19, X0
+	0x05C2A6F4 STRB W8, [X0 + 0x160]
+	0x05C2A6F8 BL 0x5BEA180
+	0x05C2A6FC MOV X0, X19
+	0x05C2A700 MOV X1, X31
+	0x05C2A704 BL 0x59D4B04
+	0x05C2A708 CBZ X0, 0x5C2A7C0
+	0x05C2A70C MOV X1, X31
+	0x05C2A710 BL 0x59E3F94
+	0x05C2A714 STR S0, [X19 + 0x150]
+	0x05C2A718 STR S1, [X19 + 0x154]
+	0x05C2A71C STR S2, [X19 + 0x158]
+	0x05C2A720 STR S3, [X19 + 0x15C]
+	0x05C2A724 CBZ X20, 0x5C2A7C0
+	0x05C2A728 LDRB W8, [X19 + 0x161]
+	0x05C2A72C LDR S8, [X20 + 0x104]
+	0x05C2A730 LDR S9, [X20 + 0x108]
+	0x05C2A734 CBZ W8, 0x5C2A754
+	0x05C2A738 MOV X0, X19
+	0x05C2A73C MOV X1, X31
+	0x05C2A740 BL 0x59D4B04
+	0x05C2A744 CBZ X0, 0x5C2A7C0
+	0x05C2A748 MOV X1, X31
+	0x05C2A74C BL 0x59E3BA4
+	0x05C2A750 B 0x5C2A788
+	0x05C2A754 MOV X0, X31
+	0x05C2A758 BL 0x599912C
+	0x05C2A75C MOV X20, X0
+	0x05C2A760 MOV X0, X19
+	0x05C2A764 MOV X1, X31
+	0x05C2A768 BL 0x59D4B04
+	0x05C2A76C CBZ X0, 0x5C2A7C0
+	0x05C2A770 MOV X1, X31
+	0x05C2A774 BL 0x59E3BA4
+	0x05C2A778 CBZ X20, 0x5C2A7C0
+	0x05C2A77C MOV X0, X20
+	0x05C2A780 MOV X1, X31
+	0x05C2A784 BL 0x5998878
+	0x05C2A788 FSUB S2, S8, S0
+	0x05C2A78C FSUB S0, S9, S1
+	0x05C2A790 MOV V1.16B, V2.16B
+	0x05C2A794 STR S2, [X19 + 0x148]
+	0x05C2A798 STR S0, [X19 + 0x14C]
+	0x05C2A79C BL 0x5C703E0
+	0x05C2A7A0 ADRP X8, 0xFFFFFFFFFB39E000
+	0x05C2A7A4 LDR S1, [X8 + 0x8F0]
+	0x05C2A7A8 LDR X30, [X31 + 0x10]
+	0x05C2A7AC FMUL S0, S0, S1
+	0x05C2A7B0 STR S0, [X19 + 0x140]
+	0x05C2A7B4 LDP X20, X19, [X31 + 0x20]
+	0x05C2A7B8 LDP D9, D8, [X31], #0x30
+	0x05C2A7BC RET
+	0x05C2A7C0 BL 0x259D0A4
+	0x05C2A7C4 STP D13, D12, [X31 - 0x50]!
+	0x05C2A7C8 STP D11, D10, [X31 + 0x10]
+	0x05C2A7CC STP D9, D8, [X31 + 0x20]
+	0x05C2A7D0 STR X30, [X31 + 0x30]
+	0x05C2A7D4 STP X20, X19, [X31 + 0x40]
+	0x05C2A7D8 LDRB W8, [X0 + 0x160]
+	0x05C2A7DC CBZ W8, 0x5C2AA78
+	0x05C2A7E0 CBZ X1, 0x5C2AA90
+	0x05C2A7E4 LDRB W8, [X0 + 0x161]
+	0x05C2A7E8 LDR S8, [X1 + 0x104]
+	0x05C2A7EC LDR S9, [X1 + 0x108]
+	0x05C2A7F0 MOV X19, X0
+	0x05C2A7F4 CBZ W8, 0x5C2A814
+	0x05C2A7F8 MOV X0, X19
+	0x05C2A7FC MOV X1, X31
+	0x05C2A800 BL 0x59D4B04
+	0x05C2A804 CBZ X0, 0x5C2AA90
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x8130A0]
+	008 Move W20, W1
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x38F970]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+160], W8
+	018 Move X0, X19
+	019 Call StepperSide.get_button, X0
+	020 Compare X0, 0
+	021 JumpIfEqual {92}
+	022 Move X22, [0x38F970]
+	023 Move X1, X31
+	024 Call Selectable.get_image, X0
+	025 Move X8, [X22]
+	026 Move X21, X0
+	027 Move W9, [X8+224]
+	028 Compare W9, 0
+	029 JumpIfNotEqual {32}
+	030 Move X0, X8
+	031 Call 0x25A0F84
+	032 Move X0, X21
+	033 Move X1, X31
+	034 Call Object.op_Implicit, X0
+	035 Move TEMP, X0
+	036 And TEMP, TEMP, 1
+	037 Compare TEMP, 1
+	038 JumpIfNotEqual {60}
+	039 Compare X21, 0
+	040 JumpIfEqual {92}
+	041 Move X0, X21
+	042 Move X1, X31
+	043 Call Image.get_overrideSprite, X0
+	044 Move X8, [X22]
+	045 Move X22, [X19+32]
+	046 Move X23, X0
+	047 Move W9, [X8+224]
+	048 Compare W9, 0
+	049 JumpIfNotEqual {52}
+	050 Move X0, X8
+	051 Call 0x25A0F84
+	052 Move X0, X23
+	053 Move X1, X22
+	054 Move X2, X31
+	055 Call Object.op_Equality, X0, X1
+	056 Move TEMP, X0
+	057 And TEMP, TEMP, 1
+	058 Compare TEMP, 1
+	059 JumpIfNotEqual {67}
+	060 Move X20, [X31+32]
+	061 Move X19, [X31+40]
+	062 Move X22, [X31+16]
+	063 Move X21, [X31+24]
+	064 Move X30, [X31+48]
+	065 Move X23, [X31+56]
+	066 Return 
+	067 Move TEMP, X20
+	068 And TEMP, TEMP, 1
+	069 Compare TEMP, 1
+	070 JumpIfNotEqual {72}
+	071 Move X1, [X19+32]
+	072 Move X0, X21
+	073 Move X1, X31
+	074 Call Image.get_overrideSprite, X0
+	075 Move X20, X0
+	076 Move X0, X19
+	077 Call StepperSide.get_leftmost, X0
+	078 And W1, W0, 1
+	079 Move X0, X20
+	080 Call Stepper.CutSprite, X0, X1
+	081 Move X1, X0
+	082 Move X0, X21
+	083 Move X20, [X31+32]
+	084 Move X19, [X31+40]
+	085 Move X22, [X31+16]
+	086 Move X21, [X31+24]
+	087 Move X2, X31
+	088 Move X30, [X31+48]
+	089 Move X23, [X31+56]
+	090 Call Image.set_overrideSprite, X0, X1
+	091 Return 
+	092 Call 0x25A10A4
+

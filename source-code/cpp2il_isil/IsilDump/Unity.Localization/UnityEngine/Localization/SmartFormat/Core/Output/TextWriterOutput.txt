@@ -1,0 +1,114 @@
+Type: UnityEngine.Localization.SmartFormat.Core.Output.TextWriterOutput
+
+Method: System.Void .ctor(System.IO.TextWriter output)
+
+Disassembly:
+	0x0584D5B4 ADRP X8, 0x801000
+	0x0584D5B8 LDR X8, [X8 + 0xA60]
+	0x0584D5BC MOV X0, X21
+	0x0584D5C0 LDR X1, [X8]
+	0x0584D5C4 BL 0x40CD154
+	0x0584D5C8 LDR X8, [X21 + 0x10]
+	0x0584D5CC LDR V0, [X21]
+	0x0584D5D0 LDP X22, X21, [X31 + 0xB0]
+	0x0584D5D4 LDR X30, [X31 + 0xA0]
+	0x0584D5D8 STR X8, [X19 + 0x10]
+	0x0584D5DC STR V0, [X19]
+	0x0584D5E0 LDP X20, X19, [X31 + 0xC0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.IO.TextWriter get_Output()
+
+Disassembly:
+	0x0584D5E4 ADD X31, X31, 0xD0
+	0x0584D5E8 RET
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void Write(System.String text, UnityEngine.Localization.SmartFormat.Core.Extensions.IFormattingInfo formattingInfo)
+
+Disassembly:
+	0x0584D5EC BL 0x259D0A4
+	0x0584D5F0 STR X30, [X31 - 0x20]!
+	0x0584D5F4 STP X20, X19, [X31 + 0x10]
+	0x0584D5F8 ADRP X19, 0xBE4000
+	0x0584D5FC ADRP X20, 0x769000
+	0x0584D600 LDRB W8, [X19 + 0x6EE]
+	0x0584D604 LDR X20, [X20 + 0x108]
+	0x0584D608 TBNZ X8, 0x0, 0x584D620
+	0x0584D60C ADRP X0, 0x769000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X3, [X8+616]
+	007 Move X2, [X8+624]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X3
+	010 Call 0x25A10A4
+
+Method: System.Void Write(System.String text, System.Int32 startIndex, System.Int32 length, UnityEngine.Localization.SmartFormat.Core.Extensions.IFormattingInfo formattingInfo)
+
+Disassembly:
+	0x0584D610 LDR X0, [X0 + 0x108]
+	0x0584D614 BL 0x259CE10
+	0x0584D618 MOVZ W8, 0x1
+	0x0584D61C STRB W8, [X19 + 0x6EE]
+	0x0584D620 LDR X0, [X20]
+	0x0584D624 LDR W8, [X0 + 0xE0]
+	0x0584D628 CBNZ W8, 0x584D630
+	0x0584D62C BL 0x259CF84
+	0x0584D630 LDP X20, X19, [X31 + 0x10]
+	0x0584D634 MOV X0, X31
+	0x0584D638 LDR X30, [X31], #0x20
+	0x0584D63C B 0x5993558
+	0x0584D640 STR X30, [X31 - 0x20]!
+	0x0584D644 STP X20, X19, [X31 + 0x10]
+	0x0584D648 ADRP X19, 0xBE4000
+	0x0584D64C ADRP X20, 0x769000
+	0x0584D650 LDRB W8, [X19 + 0x6EF]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {21}
+	005 Move X19, [X0+16]
+	006 Move X0, X1
+	007 Move W1, W2
+	008 Move W2, W3
+	009 Move X3, X31
+	010 Call String.Substring, X0, X1, X2
+	011 Compare X19, 0
+	012 JumpIfEqual {21}
+	013 Move X8, [X19]
+	014 Move X1, X0
+	015 Move X0, X19
+	016 Move X3, [X8+616]
+	017 Move X2, [X8+624]
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 CallNoReturn X3
+	021 Call 0x25A10A4
+

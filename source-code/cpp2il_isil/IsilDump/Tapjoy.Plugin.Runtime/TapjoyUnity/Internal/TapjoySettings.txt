@@ -1,0 +1,252 @@
+Type: TapjoyUnity.Internal.TapjoySettings
+
+Method: TapjoyUnity.Internal.PlatformSettings get_AndroidSettings()
+
+Disassembly:
+	0x05749880 LDR X9, [X9 + 0xDF0]
+	0x05749884 LDR W10, [X0 + 0x1C]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: TapjoyUnity.Internal.IosPlatformSettings get_IosSettings()
+
+Disassembly:
+	0x05749888 LDR X8, [X0 + 0x10]
+	0x0574988C LDR X9, [X9]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Boolean get_AutoConnectEnabled()
+
+Disassembly:
+	0x05749890 ADD W10, W10, 0x1
+	0x05749894 STR W10, [X0 + 0x1C]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_AutoConnectEnabled(System.Boolean value)
+
+Disassembly:
+	0x05749898 CBZ X8, 0x57498F4
+	0x0574989C LDRSW X10, [X0 + 0x18]
+	0x057498A0 LDR W11, [X8 + 0x18]
+	0x057498A4 CMP W10, W11
+	0x057498A8 B.CS 0x57498D4
+	0x057498AC ADD W9, W10, 0x1
+	0x057498B0 ADD X8, X8, X10, 0x3, LSL
+	0x057498B4 STR W9, [X0 + 0x18]
+
+ISIL:
+	001 Move W9, [X0+40]
+	002 And W8, W1, 1
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Move [X0+40], W8
+	005 Move W8, 1
+	006 Move [X0+48], W8
+	007 Return 
+
+Method: TapjoyUnity.LoggingLevel get_LoggingLevel()
+
+Disassembly:
+	0x057498B8 STR X19, [X8 + 0x20]!
+	0x057498BC MOV X1, X19
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Void set_LoggingLevel(TapjoyUnity.LoggingLevel value)
+
+Disassembly:
+	0x057498C0 LDP X20, X19, [X31 + 0x20]
+	0x057498C4 LDP X22, X21, [X31 + 0x10]
+	0x057498C8 MOV X0, X8
+	0x057498CC LDR X30, [X31], #0x30
+	0x057498D0 B 0x259CDBC
+	0x057498D4 LDR X8, [X9 + 0x20]
+	0x057498D8 MOV X1, X19
+
+ISIL:
+	001 Move W8, [X0+44]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Move W8, 1
+	004 Move [X0+44], W1
+	005 Move [X0+48], W8
+	006 Return 
+
+Method: System.Boolean get_Dirty()
+
+Disassembly:
+	0x057498DC LDP X20, X19, [X31 + 0x20]
+	0x057498E0 LDP X22, X21, [X31 + 0x10]
+	0x057498E4 LDR X8, [X8 + 0xC0]
+	0x057498E8 LDR X2, [X8 + 0x70]
+	0x057498EC LDR X30, [X31], #0x30
+	0x057498F0 B 0x3A1082C
+	0x057498F4 BL 0x259D0A4
+	0x057498F8 STR X30, [X31 - 0x20]!
+	0x057498FC STP X20, X19, [X31 + 0x10]
+	0x05749900 ADRP X20, 0xCE7000
+	0x05749904 LDRB W8, [X20 + 0xDCD]
+	0x05749908 MOV X19, X0
+	0x0574990C TBNZ X8, 0x0, 0x5749924
+	0x05749910 ADRP X0, 0x900000
+	0x05749914 LDR X0, [X0 + 0xDE0]
+	0x05749918 BL 0x259CE10
+	0x0574991C MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0+48]
+	003 Compare W8, 0
+	004 JumpIfNotEqual {11}
+	005 Move X8, [X0+24]
+	006 Compare X8, 0
+	007 JumpIfEqual {20}
+	008 Move W8, [X8+25]
+	009 Compare W8, 0
+	010 JumpIfEqual {14}
+	011 Move W0, 1
+	012 Move X30, [X31+16]
+	013 Return X0
+	014 Move X8, [X0+32]
+	015 Compare X8, 0
+	016 JumpIfEqual {20}
+	017 Move W8, [X8+25]
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 NotImplemented "Instruction CSET not yet implemented."
+	020 Call 0x25A10A4
+
+Method: System.Void set_Dirty(System.Boolean value)
+
+Disassembly:
+	0x05749920 STRB W8, [X20 + 0xDCD]
+	0x05749924 LDR X8, [X19 + 0x10]
+	0x05749928 CBZ X8, 0x574993C
+	0x0574992C LDR W0, [X8 + 0x18]
+	0x05749930 LDP X20, X19, [X31 + 0x10]
+	0x05749934 LDR X30, [X31], #0x20
+	0x05749938 RET
+	0x0574993C BL 0x259D0A4
+	0x05749940 STR X30, [X31 - 0x30]!
+	0x05749944 STP X22, X21, [X31 + 0x10]
+	0x05749948 STP X20, X19, [X31 + 0x20]
+	0x0574994C ADRP X21, 0xCE7000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X9, [X0+24]
+	003 And W8, W1, 1
+	004 Move [X0+48], W8
+	005 Compare X9, 0
+	006 JumpIfEqual {14}
+	007 Move [X9+25], W8
+	008 Move X9, [X0+32]
+	009 Compare X9, 0
+	010 JumpIfEqual {14}
+	011 Move [X9+25], W8
+	012 Move X30, [X31+16]
+	013 Return 
+	014 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05749950 ADRP X22, 0x900000
+	0x05749954 LDRB W8, [X21 + 0xDCE]
+	0x05749958 LDR X22, [X22 + 0xCE0]
+	0x0574995C MOV X19, X2
+	0x05749960 MOV X20, X0
+	0x05749964 TBNZ X8, 0x0, 0x5749994
+	0x05749968 ADRP X0, 0x900000
+	0x0574996C LDR X0, [X0 + 0xCE0]
+	0x05749970 BL 0x259CE10
+	0x05749974 ADRP X0, 0x900000
+	0x05749978 LDR X0, [X0 + 0xCF0]
+	0x0574997C BL 0x259CE10
+	0x05749980 ADRP X0, 0x900000
+	0x05749984 LDR X0, [X0 + 0xDF0]
+	0x05749988 BL 0x259CE10
+	0x0574998C MOVZ W8, 0x1
+	0x05749990 STRB W8, [X21 + 0xDCE]
+	0x05749994 LDR X0, [X22]
+	0x05749998 LDR W8, [X0 + 0xE0]
+	0x0574999C CBNZ W8, 0x57499A4
+	0x057499A0 BL 0x259CF84
+	0x057499A4 MOV X0, X19
+	0x057499A8 MOV X1, X31
+	0x057499AC BL 0x5746AE8
+	0x057499B0 TBZ X0, 0x0, 0x57499CC
+	0x057499B4 ADRP X8, 0x900000
+	0x057499B8 LDR X8, [X8 + 0xCF0]
+	0x057499BC LDR X0, [X8]
+	0x057499C0 BL 0x259D098
+	0x057499C4 MOV X19, X0
+	0x057499C8 BL 0x57486A4
+	0x057499CC LDR X0, [X20 + 0x10]
+	0x057499D0 CBZ X0, 0x5749A4C
+	0x057499D4 ADRP X9, 0x900000
+	0x057499D8 LDR X9, [X9 + 0xDF0]
+	0x057499DC LDR W10, [X0 + 0x1C]
+	0x057499E0 LDR X8, [X0 + 0x10]
+	0x057499E4 LDR X9, [X9]
+	0x057499E8 ADD W10, W10, 0x1
+	0x057499EC STR W10, [X0 + 0x1C]
+	0x057499F0 CBZ X8, 0x5749A4C
+	0x057499F4 LDRSW X10, [X0 + 0x18]
+	0x057499F8 LDR W11, [X8 + 0x18]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0xCEBD9C]
+	007 Move X22, [0x904BF8]
+	008 Move X21, [0x904C38]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x904C38]
+	015 Call 0x25A0E10
+	016 Move X0, [0x904BF8]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X20+3484], W8
+	020 Move X0, [X22]
+	021 Call 0x25A1098
+	022 Move X20, X0
+	023 Call PlatformSettings..ctor, X0
+	024 Move X0, X19
+	025 Move [X0+24], X20
+	026 Move X1, X20
+	027 Call 0x25A0DBC
+	028 Move X0, [X21]
+	029 Call 0x25A1098
+	030 Move X20, X0
+	031 Call PlatformSettings..ctor, X0
+	032 Move X0, X19
+	033 Move [X0+32], X20
+	034 Move X1, X20
+	035 Call 0x25A0DBC
+	036 Move W8, 1
+	037 Move [X19+40], W8
+	038 Move X0, X19
+	039 Move X20, [X31+32]
+	040 Move X19, [X31+40]
+	041 Move X22, [X31+16]
+	042 Move X21, [X31+24]
+	043 Move X1, X31
+	044 Move X30, [X31+48]
+	045 Call ScriptableObject..ctor, X0
+	046 Return 
+

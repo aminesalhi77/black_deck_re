@@ -1,0 +1,73 @@
+Type: BlackDeck.Data.DataFeatureGuildWar+<>c__DisplayClass8_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A18D6C LDRB W8, [X20 + 0xD2D]
+	0x02A18D70 MOV X19, X1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetChampion>b__0(BlackDeck.NetworkGuildWarChampion c)
+
+Disassembly:
+	0x02A1925C SUBS X9, X9, 0x1
+	0x02A19260 ADD X10, X10, 0x10
+	0x02A19264 B.NE 0x2A19250
+	0x02A19268 MOVZ W2, 0x5A
+	0x02A1926C MOV X0, X20
+	0x02A19270 BL 0x25F4600
+	0x02A19274 B 0x2A19288
+	0x02A19278 LDR W9, [X10]
+	0x02A1927C ADD W9, W9, 0x5A
+	0x02A19280 ADD X8, X8, W9, 0x4, SXTW
+	0x02A19284 ADD X0, X8, 0x138
+	0x02A19288 LDP X8, X1, [X0]
+	0x02A1928C MOV X0, X20
+	0x02A19290 BLR X8
+	0x02A19294 MOV X20, X0
+	0x02A19298 CBZ X0, 0x2A195B0
+	0x02A1929C ADRP X10, 0x35A1000
+	0x02A192A0 LDR X8, [X20]
+	0x02A192A4 LDR X10, [X10 + 0x660]
+	0x02A192A8 LDRH W9, [X8 + 0x12E]
+	0x02A192AC LDR X1, [X10]
+	0x02A192B0 CBZ X9, 0x2A192D4
+	0x02A192B4 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {31}
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move X0, X1
+	009 Move X1, X31
+	010 Call NetworkGuildWarChampion.get_WarId, X0
+	011 Move X1, [X19+16]
+	012 Move X2, X31
+	013 Call String.op_Equality, X0, X1
+	014 Move TEMP, X0
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfNotEqual {26}
+	018 Move X0, [X20+24]
+	019 Move X1, [X19+24]
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X2, X31
+	023 Move X30, [X31+32]
+	024 Call String.op_Equality, X0, X1
+	025 Return X0
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move W0, W31
+	029 Move X30, [X31+32]
+	030 Return X0
+	031 Call 0x25A10A4
+

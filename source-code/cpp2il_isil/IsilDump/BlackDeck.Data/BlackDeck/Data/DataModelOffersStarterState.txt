@@ -1,0 +1,827 @@
+Type: BlackDeck.Data.DataModelOffersStarterState
+
+Method: System.Int32 BlackDeck.IDataStarterState.get_Starter()
+
+Disassembly:
+	0x029880F4 STR X30, [X31 - 0x40]!
+	0x029880F8 STP X24, X23, [X31 + 0x10]
+	0x029880FC STP X22, X21, [X31 + 0x20]
+	0x02988100 STP X20, X19, [X31 + 0x30]
+	0x02988104 ADRP X23, 0x3A98000
+	0x02988108 ADRP X24, 0x3640000
+	0x0298810C ADRP X22, 0x3638000
+	0x02988110 ADRP X21, 0x363C000
+	0x02988114 LDRB W8, [X23 + 0x934]
+	0x02988118 LDR X24, [X24 + 0x228]
+	0x0298811C LDR X22, [X22 + 0x138]
+	0x02988120 LDR X21, [X21 + 0xE98]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+32]
+	004 Move V0, [X0+1]
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Int32 BlackDeck.IDataStarterState.get_StarterAlt()
+
+Disassembly:
+	0x02988124 MOV X20, X1
+	0x02988128 MOV X19, X0
+	0x0298812C TBNZ X8, 0x0, 0x298815C
+	0x02988130 ADRP X0, 0x3640000
+	0x02988134 LDR X0, [X0 + 0x228]
+	0x02988138 BL 0x259CE10
+	0x0298813C ADRP X0, 0x363C000
+	0x02988140 LDR X0, [X0 + 0xE98]
+	0x02988144 BL 0x259CE10
+	0x02988148 ADRP X0, 0x3638000
+	0x0298814C LDR X0, [X0 + 0x138]
+	0x02988150 BL 0x259CE10
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+52]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Int32 BlackDeck.IDataStarterState.get_AddSmall()
+
+Disassembly:
+	0x02988154 MOVZ W8, 0x1
+	0x02988158 STRB W8, [X23 + 0x934]
+	0x0298815C LDR X1, [X24]
+	0x02988160 MOV X0, X20
+	0x02988164 BL 0x3657BF4
+	0x02988168 LDR X8, [X22]
+	0x0298816C MOV X20, X0
+	0x02988170 MOV X0, X8
+	0x02988174 BL 0x259D098
+	0x02988178 LDR X2, [X21]
+	0x0298817C MOV X1, X20
+	0x02988180 MOV X21, X0
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+72]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Int32 BlackDeck.IDataStarterState.get_AddBig()
+
+Disassembly:
+	0x02988184 BL 0x465A590
+	0x02988188 STR X21, [X19 + 0x50]!
+	0x0298818C MOV X0, X19
+	0x02988190 MOV X1, X21
+	0x02988194 LDP X20, X19, [X31 + 0x30]
+	0x02988198 LDP X22, X21, [X31 + 0x20]
+	0x0298819C LDP X24, X23, [X31 + 0x10]
+	0x029881A0 LDR X30, [X31], #0x40
+	0x029881A4 B 0x259CDBC
+	0x029881A8 LDR X0, [X0 + 0x58]
+	0x029881AC RET
+	0x029881B0 STR X1, [X0 + 0x58]!
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+92]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Int32 BlackDeck.IDataStarterState.get_MainCycle()
+
+Disassembly:
+	0x029881B4 B 0x259CDBC
+	0x029881B8 LDR X0, [X0 + 0x60]
+	0x029881BC RET
+	0x029881C0 STR X1, [X0 + 0x60]!
+	0x029881C4 B 0x259CDBC
+	0x029881C8 LDR X0, [X0 + 0x68]
+	0x029881CC RET
+	0x029881D0 STR X1, [X0 + 0x68]!
+	0x029881D4 B 0x259CDBC
+	0x029881D8 STP X30, X21, [X31 - 0x20]!
+	0x029881DC STP X20, X19, [X31 + 0x10]
+	0x029881E0 ADRP X21, 0x3A98000
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+112]
+	004 Move V0, [X0+6]
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredInt get_starter()
+
+Disassembly:
+	0x029881E4 ADRP X20, 0x3640000
+	0x029881E8 LDRB W8, [X21 + 0x935]
+	0x029881EC LDR X20, [X20 + 0x230]
+	0x029881F0 MOV X19, X0
+	0x029881F4 TBNZ X8, 0x0, 0x298820C
+
+ISIL:
+	001 Move W9, [X0+32]
+	002 Move V0, [X0+1]
+	003 Move [X8+16], W9
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void set_starter(CodeStage.AntiCheat.ObscuredTypes.ObscuredInt value)
+
+Disassembly:
+	0x029881F8 ADRP X0, 0x3640000
+	0x029881FC LDR X0, [X0 + 0x230]
+	0x02988200 BL 0x259CE10
+	0x02988204 MOVZ W8, 0x1
+	0x02988208 STRB W8, [X21 + 0x935]
+
+ISIL:
+	001 Move W8, [X1+16]
+	002 Move V0, [X1]
+	003 Move [X0+32], W8
+	004 Move [X0+1], V0
+	005 Return 
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredInt get_starter_alt()
+
+Disassembly:
+	0x0298820C LDR X0, [X19 + 0x70]
+	0x02988210 LDR X1, [X20]
+	0x02988214 LDP X20, X19, [X31 + 0x10]
+	0x02988218 LDP X30, X21, [X31], #0x20
+	0x0298821C B 0x36573AC
+
+ISIL:
+	001 Move W9, [X0+52]
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 Move [X8+16], W9
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void set_starter_alt(CodeStage.AntiCheat.ObscuredTypes.ObscuredInt value)
+
+Disassembly:
+	0x02988220 STR X30, [X31 - 0x40]!
+	0x02988224 STP X24, X23, [X31 + 0x10]
+	0x02988228 STP X22, X21, [X31 + 0x20]
+	0x0298822C STP X20, X19, [X31 + 0x30]
+	0x02988230 ADRP X23, 0x3A98000
+
+ISIL:
+	001 Move W8, [X1+16]
+	002 Move V0, [X1]
+	003 Move [X0+52], W8
+	004 Move [X0+36], V0
+	005 Return 
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredInt get_add_small()
+
+Disassembly:
+	0x02988234 ADRP X24, 0x3640000
+	0x02988238 ADRP X22, 0x3638000
+	0x0298823C ADRP X21, 0x3640000
+	0x02988240 LDRB W8, [X23 + 0x936]
+	0x02988244 LDR X24, [X24 + 0x238]
+
+ISIL:
+	001 Move W9, [X0+72]
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 Move [X8+16], W9
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void set_add_small(CodeStage.AntiCheat.ObscuredTypes.ObscuredInt value)
+
+Disassembly:
+	0x02988248 LDR X22, [X22 + 0x160]
+	0x0298824C LDR X21, [X21 + 0x240]
+	0x02988250 MOV X20, X1
+	0x02988254 MOV X19, X0
+	0x02988258 TBNZ X8, 0x0, 0x2988288
+
+ISIL:
+	001 Move W8, [X1+16]
+	002 Move V0, [X1]
+	003 Move [X0+72], W8
+	004 Move [X0+56], V0
+	005 Return 
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredInt get_add_big()
+
+Disassembly:
+	0x0298825C ADRP X0, 0x3640000
+	0x02988260 LDR X0, [X0 + 0x238]
+	0x02988264 BL 0x259CE10
+	0x02988268 ADRP X0, 0x3640000
+	0x0298826C LDR X0, [X0 + 0x240]
+
+ISIL:
+	001 Move W9, [X0+92]
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 Move [X8+16], W9
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void set_add_big(CodeStage.AntiCheat.ObscuredTypes.ObscuredInt value)
+
+Disassembly:
+	0x02988270 BL 0x259CE10
+	0x02988274 ADRP X0, 0x3638000
+	0x02988278 LDR X0, [X0 + 0x160]
+	0x0298827C BL 0x259CE10
+	0x02988280 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W8, [X1+16]
+	002 Move V0, [X1]
+	003 Move [X0+92], W8
+	004 Move [X0+76], V0
+	005 Return 
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredInt get_mainCycle()
+
+Disassembly:
+	0x02988284 STRB W8, [X23 + 0x936]
+	0x02988288 LDR X1, [X24]
+	0x0298828C MOV X0, X20
+	0x02988290 BL 0x36572F4
+	0x02988294 LDR X8, [X22]
+
+ISIL:
+	001 Move W9, [X0+112]
+	002 Move V0, [X0+6]
+	003 Move [X8+16], W9
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void set_mainCycle(CodeStage.AntiCheat.ObscuredTypes.ObscuredInt value)
+
+Disassembly:
+	0x02988298 MOV X20, X0
+	0x0298829C MOV X0, X8
+	0x029882A0 BL 0x259D098
+	0x029882A4 LDR X2, [X21]
+	0x029882A8 MOV X1, X20
+
+ISIL:
+	001 Move W8, [X1+16]
+	002 Move V0, [X1]
+	003 Move [X0+112], W8
+	004 Move [X0+6], V0
+	005 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029882AC MOV X21, X0
+	0x029882B0 BL 0x39EBD14
+
+ISIL:
+	001 Move X1, X31
+	002 Call DataModelBase..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.Int32 starter, System.Int32 starter_alt, System.Int32 add_small, System.Int32 add_big, System.Int32 mainCycle)
+
+Disassembly:
+	0x029882B4 STR X21, [X19 + 0x70]!
+	0x029882B8 MOV X0, X19
+	0x029882BC MOV X1, X21
+	0x029882C0 LDP X20, X19, [X31 + 0x30]
+	0x029882C4 LDP X22, X21, [X31 + 0x20]
+	0x029882C8 LDP X24, X23, [X31 + 0x10]
+	0x029882CC LDR X30, [X31], #0x40
+	0x029882D0 B 0x259CDBC
+	0x029882D4 LDR X0, [X0 + 0x78]
+	0x029882D8 RET
+	0x029882DC STR X1, [X0 + 0x78]!
+	0x029882E0 B 0x259CDBC
+	0x029882E4 STP X30, X21, [X31 - 0x20]!
+	0x029882E8 STP X20, X19, [X31 + 0x10]
+	0x029882EC ADRP X21, 0x3A98000
+	0x029882F0 ADRP X20, 0x3640000
+	0x029882F4 LDRB W8, [X21 + 0x937]
+	0x029882F8 LDR X20, [X20 + 0x248]
+	0x029882FC MOV X19, X0
+	0x02988300 TBNZ X8, 0x0, 0x2988318
+	0x02988304 ADRP X0, 0x3640000
+	0x02988308 LDR X0, [X0 + 0x248]
+	0x0298830C BL 0x259CE10
+	0x02988310 MOVZ W8, 0x1
+	0x02988314 STRB W8, [X21 + 0x937]
+	0x02988318 LDR X0, [X19 + 0x10]
+	0x0298831C LDR X1, [X20]
+	0x02988320 LDP X20, X19, [X31 + 0x10]
+	0x02988324 LDP X30, X21, [X31], #0x20
+	0x02988328 B 0x3657AE0
+	0x0298832C STR X30, [X31 - 0x40]!
+	0x02988330 STP X24, X23, [X31 + 0x10]
+	0x02988334 STP X22, X21, [X31 + 0x20]
+	0x02988338 STP X20, X19, [X31 + 0x30]
+	0x0298833C ADRP X23, 0x3A98000
+	0x02988340 ADRP X24, 0x3640000
+	0x02988344 ADRP X22, 0x363E000
+	0x02988348 ADRP X21, 0x363E000
+	0x0298834C LDRB W8, [X23 + 0x938]
+	0x02988350 LDR X24, [X24 + 0x250]
+	0x02988354 LDR X22, [X22 + 0x9F0]
+	0x02988358 LDR X21, [X21 + 0x9E8]
+	0x0298835C MOV X20, X1
+	0x02988360 MOV X19, X0
+	0x02988364 TBNZ X8, 0x0, 0x2988394
+	0x02988368 ADRP X0, 0x3640000
+	0x0298836C LDR X0, [X0 + 0x250]
+	0x02988370 BL 0x259CE10
+	0x02988374 ADRP X0, 0x363E000
+	0x02988378 LDR X0, [X0 + 0x9E8]
+	0x0298837C BL 0x259CE10
+	0x02988380 ADRP X0, 0x363E000
+	0x02988384 LDR X0, [X0 + 0x9F0]
+	0x02988388 BL 0x259CE10
+	0x0298838C MOVZ W8, 0x1
+	0x02988390 STRB W8, [X23 + 0x938]
+	0x02988394 LDR X1, [X24]
+	0x02988398 MOV X0, X20
+	0x0298839C BL 0x3657748
+	0x029883A0 LDR X8, [X22]
+	0x029883A4 MOV X20, X0
+	0x029883A8 MOV X0, X8
+	0x029883AC BL 0x259D098
+	0x029883B0 LDR X2, [X21]
+	0x029883B4 MOV X1, X20
+	0x029883B8 MOV X21, X0
+	0x029883BC BL 0x45F29D0
+	0x029883C0 STR X21, [X19 + 0x10]!
+	0x029883C4 MOV X0, X19
+	0x029883C8 MOV X1, X21
+
+ISIL:
+	001 Subtract X31, X31, 240
+	002 Move [X31+176], X30
+	003 Move [X31+184], X25
+	004 Move [X31+192], X24
+	005 Move [X31+200], X23
+	006 Move [X31+208], X22
+	007 Move [X31+216], X21
+	008 Move [X31+224], X20
+	009 Move [X31+232], X19
+	010 Move W24, W1
+	011 Move X1, X31
+	012 Move W20, W5
+	013 Move W21, W4
+	014 Move W22, W3
+	015 Move W23, W2
+	016 Move X19, X0
+	017 Add X25, X31, 152
+	018 Call DataModelBase..ctor, X0
+	019 Add X8, X31, 152
+	020 Move W0, W24
+	021 Move X1, X31
+	022 Call ObscuredInt.op_Implicit, X0
+	023 Move W8, [X31+168]
+	024 Move V0, [X25]
+	025 Move W0, W23
+	026 Move X1, X31
+	027 Move [X31+144], W8
+	028 Move [X31+8], V0
+	029 Move [X19+32], W8
+	030 Add X8, X31, 152
+	031 Move [X19+1], V0
+	032 Call ObscuredInt.op_Implicit, X0
+	033 Move W8, [X31+168]
+	034 Move V0, [X25]
+	035 Move W0, W22
+	036 Move X1, X31
+	037 Move [X31+112], W8
+	038 Move [X31+6], V0
+	039 Move [X19+52], W8
+	040 Add X8, X31, 152
+	041 Move [X19+36], V0
+	042 Call ObscuredInt.op_Implicit, X0
+	043 Move W8, [X31+168]
+	044 Move V0, [X25]
+	045 Move W0, W21
+	046 Move X1, X31
+	047 Move [X31+80], W8
+	048 Move [X31+4], V0
+	049 Move [X19+72], W8
+	050 Add X8, X31, 152
+	051 Move [X19+56], V0
+	052 Call ObscuredInt.op_Implicit, X0
+	053 Move W8, [X31+168]
+	054 Move V0, [X25]
+	055 Move W0, W20
+	056 Move X1, X31
+	057 Move [X31+48], W8
+	058 Move [X31+2], V0
+	059 Move [X19+92], W8
+	060 Add X8, X31, 152
+	061 Move [X19+76], V0
+	062 Call ObscuredInt.op_Implicit, X0
+	063 Move W8, [X31+168]
+	064 Move V0, [X25]
+	065 Move X22, [X31+208]
+	066 Move X21, [X31+216]
+	067 Move X24, [X31+192]
+	068 Move X23, [X31+200]
+	069 Move [X31+16], W8
+	070 Move [X31], V0
+	071 Move [X19+112], W8
+	072 Move [X19+6], V0
+	073 Move X20, [X31+224]
+	074 Move X19, [X31+232]
+	075 Move X30, [X31+176]
+	076 Move X25, [X31+184]
+	077 Add X31, X31, 240
+	078 Return 
+
+Method: System.Int32 get_starterProto()
+
+Disassembly:
+	0x029883CC LDP X20, X19, [X31 + 0x30]
+	0x029883D0 LDP X22, X21, [X31 + 0x20]
+	0x029883D4 LDP X24, X23, [X31 + 0x10]
+	0x029883D8 LDR X30, [X31], #0x40
+	0x029883DC B 0x259CDBC
+	0x029883E0 STP X30, X21, [X31 - 0x20]!
+	0x029883E4 STP X20, X19, [X31 + 0x10]
+	0x029883E8 ADRP X21, 0x3A98000
+	0x029883EC ADRP X20, 0x3640000
+	0x029883F0 LDRB W8, [X21 + 0x939]
+	0x029883F4 LDR X20, [X20 + 0x258]
+	0x029883F8 MOV X19, X0
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+32]
+	004 Move V0, [X0+1]
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Void set_starterProto(System.Int32 value)
+
+Disassembly:
+	0x029883FC TBNZ X8, 0x0, 0x2988414
+	0x02988400 ADRP X0, 0x3640000
+	0x02988404 LDR X0, [X0 + 0x258]
+	0x02988408 BL 0x259CE10
+	0x0298840C MOVZ W8, 0x1
+	0x02988410 STRB W8, [X21 + 0x939]
+	0x02988414 LDR X0, [X19 + 0x18]
+	0x02988418 LDR X1, [X20]
+	0x0298841C LDP X20, X19, [X31 + 0x10]
+	0x02988420 LDP X30, X21, [X31], #0x20
+	0x02988424 B 0x3657AE0
+	0x02988428 STR X30, [X31 - 0x40]!
+	0x0298842C STP X24, X23, [X31 + 0x10]
+	0x02988430 STP X22, X21, [X31 + 0x20]
+	0x02988434 STP X20, X19, [X31 + 0x30]
+	0x02988438 ADRP X23, 0x3A98000
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Move X19, X0
+	005 Add X8, X31, 24
+	006 Move W0, W1
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+40]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+16], W8
+	012 Move [X31], V0
+	013 Move [X19+32], W8
+	014 Move [X19+1], V0
+	015 Move X30, [X31+48]
+	016 Move X19, [X31+56]
+	017 Add X31, X31, 64
+	018 Return 
+
+Method: System.Int32 get_starter_altProto()
+
+Disassembly:
+	0x0298843C ADRP X24, 0x3640000
+	0x02988440 ADRP X22, 0x3640000
+	0x02988444 ADRP X21, 0x3640000
+	0x02988448 LDRB W8, [X23 + 0x93A]
+	0x0298844C LDR X24, [X24 + 0x260]
+	0x02988450 LDR X22, [X22 + 0x268]
+	0x02988454 LDR X21, [X21 + 0x270]
+	0x02988458 MOV X20, X1
+	0x0298845C MOV X19, X0
+	0x02988460 TBNZ X8, 0x0, 0x2988490
+	0x02988464 ADRP X0, 0x3640000
+	0x02988468 LDR X0, [X0 + 0x260]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+52]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Void set_starter_altProto(System.Int32 value)
+
+Disassembly:
+	0x0298846C BL 0x259CE10
+	0x02988470 ADRP X0, 0x3640000
+	0x02988474 LDR X0, [X0 + 0x270]
+	0x02988478 BL 0x259CE10
+	0x0298847C ADRP X0, 0x3640000
+	0x02988480 LDR X0, [X0 + 0x268]
+	0x02988484 BL 0x259CE10
+	0x02988488 MOVZ W8, 0x1
+	0x0298848C STRB W8, [X23 + 0x93A]
+	0x02988490 LDR X1, [X24]
+	0x02988494 MOV X0, X20
+	0x02988498 BL 0x3657748
+	0x0298849C LDR X8, [X22]
+	0x029884A0 MOV X20, X0
+	0x029884A4 MOV X0, X8
+	0x029884A8 BL 0x259D098
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Move X19, X0
+	005 Add X8, X31, 24
+	006 Move W0, W1
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+40]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+16], W8
+	012 Move [X31], V0
+	013 Move [X19+52], W8
+	014 Move [X19+36], V0
+	015 Move X30, [X31+48]
+	016 Move X19, [X31+56]
+	017 Add X31, X31, 64
+	018 Return 
+
+Method: System.Int32 get_add_smallProto()
+
+Disassembly:
+	0x029884AC LDR X2, [X21]
+	0x029884B0 MOV X1, X20
+	0x029884B4 MOV X21, X0
+	0x029884B8 BL 0x45F29D0
+	0x029884BC STR X21, [X19 + 0x18]!
+	0x029884C0 MOV X0, X19
+	0x029884C4 MOV X1, X21
+	0x029884C8 LDP X20, X19, [X31 + 0x30]
+	0x029884CC LDP X22, X21, [X31 + 0x20]
+	0x029884D0 LDP X24, X23, [X31 + 0x10]
+	0x029884D4 LDR X30, [X31], #0x40
+	0x029884D8 B 0x259CDBC
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+72]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Void set_add_smallProto(System.Int32 value)
+
+Disassembly:
+	0x029884DC STP X30, X21, [X31 - 0x20]!
+	0x029884E0 STP X20, X19, [X31 + 0x10]
+	0x029884E4 ADRP X21, 0x3A98000
+	0x029884E8 ADRP X20, 0x3640000
+	0x029884EC LDRB W8, [X21 + 0x93B]
+	0x029884F0 LDR X20, [X20 + 0x258]
+	0x029884F4 MOV X19, X0
+	0x029884F8 TBNZ X8, 0x0, 0x2988510
+	0x029884FC ADRP X0, 0x3640000
+	0x02988500 LDR X0, [X0 + 0x258]
+	0x02988504 BL 0x259CE10
+	0x02988508 MOVZ W8, 0x1
+	0x0298850C STRB W8, [X21 + 0x93B]
+	0x02988510 LDR X0, [X19 + 0x20]
+	0x02988514 LDR X1, [X20]
+	0x02988518 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Move X19, X0
+	005 Add X8, X31, 24
+	006 Move W0, W1
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+40]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+16], W8
+	012 Move [X31], V0
+	013 Move [X19+72], W8
+	014 Move [X19+56], V0
+	015 Move X30, [X31+48]
+	016 Move X19, [X31+56]
+	017 Add X31, X31, 64
+	018 Return 
+
+Method: System.Int32 get_add_bigProto()
+
+Disassembly:
+	0x0298851C LDP X30, X21, [X31], #0x20
+	0x02988520 B 0x3657AE0
+	0x02988524 STR X30, [X31 - 0x40]!
+	0x02988528 STP X24, X23, [X31 + 0x10]
+	0x0298852C STP X22, X21, [X31 + 0x20]
+	0x02988530 STP X20, X19, [X31 + 0x30]
+	0x02988534 ADRP X23, 0x3A98000
+	0x02988538 ADRP X24, 0x3640000
+	0x0298853C ADRP X22, 0x3640000
+	0x02988540 ADRP X21, 0x3640000
+	0x02988544 LDRB W8, [X23 + 0x93C]
+	0x02988548 LDR X24, [X24 + 0x260]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+92]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Void set_add_bigProto(System.Int32 value)
+
+Disassembly:
+	0x0298854C LDR X22, [X22 + 0x268]
+	0x02988550 LDR X21, [X21 + 0x270]
+	0x02988554 MOV X20, X1
+	0x02988558 MOV X19, X0
+	0x0298855C TBNZ X8, 0x0, 0x298858C
+	0x02988560 ADRP X0, 0x3640000
+	0x02988564 LDR X0, [X0 + 0x260]
+	0x02988568 BL 0x259CE10
+	0x0298856C ADRP X0, 0x3640000
+	0x02988570 LDR X0, [X0 + 0x270]
+	0x02988574 BL 0x259CE10
+	0x02988578 ADRP X0, 0x3640000
+	0x0298857C LDR X0, [X0 + 0x268]
+	0x02988580 BL 0x259CE10
+	0x02988584 MOVZ W8, 0x1
+	0x02988588 STRB W8, [X23 + 0x93C]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Move X19, X0
+	005 Add X8, X31, 24
+	006 Move W0, W1
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+40]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+16], W8
+	012 Move [X31], V0
+	013 Move [X19+92], W8
+	014 Move [X19+76], V0
+	015 Move X30, [X31+48]
+	016 Move X19, [X31+56]
+	017 Add X31, X31, 64
+	018 Return 
+
+Method: System.Int32 get_mainCycleProto()
+
+Disassembly:
+	0x0298858C LDR X1, [X24]
+	0x02988590 MOV X0, X20
+	0x02988594 BL 0x3657748
+	0x02988598 LDR X8, [X22]
+	0x0298859C MOV X20, X0
+	0x029885A0 MOV X0, X8
+	0x029885A4 BL 0x259D098
+	0x029885A8 LDR X2, [X21]
+	0x029885AC MOV X1, X20
+	0x029885B0 MOV X21, X0
+	0x029885B4 BL 0x45F29D0
+	0x029885B8 STR X21, [X19 + 0x20]!
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+112]
+	004 Move V0, [X0+6]
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Void set_mainCycleProto(System.Int32 value)
+
+Disassembly:
+	0x029885BC MOV X0, X19
+	0x029885C0 MOV X1, X21
+	0x029885C4 LDP X20, X19, [X31 + 0x30]
+	0x029885C8 LDP X22, X21, [X31 + 0x20]
+	0x029885CC LDP X24, X23, [X31 + 0x10]
+	0x029885D0 LDR X30, [X31], #0x40
+	0x029885D4 B 0x259CDBC
+	0x029885D8 STR X30, [X31 - 0x40]!
+	0x029885DC STP X24, X23, [X31 + 0x10]
+	0x029885E0 STP X22, X21, [X31 + 0x20]
+	0x029885E4 STP X20, X19, [X31 + 0x30]
+	0x029885E8 ADRP X23, 0x3A98000
+	0x029885EC ADRP X24, 0x363E000
+	0x029885F0 ADRP X20, 0x363E000
+	0x029885F4 ADRP X22, 0x3640000
+	0x029885F8 ADRP X21, 0x3640000
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Move X19, X0
+	005 Add X8, X31, 24
+	006 Move W0, W1
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+40]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+16], W8
+	012 Move [X31], V0
+	013 Move [X19+112], W8
+	014 Move [X19+6], V0
+	015 Move X30, [X31+48]
+	016 Move X19, [X31+56]
+	017 Add X31, X31, 64
+	018 Return 
+

@@ -1,0 +1,56 @@
+Type: UnityEngine.Rendering.MinFloatParameter
+
+Method: System.Single get_value()
+
+Disassembly:
+	0x058DE2E8 CBZ X0, 0x58DE378
+	0x058DE2EC MOV X1, X31
+
+ISIL:
+	001 Move S0, [X0+20]
+	002 Return V0
+
+Method: System.Void set_value(System.Single value)
+
+Disassembly:
+	0x058DE2F0 MOV V11.16B, V3.16B
+	0x058DE2F4 BL 0x5BED420
+	0x058DE2F8 LDR X19, [X19 + 0x28]
+	0x058DE2FC CBZ X19, 0x58DE378
+	0x058DE300 FSUB S1, S9, S8
+
+ISIL:
+	001 Move S1, [X0+24]
+	002 NotImplemented "Instruction FCMP not yet implemented."
+	003 NotImplemented "Instruction FCSEL not yet implemented."
+	004 Move [X0+20], S0
+	005 Return 
+
+Method: System.Void .ctor(System.Single value, System.Single min, System.Boolean overrideState = False)
+
+Disassembly:
+	0x058DE304 FSUB S2, S10, S11
+	0x058DE308 FDIV S1, S1, S2
+	0x058DE30C FMOV S9, 1
+	0x058DE310 FSUB S0, S0, S1
+	0x058DE314 FMIN S1, S0, S9
+	0x058DE318 FCMP S0, 0x0
+	0x058DE31C FMOV S10, W31
+	0x058DE320 MOV X0, X19
+	0x058DE324 MOV X1, X31
+	0x058DE328 FCSEL S11, S1, S10, PL
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 And W1, W1, 1
+	005 Move V8, V1
+	006 Move X19, X0
+	007 Call FloatParameter..ctor, X0, V0, X1
+	008 Move [X19+24], S8
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move V8, [X31+32]
+	012 Return 
+

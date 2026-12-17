@@ -1,0 +1,39 @@
+Type: BlackDeck.Feature.BillingService.PurchaseInventory+<>c__DisplayClass7_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03351498 LDR X0, [X0 + 0x210]
+	0x0335149C BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetInventoryItemByTransactionId>b__0(BlackDeck.NetworkInventoryItem x)
+
+Disassembly:
+	0x033514A0 ADRP X0, 0x2CA5000
+	0x033514A4 LDR X0, [X0 + 0x948]
+	0x033514A8 BL 0x259CE10
+	0x033514AC ADRP X0, 0x2C65000
+	0x033514B0 LDR X0, [X0 + 0xB60]
+	0x033514B4 BL 0x259CE10
+	0x033514B8 ADRP X0, 0x2CA5000
+	0x033514BC LDR X0, [X0 + 0x950]
+	0x033514C0 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+16]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

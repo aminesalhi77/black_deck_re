@@ -1,0 +1,130 @@
+Type: System.Threading.ReaderWriterLockSlim+TimeoutTracker
+
+Method: System.Void .ctor(System.Int32 millisecondsTimeout)
+
+Disassembly:
+	0x052C7F18 STR X8, [X19 + 0x18]
+	0x052C7F1C B 0x52C7F34
+	0x052C7F20 CBZ X20, 0x52C7F50
+	0x052C7F24 LDR X8, [X19 + 0x10]
+	0x052C7F28 LDR X9, [X19 + 0x20]
+	0x052C7F2C STR X8, [X19 + 0x18]
+	0x052C7F30 STR X9, [X19 + 0x40]
+	0x052C7F34 ADRP X8, 0xFFFFFFFFFD26C000
+	0x052C7F38 ADD X8, X8, 0x9D4
+	0x052C7F3C STR X8, [X19 + 0x38]
+	0x052C7F40 LDP X20, X19, [X31 + 0x20]
+	0x052C7F44 LDP X22, X21, [X31 + 0x10]
+	0x052C7F48 LDR X30, [X31], #0x30
+	0x052C7F4C RET
+	0x052C7F50 ADRP X1, 0xFFFFFFFFFBD2A000
+	0x052C7F54 ADD X1, X1, 0xF58
+	0x052C7F58 MOV X0, X31
+	0x052C7F5C BL 0x259D0C0
+	0x052C7F60 MOV X1, X31
+	0x052C7F64 BL 0x259CF74
+	0x052C7F68 LDP X8, X9, [X31]
+	0x052C7F6C LDR X10, [X0 + 0x18]
+	0x052C7F70 LDR X11, [X0 + 0x28]
+	0x052C7F74 LDR X0, [X0 + 0x40]
+	0x052C7F78 STR X8, [X31]
+	0x052C7F7C STP X9, X11, [X31 + 0x8]
+	0x052C7F80 BR X10
+	0x052C7F84 STR X30, [X31 - 0x30]!
+	0x052C7F88 STP X22, X21, [X31 + 0x10]
+	0x052C7F8C STP X20, X19, [X31 + 0x20]
+	0x052C7F90 LDR X8, [X2 + 0x8]
+	0x052C7F94 MOV X19, X0
+	0x052C7F98 STR X2, [X0 + 0x28]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Add W31, W1, 2
+	004 Add W8, W1, 1
+	005 Move X19, X0
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Move [X0], W1
+	008 Move W0, W31
+	009 Move X0, X31
+	010 Call Environment.get_TickCount
+	011 Move [X19+4], W0
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return 
+	015 Move X0, [0xCF3348]
+	016 Call 0x25A0E24
+	017 Call 0x25A1098
+	018 Move X19, X0
+	019 Move X0, [0xD53B18]
+	020 Call 0x25A0E24
+	021 Move X1, X0
+	022 Move X0, X19
+	023 Move X2, X31
+	024 Call ArgumentOutOfRangeException..ctor, X0, X1
+	025 Move X0, [0xD706A0]
+	026 Call 0x25A0E24
+	027 Move X1, X0
+	028 Move X0, X19
+	029 Call 0x25A0F74
+
+Method: System.Int32 get_RemainingMilliseconds()
+
+Disassembly:
+	0x052C9288 ADD X8, X8, 0x94C
+	0x052C928C STR X8, [X19 + 0x38]
+	0x052C9290 LDP X20, X19, [X31 + 0x20]
+	0x052C9294 LDP X22, X21, [X31 + 0x10]
+	0x052C9298 LDR X30, [X31], #0x30
+	0x052C929C RET
+	0x052C92A0 ADRP X1, 0xFFFFFFFFFBD28000
+	0x052C92A4 ADD X1, X1, 0xF58
+	0x052C92A8 MOV X0, X31
+	0x052C92AC BL 0x259D0C0
+	0x052C92B0 MOV X1, X31
+	0x052C92B4 BL 0x259CF74
+	0x052C92B8 LDR X8, [X0 + 0x40]
+	0x052C92BC LDR X4, [X0 + 0x18]
+	0x052C92C0 LDR X3, [X0 + 0x28]
+	0x052C92C4 MOV X0, X8
+	0x052C92C8 BR X4
+	0x052C92CC STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move W0, [X0]
+	005 Add W31, W0, 1
+	006 Compare W0, 0
+	007 JumpIfEqual {16}
+	008 Move X0, X31
+	009 Call Environment.get_TickCount
+	010 Move W8, [X19+4]
+	011 Subtract W8, W0, W8
+	012 Move W9, [X19]
+	013 Subtract W8, W9, W8
+	014 NotImplemented "Instruction CSEL not yet implemented."
+	015 Move W0, W31
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Return X0
+
+Method: System.Boolean get_IsExpired()
+
+Disassembly:
+	0x052C8330 ADRP X1, 0xFFFFFFFFFBD29000
+	0x052C8334 ADD X1, X1, 0xF58
+	0x052C8338 MOV X0, X31
+	0x052C833C BL 0x259D0C0
+	0x052C8340 MOV X1, X31
+	0x052C8344 BL 0x259CF74
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call TimeoutTracker.get_RemainingMilliseconds, X0
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 Move X30, [X31+16]
+	006 Return X0
+

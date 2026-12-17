@@ -1,0 +1,117 @@
+Type: BlackDeck.Data.CardEvolveRequestHandler+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A500A4 MOVZ W8, 0x1
+	0x02A500A8 STRB W8, [X20 + 0xE05]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__0(BlackDeck.IDeckCard x)
+
+Disassembly:
+	0x02A500FC B 0x2A5010C
+	0x02A50100 LDRSW X9, [X10]
+	0x02A50104 ADD X8, X8, X9, 0x4, LSL
+	0x02A50108 ADD X0, X8, 0x138
+	0x02A5010C LDP X8, X1, [X0]
+	0x02A50110 ADRP X23, 0x3566000
+	0x02A50114 LDR X23, [X23 + 0x88]
+	0x02A50118 MOV X0, X20
+	0x02A5011C BLR X8
+	0x02A50120 MOV X20, X0
+	0x02A50124 CBZ X0, 0x2A50398
+	0x02A50128 ADRP X24, 0x3566000
+	0x02A5012C ADRP X25, 0x3567000
+	0x02A50130 ADRP X26, 0x3572000
+	0x02A50134 LDR X24, [X24 + 0x9D8]
+	0x02A50138 LDR X25, [X25 + 0x9C8]
+	0x02A5013C LDR X26, [X26 + 0xE60]
+	0x02A50140 LDR X8, [X20]
+	0x02A50144 LDR X1, [X24]
+	0x02A50148 LDRH W9, [X8 + 0x12E]
+	0x02A5014C CBZ X9, 0x2A50170
+	0x02A50150 LDR X10, [X8 + 0xB0]
+	0x02A50154 ADD X10, X10, 0x8
+	0x02A50158 LDUR X11, [X10 - 0x8]
+	0x02A5015C CMP X11, X1
+	0x02A50160 B.EQ 0x2A50180
+	0x02A50164 SUBS X9, X9, 0x1
+	0x02A50168 ADD X10, X10, 0x10
+	0x02A5016C B.NE 0x2A50158
+	0x02A50170 MOV X0, X20
+	0x02A50174 MOV W2, W31
+	0x02A50178 BL 0x25F4600
+	0x02A5017C B 0x2A5018C
+	0x02A50180 LDRSW X9, [X10]
+	0x02A50184 ADD X8, X8, X9, 0x4, LSL
+	0x02A50188 ADD X0, X8, 0x138
+	0x02A5018C LDP X8, X1, [X0]
+	0x02A50190 MOV X0, X20
+	0x02A50194 BLR X8
+	0x02A50198 TBZ X0, 0x0, 0x2A50278
+	0x02A5019C LDR X8, [X20]
+	0x02A501A0 LDR X1, [X25]
+	0x02A501A4 LDRH W9, [X8 + 0x12E]
+	0x02A501A8 CBZ X9, 0x2A501CC
+	0x02A501AC LDR X10, [X8 + 0xB0]
+	0x02A501B0 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x39D4DFD]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x356D6F8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+3581], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {52}
+	018 Move X8, [X20]
+	019 Move X10, [0x356D6F8]
+	020 NotImplemented "Instruction LDRH not yet implemented."
+	021 Move X1, [X10]
+	022 Compare X9, 0
+	023 JumpIfEqual {30}
+	024 Move X10, [X8+176]
+	025 Add X10, X10, 8
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Subtract X9, X9, 1
+	029 Add X10, X10, 16
+	030 Move W2, 3
+	031 Move X0, X20
+	032 Call 0x25F8600
+	033 Move W9, [X10]
+	034 Add W9, W9, 3
+	035 Add X8, X8, W9
+	036 Add X0, X8, 312
+	037 Move X8, [X0]
+	038 Move X1, [X0+8]
+	039 Move X0, X20
+	040 NotImplemented "Instruction BLR not yet implemented."
+	041 Move X8, [X19+16]
+	042 Compare X8, 0
+	043 JumpIfEqual {52}
+	044 Move X1, [X8+72]
+	045 Move X20, [X31+16]
+	046 Move X19, [X31+24]
+	047 Move X2, X31
+	048 Move X30, [X31+32]
+	049 Move X21, [X31+40]
+	050 Call String.op_Equality, X0, X1
+	051 Return X0
+	052 Call 0x25A10A4
+

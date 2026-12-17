@@ -1,0 +1,234 @@
+Type: TMPro.TMP_GlyphPairAdjustmentRecord
+
+Method: TMPro.TMP_GlyphAdjustmentRecord get_firstAdjustmentRecord()
+
+Disassembly:
+	0x0593D53C CSEL W8, W8, W0, LT
+	0x0593D540 STR W8, [X19 + 0x238]
+	0x0593D544 B 0x593D588
+	0x0593D548 STR W20, [X19 + 0x234]
+	0x0593D54C MOV X0, X19
+
+ISIL:
+	001 Move W9, [X0+32]
+	002 Move V0, [X0+1]
+	003 Move [X8+16], W9
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void set_firstAdjustmentRecord(TMPro.TMP_GlyphAdjustmentRecord value)
+
+Disassembly:
+	0x0593D550 BL 0x5939800
+	0x0593D554 ADDS W8, W0, W20
+	0x0593D558 STR W8, [X19 + 0x238]
+	0x0593D55C B.MI 0x593D57C
+	0x0593D560 LDR X9, [X19 + 0x220]
+
+ISIL:
+	001 Move W8, [X1+16]
+	002 Move V0, [X1]
+	003 Move [X0+32], W8
+	004 Move [X0+1], V0
+	005 Return 
+
+Method: TMPro.TMP_GlyphAdjustmentRecord get_secondAdjustmentRecord()
+
+Disassembly:
+	0x0593D564 CBZ X9, 0x593D598
+	0x0593D568 LDR W9, [X9 + 0x10]
+	0x0593D56C CMP W9, W8
+	0x0593D570 B.GE 0x593D588
+	0x0593D574 STR W9, [X19 + 0x238]
+
+ISIL:
+	001 Move W9, [X0+52]
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 Move [X8+16], W9
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void set_secondAdjustmentRecord(TMPro.TMP_GlyphAdjustmentRecord value)
+
+Disassembly:
+	0x0593D578 B 0x593D588
+	0x0593D57C STR W31, [X19 + 0x238]
+	0x0593D580 B 0x593D588
+	0x0593D584 STR X31, [X8]
+	0x0593D588 MOV X0, X19
+
+ISIL:
+	001 Move W8, [X1+16]
+	002 Move V0, [X1]
+	003 Move [X0+52], W8
+	004 Move [X0+36], V0
+	005 Return 
+
+Method: TMPro.FontFeatureLookupFlags get_featureLookupFlags()
+
+Disassembly:
+	0x0593D58C LDP X20, X19, [X31 + 0x10]
+	0x0593D590 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_featureLookupFlags(TMPro.FontFeatureLookupFlags value)
+
+Disassembly:
+	0x0593D594 B 0x593A214
+	0x0593D598 BL 0x259D0A4
+
+ISIL:
+	001 Move [X0+56], W1
+	002 Return 
+
+Method: System.Void .ctor(TMPro.TMP_GlyphAdjustmentRecord firstAdjustmentRecord, TMPro.TMP_GlyphAdjustmentRecord secondAdjustmentRecord)
+
+Disassembly:
+	0x0593ABF4 LDR S1, [X0 + 0x210]
+	0x0593ABF8 LDR S2, [X0 + 0x214]
+	0x0593ABFC LDR S3, [X0 + 0x218]
+	0x0593AC00 RET
+	0x0593AC04 STP X30, X19, [X31 - 0x10]!
+	0x0593AC08 MOV X19, X0
+	0x0593AC0C ADD X0, X0, 0x20C
+	0x0593AC10 MOV X1, X31
+	0x0593AC14 BL 0x595B728
+	0x0593AC18 TBZ X0, 0x0, 0x593AC28
+	0x0593AC1C MOV X0, X19
+	0x0593AC20 LDP X30, X19, [X31], #0x10
+	0x0593AC24 B 0x593A8B4
+	0x0593AC28 LDP X30, X19, [X31], #0x10
+	0x0593AC2C RET
+	0x0593AC30 LDR X0, [X0 + 0x1B0]
+	0x0593AC34 RET
+	0x0593AC38 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move W8, [X20+16]
+	011 Move V0, [X20]
+	012 Move [X21+32], W8
+	013 Move [X21+1], V0
+	014 Move V0, [X19]
+	015 Move W8, [X19+16]
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move [X21+36], V0
+	019 Move [X21+52], W8
+	020 Move [X21+56], W31
+	021 Move X30, [X31+32]
+	022 Move X21, [X31+40]
+	023 Return 
+
+Method: System.Void .ctor(UnityEngine.TextCore.LowLevel.GlyphPairAdjustmentRecord glyphPairAdjustmentRecord)
+
+Disassembly:
+	0x0593A138 CMP X21, 0x0
+	0x0593A13C LDR X8, [X8]
+	0x0593A140 CSEL X0, X8, X21, EQ
+	0x0593A144 CBZ X0, 0x593A208
+	0x0593A148 ADRP X8, 0x67B000
+	0x0593A14C LDR X8, [X8 + 0xA30]
+	0x0593A150 ADRP X9, 0x708000
+	0x0593A154 MOV X3, X31
+	0x0593A158 ADD X21, X20, 0x220
+	0x0593A15C LDR X8, [X8]
+	0x0593A160 LDR X8, [X8 + 0xB8]
+	0x0593A164 LDR X9, [X9 + 0x118]
+	0x0593A168 LDR X2, [X8]
+	0x0593A16C LDR X1, [X9]
+	0x0593A170 BL 0x4C6476C
+	0x0593A174 MOV X1, X0
+	0x0593A178 STR X0, [X20 + 0x220]
+	0x0593A17C MOV X0, X21
+	0x0593A180 BL 0x259CDBC
+	0x0593A184 LDR X0, [X20 + 0x100]
+	0x0593A188 CBZ X0, 0x593A198
+	0x0593A18C LDR X1, [X21]
+	0x0593A190 MOV X2, X31
+	0x0593A194 BL 0x59E18B4
+	0x0593A198 LDR X8, [X20 + 0x220]
+	0x0593A19C CBZ X8, 0x593A208
+	0x0593A1A0 LDR W9, [X20 + 0x234]
+	0x0593A1A4 LDR W8, [X8 + 0x10]
+	0x0593A1A8 CMP W9, W8
+	0x0593A1AC B.LE 0x593A1BC
+	0x0593A1B0 STR W8, [X20 + 0x238]
+	0x0593A1B4 STR W8, [X20 + 0x234]
+	0x0593A1B8 B 0x593A1CC
+	0x0593A1BC LDR W9, [X20 + 0x238]
+	0x0593A1C0 CMP W9, W8
+	0x0593A1C4 B.LE 0x593A1CC
+	0x0593A1C8 STR W8, [X20 + 0x238]
+	0x0593A1CC MOVZ W8, 0x1
+	0x0593A1D0 MOV X0, X20
+	0x0593A1D4 STRB W8, [X20 + 0x2EB]
+	0x0593A1D8 STRB W8, [X20 + 0x2AA]
+	0x0593A1DC BL 0x593A214
+	0x0593A1E0 TBZ X19, 0x0, 0x593A1F8
+	0x0593A1E4 MOV X0, X20
+	0x0593A1E8 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 128
+	002 Move [X31+96], X30
+	003 Move [X31+112], X20
+	004 Move [X31+120], X19
+	005 Move X19, X1
+	006 Move X1, X31
+	007 Move X20, X0
+	008 Call Object..ctor, X0
+	009 Add X8, X31, 72
+	010 Move X0, X19
+	011 Move X1, X31
+	012 Call GlyphPairAdjustmentRecord.get_firstAdjustmentRecord, X0
+	013 NotImplemented "Instruction LDUR not yet implemented."
+	014 Move W8, [X31+88]
+	015 Add X0, X31, 72
+	016 Add X1, X31, 48
+	017 Move [X31+72], X31
+	018 Move [X31+80], X31
+	019 Move [X31+3], V0
+	020 Move [X31+64], W8
+	021 Move [X31+88], W31
+	022 Call TMP_GlyphAdjustmentRecord..ctor, X0, X1
+	023 Move W8, [X31+88]
+	024 NotImplemented "Instruction LDUR not yet implemented."
+	025 Move X0, X19
+	026 Move X1, X31
+	027 Move [X20+32], W8
+	028 Add X8, X31, 24
+	029 Move [X20+1], V0
+	030 Call GlyphPairAdjustmentRecord.get_secondAdjustmentRecord, X0
+	031 NotImplemented "Instruction LDUR not yet implemented."
+	032 Move W8, [X31+40]
+	033 Add X0, X31, 24
+	034 Add X1, X31, 0
+	035 Move [X31+24], X31
+	036 Move [X31+32], X31
+	037 Move [X31], V0
+	038 Move [X31+16], W8
+	039 Move [X31+40], W31
+	040 Call TMP_GlyphAdjustmentRecord..ctor, X0, X1
+	041 NotImplemented "Instruction LDUR not yet implemented."
+	042 Move W8, [X31+40]
+	043 Move X30, [X31+96]
+	044 Move [X20+36], V0
+	045 Move [X20+52], W8
+	046 Move [X20+56], W31
+	047 Move X20, [X31+112]
+	048 Move X19, [X31+120]
+	049 Add X31, X31, 128
+	050 Return 
+

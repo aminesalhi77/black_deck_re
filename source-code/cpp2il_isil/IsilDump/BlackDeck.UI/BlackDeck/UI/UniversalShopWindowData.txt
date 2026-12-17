@@ -1,0 +1,67 @@
+Type: BlackDeck.UI.UniversalShopWindowData
+
+Method: System.Func`1<System.DateTime> get_GetRefreshTime()
+
+Disassembly:
+	0x031B312C LDR X1, [X21]
+	0x031B3130 MOV X2, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_ShopId()
+
+Disassembly:
+	0x031B3134 MOV X21, X0
+	0x031B3138 BL 0x4D1D88C
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.String shopId, System.Func`1<System.DateTime> getRefreshTime = null)
+
+Disassembly:
+	0x031B313C CBZ X20, 0x31B38B8
+	0x031B3140 ADRP X27, 0x2E03000
+	0x031B3144 ADRP X26, 0x2E03000
+	0x031B3148 LDR X27, [X27 + 0xB60]
+	0x031B314C LDR X26, [X26 + 0x50]
+	0x031B3150 MOV X0, X20
+	0x031B3154 MOV X1, X21
+	0x031B3158 MOV X2, X31
+	0x031B315C BL 0x329B164
+	0x031B3160 LDR X0, [X27]
+	0x031B3164 LDR X20, [X19 + 0x130]
+	0x031B3168 LDR W8, [X0 + 0xE0]
+	0x031B316C CBNZ W8, 0x31B3178
+	0x031B3170 BL 0x259CF84
+	0x031B3174 LDR X0, [X27]
+	0x031B3178 LDR X8, [X0 + 0xB8]
+	0x031B317C LDR X0, [X26]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call WindowData..ctor, X0
+	010 Move X0, X21
+	011 Move [X0+24], X20
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+16], X19
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X0, X21
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call 0x25A0DBC
+	022 Return 
+

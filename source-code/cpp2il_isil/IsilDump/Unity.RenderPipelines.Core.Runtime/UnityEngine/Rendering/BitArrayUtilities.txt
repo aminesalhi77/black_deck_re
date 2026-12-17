@@ -1,0 +1,323 @@
+Type: UnityEngine.Rendering.BitArrayUtilities
+
+Method: System.Boolean Get8(System.UInt32 index, System.Byte data)
+
+Disassembly:
+	0x058C999C MOV X24, X0
+	0x058C99A0 TBNZ X8, 0x0, 0x58C99B8
+	0x058C99A4 ADRP X0, 0x734000
+	0x058C99A8 LDR X0, [X0 + 0x40]
+
+ISIL:
+	001 And W8, W1, 255
+	002 NotImplemented "Instruction LSRV not yet implemented."
+	003 And W0, W8, 1
+	004 Return X0
+
+Method: System.Boolean Get16(System.UInt32 index, System.UInt16 data)
+
+Disassembly:
+	0x058C9EC0 STR X9, [X31 + 0x50]
+	0x058C9EC4 STP V1, V0, [X31 + 0x30]
+	0x058C9EC8 LDR W8, [X0 + 0xE0]
+	0x058C9ECC CBNZ W8, 0x58C9ED4
+
+ISIL:
+	001 And W8, W1, 0xFFFF
+	002 NotImplemented "Instruction LSRV not yet implemented."
+	003 And W0, W8, 1
+	004 Return X0
+
+Method: System.Boolean Get32(System.UInt32 index, System.UInt32 data)
+
+Disassembly:
+	0x058CA444 LDP D9, D8, [X31 + 0x30]
+	0x058CA448 LDP D11, D10, [X31 + 0x20]
+	0x058CA44C LDP D13, D12, [X31 + 0x10]
+
+ISIL:
+	001 NotImplemented "Instruction LSRV not yet implemented."
+	002 And W0, W8, 1
+	003 Return X0
+
+Method: System.Boolean Get64(System.UInt32 index, System.UInt64 data)
+
+Disassembly:
+	0x058CA950 TBNZ X8, 0x0, 0x58CA974
+	0x058CA954 ADRP X0, 0x788000
+	0x058CA958 LDR X0, [X0 + 0xAA8]
+
+ISIL:
+	001 NotImplemented "Instruction LSRV not yet implemented."
+	002 And W0, W8, 1
+	003 Return X0
+
+Method: System.Boolean Get128(System.UInt32 index, System.UInt64 data1, System.UInt64 data2)
+
+Disassembly:
+	0x058CAF1C LDR X0, [X0 + 0xCC0]
+	0x058CAF20 BL 0x259CE10
+	0x058CAF24 ADRP X0, 0x788000
+	0x058CAF28 LDR X0, [X0 + 0xCD8]
+	0x058CAF2C BL 0x259CE10
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSEL not yet implemented."
+	003 NotImplemented "Instruction LSRV not yet implemented."
+	004 And W0, W8, 1
+	005 Return X0
+
+Method: System.Boolean Get256(System.UInt32 index, System.UInt64 data1, System.UInt64 data2, System.UInt64 data3, System.UInt64 data4)
+
+Disassembly:
+	0x058CB73C STP X9, X8, [X31]
+	0x058CB740 BL 0x59C9EF0
+	0x058CB744 LDR X8, [X19]
+	0x058CB748 LDP V1, V0, [X31 + 0x80]
+	0x058CB74C LDP V3, V2, [X31 + 0x60]
+	0x058CB750 ADRP X10, 0xFFFFFFFFFB6FD000
+	0x058CB754 LDR X8, [X8 + 0xB8]
+	0x058CB758 MOVZ X9, 0xD8C3
+	0x058CB75C MOVK X9, 0x3D420000
+	0x058CB760 MOVK X9, 0x74B8
+	0x058CB764 STP V1, V0, [X8 + 0xE0]
+	0x058CB768 MOVI V0.2D, 0x0
+	0x058CB76C STP V3, V2, [X8 + 0xC0]
+	0x058CB770 STP V0, V0, [X31 + 0x40]
+	0x058CB774 STP V0, V0, [X31 + 0x20]
+
+ISIL:
+	001 Subtract W8, W0, 128
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 And W8, W0, 63
+	004 Subtract W8, W0, 64
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSEL not yet implemented."
+	007 NotImplemented "Instruction CSEL not yet implemented."
+	008 Move X4, X3
+	009 NotImplemented "Instruction LSRV not yet implemented."
+	010 And W0, W8, 1
+	011 Return X0
+
+Method: System.Void Set8(System.UInt32 index, ref System.Byte data, System.Boolean value)
+
+Disassembly:
+	0x058C99D0 MOV W2, W22
+	0x058C99D4 MOV W3, W21
+	0x058C99D8 MOV W4, W20
+	0x058C99DC MOV W5, W19
+	0x058C99E0 LDP X20, X19, [X31 + 0x40]
+	0x058C99E4 LDP X22, X21, [X31 + 0x30]
+	0x058C99E8 LDP X24, X23, [X31 + 0x20]
+	0x058C99EC LDP X26, X25, [X31 + 0x10]
+	0x058C99F0 FMOV S0, W31
+
+ISIL:
+	001 Move W8, [X1]
+	002 Move W9, 1
+	003 NotImplemented "Instruction LSLV not yet implemented."
+	004 And W31, W2, 1
+	005 Or W10, W9, W8
+	006 NotImplemented "Instruction BIC not yet implemented."
+	007 NotImplemented "Instruction CSEL not yet implemented."
+	008 Move [X1], W8
+	009 Return 
+
+Method: System.Void Set16(System.UInt32 index, ref System.UInt16 data, System.Boolean value)
+
+Disassembly:
+	0x058C9EF4 MOV W6, W19
+	0x058C9EF8 STP V0, V1, [X31]
+	0x058C9EFC STR X8, [X31 + 0x20]
+	0x058C9F00 BL 0x58CDA10
+	0x058C9F04 MOV X0, X24
+	0x058C9F08 MOV X1, X23
+	0x058C9F0C MOV W2, W20
+	0x058C9F10 MOV V0.16B, V11.16B
+	0x058C9F14 MOV V1.16B, V10.16B
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Move W9, 1
+	003 NotImplemented "Instruction LSLV not yet implemented."
+	004 And W31, W2, 1
+	005 Or W10, W9, W8
+	006 NotImplemented "Instruction BIC not yet implemented."
+	007 NotImplemented "Instruction CSEL not yet implemented."
+	008 NotImplemented "Instruction STRH not yet implemented."
+	009 Return 
+
+Method: System.Void Set32(System.UInt32 index, ref System.UInt32 data, System.Boolean value)
+
+Disassembly:
+	0x058CA474 STP X24, X23, [X31 + 0x60]
+	0x058CA478 STP X22, X21, [X31 + 0x70]
+	0x058CA47C STP X20, X19, [X31 + 0x80]
+	0x058CA480 STP S0, S1, [X31 + 0x48]
+	0x058CA484 ADRP X24, 0xB67000
+	0x058CA488 ADRP X25, 0x788000
+	0x058CA48C LDP S11, S10, [X31 + 0x98]
+	0x058CA490 LDRB W8, [X24 + 0xBE0]
+	0x058CA494 LDP S13, S12, [X31 + 0x90]
+
+ISIL:
+	001 Move W8, [X1]
+	002 Move W9, 1
+	003 NotImplemented "Instruction LSLV not yet implemented."
+	004 And W31, W2, 1
+	005 Or W10, W8, W9
+	006 NotImplemented "Instruction BIC not yet implemented."
+	007 NotImplemented "Instruction CSEL not yet implemented."
+	008 Move [X1], W8
+	009 Return 
+
+Method: System.Void Set64(System.UInt32 index, ref System.UInt64 data, System.Boolean value)
+
+Disassembly:
+	0x058CA980 LDR X25, [X25 + 0xAA8]
+	0x058CA984 CBNZ W8, 0x58CA990
+	0x058CA988 BL 0x259CF84
+	0x058CA98C LDR X0, [X24]
+	0x058CA990 LDR X8, [X25]
+	0x058CA994 LDR X9, [X0 + 0xB8]
+	0x058CA998 LDR W10, [X8 + 0xE0]
+	0x058CA99C LDR X23, [X9 + 0x20]
+	0x058CA9A0 CBNZ W10, 0x58CA9AC
+
+ISIL:
+	001 Move X8, [X1]
+	002 Move W9, 1
+	003 NotImplemented "Instruction LSLV not yet implemented."
+	004 And W31, W2, 1
+	005 Or X10, X8, X9
+	006 NotImplemented "Instruction BIC not yet implemented."
+	007 NotImplemented "Instruction CSEL not yet implemented."
+	008 Move [X1], X8
+	009 Return 
+
+Method: System.Void Set128(System.UInt32 index, ref System.UInt64 data1, ref System.UInt64 data2, System.Boolean value)
+
+Disassembly:
+	0x058CAF60 ADRP X0, 0x788000
+	0x058CAF64 LDR X0, [X0 + 0xCB0]
+	0x058CAF68 BL 0x259CE10
+	0x058CAF6C ADRP X0, 0x788000
+	0x058CAF70 LDR X0, [X0 + 0xCD0]
+	0x058CAF74 BL 0x259CE10
+	0x058CAF78 MOVZ W8, 0x1
+	0x058CAF7C STRB W8, [X28 + 0xBEC]
+	0x058CAF80 LDR X0, [X29]
+	0x058CAF84 MOV X1, X31
+	0x058CAF88 BL 0x59A5904
+	0x058CAF8C LDR X8, [X19]
+	0x058CAF90 MOV X1, X31
+	0x058CAF94 LDR X8, [X8 + 0xB8]
+	0x058CAF98 STR W0, [X8]
+	0x058CAF9C LDR X0, [X27]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Move X8, [X1]
+	003 Move W9, 1
+	004 NotImplemented "Instruction LSLV not yet implemented."
+	005 Move X8, [X2]
+	006 Move W9, 1
+	007 NotImplemented "Instruction LSLV not yet implemented."
+	008 Move X1, X2
+	009 Or X10, X8, X9
+	010 NotImplemented "Instruction BIC not yet implemented."
+	011 And W31, W3, 1
+	012 NotImplemented "Instruction CSEL not yet implemented."
+	013 Move [X1], X8
+	014 Return 
+
+Method: System.Void Set256(System.UInt32 index, ref System.UInt64 data1, ref System.UInt64 data2, ref System.UInt64 data3, ref System.UInt64 data4, System.Boolean value)
+
+Disassembly:
+	0x058CB79C ADRP X10, 0xFFFFFFFFFB6FD000
+	0x058CB7A0 LDR S6, [X10 + 0x6A0]
+	0x058CB7A4 MOVZ W8, 0xCDCD
+	0x058CB7A8 MOVK W8, 0x3F7B0000
+	0x058CB7AC MOVK X9, 0x3C4C0000
+	0x058CB7B0 ADD X0, X31, 0x20
+	0x058CB7B4 FMOV S3, W31
+	0x058CB7B8 FMOV S7, W31
+	0x058CB7BC MOV X1, X31
+	0x058CB7C0 STP X31, X31, [X31 + 0x10]
+	0x058CB7C4 STP X9, X8, [X31]
+	0x058CB7C8 BL 0x59C9EF0
+	0x058CB7CC LDR X8, [X19]
+	0x058CB7D0 LDP V1, V0, [X31 + 0x40]
+	0x058CB7D4 LDP V3, V2, [X31 + 0x20]
+	0x058CB7D8 LDP X20, X19, [X31 + 0x170]
+	0x058CB7DC LDR X8, [X8 + 0xB8]
+	0x058CB7E0 LDP X29, X30, [X31 + 0x160]
+	0x058CB7E4 STP V1, V0, [X8 + 0x120]
+	0x058CB7E8 STP V3, V2, [X8 + 0x100]
+	0x058CB7EC ADD X31, X31, 0x180
+	0x058CB7F0 RET
+	0x058CB7F4 STR X30, [X31 - 0x20]!
+	0x058CB7F8 STP X20, X19, [X31 + 0x10]
+	0x058CB7FC ADRP X20, 0xB66000
+	0x058CB800 ADRP X19, 0x787000
+	0x058CB804 LDRB W8, [X20 + 0xBF4]
+	0x058CB808 LDR X19, [X19 + 0xD60]
+	0x058CB80C TBNZ X8, 0x0, 0x58CB824
+	0x058CB810 ADRP X0, 0x787000
+	0x058CB814 LDR X0, [X0 + 0xD60]
+	0x058CB818 BL 0x259CE10
+	0x058CB81C MOVZ W8, 0x1
+	0x058CB820 STRB W8, [X20 + 0xBF4]
+	0x058CB824 LDR X0, [X19]
+	0x058CB828 LDR W8, [X0 + 0xE0]
+	0x058CB82C CBNZ W8, 0x58CB838
+	0x058CB830 BL 0x259CF84
+	0x058CB834 LDR X0, [X19]
+	0x058CB838 LDR X8, [X0 + 0xB8]
+	0x058CB83C LDP X20, X19, [X31 + 0x10]
+	0x058CB840 LDR S0, [X8 + 0x4]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Move X8, [X1]
+	003 Move W9, 1
+	004 NotImplemented "Instruction LSLV not yet implemented."
+	005 And W31, W5, 1
+	006 Or X10, X8, X9
+	007 NotImplemented "Instruction BIC not yet implemented."
+	008 NotImplemented "Instruction CSEL not yet implemented."
+	009 Move [X1], X8
+	010 Return 
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Move X8, [X2]
+	013 Move W9, 1
+	014 NotImplemented "Instruction LSLV not yet implemented."
+	015 And W31, W5, 1
+	016 Or X10, X8, X9
+	017 NotImplemented "Instruction BIC not yet implemented."
+	018 NotImplemented "Instruction CSEL not yet implemented."
+	019 Move [X2], X8
+	020 Return 
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X8, [X3]
+	023 Move W9, 1
+	024 NotImplemented "Instruction LSLV not yet implemented."
+	025 Move TEMP, X5
+	026 And TEMP, TEMP, 1
+	027 Compare TEMP, 1
+	028 JumpIfNotEqual {39}
+	029 Or X8, X8, X9
+	030 Move X8, [X4]
+	031 Move W9, 1
+	032 NotImplemented "Instruction LSLV not yet implemented."
+	033 And W31, W5, 1
+	034 Or X10, X8, X9
+	035 NotImplemented "Instruction BIC not yet implemented."
+	036 NotImplemented "Instruction CSEL not yet implemented."
+	037 Move [X4], X8
+	038 Return 
+	039 NotImplemented "Instruction BIC not yet implemented."
+	040 Move [X3], X8
+	041 Return 
+

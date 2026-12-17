@@ -1,0 +1,85 @@
+Type: BlackDeck.Data.FuseSelectCardChanged
+
+Method: System.String get_FuseId()
+
+Disassembly:
+	0x029E4ACC LDR X0, [X0 + 0x7A0]
+	0x029E4AD0 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_SlotIndex()
+
+Disassembly:
+	0x029E4AD4 ADRP X0, 0x35E6000
+	0x029E4AD8 LDR X0, [X0 + 0x7A8]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.String get_FullCardId()
+
+Disassembly:
+	0x029E4ADC BL 0x259CE10
+	0x029E4AE0 ADRP X0, 0x35E6000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(System.String fuseId, System.Int32 slotIndex, System.String fullCardId)
+
+Disassembly:
+	0x029E4AE4 LDR X0, [X0 + 0x7B0]
+	0x029E4AE8 BL 0x259CE10
+	0x029E4AEC ADRP X0, 0x35E6000
+	0x029E4AF0 LDR X0, [X0 + 0x7B8]
+	0x029E4AF4 BL 0x259CE10
+	0x029E4AF8 ADRP X0, 0x35E6000
+	0x029E4AFC LDR X0, [X0 + 0x7C0]
+	0x029E4B00 BL 0x259CE10
+	0x029E4B04 ADRP X0, 0x35E6000
+	0x029E4B08 LDR X0, [X0 + 0x7C8]
+	0x029E4B0C BL 0x259CE10
+	0x029E4B10 ADRP X0, 0x35E6000
+	0x029E4B14 LDR X0, [X0 + 0x7D0]
+	0x029E4B18 BL 0x259CE10
+	0x029E4B1C ADRP X0, 0x35E6000
+	0x029E4B20 LDR X0, [X0 + 0x7D8]
+	0x029E4B24 BL 0x259CE10
+	0x029E4B28 ADRP X0, 0x35E6000
+	0x029E4B2C LDR X0, [X0 + 0x7E0]
+	0x029E4B30 BL 0x259CE10
+	0x029E4B34 ADRP X0, 0x35E6000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+16], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+32], X19
+	017 Move [X22-8], W20
+	018 Move X0, X22
+	019 Move X1, X19
+	020 Move X20, [X31+32]
+	021 Move X19, [X31+40]
+	022 Move X22, [X31+16]
+	023 Move X21, [X31+24]
+	024 Move X30, [X31+48]
+	025 Call 0x25A0DBC
+	026 Return 
+

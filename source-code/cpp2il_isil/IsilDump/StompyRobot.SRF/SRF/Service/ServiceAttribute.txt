@@ -1,0 +1,56 @@
+Type: SRF.Service.ServiceAttribute
+
+Method: System.Void .ctor(System.Type serviceType)
+
+Disassembly:
+	0x05244C08 LDR X0, [X0 + 0x48]
+	0x05244C0C CBZ X0, 0x5244C24
+	0x05244C10 LDR X8, [X0]
+	0x05244C14 LDR X2, [X8 + 0x258]
+	0x05244C18 LDR X1, [X8 + 0x260]
+	0x05244C1C LDR X30, [X31], #0x10
+	0x05244C20 BR X2
+	0x05244C24 BL 0x259D0A4
+	0x05244C28 STR X30, [X31 - 0x20]!
+	0x05244C2C STP X20, X19, [X31 + 0x10]
+	0x05244C30 SUB W8, W1, 0x3
+	0x05244C34 CMP W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call PreserveAttribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.Type get_ServiceType()
+
+Disassembly:
+	0x05244C38 B.LS 0x5244C5C
+	0x05244C3C LDR X0, [X0 + 0x48]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_ServiceType(System.Type value)
+
+Disassembly:
+	0x05244C40 CBZ X0, 0x5244CA4
+	0x05244C44 LDR X8, [X0]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

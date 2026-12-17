@@ -1,0 +1,63 @@
+Type: BlackDeck.Config.ConfigGuildWarReward
+
+Method: BlackDeck.ConfigEnums+GuildWarReward get_Reward()
+
+Disassembly:
+	0x02888FF0 LDR W9, [X8 + 0x10]
+	0x02888FF4 ORN W10, W31, W0, 0x0
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+GuildWarLeague get_League()
+
+Disassembly:
+	0x02888FF8 ADD W1, W0, 0x1
+	0x02888FFC MOV X0, X8
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 get_MinPosition()
+
+Disassembly:
+	0x02889000 ADD W2, W9, W10
+	0x02889004 MOV X3, X31
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_MaxPosition()
+
+Disassembly:
+	0x02889008 BL 0x4C64190
+	0x0288900C MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataLootConfig> get_Loot()
+
+Disassembly:
+	0x02889010 LDP X30, X19, [X31], #0x10
+	0x02889014 B 0x4E0F46C
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02889018 BL 0x259D0A4
+	0x0288901C STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

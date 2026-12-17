@@ -1,0 +1,30 @@
+Type: BlackDeck.Data.DataLogicUtils+GenerationOffer
+
+Method: System.Void .ctor(BlackDeck.IOfferConfig inConfig, System.Single inWeight)
+
+Disassembly:
+	0x0299B030 LDR X8, [X20]
+	0x0299B034 ADRP X10, 0x362D000
+	0x0299B038 LDRH W9, [X8 + 0x12E]
+	0x0299B03C LDR X10, [X10 + 0x9B8]
+	0x0299B040 LDR X1, [X10]
+	0x0299B044 CBZ X9, 0x299B068
+	0x0299B048 LDR X10, [X8 + 0xB0]
+	0x0299B04C ADD X10, X10, 0x8
+	0x0299B050 LDUR X11, [X10 - 0x8]
+	0x0299B054 CMP X11, X1
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move V8, V0
+	005 Move X19, X0
+	006 Move [X0], X1
+	007 Call 0x25A0DBC
+	008 Move [X19+8], S8
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move V8, [X31+32]
+	012 Return 
+

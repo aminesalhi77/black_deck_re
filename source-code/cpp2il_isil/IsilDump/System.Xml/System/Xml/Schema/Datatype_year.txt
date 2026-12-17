@@ -1,0 +1,68 @@
+Type: System.Xml.Schema.Datatype_year
+
+Method: System.Xml.Schema.XmlTypeCode get_TypeCode()
+
+Disassembly:
+	0x0559F490 BL 0x259D0A4
+	0x0559F494 SUB X31, X31, 0x60
+
+ISIL:
+	001 Move W0, 22
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05598C54 LDR X0, [X21]
+	0x05598C58 LDR W8, [X0 + 0xE0]
+	0x05598C5C CBNZ W8, 0x5598C68
+	0x05598C60 BL 0x259CF84
+	0x05598C64 LDR X0, [X21]
+	0x05598C68 LDR X8, [X0 + 0xB8]
+	0x05598C6C LDR X0, [X8 + 0x98]
+	0x05598C70 CBZ X0, 0x5598D50
+	0x05598C74 LDR X8, [X0]
+	0x05598C78 LDR X1, [X19]
+	0x05598C7C LDP X9, X3, [X8 + 0x188]
+	0x05598C80 MOV X2, X20
+	0x05598C84 BLR X9
+	0x05598C88 MOV X21, X0
+	0x05598C8C B 0x5598CDC
+	0x05598C90 LDR X8, [X23]
+	0x05598C94 MOV X0, X23
+	0x05598C98 LDP X9, X1, [X8 + 0x168]
+	0x05598C9C BLR X9
+	0x05598CA0 ADRP X8, 0xAA2000
+	0x05598CA4 LDR X8, [X8 + 0x780]
+	0x05598CA8 MOV X19, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xE9BCBB]
+	006 Move X21, [0xAAAED8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xAAAED8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3259], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+224]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0x25A0F84
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move W1, 16
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Call Datatype_dateTimeBase..ctor, X0, X1
+	028 Return 
+

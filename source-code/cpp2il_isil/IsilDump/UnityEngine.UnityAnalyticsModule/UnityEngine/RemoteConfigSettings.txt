@@ -1,0 +1,36 @@
+Type: UnityEngine.RemoteConfigSettings
+
+Method: System.Void RemoteConfigSettingsUpdated(UnityEngine.RemoteConfigSettings rcs, System.Boolean wasLastUpdatedFromServer)
+
+Disassembly:
+	0x05C0DBE0 CBZ X0, 0x5C0DCF0
+	0x05C0DBE4 MOVZ W1, 0x3B
+	0x05C0DBE8 MOV X2, X31
+	0x05C0DBEC MOV X19, X0
+	0x05C0DBF0 BL 0x4C67128
+	0x05C0DBF4 TBNZ X0, 0x1F, 0x5C0DC10
+	0x05C0DBF8 MOV W2, W0
+	0x05C0DBFC MOV X0, X19
+	0x05C0DC00 MOV W1, W31
+	0x05C0DC04 MOV X3, X31
+	0x05C0DC08 BL 0x4C64190
+	0x05C0DC0C MOV X19, X0
+	0x05C0DC10 MOV X0, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {15}
+	004 Move X8, [X0+24]
+	005 Compare X8, 0
+	006 JumpIfEqual {13}
+	007 Move X3, [X8+24]
+	008 Move X0, [X8+64]
+	009 Move X2, [X8+40]
+	010 And W1, W1, 1
+	011 Move X30, [X31+16]
+	012 CallNoReturn X3
+	013 Move X30, [X31+16]
+	014 Return 
+	015 Call 0x25A10A4
+

@@ -1,0 +1,124 @@
+Type: UnityEngine.Localization.SmartFormat.Core.Parsing.ParsingErrorEventArgs
+
+Method: System.Void .ctor(UnityEngine.Localization.SmartFormat.Core.Parsing.ParsingErrors errors, System.Boolean throwsException)
+
+Disassembly:
+	0x0584B954 LDP X22, X21, [X31 + 0xB0]
+	0x0584B958 LDP X24, X23, [X31 + 0xA0]
+	0x0584B95C LDR X30, [X31 + 0x90]
+	0x0584B960 ADD X31, X31, 0xD0
+	0x0584B964 RET
+	0x0584B968 BL 0x259D0A4
+	0x0584B96C STR X30, [X31 - 0x30]!
+	0x0584B970 STP X22, X21, [X31 + 0x10]
+	0x0584B974 STP X20, X19, [X31 + 0x20]
+	0x0584B978 ADRP X22, 0xBE6000
+	0x0584B97C ADRP X21, 0x803000
+	0x0584B980 ADRP X20, 0x773000
+	0x0584B984 LDRB W8, [X22 + 0x6DA]
+	0x0584B988 LDR X21, [X21 + 0x980]
+	0x0584B98C LDR X20, [X20 + 0x9A0]
+	0x0584B990 MOV X19, X0
+	0x0584B994 TBNZ X8, 0x0, 0x584B9D0
+	0x0584B998 ADRP X0, 0x803000
+	0x0584B99C LDR X0, [X0 + 0x9A0]
+	0x0584B9A0 BL 0x259CE10
+	0x0584B9A4 ADRP X0, 0x803000
+	0x0584B9A8 LDR X0, [X0 + 0x9A8]
+	0x0584B9AC BL 0x259CE10
+	0x0584B9B0 ADRP X0, 0x773000
+	0x0584B9B4 LDR X0, [X0 + 0x9A0]
+	0x0584B9B8 BL 0x259CE10
+	0x0584B9BC ADRP X0, 0x803000
+	0x0584B9C0 LDR X0, [X0 + 0x980]
+	0x0584B9C4 BL 0x259CE10
+	0x0584B9C8 MOVZ W8, 0x1
+	0x0584B9CC STRB W8, [X22 + 0x6DA]
+	0x0584B9D0 MOVZ W8, 0x1
+	0x0584B9D4 STR W8, [X19 + 0x90]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0xBEA6B4]
+	008 Move X23, [0x76FF00]
+	009 Move W19, W2
+	010 Move X21, X1
+	011 Move X20, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x76FF00]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X22+1716], W8
+	020 Move X0, [X23]
+	021 Move W8, [X0+224]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {25}
+	024 Call 0x25A0F84
+	025 Move X0, X20
+	026 Move X1, X31
+	027 Call EventArgs..ctor, X0
+	028 Move [X20+16], X21
+	029 Move X0, X20
+	030 Move X1, X21
+	031 Call 0x25A0DBC
+	032 And W8, W19, 1
+	033 Move [X20+8], W8
+	034 Move X20, [X31+32]
+	035 Move X19, [X31+40]
+	036 Move X22, [X31+16]
+	037 Move X21, [X31+24]
+	038 Move X30, [X31+48]
+	039 Move X23, [X31+56]
+	040 Return 
+
+Method: UnityEngine.Localization.SmartFormat.Core.Parsing.ParsingErrors get_Errors()
+
+Disassembly:
+	0x0584C21C ADD X0, X31, 0x0
+	0x0584C220 MOV X2, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Errors(UnityEngine.Localization.SmartFormat.Core.Parsing.ParsingErrors value)
+
+Disassembly:
+	0x0584C224 STP X31, X31, [X31]
+	0x0584C228 BL 0x581861C
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_ThrowsException()
+
+Disassembly:
+	0x0584C22C LDP X1, X2, [X31]
+	0x0584C230 MOV X0, X19
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_ThrowsException(System.Boolean value)
+
+Disassembly:
+	0x0584C234 BL 0x584BE84
+	0x0584C238 LDP X30, X19, [X31 + 0x10]
+	0x0584C23C ADD X31, X31, 0x20
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+

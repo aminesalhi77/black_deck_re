@@ -1,0 +1,46 @@
+Type: Cysharp.Threading.Tasks.EnumerableAsyncExtensions
+
+Method: System.Collections.Generic.IEnumerable`1<Cysharp.Threading.Tasks.UniTask`1<TR>> Select(System.Collections.Generic.IEnumerable`1<T> source, System.Func`2<T, Cysharp.Threading.Tasks.UniTask`1<TR>> selector)
+
+Disassembly:
+	0x036B0B70 LDR X0, [X8 + 0x10]
+	0x036B0B74 LDRB W8, [X0 + 0x135]
+	0x036B0B78 TBNZ X8, 0x0, 0x36B0B80
+	0x036B0B7C BL 0x25F44FC
+	0x036B0B80 LDR W8, [X0 + 0xE0]
+	0x036B0B84 CBNZ W8, 0x36B0B8C
+	0x036B0B88 BL 0x259CF84
+	0x036B0B8C LDR X8, [X19 + 0x38]
+	0x036B0B90 LDR X0, [X8 + 0x8]
+	0x036B0B94 BL 0x4902178
+	0x036B0B98 MOV X25, X0
+	0x036B0B9C CMP W24, 0x1
+	0x036B0BA0 MOVZ W8, 0x1
+	0x036B0BA4 MOV X0, X23
+	0x036B0BA8 MOV X1, X31
+	0x036B0BAC CINC W24, W8, EQ
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+56]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Compare X8, 0
+	009 JumpIfNotEqual {14}
+	010 Move X0, X2
+	011 Move X21, X2
+	012 Call 0x25F8558
+	013 Move X8, [X21+56]
+	014 Move X2, [X8+16]
+	015 Move X0, X20
+	016 Move X1, X19
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call Enumerable.Select, X0, X1
+	022 Return X0
+

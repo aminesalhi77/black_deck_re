@@ -1,0 +1,226 @@
+Type: UnityEngine.TextCore.Text.TextAsset
+
+Method: System.String get_version()
+
+Disassembly:
+	0x05A4EF44 B.LS 0x5A4F7E4
+	0x05A4EF48 ADRP X21, 0x60C000
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_version(System.String value)
+
+Disassembly:
+	0x05A4EF4C LDR X21, [X21 + 0x148]
+	0x05A4EF50 ADD X0, X20, 0x260
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_instanceID()
+
+Disassembly:
+	0x05A45480 BL 0x22DA5F4
+	0x05A45484 RET
+	0x05A45488 RET
+	0x05A4548C STR X30, [X31 - 0x30]!
+	0x05A45490 STP X22, X21, [X31 + 0x10]
+	0x05A45494 STP X20, X19, [X31 + 0x20]
+	0x05A45498 ADRP X22, 0x9F2000
+	0x05A4549C ADRP X19, 0x614000
+	0x05A454A0 LDRB W8, [X22 + 0x5F4]
+	0x05A454A4 LDR X19, [X19 + 0xA38]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move W0, [X0+32]
+	005 Compare W0, 0
+	006 JumpIfNotEqual {11}
+	007 Move X0, X19
+	008 Move X1, X31
+	009 Call Object.GetInstanceID, X0
+	010 Move [X19+32], W0
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Return X0
+
+Method: System.Int32 get_hashCode()
+
+Disassembly:
+	0x05A4C668 LDR X1, [X8 + 0x40]
+	0x05A4C66C BL 0x259CF88
+	0x05A4C670 CBZ X0, 0x5A4CD20
+	0x05A4C674 LDR W8, [X22]
+	0x05A4C678 CMP W8, 0x3F
+	0x05A4C67C B.LS 0x5A4CD1C
+	0x05A4C680 ADRP X26, 0x60E000
+	0x05A4C684 LDR X26, [X26 + 0x30]
+	0x05A4C688 ADD X0, X20, 0x218
+	0x05A4C68C MOV X1, X21
+	0x05A4C690 STR X21, [X20 + 0x218]
+	0x05A4C694 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move W0, [X0+36]
+	005 Compare W0, 0
+	006 JumpIfNotEqual {13}
+	007 Move X0, X19
+	008 Move X1, X31
+	009 Call Object.get_name, X0
+	010 Move X1, X31
+	011 Call TextUtilities.GetHashCodeCaseInSensitive, X0
+	012 Move [X19+36], W0
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Return X0
+
+Method: System.Void set_hashCode(System.Int32 value)
+
+Disassembly:
+	0x05A4EF54 STR X1, [X20 + 0x260]
+	0x05A4EF58 BL 0x259CDBC
+
+ISIL:
+	001 Move [X0+36], W1
+	002 Return 
+
+Method: UnityEngine.Material get_material()
+
+Disassembly:
+	0x05A4EF5C LDR W8, [X19 + 0xD4]
+	0x05A4EF60 LDR X0, [X21]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_material(UnityEngine.Material value)
+
+Disassembly:
+	0x05A4EF64 ADD X1, X31, 0x40
+	0x05A4EF68 STR W8, [X31 + 0x40]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_materialHashCode()
+
+Disassembly:
+	0x05A4C698 LDR X0, [X26]
+	0x05A4C69C CBZ X0, 0x5A4C6B8
+	0x05A4C6A0 LDR X8, [X20]
+	0x05A4C6A4 LDR X1, [X8 + 0x40]
+	0x05A4C6A8 BL 0x259CF88
+	0x05A4C6AC CBZ X0, 0x5A4CD20
+	0x05A4C6B0 LDR X1, [X26]
+	0x05A4C6B4 B 0x5A4C6BC
+	0x05A4C6B8 MOV X1, X31
+	0x05A4C6BC LDR W8, [X22]
+	0x05A4C6C0 CMP W8, 0x40
+	0x05A4C6C4 B.LS 0x5A4CD1C
+	0x05A4C6C8 ADD X0, X20, 0x220
+	0x05A4C6CC STR X1, [X20 + 0x220]
+	0x05A4C6D0 BL 0x259CDBC
+	0x05A4C6D4 LDR S0, [X19 + 0x148]
+	0x05A4C6D8 LDR X0, [X25]
+	0x05A4C6DC ADD X1, X31, 0x4C
+	0x05A4C6E0 STR S0, [X31 + 0x4C]
+	0x05A4C6E4 BL 0x259CF8C
+	0x05A4C6E8 MOV X21, X0
+	0x05A4C6EC CBZ X0, 0x5A4C704
+	0x05A4C6F0 LDR X8, [X20]
+	0x05A4C6F4 MOV X0, X21
+	0x05A4C6F8 LDR X1, [X8 + 0x40]
+	0x05A4C6FC BL 0x259CF88
+	0x05A4C700 CBZ X0, 0x5A4CD20
+	0x05A4C704 LDR W8, [X22]
+	0x05A4C708 CMP W8, 0x41
+	0x05A4C70C B.LS 0x5A4CD1C
+	0x05A4C710 ADRP X26, 0x56A000
+	0x05A4C714 LDR X26, [X26 + 0xC70]
+	0x05A4C718 ADD X0, X20, 0x228
+	0x05A4C71C MOV X1, X21
+	0x05A4C720 STR X21, [X20 + 0x228]
+	0x05A4C724 BL 0x259CDBC
+	0x05A4C728 LDR X0, [X26]
+	0x05A4C72C CBZ X0, 0x5A4C748
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x9EF62F]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x56D970]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+1583], W8
+	014 Move W0, [X19+48]
+	015 Compare W0, 0
+	016 JumpIfNotEqual {41}
+	017 Move X8, [0x56D970]
+	018 Move X20, [X19+40]
+	019 Move X0, [X8]
+	020 Move W8, [X0+224]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0x25A0F84
+	024 Move X0, X20
+	025 Move X1, X31
+	026 Move X2, X31
+	027 Call Object.op_Equality, X0, X1
+	028 Move TEMP, X0
+	029 And TEMP, TEMP, 1
+	030 Compare TEMP, 1
+	031 JumpIfNotEqual {33}
+	032 Move W0, W31
+	033 Move X0, [X19+40]
+	034 Compare X0, 0
+	035 JumpIfEqual {45}
+	036 Move X1, X31
+	037 Call Object.get_name, X0
+	038 Move X1, X31
+	039 Call TextUtilities.GetHashCodeCaseInSensitive, X0
+	040 Move [X19+48], W0
+	041 Move X20, [X31+16]
+	042 Move X19, [X31+24]
+	043 Move X30, [X31+32]
+	044 Return X0
+	045 Call 0x25A10A4
+
+Method: System.Void set_materialHashCode(System.Int32 value)
+
+Disassembly:
+	0x05A4EF6C BL 0x259CF8C
+	0x05A4EF70 MOV X21, X0
+
+ISIL:
+	001 Move [X0+48], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05A49FC8 STP X20, X19, [X31 + 0x20]
+	0x05A49FCC ADRP X21, 0x9EE000
+
+ISIL:
+	001 Move X1, X31
+	002 Call ScriptableObject..ctor, X0
+	003 Return 
+

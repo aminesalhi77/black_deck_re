@@ -1,0 +1,691 @@
+Type: System.Xml.XmlTextReaderImpl+DtdParserProxy
+
+Method: System.Void .ctor(System.Xml.XmlTextReaderImpl reader)
+
+Disassembly:
+	0x05507328 BL 0x259D0A4
+	0x0550732C BL 0x259D0A4
+	0x05507330 ADRP X0, 0xB36000
+	0x05507334 LDR X0, [X0 + 0xC8]
+	0x05507338 BL 0x259CE24
+	0x0550733C MOV X1, X31
+	0x05507340 BL 0x5544508
+	0x05507344 MOV X20, X0
+	0x05507348 ADRP X0, 0xAAF000
+	0x0550734C LDR X0, [X0 + 0x790]
+	0x05507350 BL 0x259CE24
+	0x05507354 BL 0x259D098
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.Xml.XmlNameTable System.Xml.IDtdParserAdapter.get_NameTable()
+
+Disassembly:
+	0x05507358 MOV X21, X0
+	0x0550735C MOV X1, X20
+	0x05507360 MOV X2, X31
+	0x05507364 BL 0x4D59810
+	0x05507368 ADRP X0, 0xB36000
+	0x0550736C LDR X0, [X0 + 0xD0]
+	0x05507370 BL 0x259CE24
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+224]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Xml.IXmlNamespaceResolver System.Xml.IDtdParserAdapter.get_NamespaceResolver()
+
+Disassembly:
+	0x05507374 MOV X1, X0
+	0x05507378 MOV X0, X21
+	0x0550737C BL 0x259CF74
+	0x05507380 BL 0x259D0A4
+	0x05507384 B 0x550739C
+	0x05507388 B 0x550739C
+	0x0550738C B 0x550739C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+312]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Uri System.Xml.IDtdParserAdapter.get_BaseUri()
+
+Disassembly:
+	0x05507390 B 0x550739C
+	0x05507394 B 0x550739C
+	0x05507398 B 0x550739C
+	0x0550739C MOV X20, X0
+	0x055073A0 CMP W1, 0x1
+	0x055073A4 B.NE 0x5507410
+	0x055073A8 MOV X0, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.get_DtdParserProxy_BaseUri, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean System.Xml.IDtdParserAdapter.get_IsEof()
+
+Disassembly:
+	0x055073AC BL 0x5C702E0
+	0x055073B0 MOV X20, X0
+	0x055073B4 ADRP X0, 0xAB1000
+	0x055073B8 LDR X0, [X0 + 0xC70]
+	0x055073BC BL 0x259CE24
+	0x055073C0 LDR X8, [X20]
+	0x055073C4 LDR X1, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.get_DtdParserProxy_IsEof, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Char[] System.Xml.IDtdParserAdapter.get_ParsingBuffer()
+
+Disassembly:
+	0x055073C8 BL 0x259D4D0
+	0x055073CC TBZ X0, 0x0, 0x55073E8
+	0x055073D0 LDR X20, [X20]
+	0x055073D4 BL 0x5C702F0
+	0x055073D8 MOVZ W8, 0x8
+	0x055073DC MOV X0, X20
+	0x055073E0 STR W8, [X19 + 0x58]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.get_DtdParserProxy_ParsingBuffer, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.get_ParsingBufferLength()
+
+Disassembly:
+	0x055073E4 BL 0x259D09C
+	0x055073E8 MOVZ W0, 0x8
+	0x055073EC BL 0x5C70300
+	0x055073F0 LDR X8, [X20]
+	0x055073F4 STR X8, [X0]
+	0x055073F8 ADRP X1, 0x76F000
+	0x055073FC ADD X1, X1, 0x6E8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.get_DtdParserProxy_ParsingBufferLength, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.get_CurrentPosition()
+
+Disassembly:
+	0x05507400 MOV X2, X31
+	0x05507404 BL 0x5C70310
+	0x05507408 MOV X20, X0
+	0x0550740C BL 0x5C702F0
+	0x05507410 MOV X0, X20
+	0x05507414 BL 0x2682F48
+	0x05507418 BL 0x22DA5F4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.get_DtdParserProxy_CurrentPosition, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void System.Xml.IDtdParserAdapter.set_CurrentPosition(System.Int32 value)
+
+Disassembly:
+	0x0550741C STP X30, X21, [X31 - 0x20]!
+	0x05507420 STP X20, X19, [X31 + 0x10]
+	0x05507424 ADRP X21, 0xF28000
+	0x05507428 LDRB W8, [X21 + 0x845]
+	0x0550742C MOV X20, X1
+	0x05507430 MOV X19, X0
+	0x05507434 TBNZ X8, 0x0, 0x5507464
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X2, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.set_DtdParserProxy_CurrentPosition, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.get_EntityStackLength()
+
+Disassembly:
+	0x05507438 ADRP X0, 0xB35000
+	0x0550743C LDR X0, [X0 + 0xC50]
+	0x05507440 BL 0x259CE10
+	0x05507444 ADRP X0, 0xAF9000
+	0x05507448 LDR X0, [X0 + 0x5E0]
+	0x0550744C BL 0x259CE10
+	0x05507450 ADRP X0, 0xB36000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.get_DtdParserProxy_EntityStackLength, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean System.Xml.IDtdParserAdapter.get_IsEntityEolNormalized()
+
+Disassembly:
+	0x05507454 LDR X0, [X0 + 0xD8]
+	0x05507458 BL 0x259CE10
+	0x0550745C MOVZ W8, 0x1
+	0x05507460 STRB W8, [X21 + 0x845]
+	0x05507464 CBZ X20, 0x55074AC
+	0x05507468 ADRP X8, 0xAF9000
+	0x0550746C LDR X8, [X8 + 0x5E0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.get_DtdParserProxy_IsEntityEolNormalized, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void System.Xml.IDtdParserAdapter.OnNewLine(System.Int32 pos)
+
+Disassembly:
+	0x05507470 LDR X1, [X8]
+	0x05507474 MOVZ W2, 0x4
+	0x05507478 MOV X0, X20
+	0x0550747C MOV X3, X31
+	0x05507480 BL 0x4C670F4
+	0x05507484 TBZ X0, 0x1F, 0x5507524
+	0x05507488 LDR W8, [X20 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X2, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_OnNewLine, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.get_LineNo()
+
+Disassembly:
+	0x0550748C CBZ W8, 0x55074AC
+	0x05507490 SUB W1, W8, 0x1
+	0x05507494 MOV X0, X20
+	0x05507498 MOV X2, X31
+	0x0550749C BL 0x4C5D7BC
+	0x055074A0 AND W8, W0, 0xFFFF
+	0x055074A4 CMP W8, 0x2D
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.get_DtdParserProxy_LineNo, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.get_LineStartPosition()
+
+Disassembly:
+	0x055074A8 B.EQ 0x5507524
+	0x055074AC MOVZ W1, 0x2
+	0x055074B0 MOV X0, X19
+	0x055074B4 BL 0x5505630
+	0x055074B8 LDR X0, [X19 + 0x18]
+	0x055074BC CBZ X0, 0x5507574
+	0x055074C0 ADRP X9, 0xB35000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.get_DtdParserProxy_LineStartPosition, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.ReadData()
+
+Disassembly:
+	0x055074C4 LDR X8, [X0]
+	0x055074C8 LDR X9, [X9 + 0xC50]
+	0x055074CC LDR X2, [X8 + 0x270]
+	0x055074D0 LDR X1, [X9]
+	0x055074D4 LDR X9, [X8 + 0x268]
+	0x055074D8 BLR X9
+	0x055074DC CBZ X20, 0x55074F4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_ReadData, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.ParseNumericCharRef(System.Text.StringBuilder internalSubsetBuilder)
+
+Disassembly:
+	0x055074E0 LDR X0, [X19 + 0x20]
+	0x055074E4 CBZ X0, 0x550757C
+	0x055074E8 MOV X1, X20
+	0x055074EC MOV X2, X31
+	0x055074F0 BL 0x543DDD4
+	0x055074F4 LDR X0, [X19 + 0x18]
+	0x055074F8 CBZ X0, 0x5507578
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X2, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_ParseNumericCharRef, X0, X1
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Int32 System.Xml.IDtdParserAdapter.ParseNamedCharRef(System.Boolean expand, System.Text.StringBuilder internalSubsetBuilder)
+
+Disassembly:
+	0x055074FC ADRP X9, 0xB36000
+	0x05507500 LDR X8, [X0]
+	0x05507504 LDR X9, [X9 + 0xD8]
+	0x05507508 LDR X2, [X8 + 0x270]
+	0x0550750C LDR X1, [X9]
+	0x05507510 LDR X9, [X8 + 0x268]
+	0x05507514 BLR X9
+	0x05507518 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 And W1, W1, 1
+	006 Move X3, X31
+	007 Move X30, [X31+16]
+	008 Call XmlTextReaderImpl.DtdParserProxy_ParseNamedCharRef, X0, X1, X2
+	009 Return X0
+	010 Call 0x25A10A4
+
+Method: System.Void System.Xml.IDtdParserAdapter.ParsePI(System.Text.StringBuilder sb)
+
+Disassembly:
+	0x0550751C LDP X30, X21, [X31], #0x20
+	0x05507520 RET
+	0x05507524 ADRP X0, 0xB35000
+	0x05507528 LDR X0, [X0 + 0xF20]
+	0x0550752C BL 0x259CE24
+	0x05507530 MOV X1, X31
+	0x05507534 BL 0x5544508
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X2, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_ParsePI, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void System.Xml.IDtdParserAdapter.ParseComment(System.Text.StringBuilder sb)
+
+Disassembly:
+	0x05507538 MOV X20, X0
+	0x0550753C ADRP X0, 0xAAF000
+	0x05507540 LDR X0, [X0 + 0x790]
+	0x05507544 BL 0x259CE24
+	0x05507548 BL 0x259D098
+	0x0550754C MOV X21, X0
+	0x05507550 MOV X1, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X2, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_ParseComment, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Boolean System.Xml.IDtdParserAdapter.PushEntity(System.Xml.IDtdEntityInfo entity, out System.Int32 entityId)
+
+Disassembly:
+	0x05507554 MOV X2, X31
+	0x05507558 BL 0x4D59810
+	0x0550755C ADRP X0, 0xB36000
+	0x05507560 LDR X0, [X0 + 0xE0]
+	0x05507564 BL 0x259CE24
+	0x05507568 MOV X1, X0
+	0x0550756C MOV X0, X21
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X3, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_PushEntity, X0, X1, X2
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean System.Xml.IDtdParserAdapter.PopEntity(out System.Xml.IDtdEntityInfo oldEntity, out System.Int32 newEntityId)
+
+Disassembly:
+	0x05507570 BL 0x259CF74
+	0x05507574 BL 0x259D0A4
+	0x05507578 BL 0x259D0A4
+	0x0550757C BL 0x259D0A4
+	0x05507580 B 0x550759C
+	0x05507584 B 0x550759C
+	0x05507588 B 0x550759C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X3, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_PopEntity, X0, X1, X2
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Boolean System.Xml.IDtdParserAdapter.PushExternalSubset(System.String systemId, System.String publicId)
+
+Disassembly:
+	0x0550758C B 0x550759C
+	0x05507590 B 0x550759C
+	0x05507594 B 0x550759C
+	0x05507598 B 0x550759C
+	0x0550759C MOV X20, X0
+	0x055075A0 CMP W1, 0x1
+	0x055075A4 B.NE 0x5507610
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X3, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_PushExternalSubset, X0, X1, X2
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void System.Xml.IDtdParserAdapter.PushInternalDtd(System.String baseUri, System.String internalDtd)
+
+Disassembly:
+	0x055075A8 MOV X0, X20
+	0x055075AC BL 0x5C702E0
+	0x055075B0 MOV X20, X0
+	0x055075B4 ADRP X0, 0xAB1000
+	0x055075B8 LDR X0, [X0 + 0xC70]
+	0x055075BC BL 0x259CE24
+	0x055075C0 LDR X8, [X20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X3, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_PushInternalDtd, X0, X1, X2
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void System.Xml.IDtdParserAdapter.Throw(System.Exception e)
+
+Disassembly:
+	0x055075C4 LDR X1, [X8]
+	0x055075C8 BL 0x259D4D0
+	0x055075CC TBZ X0, 0x0, 0x55075E8
+	0x055075D0 LDR X20, [X20]
+	0x055075D4 BL 0x5C702F0
+	0x055075D8 MOVZ W8, 0x8
+	0x055075DC MOV X0, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X2, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_Throw, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void System.Xml.IDtdParserAdapter.OnSystemId(System.String systemId, System.Xml.LineInfo keywordLineInfo, System.Xml.LineInfo systemLiteralLineInfo)
+
+Disassembly:
+	0x055075E0 STR W8, [X19 + 0x58]
+	0x055075E4 BL 0x259D09C
+	0x055075E8 MOVZ W0, 0x8
+	0x055075EC BL 0x5C70300
+	0x055075F0 LDR X8, [X20]
+	0x055075F4 STR X8, [X0]
+	0x055075F8 ADRP X1, 0x76F000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X4, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_OnSystemId, X0, X1, X2, X3
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void System.Xml.IDtdParserAdapter.OnPublicId(System.String publicId, System.Xml.LineInfo keywordLineInfo, System.Xml.LineInfo publicLiteralLineInfo)
+
+Disassembly:
+	0x055075FC ADD X1, X1, 0x6E8
+	0x05507600 MOV X2, X31
+	0x05507604 BL 0x5C70310
+	0x05507608 MOV X20, X0
+	0x0550760C BL 0x5C702F0
+	0x05507610 MOV X0, X20
+	0x05507614 BL 0x2682F48
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X4, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.DtdParserProxy_OnPublicId, X0, X1, X2, X3
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Boolean System.Xml.IDtdParserAdapterWithValidation.get_DtdValidation()
+
+Disassembly:
+	0x05507618 BL 0x22DA5F4
+	0x0550761C STP X30, X23, [X31 - 0x30]!
+	0x05507620 STP X22, X21, [X31 + 0x10]
+	0x05507624 STP X20, X19, [X31 + 0x20]
+	0x05507628 ADRP X22, 0xF28000
+	0x0550762C LDRB W8, [X22 + 0x846]
+	0x05507630 MOV X20, X2
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call XmlTextReaderImpl.get_DtdParserProxy_DtdValidation, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Xml.IValidationEventHandling System.Xml.IDtdParserAdapterWithValidation.get_ValidationEventHandling()
+
+Disassembly:
+	0x05507634 MOV X21, X1
+	0x05507638 MOV X19, X0
+	0x0550763C TBNZ X8, 0x0, 0x550766C
+	0x05507640 ADRP X0, 0xAF7000
+	0x05507644 LDR X0, [X0 + 0x4F0]
+	0x05507648 BL 0x259CE10
+	0x0550764C ADRP X0, 0xB33000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+456]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Boolean System.Xml.IDtdParserAdapterV1.get_Normalization()
+
+Disassembly:
+	0x05507650 LDR X0, [X0 + 0x120]
+	0x05507654 BL 0x259CE10
+	0x05507658 ADRP X0, 0xB05000
+	0x0550765C LDR X0, [X0 + 0x7A0]
+	0x05507660 BL 0x259CE10
+	0x05507664 MOVZ W8, 0x1
+	0x05507668 STRB W8, [X22 + 0x846]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move W0, [X8+256]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Boolean System.Xml.IDtdParserAdapterV1.get_Namespaces()
+
+Disassembly:
+	0x0550766C CBZ X20, 0x5507690
+	0x05507670 ADRP X8, 0xB33000
+	0x05507674 LDR X8, [X8 + 0x120]
+	0x05507678 LDR X1, [X8]
+	0x0550767C MOVZ W2, 0x4
+	0x05507680 MOV X0, X20
+	0x05507684 MOV X3, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move W0, [X8+257]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Boolean System.Xml.IDtdParserAdapterV1.get_V1CompatibilityMode()
+
+Disassembly:
+	0x05507688 BL 0x4C670F4
+	0x0550768C TBZ X0, 0x1F, 0x550770C
+	0x05507690 ADRP X8, 0xB05000
+	0x05507694 LDR X8, [X8 + 0x7A0]
+	0x05507698 LDR X1, [X8]
+	0x0550769C MOVZ W2, 0x5
+	0x055076A0 MOV X0, X21
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move W0, [X8+304]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+

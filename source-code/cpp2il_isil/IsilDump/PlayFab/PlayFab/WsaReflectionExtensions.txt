@@ -1,0 +1,66 @@
+Type: PlayFab.WsaReflectionExtensions
+
+Method: System.Delegate CreateDelegate(System.Reflection.MethodInfo methodInfo, System.Type delegateType, System.Object instance)
+
+Disassembly:
+	0x04FADA24 CBNZ W9, 0x4FADA2C
+	0x04FADA28 BL 0x259CF84
+	0x04FADA2C MOV X0, X25
+	0x04FADA30 MOV X1, X31
+	0x04FADA34 BL 0x4E209DC
+	0x04FADA38 MOV X1, X0
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, X1
+	003 Move X1, X2
+	004 Move X2, X8
+	005 Move X3, X31
+	006 Call Delegate.CreateDelegate, X0, X1, X2
+	007 Return X0
+
+Method: System.Type GetTypeInfo(System.Type type)
+
+Disassembly:
+	0x04FADA3C MOV X0, X19
+
+ISIL:
+	001 Return X0
+
+Method: System.Type AsType(System.Type type)
+
+Disassembly:
+	0x04FADA40 MOV X2, X31
+
+ISIL:
+	001 Return X0
+
+Method: System.String GetDelegateName(System.Delegate delegateInstance)
+
+Disassembly:
+	0x04FADA44 BL 0x4E2A040
+	0x04FADA48 TBNZ X0, 0x0, 0x4FAD458
+	0x04FADA4C CMP X26, X23
+	0x04FADA50 CSET W8, EQ
+	0x04FADA54 CMP X26, X29
+	0x04FADA58 CSET W9, EQ
+	0x04FADA5C CMP X26, X28
+	0x04FADA60 CSET W10, EQ
+	0x04FADA64 ORR W9, W9, W10, 0x0
+	0x04FADA68 ORR W8, W9, W8, 0x0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {13}
+	004 Move X1, X31
+	005 Call Delegate.get_Method, X0
+	006 Compare X0, 0
+	007 JumpIfEqual {13}
+	008 Move X8, [X0]
+	009 Move X2, [X8+440]
+	010 Move X1, [X8+448]
+	011 Move X30, [X31+16]
+	012 CallNoReturn X2
+	013 Call 0x25A10A4
+

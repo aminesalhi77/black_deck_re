@@ -1,0 +1,65 @@
+Type: Nakama.StreamPresenceEvent
+
+Method: System.Collections.Generic.List`1<Nakama.UserPresence> get_LeavesField()
+
+Disassembly:
+	0x04EC23B4 LDP X22, X21, [X31 + 0x40]
+	0x04EC23B8 LDP X24, X23, [X31 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_LeavesField(System.Collections.Generic.List`1<Nakama.UserPresence> value)
+
+Disassembly:
+	0x04EC23BC LDP X26, X25, [X31 + 0x20]
+	0x04EC23C0 LDP X30, X27, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.List`1<Nakama.UserPresence> get_JoinsField()
+
+Disassembly:
+	0x04EC23C4 ADD X31, X31, 0x60
+	0x04EC23C8 RET
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_JoinsField(System.Collections.Generic.List`1<Nakama.UserPresence> value)
+
+Disassembly:
+	0x04EC23CC MOVZ W0, 0x8
+	0x04EC23D0 BL 0x5C70300
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: Nakama.Stream get_StreamField()
+
+Disassembly:
+	0x04EC23D4 LDR X8, [X20]
+	0x04EC23D8 STR X8, [X0]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_StreamField(Nakama.Stream value)
+
+Disassembly:
+	0x04EC23DC ADRP X1, 0xDB4000
+	0x04EC23E0 ADD X1, X1, 0x6E8
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

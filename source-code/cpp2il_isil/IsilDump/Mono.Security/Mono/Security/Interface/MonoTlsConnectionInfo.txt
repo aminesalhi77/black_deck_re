@@ -1,0 +1,166 @@
+Type: Mono.Security.Interface.MonoTlsConnectionInfo
+
+Method: Mono.Security.Interface.CipherSuiteCode get_CipherSuiteCode()
+
+Disassembly:
+	0x04C34B54 ADRP X0, 0x13D5000
+	0x04C34B58 LDR X0, [X0 + 0x348]
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Void set_CipherSuiteCode(Mono.Security.Interface.CipherSuiteCode value)
+
+Disassembly:
+	0x04C34B5C BL 0x259CE10
+	0x04C34B60 MOVZ W8, 0x1
+
+ISIL:
+	001 NotImplemented "Instruction STRH not yet implemented."
+	002 Return 
+
+Method: Mono.Security.Interface.TlsProtocols get_ProtocolVersion()
+
+Disassembly:
+	0x04C34B64 STRB W8, [X20 + 0x5BD]
+	0x04C34B68 MOV X0, X19
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_ProtocolVersion(Mono.Security.Interface.TlsProtocols value)
+
+Disassembly:
+	0x04C34B6C MOV X1, X31
+	0x04C34B70 BL 0x4C40084
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Void set_PeerDomainName(System.String value)
+
+Disassembly:
+	0x04C34B74 MOVZ W8, 0xD733
+	0x04C34B78 MOVK W8, 0x73600000
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String ToString()
+
+Disassembly:
+	0x04C34B7C CMP W0, W8
+	0x04C34B80 B.HI 0x4C34BE0
+	0x04C34B84 MOVZ W8, 0xF834
+	0x04C34B88 MOVK W8, 0x18BC0000
+	0x04C34B8C CMP W0, W8
+	0x04C34B90 B.HI 0x4C34C2C
+	0x04C34B94 MOVZ W8, 0x1627
+	0x04C34B98 MOVK W8, 0xC520000
+	0x04C34B9C CMP W0, W8
+	0x04C34BA0 B.EQ 0x4C34CC4
+	0x04C34BA4 MOVZ W8, 0xF834
+	0x04C34BA8 MOVK W8, 0x18BC0000
+	0x04C34BAC CMP W0, W8
+	0x04C34BB0 B.NE 0x4C34D70
+	0x04C34BB4 ADRP X8, 0x13D4000
+	0x04C34BB8 LDR X8, [X8 + 0x748]
+	0x04C34BBC MOV X0, X19
+	0x04C34BC0 MOV X2, X31
+	0x04C34BC4 LDR X1, [X8]
+	0x04C34BC8 BL 0x4C557BC
+	0x04C34BCC TBZ X0, 0x0, 0x4C34D70
+	0x04C34BD0 LDP X20, X19, [X31 + 0x10]
+	0x04C34BD4 MOV X0, X31
+	0x04C34BD8 LDR X30, [X31], #0x20
+	0x04C34BDC B 0x4CAA2EC
+	0x04C34BE0 MOVZ W8, 0xF99A
+	0x04C34BE4 MOVK W8, 0xB0B20000
+	0x04C34BE8 CMP W0, W8
+	0x04C34BEC B.HI 0x4C34C78
+	0x04C34BF0 B.EQ 0x4C34CF0
+	0x04C34BF4 MOVZ W8, 0xDF12
+	0x04C34BF8 MOVK W8, 0x78600000
+	0x04C34BFC CMP W0, W8
+	0x04C34C00 B.NE 0x4C34D70
+	0x04C34C04 ADRP X8, 0x13D4000
+	0x04C34C08 LDR X8, [X8 + 0x750]
+	0x04C34C0C MOV X0, X19
+	0x04C34C10 MOV X2, X31
+	0x04C34C14 LDR X1, [X8]
+	0x04C34C18 BL 0x4C557BC
+	0x04C34C1C TBZ X0, 0x0, 0x4C34D70
+	0x04C34C20 LDP X20, X19, [X31 + 0x10]
+	0x04C34C24 LDR X30, [X31], #0x20
+	0x04C34C28 B 0x4C32B58
+	0x04C34C2C MOVZ W8, 0xD5A0
+	0x04C34C30 MOVK W8, 0x72600000
+	0x04C34C34 CMP W0, W8
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0x17FA599]
+	009 Move X20, [0x13D9230]
+	010 Move X22, [0x13D9238]
+	011 Move X21, [0x13D9240]
+	012 Move X19, X0
+	013 Move TEMP, X8
+	014 And TEMP, TEMP, 1
+	015 Compare TEMP, 1
+	016 JumpIfEqual {25}
+	017 Move X0, [0x13D9238]
+	018 Call 0x25A0E10
+	019 Move X0, [0x13D9230]
+	020 Call 0x25A0E10
+	021 Move X0, [0x13D9240]
+	022 Call 0x25A0E10
+	023 Move W8, 1
+	024 Move [X23+1433], W8
+	025 Move W8, [X19+20]
+	026 Move X0, [X20]
+	027 Add X1, X31, 12
+	028 Move [X31+12], W8
+	029 Call 0x25A0F8C
+	030 Move X20, X0
+	031 NotImplemented "Instruction LDRH not yet implemented."
+	032 Move X0, [X22]
+	033 Add X1, X31, 8
+	034 NotImplemented "Instruction STRH not yet implemented."
+	035 Call 0x25A0F8C
+	036 Move X8, [X21]
+	037 Move X2, X0
+	038 Move X1, X20
+	039 Move X3, X31
+	040 Move X0, X8
+	041 Call String.Format, X0, X1, X2
+	042 Move X20, [X31+48]
+	043 Move X19, [X31+56]
+	044 Move X22, [X31+32]
+	045 Move X21, [X31+40]
+	046 Move X30, [X31+16]
+	047 Move X23, [X31+24]
+	048 Add X31, X31, 64
+	049 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04C34C38 B.EQ 0x4C34D1C
+	0x04C34C3C MOVZ W8, 0xD733
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

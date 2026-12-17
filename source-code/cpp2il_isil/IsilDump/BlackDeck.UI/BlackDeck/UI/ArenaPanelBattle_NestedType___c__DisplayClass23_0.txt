@@ -1,0 +1,173 @@
+Type: BlackDeck.UI.ArenaPanelBattle+<>c__DisplayClass23_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x030AA3A0 SUBS X9, X9, 0x1
+	0x030AA3A4 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <OnOpen>b__1(BlackDeck.IDataModelArenaPlayer player)
+
+Disassembly:
+	0x030AA5A4 LDR X10, [X10 + 0x180]
+	0x030AA5A8 LDR X1, [X10]
+	0x030AA5AC CBZ X9, 0x30AA5D0
+	0x030AA5B0 LDR X10, [X8 + 0xB0]
+	0x030AA5B4 ADD X10, X10, 0x8
+	0x030AA5B8 LDUR X11, [X10 - 0x8]
+	0x030AA5BC CMP X11, X1
+	0x030AA5C0 B.EQ 0x30AA5F0
+	0x030AA5C4 SUBS X9, X9, 0x1
+	0x030AA5C8 ADD X10, X10, 0x10
+	0x030AA5CC B.NE 0x30AA5B8
+	0x030AA5D0 MOVZ W2, 0x1
+	0x030AA5D4 MOV X0, X26
+	0x030AA5D8 BL 0x25F4600
+	0x030AA5DC B 0x30AA600
+	0x030AA5E0 MOV W28, W31
+	0x030AA5E4 B 0x30AA610
+	0x030AA5E8 LDRB W26, [X21 + 0x10]
+	0x030AA5EC B 0x30A9AC8
+	0x030AA5F0 LDR W9, [X10]
+	0x030AA5F4 ADD W9, W9, 0x1
+	0x030AA5F8 ADD X8, X8, W9, 0x4, SXTW
+	0x030AA5FC ADD X0, X8, 0x138
+	0x030AA600 LDP X8, X1, [X0]
+	0x030AA604 MOV X0, X26
+	0x030AA608 BLR X8
+	0x030AA60C MOV W28, W0
+	0x030AA610 LDR X8, [X27]
+	0x030AA614 ADRP X10, 0x2F1D000
+	0x030AA618 LDRH W9, [X8 + 0x12E]
+	0x030AA61C LDR X10, [X10 + 0x180]
+	0x030AA620 LDR X1, [X10]
+	0x030AA624 CBZ X9, 0x30AA648
+	0x030AA628 LDR X10, [X8 + 0xB0]
+	0x030AA62C ADD X10, X10, 0x8
+	0x030AA630 LDUR X11, [X10 - 0x8]
+	0x030AA634 CMP X11, X1
+	0x030AA638 B.EQ 0x30AA658
+	0x030AA63C SUBS X9, X9, 0x1
+	0x030AA640 ADD X10, X10, 0x10
+	0x030AA644 B.NE 0x30AA630
+	0x030AA648 MOVZ W2, 0x1
+	0x030AA64C MOV X0, X27
+	0x030AA650 BL 0x25F4600
+	0x030AA654 B 0x30AA668
+	0x030AA658 LDR W9, [X10]
+	0x030AA65C ADD W9, W9, 0x1
+	0x030AA660 ADD X8, X8, W9, 0x4, SXTW
+	0x030AA664 ADD X0, X8, 0x138
+	0x030AA668 LDP X8, X1, [X0]
+	0x030AA66C MOV X0, X27
+	0x030AA670 BLR X8
+	0x030AA674 SUB W8, W24, W28
+	0x030AA678 SUB W9, W0, W28
+	0x030AA67C SUB W10, W19, 0x1
+	0x030AA680 SCVTF S0, W8
+	0x030AA684 SCVTF S1, W9
+	0x030AA688 SCVTF S2, W10
+	0x030AA68C FDIV S0, S0, S1
+	0x030AA690 FADD S0, S0, S2
+	0x030AA694 MOV X26, X31
+	0x030AA698 FDIV S8, S0, S9
+	0x030AA69C MOVZ W19, 0xD
+	0x030AA6A0 CBZ X25, 0x30AA704
+	0x030AA6A4 LDR X8, [X25]
+	0x030AA6A8 ADRP X10, 0x2F0C000
+	0x030AA6AC LDRH W9, [X8 + 0x12E]
+	0x030AA6B0 LDR X10, [X10 + 0x88]
+	0x030AA6B4 LDR X1, [X10]
+	0x030AA6B8 CBZ X9, 0x30AA6DC
+	0x030AA6BC LDR X10, [X8 + 0xB0]
+	0x030AA6C0 ADD X10, X10, 0x8
+	0x030AA6C4 LDUR X11, [X10 - 0x8]
+	0x030AA6C8 CMP X11, X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x337D679]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2F14320]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1657], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {80}
+	018 Move X8, [X20]
+	019 Move X21, [0x2F14320]
+	020 NotImplemented "Instruction LDRH not yet implemented."
+	021 Move X1, [X21]
+	022 Compare X9, 0
+	023 JumpIfEqual {30}
+	024 Move X10, [X8+176]
+	025 Add X10, X10, 8
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Subtract X9, X9, 1
+	029 Add X10, X10, 16
+	030 Move X0, X20
+	031 Move W2, W31
+	032 Call 0x25F8600
+	033 NotImplemented "Instruction LDRSW not yet implemented."
+	034 Add X8, X8, X9
+	035 Add X0, X8, 312
+	036 Move X8, [X0]
+	037 Move X1, [X0+8]
+	038 Move X0, X20
+	039 NotImplemented "Instruction BLR not yet implemented."
+	040 Move X8, [X19+16]
+	041 Compare X8, 0
+	042 JumpIfEqual {80}
+	043 Move X19, X0
+	044 Move X0, X8
+	045 Move X1, X31
+	046 Call ArenaEnemyBattleElement.get_Player, X0
+	047 Compare X0, 0
+	048 JumpIfEqual {80}
+	049 Move X8, [X0]
+	050 Move X1, [X21]
+	051 Move X20, X0
+	052 NotImplemented "Instruction LDRH not yet implemented."
+	053 Compare X9, 0
+	054 JumpIfEqual {61}
+	055 Move X10, [X8+176]
+	056 Add X10, X10, 8
+	057 NotImplemented "Instruction LDUR not yet implemented."
+	058 NotImplemented "Instruction CMP not yet implemented."
+	059 Subtract X9, X9, 1
+	060 Add X10, X10, 16
+	061 Move X0, X20
+	062 Move W2, W31
+	063 Call 0x25F8600
+	064 NotImplemented "Instruction LDRSW not yet implemented."
+	065 Add X8, X8, X9
+	066 Add X0, X8, 312
+	067 Move X8, [X0]
+	068 Move X1, [X0+8]
+	069 Move X0, X20
+	070 NotImplemented "Instruction BLR not yet implemented."
+	071 Move X1, X0
+	072 Move X0, X19
+	073 Move X20, [X31+16]
+	074 Move X19, [X31+24]
+	075 Move X2, X31
+	076 Move X30, [X31+32]
+	077 Move X21, [X31+40]
+	078 Call String.op_Equality, X0, X1
+	079 Return X0
+	080 Call 0x25A10A4
+

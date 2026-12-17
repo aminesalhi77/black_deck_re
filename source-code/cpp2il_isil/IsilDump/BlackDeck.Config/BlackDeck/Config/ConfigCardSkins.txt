@@ -1,0 +1,133 @@
+Type: BlackDeck.Config.ConfigCardSkins
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCardSkin> get_Skins()
+
+Disassembly:
+	0x02870488 RET
+	0x0287048C MOV X1, X31
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCardSkinUpgradeLevel> get_RareUpgradeLevels()
+
+Disassembly:
+	0x02870490 B 0x4E560C0
+	0x02870494 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCardSkinUpgradeLevel> get_EpicUpgradeLevels()
+
+Disassembly:
+	0x02870498 STP X22, X21, [X31 + 0x10]
+	0x0287049C STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCardSkinUpgradeLevel> get_LegendaryUpgradeLevels()
+
+Disassembly:
+	0x028704A0 ADRP X21, 0x3BB0000
+	0x028704A4 ADRP X22, 0x374F000
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.String get_RareSkinColorHex()
+
+Disassembly:
+	0x028704A8 LDRB W8, [X21 + 0x30E]
+	0x028704AC LDR X22, [X22 + 0xF08]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.String get_EpicSkinColorHex()
+
+Disassembly:
+	0x028704B0 MOV W20, W1
+	0x028704B4 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.String get_LegendarySkinColorHex()
+
+Disassembly:
+	0x028704B8 TBNZ X8, 0x0, 0x28704F4
+	0x028704BC ADRP X0, 0x374F000
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+ResourceType get_ResetResourceType()
+
+Disassembly:
+	0x028704C0 LDR X0, [X0 + 0xF10]
+	0x028704C4 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+80]
+	002 Return X0
+
+Method: System.Int32 get_ResetResourcePrice()
+
+Disassembly:
+	0x028704C8 ADRP X0, 0x374F000
+	0x028704CC LDR X0, [X0 + 0xF18]
+
+ISIL:
+	001 Move W0, [X0+84]
+	002 Return X0
+
+Method: System.Int32 get_ResourceConversionRate()
+
+Disassembly:
+	0x028704D0 BL 0x259CE10
+	0x028704D4 ADRP X0, 0x374F000
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: System.Boolean get_IsCardSkinsLocked()
+
+Disassembly:
+	0x028704D8 LDR X0, [X0 + 0xF20]
+	0x028704DC BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+92]
+	002 Return X0
+
+Method: System.Int32 get_AvatarSkinUnlockLevel()
+
+Disassembly:
+	0x028704E0 ADRP X0, 0x374F000
+	0x028704E4 LDR X0, [X0 + 0xF08]
+
+ISIL:
+	001 Move W0, [X0+96]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028704E8 BL 0x259CE10
+	0x028704EC MOVZ W8, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseConfig..ctor, X0
+	003 Return 
+

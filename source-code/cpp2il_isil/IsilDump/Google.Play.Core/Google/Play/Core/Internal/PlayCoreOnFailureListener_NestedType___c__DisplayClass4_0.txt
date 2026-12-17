@@ -1,0 +1,47 @@
+Type: Google.Play.Core.Internal.PlayCoreOnFailureListener+<>c__DisplayClass4_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04B3E7EC LDP X22, X21, [X31 + 0x10]
+	0x04B3E7F0 LDR X30, [X31], #0x30
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <onFailure>b__0()
+
+Disassembly:
+	0x04B3E868 LDR X22, [X22 + 0x9F0]
+	0x04B3E86C MOV X23, X2
+	0x04B3E870 MOV V8.16B, V0.16B
+	0x04B3E874 MOV X20, X1
+	0x04B3E878 MOV X19, X0
+	0x04B3E87C TBNZ X8, 0x0, 0x4B3E900
+	0x04B3E880 ADRP X0, 0x14C3000
+	0x04B3E884 LDR X0, [X0 + 0x9F8]
+	0x04B3E888 BL 0x259CE10
+	0x04B3E88C ADRP X0, 0x14C3000
+	0x04B3E890 LDR X0, [X0 + 0x828]
+	0x04B3E894 BL 0x259CE10
+	0x04B3E898 ADRP X0, 0x14C3000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {15}
+	005 Move X8, [X8+32]
+	006 Compare X8, 0
+	007 JumpIfEqual {15}
+	008 Move W2, [X0+32]
+	009 Move X1, [X0+24]
+	010 Move X4, [X8+24]
+	011 Move X0, [X8+64]
+	012 Move X3, [X8+40]
+	013 Move X30, [X31+16]
+	014 CallNoReturn X4
+	015 Call 0x25A10A4
+

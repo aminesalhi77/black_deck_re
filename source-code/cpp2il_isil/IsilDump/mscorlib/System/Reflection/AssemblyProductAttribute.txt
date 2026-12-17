@@ -1,0 +1,35 @@
+Type: System.Reflection.AssemblyProductAttribute
+
+Method: System.Void .ctor(System.String product)
+
+Disassembly:
+	0x04D2DF64 TBZ X19, 0x0, 0x4D2DF70
+	0x04D2DF68 BL 0x4E4AF68
+	0x04D2DF6C B 0x4D2DF74
+	0x04D2DF70 BL 0x4E4B360
+	0x04D2DF74 LDR X22, [X20 + 0x98]
+	0x04D2DF78 MOV X21, X0
+	0x04D2DF7C CBZ X22, 0x4D2E040
+	0x04D2DF80 LDR X8, [X22 + 0x18]
+	0x04D2DF84 CBZ X8, 0x4D2E040
+	0x04D2DF88 ADRP X8, 0x128A000
+	0x04D2DF8C LDR X8, [X8 + 0xB00]
+	0x04D2DF90 LDR X0, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

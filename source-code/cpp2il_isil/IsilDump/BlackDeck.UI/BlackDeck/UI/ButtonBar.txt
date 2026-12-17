@@ -1,0 +1,94 @@
+Type: BlackDeck.UI.ButtonBar
+
+Method: BlackDeck.UI.SwapStateButton get_Button()
+
+Disassembly:
+	0x02F38A58 MOV X0, X20
+	0x02F38A5C MOV X1, X22
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void Setup(System.Boolean isGods)
+
+Disassembly:
+	0x02F38A60 BLR X8
+	0x02F38A64 TBZ X0, 0x0, 0x2F388E0
+	0x02F38A68 MOV X0, X21
+	0x02F38A6C MOV X1, X31
+	0x02F38A70 BL 0x2F42FA4
+	0x02F38A74 CMP W0, 0x4
+	0x02F38A78 B.EQ 0x2F388E0
+	0x02F38A7C MOVZ W1, 0x6
+	0x02F38A80 MOV X0, X21
+	0x02F38A84 MOV X2, X31
+	0x02F38A88 BL 0x2F476C0
+	0x02F38A8C B 0x2F388E0
+	0x02F38A90 LDR X1, [X23]
+	0x02F38A94 ADD X0, X31, 0x20
+	0x02F38A98 BL 0x47B9804
+	0x02F38A9C LDP X20, X19, [X31 + 0x80]
+	0x02F38AA0 LDP X22, X21, [X31 + 0x70]
+	0x02F38AA4 LDP X24, X23, [X31 + 0x60]
+	0x02F38AA8 LDP X26, X25, [X31 + 0x50]
+	0x02F38AAC LDP X30, X27, [X31 + 0x40]
+	0x02F38AB0 ADD X31, X31, 0x90
+	0x02F38AB4 RET
+	0x02F38AB8 MOV X0, X21
+	0x02F38ABC BL 0x259D440
+	0x02F38AC0 BL 0x259D0A4
+	0x02F38AC4 BL 0x259D0A4
+	0x02F38AC8 BL 0x259D0A4
+	0x02F38ACC B 0x2F38AF0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X0
+	006 Move X0, [X0+56]
+	007 Compare X0, 0
+	008 JumpIfEqual {37}
+	009 Xor W21, W1, 1
+	010 Move W19, W1
+	011 And W1, W21, 1
+	012 Move X2, X31
+	013 Call GameObject.SetActive, X0, X1
+	014 Move X0, [X20+64]
+	015 Compare X0, 0
+	016 JumpIfEqual {37}
+	017 And W1, W19, 1
+	018 Move X2, X31
+	019 Call GameObject.SetActive, X0, X1
+	020 Move X0, [X20+72]
+	021 Compare X0, 0
+	022 JumpIfEqual {37}
+	023 And W1, W21, 1
+	024 Move X2, X31
+	025 Call GameObject.SetActive, X0, X1
+	026 Move X0, [X20+80]
+	027 Compare X0, 0
+	028 JumpIfEqual {37}
+	029 And W1, W19, 1
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X2, X31
+	033 Move X30, [X31+32]
+	034 Move X21, [X31+40]
+	035 Call GameObject.SetActive, X0, X1
+	036 Return 
+	037 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F38AD0 B 0x2F38AF0
+	0x02F38AD4 B 0x2F38AF0
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseElement..ctor, X0
+	003 Return 
+

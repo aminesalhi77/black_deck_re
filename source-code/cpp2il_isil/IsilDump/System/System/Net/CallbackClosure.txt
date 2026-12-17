@@ -1,0 +1,101 @@
+Type: System.Net.CallbackClosure
+
+Method: System.Void .ctor(System.Threading.ExecutionContext context, System.AsyncCallback callback)
+
+Disassembly:
+	0x05714D0C LDRB W8, [X20 + 0xBD4]
+	0x05714D10 MOV X19, X0
+	0x05714D14 TBNZ X8, 0x0, 0x5714D2C
+	0x05714D18 ADRP X0, 0x8A1000
+	0x05714D1C LDR X0, [X0 + 0xA30]
+	0x05714D20 BL 0x259CE10
+	0x05714D24 MOVZ W8, 0x1
+	0x05714D28 STRB W8, [X20 + 0xBD4]
+	0x05714D2C MOV X20, X19
+	0x05714D30 LDR X21, [X20 + 0x50]!
+	0x05714D34 CBNZ X21, 0x5714D90
+	0x05714D38 LDR X0, [X19 + 0x20]
+	0x05714D3C CBZ X0, 0x5714D7C
+	0x05714D40 LDR X8, [X0]
+	0x05714D44 LDP X9, X1, [X8 + 0x188]
+	0x05714D48 BLR X9
+	0x05714D4C TBNZ X0, 0x0, 0x5714D7C
+	0x05714D50 LDR X0, [X19 + 0x20]
+	0x05714D54 MOV X1, X31
+	0x05714D58 BL 0x565D2A8
+	0x05714D5C LDRB W8, [X19 + 0x3C]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X1, X31
+	007 Move X21, X2
+	008 Move X20, X0
+	009 Call Object..ctor, X0
+	010 Compare X21, 0
+	011 JumpIfEqual {25}
+	012 Move X0, X20
+	013 Move [X0+16], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X20+24], X19
+	017 Move X0, X20
+	018 Move X1, X19
+	019 Move X20, [X31+16]
+	020 Move X19, [X31+24]
+	021 Move X30, [X31+32]
+	022 Move X21, [X31+40]
+	023 Call 0x25A0DBC
+	024 Return 
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Return 
+
+Method: System.Boolean IsCompatible(System.AsyncCallback callback)
+
+Disassembly:
+	0x05714CF0 BL 0x259D0AC
+	0x05714CF4 BL 0x259D0C8
+	0x05714CF8 MOV X1, X31
+	0x05714CFC BL 0x259CF74
+	0x05714D00 STP X30, X21, [X31 - 0x20]!
+	0x05714D04 STP X20, X19, [X31 + 0x10]
+	0x05714D08 ADRP X20, 0xD1C000
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {9}
+	006 Move X2, X31
+	007 Call Object.Equals, X0, X1
+	008 Return X0
+	009 Move W0, W31
+	010 Return X0
+
+Method: System.AsyncCallback get_AsyncCallback()
+
+Disassembly:
+	0x057154C4 LDR X27, [X27 + 0x3C8]
+	0x057154C8 MOV X20, X3
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Threading.ExecutionContext get_Context()
+
+Disassembly:
+	0x057154CC MOV X22, X1
+	0x057154D0 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

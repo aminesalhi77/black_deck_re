@@ -1,0 +1,45 @@
+Type: System.Configuration.SpecialSettingAttribute
+
+Method: System.Void .ctor(System.Configuration.SpecialSetting specialSetting)
+
+Disassembly:
+	0x0566BB84 CBZ X20, 0x566BBC0
+
+ISIL:
+	001 Return 
+
+Method: System.Configuration.SpecialSetting get_SpecialSetting()
+
+Disassembly:
+	0x0566BB88 MOV X0, X20
+	0x0566BB8C MOV X1, X19
+	0x0566BB90 LDP X20, X19, [X31 + 0x30]
+	0x0566BB94 LDP X22, X21, [X31 + 0x20]
+	0x0566BB98 LDP X24, X23, [X31 + 0x10]
+	0x0566BB9C MOV X2, X31
+	0x0566BBA0 LDP X30, X25, [X31], #0x40
+	0x0566BBA4 B 0x4D2A014
+	0x0566BBA8 LDP X20, X19, [X31 + 0x30]
+	0x0566BBAC LDP X22, X21, [X31 + 0x20]
+	0x0566BBB0 LDP X24, X23, [X31 + 0x10]
+	0x0566BBB4 MOV X0, X31
+	0x0566BBB8 LDP X30, X25, [X31], #0x40
+	0x0566BBBC RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xDC9590]
+	005 Move X20, [0x9DD3E8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x9DD3E8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1424], W8
+	014 Move X0, [X20]
+	015 Call 0x25A0F24
+

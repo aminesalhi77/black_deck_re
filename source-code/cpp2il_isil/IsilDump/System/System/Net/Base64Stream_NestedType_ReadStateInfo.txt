@@ -1,0 +1,53 @@
+Type: System.Net.Base64Stream+ReadStateInfo
+
+Method: System.Byte get_Val()
+
+Disassembly:
+	0x0571CB04 LDR X8, [X0]
+	0x0571CB08 LDP X9, X1, [X8 + 0x158]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Val(System.Byte value)
+
+Disassembly:
+	0x0571CB0C BLR X9
+	0x0571CB10 LDR W8, [X19 + 0x18]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Byte get_Pos()
+
+Disassembly:
+	0x0571CB14 EOR W0, W8, W0, 0x0
+	0x0571CB18 LDP X30, X19, [X31], #0x10
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void set_Pos(System.Byte value)
+
+Disassembly:
+	0x0571CB1C RET
+	0x0571CB20 BL 0x259D0A4
+
+ISIL:
+	001 Move [X0+17], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0571CB24 STR X30, [X31 - 0x30]!
+	0x0571CB28 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

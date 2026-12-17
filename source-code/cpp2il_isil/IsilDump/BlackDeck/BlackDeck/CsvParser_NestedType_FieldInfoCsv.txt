@@ -1,0 +1,168 @@
+Type: BlackDeck.CsvParser+FieldInfoCsv
+
+Method: System.String get_FieldName()
+
+Disassembly:
+	0x033616FC LDR X8, [X19]
+	0x03361700 MOV X0, X19
+	0x03361704 LDP X9, X1, [X8 + 0x198]
+	0x03361708 BLR X9
+	0x0336170C ADRP X8, 0x2C54000
+	0x03361710 LDR X8, [X8 + 0x8B0]
+	0x03361714 MOV X19, X0
+	0x03361718 LDR X8, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+40]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X2, [X8+440]
+	007 Move X1, [X8+448]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X2
+	010 Call 0x25A10A4
+
+Method: System.Void .ctor(System.Reflection.FieldInfo p, System.String csvFieldName)
+
+Disassembly:
+	0x03360844 B.EQ 0x3360CCC
+	0x03360848 ADRP X22, 0x2C55000
+	0x0336084C LDR X22, [X22 + 0xDF8]
+	0x03360850 LDR X9, [X22]
+	0x03360854 CMP X8, X9
+	0x03360858 B.EQ 0x3360D10
+	0x0336085C ADRP X22, 0x2C55000
+	0x03360860 LDR X22, [X22 + 0xE38]
+	0x03360864 LDR X9, [X22]
+	0x03360868 CMP X8, X9
+	0x0336086C B.EQ 0x3360D60
+	0x03360870 ADRP X22, 0x2C55000
+	0x03360874 LDR X22, [X22 + 0xE70]
+	0x03360878 LDR X9, [X22]
+	0x0336087C CMP X8, X9
+	0x03360880 B.NE 0x3360DAC
+	0x03360884 MOV X0, X20
+	0x03360888 BL 0x259CF90
+	0x0336088C LDR W8, [X0 + 0x20]
+	0x03360890 LDP V1, V0, [X0]
+	0x03360894 LDR X0, [X22]
+	0x03360898 STR W8, [X31 + 0x30]
+	0x0336089C STP V1, V0, [X31 + 0x10]
+	0x033608A0 LDR W8, [X0 + 0xE0]
+	0x033608A4 CBNZ W8, 0x33608AC
+	0x033608A8 BL 0x259CF84
+	0x033608AC ADD X0, X31, 0x10
+	0x033608B0 MOV X1, X31
+	0x033608B4 BL 0x269ACF4
+	0x033608B8 ADRP X8, 0x2C55000
+	0x033608BC LDR X8, [X8 + 0xE90]
+	0x033608C0 STR X0, [X31]
+	0x033608C4 STR W1, [X31 + 0x8]
+	0x033608C8 B 0x3360D50
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Compare X1, 0
+	007 JumpIfEqual {44}
+	008 Move X8, [X1]
+	009 Move X19, X1
+	010 Move X20, X0
+	011 Move X0, X19
+	012 Move X9, [X8+600]
+	013 Move X1, [X8+608]
+	014 Move X21, X2
+	015 NotImplemented "Instruction BLR not yet implemented."
+	016 Move X22, X0
+	017 Move X0, X21
+	018 Move X1, X31
+	019 Call String.IsNullOrEmpty, X0
+	020 Move TEMP, X0
+	021 And TEMP, TEMP, 1
+	022 Compare TEMP, 1
+	023 JumpIfNotEqual {30}
+	024 Move X8, [X19]
+	025 Move X0, X19
+	026 Move X9, [X8+440]
+	027 Move X1, [X8+448]
+	028 NotImplemented "Instruction BLR not yet implemented."
+	029 Move X21, X0
+	030 Move X0, X20
+	031 Move X1, X22
+	032 Move X2, X21
+	033 Call MemberInfoCsv..ctor, X0, X1, X2
+	034 Move [X20+40], X19
+	035 Move X0, X20
+	036 Move X1, X19
+	037 Move X20, [X31+32]
+	038 Move X19, [X31+40]
+	039 Move X22, [X31+16]
+	040 Move X21, [X31+24]
+	041 Move X30, [X31+48]
+	042 Call 0x25A0DBC
+	043 Return 
+	044 Call 0x25A10A4
+
+Method: System.String GetValue(System.Object obj)
+
+Disassembly:
+	0x0336171C LDR W9, [X8 + 0xE0]
+	0x03361720 CBNZ W9, 0x336172C
+	0x03361724 MOV X0, X8
+	0x03361728 BL 0x259CF84
+	0x0336172C MOV X0, X19
+	0x03361730 MOV X1, X31
+	0x03361734 BL 0x4D63EE0
+	0x03361738 MOV X1, X31
+	0x0336173C BL 0x2693938
+	0x03361740 ADRP X8, 0x2C54000
+	0x03361744 LDR X8, [X8 + 0xCE8]
+	0x03361748 B 0x3361184
+	0x0336174C ADRP X8, 0x2C95000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+40]
+	005 Compare X0, 0
+	006 JumpIfEqual {17}
+	007 Move X8, [X0]
+	008 Move X9, [X8+728]
+	009 Move X2, [X8+736]
+	010 NotImplemented "Instruction BLR not yet implemented."
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Call MemberInfoCsv.IntGetValue, X0, X1
+	016 Return X0
+	017 Call 0x25A10A4
+
+Method: System.Void IntSetValue(System.Object obj, System.Object value)
+
+Disassembly:
+	0x03361750 LDR X0, [X23]
+	0x03361754 LDR X8, [X8 + 0xF80]
+	0x03361758 LDR W9, [X0 + 0xE0]
+	0x0336175C LDR X21, [X8]
+	0x03361760 CBNZ W9, 0x3361768
+	0x03361764 BL 0x259CF84
+	0x03361768 MOV X0, X21
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+40]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X3, X31
+	006 Move X30, [X31+16]
+	007 Call FieldInfo.SetValue, X0, X1, X2
+	008 Return 
+	009 Call 0x25A10A4
+

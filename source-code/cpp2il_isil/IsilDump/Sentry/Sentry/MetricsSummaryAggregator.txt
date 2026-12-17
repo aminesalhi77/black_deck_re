@@ -1,0 +1,62 @@
+Type: Sentry.MetricsSummaryAggregator
+
+Method: System.Lazy`1<System.Collections.Concurrent.ConcurrentDictionary`2<System.String, Sentry.Protocol.Metrics.SpanMetric>> get_LazyMeasurements()
+
+Disassembly:
+	0x05097FD0 LDR X24, [X24 + 0xB28]
+	0x05097FD4 LDR X22, [X31]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Collections.Concurrent.ConcurrentDictionary`2<System.String, Sentry.Protocol.Metrics.SpanMetric> get_Measurements()
+
+Disassembly:
+	0x05097FD8 CBZ X21, 0x509803C
+	0x05097FDC ADRP X10, 0xF1F000
+	0x05097FE0 LDR X8, [X21]
+	0x05097FE4 LDR X10, [X10 + 0x88]
+	0x05097FE8 LDRH W9, [X8 + 0x12E]
+	0x05097FEC LDR X1, [X10]
+	0x05097FF0 CBZ X9, 0x5098014
+	0x05097FF4 LDR X10, [X8 + 0xB0]
+	0x05097FF8 ADD X10, X10, 0x8
+	0x05097FFC LDUR X11, [X10 - 0x8]
+	0x05098000 CMP X11, X1
+	0x05098004 B.EQ 0x5098024
+	0x05098008 SUBS X9, X9, 0x1
+	0x0509800C ADD X10, X10, 0x10
+	0x05098010 B.NE 0x5097FFC
+	0x05098014 MOV X0, X21
+	0x05098018 MOV W2, W31
+	0x0509801C BL 0x25F4600
+	0x05098020 B 0x5098030
+	0x05098024 LDRSW X9, [X10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x1399FFC]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xF92BF0]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+4092], W8
+	014 Move X0, [X19+16]
+	015 Compare X0, 0
+	016 JumpIfEqual {24}
+	017 Move X8, [0xF91BF0]
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X1, [X8]
+	021 Move X30, [X31+32]
+	022 Call Lazy`1<Object>.get_Value, X0
+	023 Return X0
+	024 Call 0x25A10A4
+

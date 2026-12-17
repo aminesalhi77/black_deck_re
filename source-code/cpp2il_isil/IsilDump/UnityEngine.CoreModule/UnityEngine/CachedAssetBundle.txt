@@ -1,0 +1,58 @@
+Type: UnityEngine.CachedAssetBundle
+
+Method: System.Void .ctor(System.String name, UnityEngine.Hash128 hash)
+
+Disassembly:
+	0x05998DBC MOV V0.16B, V8.16B
+	0x05998DC0 MOV W2, W20
+	0x05998DC4 MOV X3, X19
+	0x05998DC8 BLR X8
+	0x05998DCC LDP X20, X19, [X31 + 0x30]
+	0x05998DD0 LDP X22, X21, [X31 + 0x20]
+	0x05998DD4 LDR X30, [X31 + 0x18]
+	0x05998DD8 LDR D8, [X31 + 0x10]
+	0x05998DDC ADD X31, X31, 0x40
+	0x05998DE0 RET
+	0x05998DE4 STR D8, [X31 - 0x40]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X3
+	006 Move X20, X2
+	007 Move X21, X0
+	008 Move [X0], X1
+	009 Call 0x25A0DBC
+	010 Move [X21+8], X20
+	011 Move [X21+16], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.String get_name()
+
+Disassembly:
+	0x05998DE8 STP X30, X23, [X31 + 0x10]
+	0x05998DEC STP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: UnityEngine.Hash128 get_hash()
+
+Disassembly:
+	0x05998DF0 STP X20, X19, [X31 + 0x30]
+	0x05998DF4 ADRP X23, 0xA9B000
+	0x05998DF8 LDR X4, [X23 + 0xB58]
+
+ISIL:
+	001 Move X8, [X0+8]
+	002 Move X1, [X0+16]
+	003 Move X0, X8
+	004 Return X0
+

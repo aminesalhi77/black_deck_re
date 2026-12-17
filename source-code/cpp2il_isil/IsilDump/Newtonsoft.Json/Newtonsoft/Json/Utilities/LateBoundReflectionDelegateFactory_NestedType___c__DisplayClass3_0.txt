@@ -1,0 +1,61 @@
+Type: Newtonsoft.Json.Utilities.LateBoundReflectionDelegateFactory+<>c__DisplayClass3_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04F07700 BL 0x367EBB0
+	0x04F07704 CMP W0, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Object <CreateParameterizedConstructor>b__0(System.Object[] a)
+
+Disassembly:
+	0x04F07780 MOV X22, X0
+	0x04F07784 LDR X1, [X8]
+	0x04F07788 BL 0x3A0FFF8
+	0x04F0778C CBZ X23, 0x4F07C94
+	0x04F07790 LDR X8, [X23]
+	0x04F07794 ADRP X10, 0x10F6000
+	0x04F07798 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X2, X31
+	006 Move X30, [X31+16]
+	007 Call ConstructorInfo.Invoke, X0, X1
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Object <CreateParameterizedConstructor>b__1(System.Object[] a)
+
+Disassembly:
+	0x04F0779C LDR X10, [X10 + 0xE38]
+	0x04F077A0 LDR X1, [X10]
+	0x04F077A4 CBZ X9, 0x4F077C8
+	0x04F077A8 LDR X10, [X8 + 0xB0]
+	0x04F077AC ADD X10, X10, 0x8
+	0x04F077B0 LDUR X11, [X10 - 0x8]
+	0x04F077B4 CMP X11, X1
+	0x04F077B8 B.EQ 0x4F077F0
+	0x04F077BC SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {11}
+	005 Move X2, X1
+	006 Move X1, X31
+	007 Move X3, X31
+	008 Move X30, [X31+16]
+	009 Call MethodBase.Invoke, X0, X1, X2
+	010 Return X0
+	011 Call 0x25A10A4
+

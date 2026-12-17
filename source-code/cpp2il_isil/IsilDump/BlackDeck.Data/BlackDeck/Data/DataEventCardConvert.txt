@@ -1,0 +1,67 @@
+Type: BlackDeck.Data.DataEventCardConvert
+
+Method: BlackDeck.IResourceItem get_ResourceItem()
+
+Disassembly:
+	0x029E380C LDR X0, [X0 + 0xB28]
+	0x029E3810 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Collections.Generic.List`1<BlackDeck.ICardBase> get_SacrificesCards()
+
+Disassembly:
+	0x029E3814 MOVZ W8, 0x1
+	0x029E3818 STRB W8, [X23 + 0xC03]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.IResourceItem resourceItem, System.Collections.Generic.List`1<BlackDeck.ICardBase> sacrificesCards)
+
+Disassembly:
+	0x029E381C LDR X0, [X22]
+	0x029E3820 LDR X21, [X21]
+	0x029E3824 LDR W8, [X0 + 0xE0]
+	0x029E3828 CBNZ W8, 0x29E3830
+	0x029E382C BL 0x259CF84
+	0x029E3830 MOV X0, X21
+	0x029E3834 MOV X1, X31
+	0x029E3838 BL 0x4E209DC
+	0x029E383C CBZ X20, 0x29E38BC
+	0x029E3840 MOV X2, X0
+	0x029E3844 MOV X0, X20
+	0x029E3848 MOV X1, X19
+	0x029E384C MOV X3, X31
+	0x029E3850 BL 0x4EDD0AC
+	0x029E3854 CBZ X0, 0x29E38C0
+	0x029E3858 ADRP X8, 0x35E4000
+	0x029E385C LDR X8, [X8 + 0x718]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move X0, X21
+	011 Move [X0+16], X20
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+24], X19
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X0, X21
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call 0x25A0DBC
+	022 Return 
+

@@ -1,0 +1,261 @@
+Type: BlackDeck.Config.FightAnimationDataConfig
+
+Method: System.Single get_SpeedForward_M()
+
+Disassembly:
+	0x02875DF8 LDP X8, X1, [X0]
+	0x02875DFC MOV X0, X19
+
+ISIL:
+	001 Move S0, [X0+24]
+	002 Return V0
+
+Method: System.Single get_SpeedBack_M()
+
+Disassembly:
+	0x02875E00 BLR X8
+	0x02875E04 MOV X19, X0
+
+ISIL:
+	001 Move S0, [X0+28]
+	002 Return V0
+
+Method: System.Single get_ScaleForward_M()
+
+Disassembly:
+	0x02875E08 CBZ X0, 0x2876130
+	0x02875E0C ADRP X10, 0x374B000
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Return V0
+
+Method: System.Single get_ScaleBack_M()
+
+Disassembly:
+	0x02875E10 LDR X8, [X19]
+	0x02875E14 LDR X10, [X10 + 0x438]
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Return V0
+
+Method: DG.Tweening.Ease get_EaseForward_M()
+
+Disassembly:
+	0x02875E18 LDRH W9, [X8 + 0x12E]
+	0x02875E1C LDR X1, [X10]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: DG.Tweening.Ease get_EaseBack_M()
+
+Disassembly:
+	0x02875E20 CBZ X9, 0x2875E44
+	0x02875E24 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Single get_Speed_R()
+
+Disassembly:
+	0x02875E28 ADD X10, X10, 0x8
+	0x02875E2C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move S0, [X0+48]
+	002 Return V0
+
+Method: DG.Tweening.Ease get_Ease_R()
+
+Disassembly:
+	0x02875E30 CMP X11, X1
+	0x02875E34 B.EQ 0x2875E54
+
+ISIL:
+	001 Move W0, [X0+52]
+	002 Return X0
+
+Method: System.Single get_Scale_R()
+
+Disassembly:
+	0x02875E38 SUBS X9, X9, 0x1
+	0x02875E3C ADD X10, X10, 0x10
+
+ISIL:
+	001 Move S0, [X0+56]
+	002 Return V0
+
+Method: System.Single get_ScaleTimeForward_R()
+
+Disassembly:
+	0x02875E40 B.NE 0x2875E2C
+	0x02875E44 MOV X0, X19
+
+ISIL:
+	001 Move S0, [X0+60]
+	002 Return V0
+
+Method: System.Single get_ScaleTimeBack_R()
+
+Disassembly:
+	0x02875E48 MOV W2, W31
+	0x02875E4C BL 0x25F4600
+
+ISIL:
+	001 Move S0, [X0+64]
+	002 Return V0
+
+Method: System.Single get_ScaleDelay_R()
+
+Disassembly:
+	0x02875E50 B 0x2875E60
+	0x02875E54 LDRSW X9, [X10]
+
+ISIL:
+	001 Move S0, [X0+68]
+	002 Return V0
+
+Method: System.Single get_ScaleTarget()
+
+Disassembly:
+	0x02875E58 ADD X8, X8, X9, 0x4, LSL
+	0x02875E5C ADD X0, X8, 0x138
+
+ISIL:
+	001 Move S0, [X0+72]
+	002 Return V0
+
+Method: System.Single get_ScaleTimeTarget()
+
+Disassembly:
+	0x02875E60 LDP X8, X1, [X0]
+	0x02875E64 MOV X0, X19
+
+ISIL:
+	001 Move S0, [X0+76]
+	002 Return V0
+
+Method: System.Single get_ShakeTimeTarget()
+
+Disassembly:
+	0x02875E68 BLR X8
+	0x02875E6C MOV X1, X0
+
+ISIL:
+	001 Move S0, [X0+80]
+	002 Return V0
+
+Method: System.Single get_ShakePowerTarget()
+
+Disassembly:
+	0x02875E70 LDR X0, [X31 + 0x18]
+	0x02875E74 STR X1, [X0 + 0x50]!
+
+ISIL:
+	001 Move S0, [X0+84]
+	002 Return V0
+
+Method: System.Int32 get_ShakeVibrateTarget()
+
+Disassembly:
+	0x02875E78 BL 0x259CDBC
+	0x02875E7C LDR X19, [X31 + 0x18]
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: System.Single get_ShakeDurationUI()
+
+Disassembly:
+	0x02875E80 LDR X20, [X19 + 0x50]
+	0x02875E84 MOVN W8, 0x2
+
+ISIL:
+	001 Move S0, [X0+92]
+	002 Return V0
+
+Method: System.Single get_ShakeStrengthUI()
+
+Disassembly:
+	0x02875E88 STR W8, [X19 + 0x10]
+	0x02875E8C CBZ X20, 0x2876124
+
+ISIL:
+	001 Move S0, [X0+96]
+	002 Return V0
+
+Method: System.Int32 get_ShakeVibrateUI()
+
+Disassembly:
+	0x02875E90 ADRP X10, 0x3741000
+	0x02875E94 LDR X8, [X20]
+
+ISIL:
+	001 Move W0, [X0+100]
+	002 Return X0
+
+Method: System.Single get_GuildBossShakeDurationUI()
+
+Disassembly:
+	0x02875E98 LDR X10, [X10 + 0x9D8]
+	0x02875E9C LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move S0, [X0+104]
+	002 Return V0
+
+Method: System.Single get_GuildBossShakeStrengthUI()
+
+Disassembly:
+	0x02875EA0 LDR X1, [X10]
+	0x02875EA4 CBZ X9, 0x2875EC8
+
+ISIL:
+	001 Move S0, [X0+108]
+	002 Return V0
+
+Method: System.Int32 get_GuildBossShakeVibrateUI()
+
+Disassembly:
+	0x02875EA8 LDR X10, [X8 + 0xB0]
+	0x02875EAC ADD X10, X10, 0x8
+
+ISIL:
+	001 Move W0, [X0+112]
+	002 Return X0
+
+Method: System.Single get_GuildBossShakeRandomnessUI()
+
+Disassembly:
+	0x02875EB0 LDUR X11, [X10 - 0x8]
+	0x02875EB4 CMP X11, X1
+
+ISIL:
+	001 Move S0, [X0+116]
+	002 Return V0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02875EB8 B.EQ 0x2875ED8
+	0x02875EBC SUBS X9, X9, 0x1
+	0x02875EC0 ADD X10, X10, 0x10
+	0x02875EC4 B.NE 0x2875EB0
+	0x02875EC8 MOV X0, X20
+	0x02875ECC MOV W2, W31
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Move W8, 1
+	003 Move X1, X31
+	004 Move [X0+40], D0
+	005 Move [X0+52], W8
+	006 Call BaseConfig..ctor, X0
+	007 Return 
+

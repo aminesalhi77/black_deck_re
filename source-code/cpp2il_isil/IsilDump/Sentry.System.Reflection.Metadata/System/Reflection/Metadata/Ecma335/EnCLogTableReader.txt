@@ -1,0 +1,45 @@
+Type: System.Reflection.Metadata.Ecma335.EnCLogTableReader
+
+Method: System.Void .ctor(System.Int32 numberOfRows, System.Reflection.Internal.MemoryBlock containingBlock, System.Int32 containingBlockOffset, System.Reflection.Metadata.Ecma335.MetadataStreamKind metadataStreamKind)
+
+Disassembly:
+	0x050D15BC BL 0x52C37E4
+	0x050D15C0 LDP X20, X19, [X31 + 0x20]
+	0x050D15C4 LDP X22, X21, [X31 + 0x10]
+	0x050D15C8 LDR X30, [X31], #0x30
+	0x050D15CC RET
+	0x050D15D0 MOV X0, X20
+	0x050D15D4 BL 0x259D440
+	0x050D15D8 BL 0x259D0A4
+	0x050D15DC B 0x50D15E0
+	0x050D15E0 MOV X19, X0
+	0x050D15E4 CMP W1, 0x1
+	0x050D15E8 B.NE 0x50D169C
+	0x050D15EC MOV X0, X19
+	0x050D15F0 BL 0x5C702E0
+	0x050D15F4 MOV X19, X0
+	0x050D15F8 ADRP X0, 0xF38000
+	0x050D15FC LDR X0, [X0 + 0x730]
+	0x050D1600 BL 0x259CE24
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move D0, [68178128]
+	003 Move W8, W1
+	004 ShiftRight W8, 29
+	005 And W8, W8, 0xFFFFFFF
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Add X9, X8, W4
+	008 NotImplemented "Instruction CSEL not yet implemented."
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move W9, 8
+	011 Move [X0], W10
+	012 Move [X0+4], D0
+	013 Move [X0+12], W9
+	014 Add X9, X2, W4
+	015 Move [X0+16], X9
+	016 Move [X0+24], X8
+	017 Move X30, [X31+16]
+	018 Return 
+	019 Call Throw.OutOfBounds
+

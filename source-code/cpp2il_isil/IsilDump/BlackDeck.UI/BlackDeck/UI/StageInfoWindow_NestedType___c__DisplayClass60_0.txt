@@ -1,0 +1,38 @@
+Type: BlackDeck.UI.StageInfoWindow+<>c__DisplayClass60_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x031BBA0C BL 0x259D0A4
+	0x031BBA10 MOV X1, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <TryPlay>b__0()
+
+Disassembly:
+	0x031BBA14 B 0x3157008
+	0x031BBA18 STR X30, [X31 - 0x20]!
+	0x031BBA1C STP X20, X19, [X31 + 0x10]
+	0x031BBA20 ADRP X19, 0x3268000
+	0x031BBA24 ADRP X20, 0x2E35000
+	0x031BBA28 LDRB W8, [X19 + 0xC81]
+	0x031BBA2C LDR X20, [X20 + 0xC18]
+	0x031BBA30 TBNZ X8, 0x0, 0x31BBA48
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {11}
+	005 Move X2, [X0+24]
+	006 Move X1, [X0+32]
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call StageInfoWindow.CheckArtifactSlots, X0, X1, X2
+	010 Return 
+	011 Call 0x25A10A4
+

@@ -1,0 +1,125 @@
+Type: TMPro.TMP_TextElement
+
+Method: TMPro.TextElementType get_elementType()
+
+Disassembly:
+	0x0596E688 AND W1, W19, 0xFFFF
+	0x0596E68C LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.UInt32 get_unicode()
+
+Disassembly:
+	0x0596E690 MOV X2, X31
+	0x0596E694 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_unicode(System.UInt32 value)
+
+Disassembly:
+	0x0596E698 B 0x4C5D7BC
+	0x0596E69C BL 0x259D0A4
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: TMPro.TMP_Asset get_textAsset()
+
+Disassembly:
+	0x0596E6A0 STP X30, X21, [X31 - 0x20]!
+	0x0596E6A4 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_textAsset(TMPro.TMP_Asset value)
+
+Disassembly:
+	0x0596E6A8 ADRP X20, 0xAC4000
+	0x0596E6AC ADRP X21, 0x6E8000
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: UnityEngine.TextCore.Glyph get_glyph()
+
+Disassembly:
+	0x0596E6B0 LDRB W8, [X20 + 0x137]
+	0x0596E6B4 LDR X21, [X21 + 0xF0]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_glyph(UnityEngine.TextCore.Glyph value)
+
+Disassembly:
+	0x0596E6B8 MOV W19, W0
+	0x0596E6BC TBNZ X8, 0x0, 0x596E6D4
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.UInt32 get_glyphIndex()
+
+Disassembly:
+	0x0596E6C0 ADRP X0, 0x6E8000
+	0x0596E6C4 LDR X0, [X0 + 0xF0]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_glyphIndex(System.UInt32 value)
+
+Disassembly:
+	0x0596E6C8 BL 0x259CE10
+	0x0596E6CC MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.Single get_scale()
+
+Disassembly:
+	0x0596E6D0 STRB W8, [X20 + 0x137]
+	0x0596E6D4 LDR X0, [X21]
+
+ISIL:
+	001 Move S0, [X0+44]
+	002 Return V0
+
+Method: System.Void set_scale(System.Single value)
+
+Disassembly:
+	0x0596E6D8 CBZ X0, 0x596E710
+	0x0596E6DC LDR W8, [X0 + 0x10]
+
+ISIL:
+	001 Move [X0+44], S0
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0596AE4C ADRP X21, 0x6EA000
+	0x0596AE50 LDR X21, [X21 + 0xA20]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

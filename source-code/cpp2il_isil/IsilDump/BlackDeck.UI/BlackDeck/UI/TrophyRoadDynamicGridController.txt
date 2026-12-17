@@ -1,0 +1,101 @@
+Type: BlackDeck.UI.TrophyRoadDynamicGridController
+
+Method: BlackDeck.UI.TrophyRoadWindowData get_WindowData()
+
+Disassembly:
+	0x03215CA8 CBZ X0, 0x3215D68
+	0x03215CAC MOV X1, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Index()
+
+Disassembly:
+	0x03215CB0 BL 0x59E2D68
+	0x03215CB4 LDR S0, [X19 + 0x248]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_IsLeftSide()
+
+Disassembly:
+	0x03215CB8 FCMP S1, S0
+	0x03215CBC CSET W8, GT
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: BlackDeck.IDataModelMission get_ModelMission()
+
+Disassembly:
+	0x03215CC0 AND W9, W20, 0x1
+	0x03215CC4 ORR W8, W8, W9, 0x0
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.UI.TrophyRoadWindowData windowData, System.Int32 index, System.Boolean isLeftSide, BlackDeck.IDataModelMission modelMission)
+
+Disassembly:
+	0x03215CC8 CBZ W8, 0x3215D28
+	0x03215CCC LDR X9, [X19 + 0x118]
+	0x03215CD0 CBZ X9, 0x3215D68
+	0x03215CD4 LDR X20, [X19 + 0x278]
+	0x03215CD8 CBZ X20, 0x3215D68
+	0x03215CDC ADRP X10, 0x2DBE000
+	0x03215CE0 LDR X8, [X20]
+	0x03215CE4 LDR X10, [X10 + 0x278]
+	0x03215CE8 LDR X21, [X9 + 0x10]
+	0x03215CEC LDRH W9, [X8 + 0x12E]
+	0x03215CF0 LDR X1, [X10]
+	0x03215CF4 CBZ X9, 0x3215D18
+	0x03215CF8 LDR X10, [X8 + 0xB0]
+	0x03215CFC ADD X10, X10, 0x8
+	0x03215D00 LDUR X11, [X10 - 0x8]
+	0x03215D04 CMP X11, X1
+	0x03215D08 B.EQ 0x3215D34
+	0x03215D0C SUBS X9, X9, 0x1
+	0x03215D10 ADD X10, X10, 0x10
+	0x03215D14 B.NE 0x3215D00
+	0x03215D18 MOVZ W2, 0xF
+	0x03215D1C MOV X0, X20
+	0x03215D20 BL 0x25F4600
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X21, X1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move W20, W2
+	011 Move X22, X0
+	012 And W23, W3, 1
+	013 Call Object..ctor, X0
+	014 Move X0, X22
+	015 Move [X0+16], X21
+	016 Move X1, X21
+	017 Call 0x25A0DBC
+	018 Move [X22+32], X19
+	019 Move [X22-8], W20
+	020 NotImplemented "Instruction STURB not yet implemented."
+	021 Move X0, X22
+	022 Move X1, X19
+	023 Move X20, [X31+32]
+	024 Move X19, [X31+40]
+	025 Move X22, [X31+16]
+	026 Move X21, [X31+24]
+	027 Move X30, [X31+48]
+	028 Move X23, [X31+56]
+	029 Call 0x25A0DBC
+	030 Return 
+

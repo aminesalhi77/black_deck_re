@@ -1,0 +1,38 @@
+Type: BlackDeck.Data.DataRootModelMissions+<>c__DisplayClass11_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02997540 STR X1, [X31]
+	0x02997544 FMOV S0, W4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <BlackDeck.IDataRootModelMissions.GetMissions>b__0(BlackDeck.Data.DataModelMission m)
+
+Disassembly:
+	0x02997704 B.NE 0x29976F0
+	0x02997708 MOVZ W2, 0x2
+	0x0299770C MOV X0, X19
+	0x02997710 BL 0x25F4600
+	0x02997714 B 0x2997728
+	0x02997718 LDR W9, [X10]
+	0x0299771C ADD W9, W9, 0x2
+	0x02997720 ADD X8, X8, W9, 0x4, SXTW
+	0x02997724 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {10}
+	005 Move X3, [X8+24]
+	006 Move X0, [X8+64]
+	007 Move X2, [X8+40]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X3
+	010 Call 0x25A10A4
+

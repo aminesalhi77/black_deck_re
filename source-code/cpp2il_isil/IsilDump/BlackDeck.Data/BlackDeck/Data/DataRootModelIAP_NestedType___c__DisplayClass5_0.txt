@@ -1,0 +1,39 @@
+Type: BlackDeck.Data.DataRootModelIAP+<>c__DisplayClass5_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029965E0 SUB X31, X31, 0x30
+	0x029965E4 STR X30, [X31 + 0x20]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <ClearPurchaseLoot>b__0(BlackDeck.Data.DataPurchase p)
+
+Disassembly:
+	0x02996734 STR X0, [X19 + 0x10]
+	0x02996738 STR W1, [X19 + 0x18]
+	0x0299673C ADD X8, X31, 0x60
+	0x02996740 MOV W0, W31
+	0x02996744 MOV X1, X31
+	0x02996748 BL 0x2691E6C
+	0x0299674C LDR W8, [X31 + 0x70]
+	0x02996750 LDR V0, [X31 + 0x6]
+	0x02996754 MOV W0, W31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+32]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

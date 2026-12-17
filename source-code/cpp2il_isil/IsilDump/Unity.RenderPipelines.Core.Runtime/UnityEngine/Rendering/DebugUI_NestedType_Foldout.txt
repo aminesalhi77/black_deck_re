@@ -1,0 +1,264 @@
+Type: UnityEngine.Rendering.DebugUI+Foldout
+
+Method: System.Boolean get_isReadOnly()
+
+Disassembly:
+	0x0589802C B 0x5898258
+	0x05898030 ADRP X8, 0x71E000
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.String[] get_columnLabels()
+
+Disassembly:
+	0x05898034 LDR X8, [X8 + 0x50]
+	0x05898038 LDR X0, [X8]
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_columnLabels(System.String[] value)
+
+Disassembly:
+	0x0589803C MOVZ W1, 0x4
+	0x05898040 BL 0x259CEF4
+
+ISIL:
+	001 Move [X0+96], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String[] get_columnTooltips()
+
+Disassembly:
+	0x05898044 ADD X26, X22, W19, 0x2, SXTW
+	0x05898048 ADRP X9, 0x71E000
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_columnTooltips(System.String[] value)
+
+Disassembly:
+	0x0589804C LDR W8, [X26]
+	0x05898050 LDR X9, [X9 + 0x580]
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x058908AC B 0x58908E4
+
+ISIL:
+	001 Call Container..ctor, X0
+	002 Return 
+
+Method: System.Void .ctor(System.String displayName, UnityEngine.Rendering.ObservableList`1<UnityEngine.Rendering.DebugUI+Widget> children, System.String[] columnLabels = null, System.String[] columnTooltips = null)
+
+Disassembly:
+	0x05898054 MOV X23, X0
+	0x05898058 STR W8, [X31 + 0x34]
+	0x0589805C LDR X0, [X9]
+	0x05898060 ADD X1, X31, 0x34
+	0x05898064 BL 0x259CF8C
+	0x05898068 CBZ X23, 0x5898300
+	0x0589806C MOV X24, X0
+	0x05898070 CBZ X0, 0x5898088
+	0x05898074 LDR X8, [X23]
+	0x05898078 LDR X1, [X8 + 0x40]
+	0x0589807C MOV X0, X24
+	0x05898080 BL 0x259CF88
+	0x05898084 CBZ X0, 0x589834C
+	0x05898088 LDR W8, [X23 + 0x18]
+	0x0589808C CBZ W8, 0x58982FC
+	0x05898090 MOV X0, X23
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X4
+	006 Move X20, X3
+	007 Move X21, X0
+	008 Call Container..ctor, X0, X1, X2
+	009 Move X0, X21
+	010 Move [X0+96], X20
+	011 Move X1, X20
+	012 Call 0x25A0DBC
+	013 Move [X21+104], X19
+	014 Move X1, X19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X0, X21
+	018 Move X30, [X31+32]
+	019 Move X21, [X31+40]
+	020 Call 0x25A0DBC
+	021 Return 
+
+Method: System.Boolean GetValue()
+
+Disassembly:
+	0x05898094 STR X24, [X0 + 0x20]!
+	0x05898098 MOV X1, X24
+
+ISIL:
+	001 Move W0, [X0+80]
+	002 Return X0
+
+Method: System.Object UnityEngine.Rendering.DebugUI.IValueField.GetValue()
+
+Disassembly:
+	0x0589809C BL 0x259CDBC
+	0x058980A0 ADRP X9, 0x71E000
+	0x058980A4 LDR W8, [X26 + 0x4]
+	0x058980A8 LDR X9, [X9 + 0x580]
+	0x058980AC STR W8, [X31 + 0x30]
+	0x058980B0 LDR X0, [X9]
+	0x058980B4 ADD X1, X31, 0x30
+	0x058980B8 BL 0x259CF8C
+	0x058980BC MOV X24, X0
+	0x058980C0 CBZ X0, 0x58980D8
+	0x058980C4 LDR X8, [X23]
+	0x058980C8 LDR X1, [X8 + 0x40]
+	0x058980CC MOV X0, X24
+	0x058980D0 BL 0x259CF88
+	0x058980D4 CBZ X0, 0x5898358
+	0x058980D8 LDR W8, [X23 + 0x18]
+	0x058980DC CMP W8, 0x1
+	0x058980E0 B.LS 0x58982F0
+	0x058980E4 MOV X0, X23
+	0x058980E8 STR X24, [X0 + 0x28]!
+	0x058980EC MOV X1, X24
+	0x058980F0 BL 0x259CDBC
+	0x058980F4 ADRP X9, 0x71E000
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0xB9D9F9]
+	007 Move X20, [0x721B78]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x721B78]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+2553], W8
+	017 Move W8, [X19+80]
+	018 Move X0, [X20]
+	019 Add X1, X31, 12
+	020 Move [X31+12], W8
+	021 Call 0x25A0F8C
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X30, [X31+16]
+	025 Move X21, [X31+24]
+	026 Add X31, X31, 48
+	027 Return X0
+
+Method: System.Void SetValue(System.Object value)
+
+Disassembly:
+	0x058980F8 LDR W8, [X26 + 0x8]
+	0x058980FC LDR X9, [X9 + 0x580]
+	0x05898100 STR W8, [X31 + 0x2C]
+	0x05898104 LDR X0, [X9]
+	0x05898108 ADD X1, X31, 0x2C
+	0x0589810C BL 0x259CF8C
+	0x05898110 MOV X24, X0
+	0x05898114 CBZ X0, 0x589812C
+	0x05898118 LDR X8, [X23]
+	0x0589811C LDR X1, [X8 + 0x40]
+	0x05898120 MOV X0, X24
+	0x05898124 BL 0x259CF88
+	0x05898128 CBZ X0, 0x5898364
+	0x0589812C LDR W8, [X23 + 0x18]
+	0x05898130 CMP W8, 0x2
+	0x05898134 B.LS 0x58982F4
+	0x05898138 MOV X0, X23
+	0x0589813C STR X24, [X0 + 0x30]!
+	0x05898140 MOV X1, X24
+	0x05898144 BL 0x259CDBC
+	0x05898148 ADRP X9, 0x71E000
+	0x0589814C LDR W8, [X26 + 0xC]
+	0x05898150 LDR X9, [X9 + 0x580]
+	0x05898154 STR W8, [X31 + 0x28]
+	0x05898158 LDR X0, [X9]
+	0x0589815C ADD X1, X31, 0x28
+	0x05898160 BL 0x259CF8C
+	0x05898164 ADRP X26, 0x727000
+	0x05898168 LDR X26, [X26 + 0x530]
+	0x0589816C MOV X24, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xB9D9FA]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x721B78]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2554], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {33}
+	018 Move X8, [0x721B78]
+	019 Move X9, [X19]
+	020 Move X0, X19
+	021 Move X1, [X8]
+	022 Move X8, [X9+64]
+	023 Move X9, [X1+64]
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Call 0x25A0F90
+	026 Move W8, [X0]
+	027 Move [X20+80], W8
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Move X21, [X31+40]
+	032 Return 
+	033 Call 0x25A10A4
+	034 Call 0x25A1440
+
+Method: System.Object ValidateValue(System.Object value)
+
+Disassembly:
+	0x05898170 CBZ X0, 0x5898188
+	0x05898174 LDR X8, [X23]
+
+ISIL:
+	001 Move X0, X1
+	002 Return X0
+
+Method: System.Void SetValue(System.Boolean value)
+
+Disassembly:
+	0x05898178 LDR X1, [X8 + 0x40]
+	0x0589817C MOV X0, X24
+	0x05898180 BL 0x259CF88
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+80], W8
+	003 Return 
+

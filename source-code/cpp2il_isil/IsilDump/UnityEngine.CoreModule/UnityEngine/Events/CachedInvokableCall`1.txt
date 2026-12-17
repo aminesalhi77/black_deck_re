@@ -1,0 +1,70 @@
+Type: UnityEngine.Events.CachedInvokableCall`1
+
+Method: System.Void .ctor(UnityEngine.Object target, System.Reflection.MethodInfo theFunction, T argument)
+
+Disassembly:
+	0x043DE840 LDR X0, [X8 + 0x30]
+	0x043DE844 LDRB W8, [X0 + 0x135]
+	0x043DE848 TBNZ X8, 0x0, 0x43DE850
+	0x043DE84C BL 0x25F44FC
+	0x043DE850 LDR X8, [X0 + 0xB8]
+	0x043DE854 LDP V1, V0, [X31]
+	0x043DE858 STP V1, V0, [X8]
+	0x043DE85C LDR X0, [X19 + 0x20]
+	0x043DE860 LDRB W8, [X0 + 0x135]
+	0x043DE864 TBNZ X8, 0x0, 0x43DE86C
+	0x043DE868 BL 0x25F44FC
+	0x043DE86C LDR X8, [X0 + 0xC0]
+	0x043DE870 LDR X0, [X8 + 0x30]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X4+32]
+	005 And W20, W3, 1
+	006 Move X19, X0
+	007 Move X8, [X8+192]
+	008 Move X8, [X8]
+	009 Move X3, X8
+	010 Call 0x4A6B0E4, X0, X1, X2
+	011 Move [X19+24], W20
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Void Invoke(System.Object[] args)
+
+Disassembly:
+	0x043DE874 LDRB W8, [X0 + 0x135]
+	0x043DE878 TBNZ X8, 0x0, 0x43DE880
+	0x043DE87C BL 0x25F44FC
+	0x043DE880 LDR X0, [X0 + 0xB8]
+	0x043DE884 MOV X1, X31
+
+ISIL:
+	001 Move X8, [X2+32]
+	002 Move W1, [X0+24]
+	003 Move X8, [X8+192]
+	004 Move X2, [X8+32]
+	005 Call 0x4A6B330, X0, X1
+	006 Return 
+
+Method: System.Void Invoke(T arg0)
+
+Disassembly:
+	0x043DE888 BL 0x259CDBC
+	0x043DE88C LDP X20, X19, [X31 + 0x30]
+	0x043DE890 LDP X30, X21, [X31 + 0x20]
+	0x043DE894 ADD X31, X31, 0x40
+	0x043DE898 RET
+
+ISIL:
+	001 Move X8, [X2+32]
+	002 Move W1, [X0+24]
+	003 Move X8, [X8+192]
+	004 Move X2, [X8+32]
+	005 Call 0x4A6B330, X0, X1
+	006 Return 
+

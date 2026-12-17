@@ -1,0 +1,180 @@
+Type: BlackDeck.UI.UnitTypeIcon
+
+Method: System.Void Setup(BlackDeck.IDeckCard deckCard)
+
+Disassembly:
+	0x032A9030 LDUR X11, [X10 - 0x8]
+	0x032A9034 CMP X11, X1
+	0x032A9038 B.EQ 0x32A9058
+	0x032A903C SUBS X9, X9, 0x1
+	0x032A9040 ADD X10, X10, 0x10
+	0x032A9044 B.NE 0x32A9030
+	0x032A9048 MOV X0, X20
+	0x032A904C MOV W2, W31
+	0x032A9050 BL 0x25F4600
+	0x032A9054 B 0x32A9064
+	0x032A9058 LDRSW X9, [X10]
+	0x032A905C ADD X8, X8, X9, 0x4, LSL
+	0x032A9060 ADD X0, X8, 0x138
+	0x032A9064 LDP X8, X1, [X0]
+	0x032A9068 MOV X0, X20
+	0x032A906C BLR X8
+	0x032A9070 MOV W1, W31
+	0x032A9074 MOV X2, X31
+	0x032A9078 BL 0x33C0F08
+	0x032A907C B 0x32A8FBC
+	0x032A9080 MOV X21, X31
+	0x032A9084 MOVZ W23, 0x5
+	0x032A9088 CBZ X20, 0x32A90E4
+	0x032A908C LDR X8, [X20]
+	0x032A9090 LDR X1, [X22]
+	0x032A9094 LDRH W9, [X8 + 0x12E]
+	0x032A9098 CBZ X9, 0x32A90BC
+	0x032A909C LDR X10, [X8 + 0xB0]
+	0x032A90A0 ADD X10, X10, 0x8
+	0x032A90A4 LDUR X11, [X10 - 0x8]
+	0x032A90A8 CMP X11, X1
+	0x032A90AC B.EQ 0x32A90CC
+	0x032A90B0 SUBS X9, X9, 0x1
+	0x032A90B4 ADD X10, X10, 0x10
+	0x032A90B8 B.NE 0x32A90A4
+	0x032A90BC MOV X0, X20
+	0x032A90C0 MOV W2, W31
+	0x032A90C4 BL 0x25F4600
+	0x032A90C8 B 0x32A90D8
+	0x032A90CC LDRSW X9, [X10]
+	0x032A90D0 ADD X8, X8, X9, 0x4, LSL
+	0x032A90D4 ADD X0, X8, 0x138
+	0x032A90D8 LDP X8, X1, [X0]
+	0x032A90DC MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x317F209]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2D146F8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+521], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {47}
+	018 Move X8, [X20]
+	019 Move X10, [0x2D146F8]
+	020 NotImplemented "Instruction LDRH not yet implemented."
+	021 Move X1, [X10]
+	022 Compare X9, 0
+	023 JumpIfEqual {30}
+	024 Move X10, [X8+176]
+	025 Add X10, X10, 8
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Subtract X9, X9, 1
+	029 Add X10, X10, 16
+	030 Move W2, 53
+	031 Move X0, X20
+	032 Call 0x25F8600
+	033 Move W9, [X10]
+	034 Add W9, W9, 53
+	035 Add X8, X8, W9
+	036 Add X0, X8, 312
+	037 Move X8, [X0]
+	038 Move X1, [X0+8]
+	039 Move X0, X20
+	040 NotImplemented "Instruction BLR not yet implemented."
+	041 Move W1, W0
+	042 Move X0, X19
+	043 Move X20, [X31+16]
+	044 Move X19, [X31+24]
+	045 Move X30, [X31+32]
+	046 Move X21, [X31+40]
+	047 Call 0x25A10A4
+
+Method: System.Void Setup(BlackDeck.ConfigEnums+CardTypes type)
+
+Disassembly:
+	0x032A90E0 BLR X8
+	0x032A90E4 CBNZ X21, 0x32A9154
+	0x032A90E8 CMP W23, 0x5
+	0x032A90EC B.EQ 0x32A90F4
+	0x032A90F0 CBNZ W23, 0x32A9138
+	0x032A90F4 LDR X8, [X19 + 0x28]
+	0x032A90F8 CBZ X8, 0x32A914C
+	0x032A90FC LDP W2, W9, [X8 + 0x18]
+	0x032A9100 ADD W9, W9, 0x1
+	0x032A9104 CMP W2, 0x1
+	0x032A9108 STP W31, W9, [X8 + 0x18]
+	0x032A910C B.LT 0x32A9120
+	0x032A9110 LDR X0, [X8 + 0x10]
+	0x032A9114 MOV W1, W31
+	0x032A9118 MOV X3, X31
+	0x032A911C BL 0x4E35418
+	0x032A9120 MOV X0, X19
+	0x032A9124 LDP X20, X19, [X31 + 0x30]
+	0x032A9128 LDP X22, X21, [X31 + 0x20]
+	0x032A912C LDP X24, X23, [X31 + 0x10]
+	0x032A9130 LDR X30, [X31], #0x40
+	0x032A9134 B 0x32A9240
+	0x032A9138 LDP X20, X19, [X31 + 0x30]
+	0x032A913C LDP X22, X21, [X31 + 0x20]
+	0x032A9140 LDP X24, X23, [X31 + 0x10]
+	0x032A9144 LDR X30, [X31], #0x40
+	0x032A9148 RET
+	0x032A914C BL 0x259D0A4
+	0x032A9150 BL 0x259D0A4
+	0x032A9154 MOV X0, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, [X0+32]
+	006 Compare X20, 0
+	007 JumpIfEqual {33}
+	008 Move W8, [X20+24]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move W19, W1
+	011 Move W21, W31
+	012 NotImplemented "Instruction CMP not yet implemented."
+	013 Add X8, X20, W21
+	014 Move X8, [X8+32]
+	015 Compare X8, 0
+	016 JumpIfEqual {33}
+	017 Move X0, [X8+24]
+	018 Compare X0, 0
+	019 JumpIfEqual {33}
+	020 Move W8, [X8+16]
+	021 Move X2, X31
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 NotImplemented "Instruction CSET not yet implemented."
+	024 Call GameObject.SetActive, X0, X1
+	025 Move W8, [X20+24]
+	026 Add W21, W21, 1
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Move X21, [X31+40]
+	032 Return 
+	033 Call 0x25A10A4
+	034 Call 0x25A10AC
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x032A9158 BL 0x259D09C
+	0x032A915C B 0x32A9164
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

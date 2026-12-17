@@ -1,0 +1,55 @@
+Type: System.Linq.Enumerable+<>c__DisplayClass7_0`3
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04219124 LDR X9, [X8 + 0x18]
+	0x04219128 LDR X0, [X8 + 0x40]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: TResult <CombineSelectors>b__0(TSource x)
+
+Disassembly:
+	0x0421912C LDR X3, [X8 + 0x28]
+	0x04219130 BLR X9
+	0x04219134 CBZ X19, 0x4219150
+	0x04219138 MOV X1, X0
+	0x0421913C LDR X3, [X19 + 0x18]
+	0x04219140 LDR X0, [X19 + 0x40]
+	0x04219144 LDR X2, [X19 + 0x28]
+	0x04219148 LDP X30, X19, [X31], #0x10
+	0x0421914C BR X3
+	0x04219150 BL 0x259D0A4
+	0x04219154 MOV X1, X31
+	0x04219158 B 0x4E560C0
+	0x0421915C STP X30, X19, [X31 - 0x10]!
+	0x04219160 LDR X8, [X0 + 0x18]
+	0x04219164 CBZ X8, 0x4219198
+	0x04219168 LDR X19, [X0 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0+24]
+	004 Compare X8, 0
+	005 JumpIfEqual {20}
+	006 Move X19, [X0+16]
+	007 Move X9, [X8+24]
+	008 Move X0, [X8+64]
+	009 Move X3, [X8+40]
+	010 NotImplemented "Instruction BLR not yet implemented."
+	011 Compare X19, 0
+	012 JumpIfEqual {20}
+	013 Move X1, X0
+	014 Move X3, [X19+24]
+	015 Move X0, [X19+64]
+	016 Move X2, [X19+40]
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 CallNoReturn X3
+	020 Call 0x25A10A4
+

@@ -1,0 +1,52 @@
+Type: Google.Protobuf.ProtoPreconditions
+
+Method: T CheckNotNull(T value, System.String name)
+
+Disassembly:
+	0x0375579C LDRB W8, [X1 + 0x135]
+	0x037557A0 TBNZ X8, 0x0, 0x37557B0
+	0x037557A4 MOV X0, X1
+	0x037557A8 BL 0x25F44FC
+	0x037557AC MOV X1, X0
+	0x037557B0 LDR X8, [X21]
+	0x037557B4 LDRH W9, [X8 + 0x12E]
+	0x037557B8 CBZ X9, 0x37557DC
+	0x037557BC LDR X10, [X8 + 0xB0]
+	0x037557C0 ADD X10, X10, 0x8
+	0x037557C4 LDUR X11, [X10 - 0x8]
+	0x037557C8 CMP X11, X1
+	0x037557CC B.EQ 0x3755824
+	0x037557D0 SUBS X9, X9, 0x1
+	0x037557D4 ADD X10, X10, 0x10
+	0x037557D8 B.NE 0x37557C4
+	0x037557DC MOV X0, X21
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {4}
+	003 Return X0
+	004 Move [X31-32], X30
+	005 Move [X31-24], X21
+	006 Move [X31+16], X20
+	007 Move [X31+24], X19
+	008 Move X0, [0x2864A80]
+	009 Move X19, X2
+	010 Move X20, X1
+	011 Call 0x25A0E24
+	012 Call 0x25A1098
+	013 Move X1, X20
+	014 Move X2, X31
+	015 Move X21, X0
+	016 Call ArgumentNullException..ctor, X0, X1
+	017 Move X0, X21
+	018 Move X1, X19
+	019 Call 0x25A0F74
+
+Method: T CheckNotNullUnconstrained(T value, System.String name)
+
+Disassembly:
+	0x037557E0 MOV W2, W31
+
+ISIL:
+	001 Return X0
+

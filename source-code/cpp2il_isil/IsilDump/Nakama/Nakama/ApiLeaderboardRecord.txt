@@ -1,0 +1,252 @@
+Type: Nakama.ApiLeaderboardRecord
+
+Method: System.String get_CreateTime()
+
+Disassembly:
+	0x04EA0F50 LDP X24, X23, [X31 + 0x70]
+	0x04EA0F54 LDP X26, X25, [X31 + 0x60]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_CreateTime(System.String value)
+
+Disassembly:
+	0x04EA0F58 LDP X30, X27, [X31 + 0x50]
+	0x04EA0F5C ADD X31, X31, 0xA0
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_ExpiryTime()
+
+Disassembly:
+	0x04EA0F60 RET
+	0x04EA0F64 SUB X31, X31, 0xA0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_ExpiryTime(System.String value)
+
+Disassembly:
+	0x04EA0F68 STP X30, X27, [X31 + 0x50]
+	0x04EA0F6C STP X26, X25, [X31 + 0x60]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_LeaderboardId()
+
+Disassembly:
+	0x04EA0F70 STP X24, X23, [X31 + 0x70]
+	0x04EA0F74 STP X22, X21, [X31 + 0x80]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_LeaderboardId(System.String value)
+
+Disassembly:
+	0x04EA0F78 STP X20, X19, [X31 + 0x90]
+	0x04EA0F7C ADRP X25, 0x158B000
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_MaxNumScore()
+
+Disassembly:
+	0x04EA0F80 ADRP X24, 0x1142000
+	0x04EA0F84 LDRB W8, [X25 + 0xC5C]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_MaxNumScore(System.Int32 value)
+
+Disassembly:
+	0x04EA0F88 LDR X24, [X24 + 0x690]
+	0x04EA0F8C MOV X19, X4
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.String get_Metadata()
+
+Disassembly:
+	0x04EA0F90 MOV X20, X3
+	0x04EA0F94 MOV X21, X2
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_Metadata(System.String value)
+
+Disassembly:
+	0x04EA0F98 MOV X22, X1
+	0x04EA0F9C MOV X23, X0
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_NumScore()
+
+Disassembly:
+	0x04EA0FA0 TBNZ X8, 0x0, 0x4EA0FDC
+	0x04EA0FA4 ADRP X0, 0x1142000
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_NumScore(System.Int32 value)
+
+Disassembly:
+	0x04EA0FA8 LDR X0, [X0 + 0x698]
+	0x04EA0FAC BL 0x259CE10
+
+ISIL:
+	001 Move [X0+56], W1
+	002 Return 
+
+Method: System.String get_OwnerId()
+
+Disassembly:
+	0x04EA0FB0 ADRP X0, 0x1177000
+	0x04EA0FB4 LDR X0, [X0 + 0xAF0]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_OwnerId(System.String value)
+
+Disassembly:
+	0x04EA0FB8 BL 0x259CE10
+	0x04EA0FBC ADRP X0, 0x1142000
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Rank()
+
+Disassembly:
+	0x04EA0FC0 LDR X0, [X0 + 0x6A8]
+	0x04EA0FC4 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_Rank(System.String value)
+
+Disassembly:
+	0x04EA0FC8 ADRP X0, 0x1142000
+	0x04EA0FCC LDR X0, [X0 + 0x690]
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Score()
+
+Disassembly:
+	0x04EA0FD0 BL 0x259CE10
+	0x04EA0FD4 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_Score(System.String value)
+
+Disassembly:
+	0x04EA0FD8 STRB W8, [X25 + 0xC5C]
+	0x04EA0FDC LDR X0, [X24]
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Subscore()
+
+Disassembly:
+	0x04EA0FE0 MOVI V0.2D, 0x0
+	0x04EA0FE4 STP V0, V0, [X31 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_Subscore(System.String value)
+
+Disassembly:
+	0x04EA0FE8 STP V0, V0, [X31 + 0x10]
+	0x04EA0FEC STR V0, [X31]
+
+ISIL:
+	001 Move [X0+88], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_UpdateTime()
+
+Disassembly:
+	0x04EA0FF0 ADRP X24, 0x1142000
+	0x04EA0FF4 ADRP X26, 0x1177000
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_UpdateTime(System.String value)
+
+Disassembly:
+	0x04EA0FF8 ADRP X25, 0x1142000
+	0x04EA0FFC LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X0+96], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Username()
+
+Disassembly:
+	0x04EA1000 LDR X24, [X24 + 0x698]
+	0x04EA1004 LDR X26, [X26 + 0xAF0]
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_Username(System.String value)
+
+Disassembly:
+	0x04EA1008 LDR X25, [X25 + 0x6A8]
+	0x04EA100C CBNZ W8, 0x4EA1014
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

@@ -1,0 +1,198 @@
+Type: UnityEngine.UIElements.StartDragArgs
+
+Method: System.Void .ctor(System.String title, UnityEngine.UIElements.DragVisualMode visualMode)
+
+Disassembly:
+	0x05B52CD0 LDR X1, [X23]
+	0x05B52CD4 MOV X21, X0
+	0x05B52CD8 LDRH W9, [X8 + 0x12E]
+	0x05B52CDC CBZ X9, 0x5B52D00
+	0x05B52CE0 LDR X10, [X8 + 0xB0]
+	0x05B52CE4 ADD X10, X10, 0x8
+	0x05B52CE8 LDUR X11, [X10 - 0x8]
+	0x05B52CEC CMP X11, X1
+	0x05B52CF0 B.EQ 0x5B52D10
+	0x05B52CF4 SUBS X9, X9, 0x1
+	0x05B52CF8 ADD X10, X10, 0x10
+	0x05B52CFC B.NE 0x5B52CE8
+	0x05B52D00 MOVZ W2, 0x34
+	0x05B52D04 MOV X0, X20
+	0x05B52D08 BL 0x25F4600
+	0x05B52D0C B 0x5B52D20
+	0x05B52D10 LDR W9, [X10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W2
+	005 Move X20, X0
+	006 Move [X0], X1
+	007 Call 0x25A0DBC
+	008 Move X0, X20
+	009 Move [X20+8], W19
+	010 Move [X0+16], X31
+	011 Move X1, X31
+	012 Call 0x25A0DBC
+	013 Move [X20+24], X31
+	014 Move X0, X20
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X1, X31
+	018 Move X30, [X31+32]
+	019 Call 0x25A0DBC
+	020 Return 
+
+Method: System.String get_title()
+
+Disassembly:
+	0x05B54CCC MOV X0, X22
+	0x05B54CD0 MOV X1, X23
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: UnityEngine.UIElements.DragVisualMode get_visualMode()
+
+Disassembly:
+	0x05B54CD4 BLR X8
+	0x05B54CD8 LDR X0, [X21]
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Collections.Hashtable get_genericData()
+
+Disassembly:
+	0x05B54CDC CBZ X0, 0x5B551E8
+	0x05B54CE0 LDR X8, [X0]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_genericData(System.Collections.Hashtable value)
+
+Disassembly:
+	0x05B54CE4 LDP X9, X1, [X8 + 0x178]
+	0x05B54CE8 BLR X9
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<UnityEngine.Object> get_unityObjectReferences()
+
+Disassembly:
+	0x05B54CEC CBZ X0, 0x5B551E8
+	0x05B54CF0 MOV X1, X31
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_unityObjectReferences(System.Collections.Generic.IEnumerable`1<UnityEngine.Object> value)
+
+Disassembly:
+	0x05B54CF4 BL 0x5BABE38
+	0x05B54CF8 LDR X8, [X21]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void SetGenericData(System.String key, System.Object data)
+
+Disassembly:
+	0x05B54CFC CBZ X8, 0x5B551E8
+	0x05B54D00 LDR X9, [X8]
+	0x05B54D04 MOV X22, X0
+	0x05B54D08 MOV X0, X8
+	0x05B54D0C LDP X10, X1, [X9 + 0x178]
+	0x05B54D10 BLR X10
+	0x05B54D14 CBZ X0, 0x5B551E8
+	0x05B54D18 MOV X1, X31
+	0x05B54D1C BL 0x5BAC00C
+	0x05B54D20 MOV V0.16B, V3.16B
+	0x05B54D24 MOV X0, X31
+	0x05B54D28 BL 0x5BBEB24
+	0x05B54D2C CBZ X22, 0x5B551E8
+	0x05B54D30 LDR X9, [X22]
+	0x05B54D34 MOV X8, X1
+	0x05B54D38 LDR X1, [X25]
+	0x05B54D3C MOV X23, X0
+	0x05B54D40 LDRH W10, [X9 + 0x12E]
+	0x05B54D44 AND X24, X8, 0x0
+	0x05B54D48 CBZ X10, 0x5B54D6C
+	0x05B54D4C LDR X8, [X9 + 0xB0]
+	0x05B54D50 ADD X8, X8, 0x8
+	0x05B54D54 LDUR X11, [X8 - 0x8]
+	0x05B54D58 CMP X11, X1
+	0x05B54D5C B.EQ 0x5B54D7C
+	0x05B54D60 SUBS X10, X10, 0x1
+	0x05B54D64 ADD X8, X8, 0x10
+	0x05B54D68 B.NE 0x5B54D54
+	0x05B54D6C MOVZ W2, 0x18
+	0x05B54D70 MOV X0, X22
+	0x05B54D74 BL 0x25F4600
+	0x05B54D78 B 0x5B54D8C
+	0x05B54D7C LDR W8, [X8]
+	0x05B54D80 ADD W8, W8, 0x18
+	0x05B54D84 ADD X8, X9, W8, 0x4, SXTW
+	0x05B54D88 ADD X0, X8, 0x138
+	0x05B54D8C LDP X8, X3, [X0]
+	0x05B54D90 MOV X0, X22
+	0x05B54D94 MOV X1, X23
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x8E8323]
+	007 Move X19, X2
+	008 Move X20, X1
+	009 Move X21, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x4B89C8]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+803], W8
+	018 Add X21, X21, 16
+	019 Move X0, [X21]
+	020 Compare X0, 0
+	021 JumpIfNotEqual {35}
+	022 Move X8, [0x4B89C8]
+	023 Move X0, [X8]
+	024 Call 0x25A1098
+	025 Move X1, X31
+	026 Move X22, X0
+	027 Call Hashtable..ctor, X0
+	028 Move X0, X21
+	029 Move X1, X22
+	030 Move [X21], X22
+	031 Call 0x25A0DBC
+	032 Move X0, [X21]
+	033 Compare X0, 0
+	034 JumpIfEqual {46}
+	035 Move X8, [X0]
+	036 Move X1, X20
+	037 Move X2, X19
+	038 Move X20, [X31+32]
+	039 Move X19, [X31+40]
+	040 Move X4, [X8+792]
+	041 Move X3, [X8+800]
+	042 Move X22, [X31+16]
+	043 Move X21, [X31+24]
+	044 Move X30, [X31+48]
+	045 CallNoReturn X4
+	046 Call 0x25A10A4
+

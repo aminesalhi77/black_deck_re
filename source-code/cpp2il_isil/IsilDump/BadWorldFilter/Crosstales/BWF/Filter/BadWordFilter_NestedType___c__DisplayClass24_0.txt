@@ -1,0 +1,39 @@
+Type: Crosstales.BWF.Filter.BadWordFilter+<>c__DisplayClass24_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026D30B4 MOV X3, X31
+	0x026D30B8 MOV X21, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Text.RegularExpressions.MatchCollection <ReplaceAll>b__4(System.Text.RegularExpressions.Regex badWordsResource)
+
+Disassembly:
+	0x026D5560 ADD X0, X31, 0x70
+	0x026D5564 LDR X1, [X8]
+	0x026D5568 BL 0x481F594
+	0x026D556C B 0x26D437C
+	0x026D5570 LDRSW X9, [X10]
+	0x026D5574 ADD X8, X8, X9, 0x4, LSL
+	0x026D5578 ADD X0, X8, 0x138
+	0x026D557C LDP X8, X1, [X0]
+	0x026D5580 MOV X0, X23
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X0+16]
+	005 Move X0, X1
+	006 Move X2, X31
+	007 Move X1, X8
+	008 Move X30, [X31+16]
+	009 Call Regex.Matches, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

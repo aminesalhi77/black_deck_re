@@ -1,0 +1,80 @@
+Type: BlackDeck.UI.IconTab
+
+Method: BlackDeck.UI.SwapStateButton get_Button()
+
+Disassembly:
+	0x02F5B680 FMOV S3, 1
+	0x02F5B684 MOV X1, X31
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void Setup(System.String spriteName)
+
+Disassembly:
+	0x02F5B688 BL 0x2AE42AC
+	0x02F5B68C LDR X2, [X23]
+	0x02F5B690 MOVZ W1, 0xA
+	0x02F5B694 BL 0x37A2968
+	0x02F5B698 MOV X1, X0
+	0x02F5B69C MOV X0, X21
+	0x02F5B6A0 MOV X2, X31
+	0x02F5B6A4 BL 0x33CBE3C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+88]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X2, X31
+	006 Move X3, X31
+	007 Move X30, [X31+16]
+	008 Call DownloadImage.Setup, X0, X1, X2
+	009 Return 
+	010 Call 0x25A10A4
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x02F5B6A8 LDR X1, [X22]
+	0x02F5B6AC MOV X0, X21
+	0x02F5B6B0 BL 0x379B548
+	0x02F5B6B4 STR X21, [X19 + 0x220]
+	0x02F5B6B8 MOV X0, X20
+	0x02F5B6BC MOV X1, X21
+	0x02F5B6C0 LDP X20, X19, [X31 + 0x30]
+	0x02F5B6C4 LDP X22, X21, [X31 + 0x20]
+	0x02F5B6C8 LDP X24, X23, [X31 + 0x10]
+	0x02F5B6CC LDR X30, [X31 + 0x8]
+	0x02F5B6D0 LDR V8, [X31], #0x40
+	0x02F5B6D4 B 0x259CDBC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call BaseElement.ResetElement, X0
+	006 Move X0, [X19+88]
+	007 Compare X0, 0
+	008 JumpIfEqual {15}
+	009 Move X8, [X0]
+	010 Move X2, [X8+520]
+	011 Move X1, [X8+528]
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 CallNoReturn X2
+	015 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F5B6D8 BL 0x259D0A4
+	0x02F5B6DC BL 0x259D0AC
+
+ISIL:
+	001 Move X1, X31
+	002 Call PoolElement..ctor, X0
+	003 Return 
+

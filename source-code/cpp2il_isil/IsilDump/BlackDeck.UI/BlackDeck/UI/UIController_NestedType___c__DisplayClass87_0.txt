@@ -1,0 +1,58 @@
+Type: BlackDeck.UI.UIController+<>c__DisplayClass87_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0309027C ADRP X21, 0x3393000
+	0x03090280 ADRP X22, 0x2F5C000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <LoadScene>b__0()
+
+Disassembly:
+	0x03090284 ADRP X20, 0x2F5C000
+	0x03090288 LDRB W8, [X21 + 0x5C8]
+	0x0309028C LDR X22, [X22 + 0x468]
+	0x03090290 LDR X20, [X20 + 0x470]
+	0x03090294 MOV X19, X0
+	0x03090298 TBNZ X8, 0x0, 0x30902BC
+	0x0309029C ADRP X0, 0x2F5C000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move W0, [X8+185]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: BlackDeck.UI.IBaseWindow <LoadScene>b__1()
+
+Disassembly:
+	0x030902A0 LDR X0, [X0 + 0x470]
+	0x030902A4 BL 0x259CE10
+	0x030902A8 ADRP X0, 0x2F5C000
+	0x030902AC LDR X0, [X0 + 0x468]
+
+ISIL:
+	001 Move W8, 1
+	002 Move [X0+24], W8
+	003 Move X0, X31
+	004 Return X0
+
+Method: System.Boolean <LoadScene>b__2()
+
+Disassembly:
+	0x030902B0 BL 0x259CE10
+	0x030902B4 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+

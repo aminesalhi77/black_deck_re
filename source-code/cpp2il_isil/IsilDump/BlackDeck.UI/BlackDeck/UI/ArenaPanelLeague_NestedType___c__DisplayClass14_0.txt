@@ -1,0 +1,55 @@
+Type: BlackDeck.UI.ArenaPanelLeague+<>c__DisplayClass14_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x030AF96C MOV X1, X0
+	0x030AF970 MOV X0, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <ScrollTo>b__0()
+
+Disassembly:
+	0x030AF974 LDP X20, X19, [X31 + 0x20]
+	0x030AF978 LDR X2, [X8 + 0x28]
+	0x030AF97C LDP X22, X21, [X31 + 0x10]
+	0x030AF980 LDP X30, X23, [X31], #0x30
+	0x030AF984 B 0x269DD8C
+	0x030AF988 BL 0x259D0A4
+	0x030AF98C STP X30, X23, [X31 - 0x30]!
+	0x030AF990 STP X22, X21, [X31 + 0x10]
+	0x030AF994 STP X20, X19, [X31 + 0x20]
+	0x030AF998 LDR X8, [X3 + 0x38]
+	0x030AF99C MOV X20, X3
+	0x030AF9A0 MOV X23, X2
+	0x030AF9A4 MOV X19, X1
+	0x030AF9A8 MOV X22, X0
+	0x030AF9AC CBNZ X8, 0x30AF9CC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {21}
+	007 Move W1, [X19+24]
+	008 Call ArenaPanelLeague.SetupScrollArrows, X0, X1
+	009 Move X8, [X19+16]
+	010 Compare X8, 0
+	011 JumpIfEqual {21}
+	012 Move X0, [X8+56]
+	013 Compare X0, 0
+	014 JumpIfEqual {21}
+	015 Move W1, 1
+	016 Move X2, X31
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Call Behaviour.set_enabled, X0, X1
+	020 Return 
+	021 Call 0x25A10A4
+

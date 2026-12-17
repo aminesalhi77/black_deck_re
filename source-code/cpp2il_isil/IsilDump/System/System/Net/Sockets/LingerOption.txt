@@ -1,0 +1,60 @@
+Type: System.Net.Sockets.LingerOption
+
+Method: System.Void .ctor(System.Boolean enable, System.Int32 seconds)
+
+Disassembly:
+	0x05647EC4 LDP X20, X19, [X31 + 0x20]
+	0x05647EC8 LDP X22, X21, [X31 + 0x10]
+	0x05647ECC LDR X30, [X31], #0x30
+	0x05647ED0 RET
+	0x05647ED4 BL 0x259D0A4
+	0x05647ED8 MOV X0, X19
+	0x05647EDC BL 0x259D440
+	0x05647EE0 MOV X0, X20
+	0x05647EE4 BL 0x259D440
+	0x05647EE8 ADRP X0, 0x96F000
+	0x05647EEC LDR X0, [X0 + 0xF70]
+	0x05647EF0 BL 0x259CE24
+	0x05647EF4 BL 0x259D098
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 And W8, W20, 1
+	011 Move [X21+20], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move [X21+16], W8
+	015 Move X30, [X31+32]
+	016 Move X21, [X31+40]
+	017 Return 
+
+Method: System.Void set_Enabled(System.Boolean value)
+
+Disassembly:
+	0x0564D25C MOV X0, X19
+	0x0564D260 MOV X2, X31
+	0x0564D264 BL 0x4DFA464
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Void set_LingerTime(System.Int32 value)
+
+Disassembly:
+	0x0564D268 ADRP X0, 0x9F5000
+	0x0564D26C LDR X0, [X0 + 0xC08]
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+

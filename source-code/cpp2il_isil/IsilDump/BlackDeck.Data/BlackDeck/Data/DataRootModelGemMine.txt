@@ -1,0 +1,83 @@
+Type: BlackDeck.Data.DataRootModelGemMine
+
+Method: System.Int32 get_LevelProto()
+
+Disassembly:
+	0x02993B28 ADRP X22, 0x362D000
+	0x02993B2C ADRP X21, 0x3631000
+	0x02993B30 LDRB W8, [X23 + 0x9E1]
+	0x02993B34 LDR X24, [X24 + 0x228]
+	0x02993B38 LDR X22, [X22 + 0x138]
+	0x02993B3C LDR X21, [X21 + 0xE98]
+	0x02993B40 MOV X20, X1
+	0x02993B44 MOV X19, X0
+	0x02993B48 TBNZ X8, 0x0, 0x2993B78
+	0x02993B4C ADRP X0, 0x3635000
+	0x02993B50 LDR X0, [X0 + 0x228]
+	0x02993B54 BL 0x259CE10
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+32]
+	004 Move V0, [X0+1]
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Void set_LevelProto(System.Int32 value)
+
+Disassembly:
+	0x02993B58 ADRP X0, 0x3631000
+	0x02993B5C LDR X0, [X0 + 0xE98]
+	0x02993B60 BL 0x259CE10
+	0x02993B64 ADRP X0, 0x362D000
+	0x02993B68 LDR X0, [X0 + 0x138]
+	0x02993B6C BL 0x259CE10
+	0x02993B70 MOVZ W8, 0x1
+	0x02993B74 STRB W8, [X23 + 0x9E1]
+	0x02993B78 LDR X1, [X24]
+	0x02993B7C MOV X0, X20
+	0x02993B80 BL 0x3657BF4
+	0x02993B84 LDR X8, [X22]
+	0x02993B88 MOV X20, X0
+	0x02993B8C MOV X0, X8
+	0x02993B90 BL 0x259D098
+	0x02993B94 LDR X2, [X21]
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move [X31+72], X19
+	004 Move X19, X0
+	005 Add X8, X31, 8
+	006 Move W0, W1
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+24]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+48], W8
+	012 Move [X31+2], V0
+	013 Move [X19+32], W8
+	014 Move [X19+1], V0
+	015 Move X30, [X31+64]
+	016 Move X19, [X31+72]
+	017 Add X31, X31, 80
+	018 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02993B98 MOV X1, X20
+	0x02993B9C MOV X21, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call DataModelBase..ctor, X0
+	003 Return 
+

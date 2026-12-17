@@ -1,0 +1,30 @@
+Type: SRDebugger.SortAttribute
+
+Method: System.Void .ctor(System.Int32 priority)
+
+Disassembly:
+	0x052111E8 BL 0x259CF74
+	0x052111EC LDR X0, [X0 + 0x18]
+	0x052111F0 RET
+	0x052111F4 STP X30, X19, [X31 - 0x10]!
+	0x052111F8 MOV X1, X31
+	0x052111FC MOV X19, X0
+	0x05211200 BL 0x5238EA0
+	0x05211204 MOV X0, X19
+	0x05211208 BL 0x5211234
+	0x0521120C LDRB W8, [X19 + 0x50]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

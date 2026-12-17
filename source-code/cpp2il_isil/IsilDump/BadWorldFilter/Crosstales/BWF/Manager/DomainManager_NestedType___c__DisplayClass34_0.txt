@@ -1,0 +1,45 @@
+Type: Crosstales.BWF.Manager.DomainManager+<>c__DisplayClass34_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026C9F5C BL 0x259CE10
+	0x026C9F60 ADRP X0, 0x38EF000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <containsAsync>b__0()
+
+Disassembly:
+	0x026C9F64 LDR X0, [X0 + 0x1B0]
+	0x026C9F68 BL 0x259CE10
+	0x026C9F6C ADRP X0, 0x38EF000
+	0x026C9F70 LDR X0, [X0 + 0x1B8]
+	0x026C9F74 BL 0x259CE10
+	0x026C9F78 ADRP X0, 0x38EF000
+	0x026C9F7C LDR X0, [X0 + 0x1C0]
+	0x026C9F80 BL 0x259CE10
+	0x026C9F84 ADRP X0, 0x38EF000
+	0x026C9F88 LDR X0, [X0 + 0x1C8]
+	0x026C9F8C BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {15}
+	007 Move X1, [X19+24]
+	008 Move X2, [X19+32]
+	009 Call DomainManager.Contains, X0, X1, X2
+	010 And W8, W0, 1
+	011 Move [X19+40], W8
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return 
+	015 Call 0x25A10A4
+

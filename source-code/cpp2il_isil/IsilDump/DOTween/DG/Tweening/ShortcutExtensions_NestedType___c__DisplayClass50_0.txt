@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass50_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033CE59C TBNZ X8, 0x0, 0x33CE5B4
+	0x033CE5A0 ADRP X0, 0x2BEB000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Vector3 <DOPunchPosition>b__0()
+
+Disassembly:
+	0x033D37C4 FCVTZS X8, D0
+	0x033D37C8 FADD D1, D0, D1
+	0x033D37CC ANDS X31, X8, 0x1
+	0x033D37D0 FCSEL D0, D0, D1, EQ
+	0x033D37D4 B 0x33D388C
+	0x033D37D8 FMOV D1, 0.5
+	0x033D37DC FCMP D0, D1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.get_localPosition, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOPunchPosition>b__1(UnityEngine.Vector3 x)
+
+Disassembly:
+	0x033D37E0 B.NE 0x33D38B0
+	0x033D37E4 LDR D0, [X31 + 0x48]
+	0x033D37E8 FMOV D1, 1
+	0x033D37EC FCVTZS X8, D0
+	0x033D37F0 FADD D1, D0, D1
+	0x033D37F4 ANDS X31, X8, 0x1
+	0x033D37F8 FCSEL D0, D0, D1, EQ
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.set_localPosition, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

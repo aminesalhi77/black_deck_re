@@ -1,0 +1,52 @@
+Type: System.Reflection.Metadata.Ecma335.TokenTypeIds
+
+Method: System.Boolean IsEntityOrUserStringToken(System.UInt32 vToken)
+
+Disassembly:
+	0x050D3AAC ADRP X20, 0x135A000
+	0x050D3AB0 ADRP X19, 0xF54000
+	0x050D3AB4 LDRB W8, [X20 + 0x27A]
+	0x050D3AB8 LDR X19, [X19 + 0x8A0]
+	0x050D3ABC TBNZ X8, 0x0, 0x50D3AE0
+	0x050D3AC0 ADRP X0, 0xF54000
+
+ISIL:
+	001 Move W9, 1
+	002 And W8, W0, 0x7F000000
+	003 NotImplemented "Instruction MOVK not yet implemented."
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 Return X0
+
+Method: System.Boolean IsValidRowId(System.UInt32 rowId)
+
+Disassembly:
+	0x050D3B2C BL 0x259CE10
+	0x050D3B30 ADRP X0, 0xF54000
+	0x050D3B34 LDR X0, [X0 + 0x8A0]
+	0x050D3B38 BL 0x259CE10
+
+ISIL:
+	001 Move W8, W0
+	002 ShiftRight W8, 24
+	003 And W8, W8, 0x7FFFFFFF
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 Return X0
+
+Method: System.Boolean IsValidRowId(System.Int32 rowId)
+
+Disassembly:
+	0x050D2FD0 BL 0x259CDBC
+	0x050D2FD4 LDR X0, [X21]
+	0x050D2FD8 BL 0x259D098
+	0x050D2FDC LDR X2, [X22]
+
+ISIL:
+	001 Move W8, W0
+	002 ShiftRight W8, 24
+	003 And W8, W8, 0x7FFFFFFF
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 Return X0
+

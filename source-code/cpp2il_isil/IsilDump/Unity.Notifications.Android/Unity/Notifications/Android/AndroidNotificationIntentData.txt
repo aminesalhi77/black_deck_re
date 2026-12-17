@@ -1,0 +1,89 @@
+Type: Unity.Notifications.Android.AndroidNotificationIntentData
+
+Method: Unity.Notifications.Android.AndroidNotification get_Notification()
+
+Disassembly:
+	0x0586EF30 BL 0x259CE10
+	0x0586EF34 MOVZ W8, 0x1
+	0x0586EF38 STRB W8, [X21 + 0x870]
+	0x0586EF3C LDR X0, [X20]
+
+ISIL:
+	001 Add X1, X0, 32
+	002 Move W2, 192
+	003 Move X0, X8
+	004 Call 0x5C74370
+	005 Return X0
+
+Method: System.Void set_NativeNotification(UnityEngine.AndroidJavaObject value)
+
+Disassembly:
+	0x0586EF40 LDR W8, [X0 + 0xE0]
+	0x0586EF44 CBNZ W8, 0x586EF50
+
+ISIL:
+	001 Move [X0+224], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor(System.Int32 id, System.String channelId, Unity.Notifications.Android.AndroidNotification notification)
+
+Disassembly:
+	0x0586EB18 LDR X0, [X0 + 0x48]
+	0x0586EB1C BL 0x259CE24
+	0x0586EB20 MOV X1, X0
+	0x0586EB24 MOV X0, X19
+	0x0586EB28 MOV X2, X31
+	0x0586EB2C BL 0x4D5AE00
+	0x0586EB30 ADRP X0, 0x7E2000
+	0x0586EB34 LDR X0, [X0 + 0x50]
+	0x0586EB38 BL 0x259CE24
+	0x0586EB3C MOV X1, X0
+	0x0586EB40 MOV X0, X19
+	0x0586EB44 BL 0x259CF74
+	0x0586EB48 BL 0x259D0A4
+	0x0586EB4C STP X30, X23, [X31 - 0x30]!
+	0x0586EB50 STP X22, X21, [X31 + 0x10]
+	0x0586EB54 STP X20, X19, [X31 + 0x20]
+	0x0586EB58 ADRP X22, 0xBC3000
+	0x0586EB5C ADRP X23, 0x7E2000
+	0x0586EB60 LDRB W8, [X22 + 0x86A]
+	0x0586EB64 LDR X23, [X23 + 0x58]
+	0x0586EB68 MOV X19, X2
+	0x0586EB6C MOV W21, W1
+	0x0586EB70 MOV X20, X0
+	0x0586EB74 TBNZ X8, 0x0, 0x586EB8C
+	0x0586EB78 ADRP X0, 0x7E2000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W21, W1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+24], X20
+	013 Move X0, X22
+	014 Move X1, X20
+	015 Move [X22-8], W21
+	016 Call 0x25A0DBC
+	017 Add X20, X22, 8
+	018 Move W2, 192
+	019 Move X0, X20
+	020 Move X1, X19
+	021 Call 0x5C74380
+	022 Move X0, X20
+	023 Move X20, [X31+32]
+	024 Move X19, [X31+40]
+	025 Move X22, [X31+16]
+	026 Move X21, [X31+24]
+	027 Move X1, X31
+	028 Move X30, [X31+48]
+	029 Call 0x25A0DBC
+	030 Return 
+

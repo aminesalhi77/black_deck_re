@@ -1,0 +1,72 @@
+Type: System.Text.Json.JsonDocumentOptions
+
+Method: System.Text.Json.JsonCommentHandling get_CommentHandling()
+
+Disassembly:
+	0x050F0870 MOVZ W10, 0x3
+	0x050F0874 STRB W10, [X19 + 0x36]
+
+ISIL:
+	001 Move W0, [X0+4]
+	002 Return X0
+
+Method: System.Int32 get_MaxDepth()
+
+Disassembly:
+	0x050F0878 ADD W8, W8, 0x1
+	0x050F087C ADD X9, X9, 0x1
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Boolean get_AllowTrailingCommas()
+
+Disassembly:
+	0x050F0880 STR W8, [X19 + 0x30]
+	0x050F0884 STR X9, [X19 + 0x28]
+
+ISIL:
+	001 Move W0, [X0+5]
+	002 Return X0
+
+Method: System.Text.Json.JsonReaderOptions GetReaderOptions()
+
+Disassembly:
+	0x050ECD9C ADRP X0, 0xF3C000
+	0x050ECDA0 LDR X0, [X0 + 0x258]
+	0x050ECDA4 BL 0x259CE24
+	0x050ECDA8 MOV X1, X0
+	0x050ECDAC MOV X0, X19
+	0x050ECDB0 BL 0x259CF74
+	0x050ECDB4 STR X30, [X31 - 0x20]!
+	0x050ECDB8 STP X20, X19, [X31 + 0x10]
+	0x050ECDBC MOV X19, X1
+	0x050ECDC0 MOV X20, X0
+	0x050ECDC4 BL 0x50ECA10
+	0x050ECDC8 LDR X0, [X20]
+	0x050ECDCC CBZ X0, 0x50ECDE4
+	0x050ECDD0 LDR W1, [X20 + 0x8]
+	0x050ECDD4 MOV X2, X19
+	0x050ECDD8 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move [X31+8], X31
+	005 Move W8, [X0+5]
+	006 Move X19, X0
+	007 Move [X31+13], W8
+	008 Move W1, [X0+4]
+	009 Add X0, X31, 8
+	010 Call JsonReaderOptions.set_CommentHandling, X0, X1
+	011 Move W1, [X19]
+	012 Add X0, X31, 8
+	013 Call JsonReaderOptions.set_MaxDepth, X0, X1
+	014 Move X0, [X31+8]
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Add X31, X31, 32
+	018 Return X0
+

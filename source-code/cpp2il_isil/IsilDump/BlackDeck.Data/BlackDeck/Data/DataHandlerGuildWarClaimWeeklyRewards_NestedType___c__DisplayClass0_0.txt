@@ -1,0 +1,96 @@
+Type: BlackDeck.Data.DataHandlerGuildWarClaimWeeklyRewards+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A95238 SUBS X9, X9, 0x1
+	0x02A9523C ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__0(BlackDeck.Data.DataModelGuildWarSeasonReward r)
+
+Disassembly:
+	0x02A95350 B.CC 0x2A96BB4
+	0x02A95354 ADRP X8, 0x352F000
+	0x02A95358 LDR X8, [X8 + 0x850]
+	0x02A9535C LDR X0, [X8]
+	0x02A95360 BL 0x259D098
+	0x02A95364 ADRP X8, 0x352F000
+	0x02A95368 LDR X8, [X8 + 0x848]
+	0x02A9536C MOV X21, X0
+	0x02A95370 LDR X1, [X8]
+	0x02A95374 BL 0x3A0FFF8
+	0x02A95378 LDR W8, [X19 + 0x54]
+	0x02A9537C CMP W8, 0x1
+	0x02A95380 B.LT 0x2A953B4
+	0x02A95384 LDR X3, [X31 + 0x20]
+	0x02A95388 LDR X4, [X31 + 0x38]
+	0x02A9538C MOV X1, X25
+	0x02A95390 MOV X2, X20
+	0x02A95394 BL 0x2A96DB4
+	0x02A95398 CBZ X21, 0x2A96BBC
+	0x02A9539C ADRP X8, 0x3531000
+	0x02A953A0 LDR X8, [X8 + 0x430]
+	0x02A953A4 MOV X1, X0
+	0x02A953A8 MOV X0, X21
+	0x02A953AC LDR X2, [X8]
+	0x02A953B0 BL 0x3A10A38
+	0x02A953B4 LDR X8, [X25]
+	0x02A953B8 LDR X1, [X26]
+	0x02A953BC LDRH W9, [X8 + 0x12E]
+	0x02A953C0 CBZ X9, 0x2A953E4
+	0x02A953C4 LDR X10, [X8 + 0xB0]
+	0x02A953C8 ADD X10, X10, 0x8
+	0x02A953CC LDUR X11, [X10 - 0x8]
+	0x02A953D0 CMP X11, X1
+	0x02A953D4 B.EQ 0x2A953F4
+	0x02A953D8 SUBS X9, X9, 0x1
+	0x02A953DC ADD X10, X10, 0x10
+	0x02A953E0 B.NE 0x2A953CC
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+64], X30
+	003 Move [X31+80], X20
+	004 Move [X31+88], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {40}
+	007 Move W8, [X1+32]
+	008 Move V0, [X1+1]
+	009 Move X20, X1
+	010 Move X19, X0
+	011 Add X0, X31, 32
+	012 Move X1, X31
+	013 Move [X31+48], W8
+	014 Move [X31+2], V0
+	015 Call ObscuredInt.op_Implicit, X0
+	016 Move X8, [X19+16]
+	017 Compare X8, 0
+	018 JumpIfEqual {40}
+	019 Move W8, [X8+72]
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 Move W8, [X20+52]
+	022 NotImplemented "Instruction LDUR not yet implemented."
+	023 Add X0, X31, 0
+	024 Move X1, X31
+	025 Move [X31+16], W8
+	026 Move [X31], V0
+	027 Call ObscuredInt.op_Implicit, X0
+	028 Move X8, [X19+16]
+	029 Compare X8, 0
+	030 JumpIfEqual {40}
+	031 Move W8, [X8+76]
+	032 NotImplemented "Instruction CMP not yet implemented."
+	033 NotImplemented "Instruction CSET not yet implemented."
+	034 Move W0, W31
+	035 Move X20, [X31+80]
+	036 Move X19, [X31+88]
+	037 Move X30, [X31+64]
+	038 Add X31, X31, 96
+	039 Return X0
+	040 Call 0x25A10A4
+

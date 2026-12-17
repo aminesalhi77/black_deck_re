@@ -1,0 +1,102 @@
+Type: System.Text.Json.Serialization.Converters.ImmutableDictionaryOfTKeyTValueConverterWithReflection`3
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x049D3904 BLR X8
+	0x049D3908 LDR X8, [X19 + 0x20]
+	0x049D390C LDUR W25, [X29 - 0xC]
+	0x049D3910 ADD X9, X8, 0x135
+	0x049D3914 LDRH W9, [X9]
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move X8, [X8+192]
+	003 Move X1, [X8]
+	004 Move X2, [X1]
+	005 CallNoReturn X2
+
+Method: System.Boolean get_RequiresDynamicMemberAccessors()
+
+Disassembly:
+	0x049D3918 TBNZ X9, 0x0, 0x49D3934
+	0x049D391C MOV X0, X8
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Void Initialize(System.Text.Json.JsonSerializerOptions options, System.Text.Json.Serialization.Metadata.JsonTypeInfo jsonTypeInfo = null)
+
+Disassembly:
+	0x049D3920 BL 0x25F44FC
+	0x049D3924 LDR X8, [X19 + 0x20]
+	0x049D3928 ADD X9, X8, 0x135
+	0x049D392C LDRH W9, [X9]
+	0x049D3930 B 0x49D3938
+	0x049D3934 MOV X0, X8
+	0x049D3938 LDR X10, [X0 + 0xC0]
+	0x049D393C LDR X10, [X10 + 0x230]
+	0x049D3940 LDR X26, [X10]
+	0x049D3944 TBNZ X9, 0x0, 0x49D3954
+	0x049D3948 MOV X0, X8
+	0x049D394C BL 0x25F44FC
+	0x049D3950 MOV X8, X0
+	0x049D3954 LDR X8, [X8 + 0xC0]
+	0x049D3958 SUB X0, X29, 0x38
+	0x049D395C LDR X1, [X8 + 0x230]
+	0x049D3960 BLR X26
+	0x049D3964 CBZ X0, 0x49D3B58
+	0x049D3968 LDR X8, [X19 + 0x20]
+	0x049D396C MOV X26, X0
+	0x049D3970 ADD X9, X8, 0x135
+	0x049D3974 LDRH W9, [X9]
+	0x049D3978 TBNZ X9, 0x0, 0x49D3994
+	0x049D397C MOV X0, X8
+	0x049D3980 BL 0x25F44FC
+	0x049D3984 LDR X8, [X19 + 0x20]
+	0x049D3988 ADD X9, X8, 0x135
+	0x049D398C LDRH W9, [X9]
+	0x049D3990 B 0x49D3998
+	0x049D3994 MOV X0, X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {38}
+	007 Move X0, X1
+	008 Move X1, X31
+	009 Move X21, X3
+	010 Move X19, X2
+	011 Call JsonSerializerOptions.get_MemberAccessorStrategy, X0
+	012 Compare X0, 0
+	013 JumpIfEqual {38}
+	014 Move X8, [X21+32]
+	015 Move X9, [X0]
+	016 Move X20, X0
+	017 Move X8, [X8+192]
+	018 Move X1, [X8+56]
+	019 NotImplemented "Instruction LDRH not yet implemented."
+	020 Add X8, X9, X8
+	021 Move X0, [X8+320]
+	022 Call 0x25A0F80
+	023 Move X8, [X0+8]
+	024 Move X1, X0
+	025 Move X0, X20
+	026 NotImplemented "Instruction BLR not yet implemented."
+	027 Compare X19, 0
+	028 JumpIfEqual {38}
+	029 Move [X19+56], X0
+	030 Move X1, X0
+	031 Move X0, X19
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Call 0x25A0DBC
+	037 Return 
+	038 Call 0x25A10A4
+

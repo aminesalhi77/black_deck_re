@@ -1,0 +1,40 @@
+Type: UnityEngine.UI.Dropdown+<>c__DisplayClass63_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05A7E4E0 MOV X1, X31
+	0x05A7E4E4 MOV X19, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <Show>b__0(System.Boolean x)
+
+Disassembly:
+	0x05A7F530 LDRB W8, [X21 + 0x838]
+	0x05A7F534 LDR X20, [X20 + 0x940]
+	0x05A7F538 LDR X19, [X19 + 0xC60]
+	0x05A7F53C TBNZ X8, 0x0, 0x5A7F560
+	0x05A7F540 ADRP X0, 0x574000
+	0x05A7F544 LDR X0, [X0 + 0x940]
+	0x05A7F548 BL 0x259CE10
+	0x05A7F54C ADRP X0, 0x57A000
+	0x05A7F550 LDR X0, [X0 + 0xC60]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {12}
+	005 Move X0, [X0+24]
+	006 Compare X0, 0
+	007 JumpIfEqual {12}
+	008 Move X1, [X8+56]
+	009 Move X30, [X31+16]
+	010 Call Dropdown.OnSelectItem, X0, X1
+	011 Return 
+	012 Call 0x25A10A4
+

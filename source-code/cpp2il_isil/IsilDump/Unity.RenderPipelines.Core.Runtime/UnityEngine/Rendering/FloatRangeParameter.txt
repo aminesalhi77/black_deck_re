@@ -1,0 +1,141 @@
+Type: UnityEngine.Rendering.FloatRangeParameter
+
+Method: UnityEngine.Vector2 get_value()
+
+Disassembly:
+	0x058DE584 LDUR V0, [X31 + 0x8]
+	0x058DE588 LDR X8, [X31 + 0x18]
+
+ISIL:
+	001 Move S0, [X0+20]
+	002 Move S1, [X0+24]
+	003 Return X0
+
+Method: System.Void set_value(UnityEngine.Vector2 value)
+
+Disassembly:
+	0x058DE58C STR V0, [X31 + 0x2]
+	0x058DE590 STR X8, [X31 + 0x30]
+	0x058DE594 LDR X1, [X23]
+	0x058DE598 ADD X0, X31, 0x20
+	0x058DE59C BL 0x47B9808
+	0x058DE5A0 TBZ X0, 0x0, 0x58DE630
+	0x058DE5A4 LDR X26, [X31 + 0x30]
+
+ISIL:
+	001 Move S2, [X0+28]
+	002 Move S3, [X0+32]
+	003 NotImplemented "Instruction FCMP not yet implemented."
+	004 NotImplemented "Instruction FCSEL not yet implemented."
+	005 NotImplemented "Instruction FCMP not yet implemented."
+	006 NotImplemented "Instruction FCSEL not yet implemented."
+	007 Move [X0+20], S0
+	008 Move [X0+28], S1
+	009 Return 
+
+Method: System.Void .ctor(UnityEngine.Vector2 value, System.Single min, System.Single max, System.Boolean overrideState = False)
+
+Disassembly:
+	0x058DE5A8 CBZ X26, 0x58DEB98
+	0x058DE5AC LDR X0, [X24]
+	0x058DE5B0 LDR X20, [X26 + 0x10]
+	0x058DE5B4 LDR W8, [X0 + 0xE0]
+	0x058DE5B8 CBNZ W8, 0x58DE5C0
+	0x058DE5BC BL 0x259CF84
+	0x058DE5C0 LDR X1, [X25]
+	0x058DE5C4 LDR X2, [X22]
+	0x058DE5C8 MOV X0, X20
+	0x058DE5CC BL 0x259D29C
+	0x058DE5D0 MOV X20, X0
+	0x058DE5D4 MOV X1, X31
+	0x058DE5D8 MOV X2, X31
+	0x058DE5DC BL 0x4E2AE18
+	0x058DE5E0 TBZ X0, 0x0, 0x58DE594
+	0x058DE5E4 ADRP X8, 0x6D7000
+	0x058DE5E8 LDR X8, [X8 + 0x970]
+	0x058DE5EC LDR X21, [X26 + 0x18]
+	0x058DE5F0 LDR X0, [X8]
+	0x058DE5F4 LDR W8, [X0 + 0xE0]
+	0x058DE5F8 CBNZ W8, 0x58DE600
+	0x058DE5FC BL 0x259CF84
+	0x058DE600 MOV X0, X21
+	0x058DE604 MOV X1, X31
+	0x058DE608 MOV X2, X31
+	0x058DE60C BL 0x59D7DBC
+	0x058DE610 TBZ X0, 0x0, 0x58DE594
+	0x058DE614 LDR X0, [X19 + 0x28]
+	0x058DE618 CBZ X0, 0x58DEBBC
+	0x058DE61C LDR X2, [X26 + 0x18]
+	0x058DE620 LDR X3, [X27]
+	0x058DE624 MOV X1, X20
+	0x058DE628 BL 0x4673188
+	0x058DE62C B 0x58DE594
+
+ISIL:
+	001 Move [X31-80], D11
+	002 Move [X31-72], D10
+	003 Move [X31+16], D9
+	004 Move [X31+24], D8
+	005 Move [X31+32], X30
+	006 Move [X31+48], X22
+	007 Move [X31+56], X21
+	008 Move [X31+64], X20
+	009 Move [X31+72], X19
+	010 Move W8, [0xB57C8F]
+	011 Move X22, [0x779230]
+	012 Move W20, W1
+	013 Move V8, V3
+	014 Move V9, V2
+	015 Move V10, V1
+	016 Move V11, V0
+	017 Move X19, X0
+	018 Move TEMP, X8
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfEqual {26}
+	022 Move X0, [0x779230]
+	023 Call 0x25A0E10
+	024 Move W8, 1
+	025 Move [X21+3215], W8
+	026 Move X2, [X22]
+	027 And W1, W20, 1
+	028 Move X0, X19
+	029 Move V0, V11
+	030 Move V1, V10
+	031 Call VolumeParameter`1<Vector2>..ctor, X0, X1, X2
+	032 Move [X19+28], S9
+	033 Move [X19+36], S8
+	034 Move X20, [X31+64]
+	035 Move X19, [X31+72]
+	036 Move X22, [X31+48]
+	037 Move X21, [X31+56]
+	038 Move X30, [X31+32]
+	039 Move D9, [X31+16]
+	040 Move D8, [X31+24]
+	041 Move D11, [X31+80]
+	042 Move D10, [X31+88]
+	043 Return 
+
+Method: System.Void Interp(UnityEngine.Vector2 from, UnityEngine.Vector2 to, System.Single t)
+
+Disassembly:
+	0x058DE630 ADRP X8, 0x775000
+	0x058DE634 LDR X8, [X8 + 0x3F8]
+	0x058DE638 ADD X0, X31, 0x20
+	0x058DE63C LDR X1, [X8]
+	0x058DE640 BL 0x47B9804
+	0x058DE644 ADRP X26, 0x775000
+	0x058DE648 ADRP X27, 0x775000
+	0x058DE64C ADRP X25, 0x775000
+
+ISIL:
+	001 Subtract S2, S2, S0
+	002 Subtract S3, S3, S1
+	003 Multiply S2, S2, S4
+	004 Multiply S3, S3, S4
+	005 Add S0, S0, S2
+	006 Add S1, S1, S3
+	007 Move [X0+20], S0
+	008 Move [X0+28], S1
+	009 Return 
+

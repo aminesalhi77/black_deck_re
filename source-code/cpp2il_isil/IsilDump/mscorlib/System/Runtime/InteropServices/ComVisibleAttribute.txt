@@ -1,0 +1,30 @@
+Type: System.Runtime.InteropServices.ComVisibleAttribute
+
+Method: System.Void .ctor(System.Boolean visibility)
+
+Disassembly:
+	0x04D1ACE8 B 0x4C62F04
+	0x04D1ACEC MOV X1, X31
+	0x04D1ACF0 B 0x4E3AD00
+	0x04D1ACF4 MOV X1, X31
+	0x04D1ACF8 B 0x4E3AD00
+	0x04D1ACFC MOV X1, X31
+	0x04D1AD00 B 0x4E3AD00
+	0x04D1AD04 STR X30, [X31 - 0x20]!
+	0x04D1AD08 STP X20, X19, [X31 + 0x10]
+	0x04D1AD0C MOV X19, X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 And W20, W1, 1
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X19+16], W20
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

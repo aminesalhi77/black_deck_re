@@ -1,0 +1,39 @@
+Type: BlackDeck.UI.ShopWindow+<>c__DisplayClass39_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x031A7D88 LDR X0, [X0 + 0x8]
+	0x031A7D8C MOV X1, X21
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <ScrollToPack>b__0(BlackDeck.UI.ShopPackElement p)
+
+Disassembly:
+	0x031A94D0 BLR X8
+	0x031A94D4 LDRB W8, [X26 + 0xEA4]
+	0x031A94D8 MOV X21, X0
+	0x031A94DC CBNZ W8, 0x31A94F4
+	0x031A94E0 ADRP X0, 0x2E0D000
+	0x031A94E4 LDR X0, [X0 + 0xB60]
+	0x031A94E8 BL 0x259CE10
+	0x031A94EC MOVZ W8, 0x1
+	0x031A94F0 STRB W8, [X26 + 0xEA4]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+328]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

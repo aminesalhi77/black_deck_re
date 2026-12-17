@@ -1,0 +1,50 @@
+Type: WarningPopUp+<>c__DisplayClass66_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02EE6EA4 MOVZ W2, 0x1
+	0x02EE6EA8 MOV X0, X22
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <SetButtonColor>b__0()
+
+Disassembly:
+	0x02EE778C LDRH W9, [X8 + 0x12E]
+	0x02EE7790 CBZ X9, 0x2EE77B4
+	0x02EE7794 LDR X10, [X8 + 0xB0]
+	0x02EE7798 ADD X10, X10, 0x8
+	0x02EE779C LDUR X11, [X10 - 0x8]
+	0x02EE77A0 CMP X11, X1
+	0x02EE77A4 B.EQ 0x2EE77C4
+	0x02EE77A8 SUBS X9, X9, 0x1
+	0x02EE77AC ADD X10, X10, 0x10
+	0x02EE77B0 B.NE 0x2EE779C
+	0x02EE77B4 MOVZ W2, 0x4
+	0x02EE77B8 MOV X0, X20
+	0x02EE77BC BL 0x25F4600
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, X0
+	004 Move X0, [X0+24]
+	005 Compare X0, 0
+	006 JumpIfEqual {18}
+	007 Move X19, [X8+16]
+	008 Move X1, X31
+	009 Call Component.get_gameObject, X0
+	010 Compare X19, 0
+	011 JumpIfEqual {18}
+	012 Move X1, X0
+	013 Move X0, X19
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Call WarningPopUp.OnButtonClick, X0, X1
+	017 Return 
+	018 Call 0x25A10A4
+

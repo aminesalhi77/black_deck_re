@@ -1,0 +1,126 @@
+Type: DG.Tweening.Core.Easing.EaseCurve
+
+Method: System.Void .ctor(UnityEngine.AnimationCurve animCurve)
+
+Disassembly:
+	0x033EDB6C STP X20, X19, [X31 + 0x10]
+	0x033EDB70 ADRP X19, 0x3037000
+	0x033EDB74 ADRP X20, 0x2C0E000
+	0x033EDB78 LDRB W8, [X19 + 0xED4]
+	0x033EDB7C LDR X20, [X20 + 0x1A0]
+	0x033EDB80 TBNZ X8, 0x0, 0x33EDB98
+	0x033EDB84 ADRP X0, 0x2C0E000
+	0x033EDB88 LDR X0, [X0 + 0x1A0]
+	0x033EDB8C BL 0x259CE10
+	0x033EDB90 MOVZ W8, 0x1
+	0x033EDB94 STRB W8, [X19 + 0xED4]
+	0x033EDB98 LDR X0, [X20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.Single Evaluate(System.Single time, System.Single duration, System.Single unusedOvershoot, System.Single unusedPeriod)
+
+Disassembly:
+	0x033EDB9C LDP X20, X19, [X31 + 0x10]
+	0x033EDBA0 LDR X30, [X31], #0x20
+	0x033EDBA4 RET
+	0x033EDBA8 STR X30, [X31 - 0x30]!
+	0x033EDBAC STP X22, X21, [X31 + 0x10]
+	0x033EDBB0 STP X20, X19, [X31 + 0x20]
+	0x033EDBB4 ADRP X22, 0x3037000
+	0x033EDBB8 ADRP X21, 0x2BC9000
+	0x033EDBBC LDRB W8, [X22 + 0xF1F]
+	0x033EDBC0 LDR X21, [X21 + 0x48]
+	0x033EDBC4 MOV X19, X1
+	0x033EDBC8 MOV X20, X0
+	0x033EDBCC TBNZ X8, 0x0, 0x33EDBFC
+	0x033EDBD0 ADRP X0, 0x2BC9000
+	0x033EDBD4 LDR X0, [X0 + 0x48]
+	0x033EDBD8 BL 0x259CE10
+	0x033EDBDC ADRP X0, 0x2BC9000
+	0x033EDBE0 LDR X0, [X0 + 0x50]
+	0x033EDBE4 BL 0x259CE10
+	0x033EDBE8 ADRP X0, 0x2BFA000
+	0x033EDBEC LDR X0, [X0 + 0x170]
+	0x033EDBF0 BL 0x259CE10
+	0x033EDBF4 MOVZ W8, 0x1
+	0x033EDBF8 STRB W8, [X22 + 0xF1F]
+	0x033EDBFC LDR X0, [X21]
+	0x033EDC00 ADRP X21, 0x2BC9000
+	0x033EDC04 LDR W8, [X0 + 0xE0]
+	0x033EDC08 LDR X21, [X21 + 0x50]
+	0x033EDC0C CBNZ W8, 0x33EDC14
+	0x033EDC10 BL 0x259CF84
+	0x033EDC14 MOV X0, X31
+	0x033EDC18 BL 0x4DCA7DC
+	0x033EDC1C LDR X8, [X21]
+	0x033EDC20 MOV X21, X0
+	0x033EDC24 MOVZ W1, 0x2
+	0x033EDC28 MOV X0, X8
+	0x033EDC2C BL 0x259CEF4
+	0x033EDC30 CBZ X0, 0x33EDCD4
+	0x033EDC34 MOV X22, X0
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+64], D9
+	003 Move [X31+72], D8
+	004 Move [X31+80], X30
+	005 Move [X31+96], X20
+	006 Move [X31+104], X19
+	007 Move [X31+32], X31
+	008 Move [X31+40], X31
+	009 Move [X31+56], W31
+	010 Move [X31+48], X31
+	011 Move X20, [X0+16]
+	012 Compare X20, 0
+	013 JumpIfEqual {46}
+	014 Move X19, X0
+	015 Move X0, X20
+	016 Move X1, X31
+	017 Move V8, V1
+	018 Move V9, V0
+	019 Call AnimationCurve.get_length, X0
+	020 Subtract W1, W0, 1
+	021 Add X8, X31, 0
+	022 Move X0, X20
+	023 Move X2, X31
+	024 Call AnimationCurve.get_Item, X0, X1
+	025 Move V0, [X31]
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 Add X0, X31, 32
+	028 Move X1, X31
+	029 Move [X31+2], V0
+	030 Move [X31+44], V1
+	031 Call Keyframe.get_time, X0
+	032 Move X0, [X19+16]
+	033 Compare X0, 0
+	034 JumpIfEqual {46}
+	035 NotImplemented "Instruction FDIV not yet implemented."
+	036 Multiply S0, S1, S0
+	037 Move X1, X31
+	038 Call AnimationCurve.Evaluate, X0, V0
+	039 Move X20, [X31+96]
+	040 Move X19, [X31+104]
+	041 Move X30, [X31+80]
+	042 Move D9, [X31+64]
+	043 Move D8, [X31+72]
+	044 Add X31, X31, 112
+	045 Return V0
+	046 Call 0x25A10A4
+

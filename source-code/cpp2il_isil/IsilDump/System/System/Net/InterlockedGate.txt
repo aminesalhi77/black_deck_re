@@ -1,0 +1,310 @@
+Type: System.Net.InterlockedGate
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x055C7368 ADRP X0, 0xA78000
+	0x055C736C LDR X0, [X0 + 0xBA0]
+
+ISIL:
+	001 Move [X0], W31
+	002 Return 
+
+Method: System.Boolean Trigger(System.Boolean exclusive)
+
+Disassembly:
+	0x055C7370 BL 0x259CE10
+	0x055C7374 ADRP X0, 0x9EE000
+	0x055C7378 LDR X0, [X0 + 0x9B8]
+	0x055C737C BL 0x259CE10
+	0x055C7380 MOVZ W8, 0x1
+	0x055C7384 STRB W8, [X21 + 0xE4B]
+	0x055C7388 LDR X0, [X20]
+	0x055C738C LDR W8, [X0 + 0xE0]
+	0x055C7390 CBNZ W8, 0x55C739C
+	0x055C7394 BL 0x259CF84
+	0x055C7398 LDR X0, [X20]
+	0x055C739C LDR X8, [X0 + 0xB8]
+	0x055C73A0 LDR X0, [X8]
+	0x055C73A4 CBZ X0, 0x55C73F0
+	0x055C73A8 MOV X1, X19
+	0x055C73AC MOV X2, X31
+	0x055C73B0 BL 0x55DB9E8
+	0x055C73B4 CBZ X0, 0x55C73F0
+	0x055C73B8 LDRB W8, [X0 + 0x28]
+	0x055C73BC CBZ W8, 0x55C73D0
+	0x055C73C0 LDP X20, X19, [X31 + 0x10]
+	0x055C73C4 MOVZ W0, 0x1
+	0x055C73C8 LDP X30, X21, [X31], #0x20
+	0x055C73CC RET
+	0x055C73D0 ADRP X8, 0x9EE000
+	0x055C73D4 LDR X0, [X0 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W19, W1
+	004 Move W1, 2
+	005 Move W2, W31
+	006 Move X3, X31
+	007 Call Interlocked.CompareExchange, X0, X1, X2
+	008 Subtract W8, W0, 1
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move TEMP, X19
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 Invalid "Jump target not found in method."
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 NotImplemented "Instruction CSET not yet implemented."
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Return X0
+	019 Move X0, [0xA7CA78]
+	020 Call 0x25A0E24
+	021 Call 0x25A1098
+	022 Move X19, X0
+	023 Call InternalException..ctor, X0
+	024 Move X0, [0xA7CA80]
+	025 Call 0x25A0E24
+	026 Move X1, X0
+	027 Move X0, X19
+	028 Call 0x25A0F74
+
+Method: System.Boolean StartTriggering(System.Boolean exclusive)
+
+Disassembly:
+	0x055C73D8 LDR X8, [X8 + 0x9B8]
+	0x055C73DC LDP X20, X19, [X31 + 0x10]
+	0x055C73E0 MOV X2, X31
+	0x055C73E4 LDR X1, [X8]
+	0x055C73E8 LDP X30, X21, [X31], #0x20
+	0x055C73EC B 0x4C557BC
+	0x055C73F0 BL 0x259D0A4
+	0x055C73F4 LDRH W8, [X0 + 0x80]
+	0x055C73F8 CMP W8, 0x5
+	0x055C73FC B.HI 0x55C7428
+	0x055C7400 ADRP X9, 0xFFFFFFFFFBAF2000
+	0x055C7404 ADD X9, X9, 0xBFC
+	0x055C7408 ADR X10, 0x14
+	0x055C740C LDRB W11, [X9, X8, LSL]
+	0x055C7410 ADD X10, X10, X11, 0x2, LSL
+	0x055C7414 MOVZ W8, 0x1
+	0x055C7418 BR X10
+	0x055C741C MOVZ W8, 0x1
+	0x055C7420 STRH W8, [X0 + 0x80]
+	0x055C7424 B 0x55C742C
+	0x055C7428 MOV W8, W31
+	0x055C742C MOV W0, W8
+	0x055C7430 RET
+	0x055C7434 LDRH W8, [X0 + 0x80]
+	0x055C7438 CMP W8, 0x6
+	0x055C743C B.HI 0x55C746C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W19, W1
+	004 Move W1, 1
+	005 Move W2, W31
+	006 Move X3, X31
+	007 Call Interlocked.CompareExchange, X0, X1, X2
+	008 Subtract W8, W0, 1
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move TEMP, X19
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 Invalid "Jump target not found in method."
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 NotImplemented "Instruction CSET not yet implemented."
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Return X0
+	019 Move X0, [0xA7CA78]
+	020 Call 0x25A0E24
+	021 Call 0x25A1098
+	022 Move X19, X0
+	023 Call InternalException..ctor, X0
+	024 Move X0, [0xA7CA88]
+	025 Call 0x25A0E24
+	026 Move X1, X0
+	027 Move X0, X19
+	028 Call 0x25A0F74
+
+Method: System.Void FinishTriggering()
+
+Disassembly:
+	0x055C7440 ADRP X9, 0xFFFFFFFFFBAF2000
+	0x055C7444 ADD X9, X9, 0xC02
+	0x055C7448 ADR X10, 0x14
+	0x055C744C LDRB W11, [X9, X8, LSL]
+	0x055C7450 ADD X10, X10, X11, 0x2, LSL
+	0x055C7454 MOVZ W8, 0x1
+	0x055C7458 BR X10
+	0x055C745C MOVZ W8, 0x2
+	0x055C7460 STRH W8, [X0 + 0x80]
+	0x055C7464 MOVZ W8, 0x1
+	0x055C7468 B 0x55C7470
+	0x055C746C MOV W8, W31
+	0x055C7470 MOV W0, W8
+	0x055C7474 RET
+	0x055C7478 STP X30, X21, [X31 - 0x20]!
+	0x055C747C STP X20, X19, [X31 + 0x10]
+	0x055C7480 ADRP X21, 0xE68000
+	0x055C7484 LDRB W8, [X21 + 0xE4C]
+	0x055C7488 MOV W20, W1
+	0x055C748C MOV X19, X0
+	0x055C7490 TBNZ X8, 0x0, 0x55C74A8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W1, 2
+	004 Move W2, 1
+	005 Move X3, X31
+	006 Call Interlocked.CompareExchange, X0, X1, X2
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+	011 Move X0, [0xA7CA78]
+	012 Call 0x25A0E24
+	013 Call 0x25A1098
+	014 Move X19, X0
+	015 Call InternalException..ctor, X0
+	016 Move X0, [0xA7CA90]
+	017 Call 0x25A0E24
+	018 Move X1, X0
+	019 Move X0, X19
+	020 Call 0x25A0F74
+
+Method: System.Boolean StartSignaling(System.Boolean exclusive)
+
+Disassembly:
+	0x055C7494 ADRP X0, 0xA78000
+	0x055C7498 LDR X0, [X0 + 0xBB0]
+	0x055C749C BL 0x259CE10
+	0x055C74A0 MOVZ W8, 0x1
+	0x055C74A4 STRB W8, [X21 + 0xE4C]
+	0x055C74A8 LDRH W8, [X19 + 0x80]
+	0x055C74AC CMP W8, 0x5
+	0x055C74B0 B.HI 0x55C7510
+	0x055C74B4 ADRP X9, 0xFFFFFFFFFBAF2000
+	0x055C74B8 ADD X9, X9, 0xC09
+	0x055C74BC ADR X10, 0x10
+	0x055C74C0 LDRB W11, [X9, X8, LSL]
+	0x055C74C4 ADD X10, X10, X11, 0x2, LSL
+	0x055C74C8 BR X10
+	0x055C74CC MOVZ W8, 0x1
+	0x055C74D0 STRH W8, [X19 + 0x80]
+	0x055C74D4 ADRP X8, 0xA78000
+	0x055C74D8 LDR X8, [X8 + 0xBB0]
+	0x055C74DC LDR X0, [X8]
+	0x055C74E0 LDR W8, [X0 + 0xE0]
+	0x055C74E4 CBNZ W8, 0x55C74EC
+	0x055C74E8 BL 0x259CF84
+	0x055C74EC MOV W0, W20
+	0x055C74F0 MOV X1, X31
+	0x055C74F4 BL 0x55F2D2C
+	0x055C74F8 MOV X1, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W19, W1
+	004 Move W1, 3
+	005 Move W2, 2
+	006 Move X3, X31
+	007 Call Interlocked.CompareExchange, X0, X1, X2
+	008 Subtract W8, W0, 3
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move TEMP, X19
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 Invalid "Jump target not found in method."
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 NotImplemented "Instruction CSET not yet implemented."
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Return X0
+	019 Move X0, [0xA7CA78]
+	020 Call 0x25A0E24
+	021 Call 0x25A1098
+	022 Move X19, X0
+	023 Call InternalException..ctor, X0
+	024 Move X0, [0xA7CA98]
+	025 Call 0x25A0E24
+	026 Move X1, X0
+	027 Move X0, X19
+	028 Call 0x25A0F74
+
+Method: System.Void FinishSignaling()
+
+Disassembly:
+	0x055C74FC MOV X0, X19
+	0x055C7500 LDP X20, X19, [X31 + 0x10]
+	0x055C7504 MOV X2, X31
+	0x055C7508 LDP X30, X21, [X31], #0x20
+	0x055C750C B 0x5706ED8
+	0x055C7510 ADRP X0, 0xA78000
+	0x055C7514 LDR X0, [X0 + 0xBB8]
+	0x055C7518 BL 0x259CE24
+	0x055C751C MOV X1, X31
+	0x055C7520 BL 0x4C4160C
+	0x055C7524 MOV X19, X0
+	0x055C7528 ADRP X0, 0x9EF000
+	0x055C752C LDR X0, [X0 + 0xF70]
+	0x055C7530 BL 0x259CE24
+	0x055C7534 BL 0x259D098
+	0x055C7538 MOV X1, X19
+	0x055C753C MOV X2, X31
+	0x055C7540 MOV X20, X0
+	0x055C7544 BL 0x4E118D8
+	0x055C7548 ADRP X0, 0xA78000
+	0x055C754C LDR X0, [X0 + 0xBC0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W1, 4
+	004 Move W2, 3
+	005 Move X3, X31
+	006 Call Interlocked.CompareExchange, X0, X1, X2
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+	011 Move X0, [0xA7CA78]
+	012 Call 0x25A0E24
+	013 Call 0x25A1098
+	014 Move X19, X0
+	015 Call InternalException..ctor, X0
+	016 Move X0, [0xA7CAA0]
+	017 Call 0x25A0E24
+	018 Move X1, X0
+	019 Move X0, X19
+	020 Call 0x25A0F74
+
+Method: System.Boolean Complete()
+
+Disassembly:
+	0x055C7550 BL 0x259CE24
+	0x055C7554 MOV X1, X0
+	0x055C7558 MOV X0, X20
+	0x055C755C BL 0x259CF74
+	0x055C7560 STR X30, [X31 - 0x30]!
+	0x055C7564 STP X22, X21, [X31 + 0x10]
+	0x055C7568 STP X20, X19, [X31 + 0x20]
+	0x055C756C ADRP X22, 0xE68000
+	0x055C7570 LDRB W8, [X22 + 0xE4D]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W1, 5
+	003 Move W2, 4
+	004 Move X3, X31
+	005 Call Interlocked.CompareExchange, X0, X1, X2
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Move X30, [X31+16]
+	009 Return X0
+

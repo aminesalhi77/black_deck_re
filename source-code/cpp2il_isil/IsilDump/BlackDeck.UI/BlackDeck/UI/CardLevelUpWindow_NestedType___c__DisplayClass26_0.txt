@@ -1,0 +1,65 @@
+Type: BlackDeck.UI.CardLevelUpWindow+<>c__DisplayClass26_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F1F624 LDR X8, [X31 + 0xC8]
+	0x02F1F628 MOV X22, X23
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <SelectCard>b__0()
+
+Disassembly:
+	0x02F1F62C STR S0, [X31 + 0xAC]
+	0x02F1F630 LDR X21, [X8 + 0x80]
+	0x02F1F634 CBZ X21, 0x2F1FE1C
+	0x02F1F638 ADRP X25, 0x309A000
+	0x02F1F63C LDR X8, [X21]
+	0x02F1F640 LDR W23, [X20 + 0x10]
+	0x02F1F644 LDR X25, [X25 + 0x6E0]
+	0x02F1F648 LDRH W9, [X8 + 0x12E]
+	0x02F1F64C LDR X1, [X25]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, X0
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {11}
+	006 Move X1, [X8+24]
+	007 Move X2, X31
+	008 Move X30, [X31+16]
+	009 Call CardLevelUpWindow.<>n__0, X0, X1
+	010 Return 
+	011 Call 0x25A10A4
+
+Method: System.Void <SelectCard>b__1()
+
+Disassembly:
+	0x02F1F650 CBZ X9, 0x2F1F674
+	0x02F1F654 LDR X10, [X8 + 0xB0]
+	0x02F1F658 ADD X10, X10, 0x8
+	0x02F1F65C LDUR X11, [X10 - 0x8]
+	0x02F1F660 CMP X11, X1
+	0x02F1F664 B.EQ 0x2F1F684
+	0x02F1F668 SUBS X9, X9, 0x1
+	0x02F1F66C ADD X10, X10, 0x10
+	0x02F1F670 B.NE 0x2F1F65C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, X0
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {11}
+	006 Move X1, [X8+24]
+	007 Move X2, X31
+	008 Move X30, [X31+16]
+	009 Call CardLevelUpWindow.<>n__0, X0, X1
+	010 Return 
+	011 Call 0x25A10A4
+

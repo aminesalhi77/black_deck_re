@@ -1,0 +1,223 @@
+Type: System.Globalization.SortVersion
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x04DABF14 B 0x4DAC57C
+	0x04DABF18 ORN W8, W31, W0, 0x0
+	0x04DABF1C AND W27, W8, 0x1
+	0x04DABF20 TBNZ X0, 0x0, 0x4DABEF8
+	0x04DABF24 LDRB W8, [X28 + 0x303]
+	0x04DABF28 CBNZ W8, 0x4DABF40
+	0x04DABF2C ADRP X0, 0x1266000
+	0x04DABF30 LDR X0, [X0 + 0xD90]
+	0x04DABF34 BL 0x259CE10
+	0x04DABF38 MOVZ W8, 0x1
+	0x04DABF3C STRB W8, [X28 + 0x303]
+	0x04DABF40 LDR X0, [X26]
+	0x04DABF44 LDR W8, [X0 + 0xE0]
+	0x04DABF48 CBNZ W8, 0x4DABF54
+	0x04DABF4C BL 0x259CF84
+	0x04DABF50 LDR X0, [X26]
+	0x04DABF54 LDR X8, [X0 + 0xB8]
+	0x04DABF58 ADD X1, X31, 0x660
+	0x04DABF5C MOV X0, X20
+	0x04DABF60 LDR X9, [X8 + 0x48]
+	0x04DABF64 LDUR V0, [X8 + 0x38]
+	0x04DABF68 LDUR V1, [X8 + 0x28]
+	0x04DABF6C STR X9, [X31 + 0x680]
+	0x04DABF70 STR V0, [X31 + 0x67]
+	0x04DABF74 STR V1, [X31 + 0x66]
+	0x04DABF78 BL 0x4DAD1A4
+	0x04DABF7C TBZ X0, 0x0, 0x4DAC02C
+	0x04DABF80 LDUR V0, [X20 + 0x88]
+	0x04DABF84 LDUR V1, [X20 + 0x78]
+	0x04DABF88 LDRH W9, [X31 + 0x9D4]
+	0x04DABF8C MOVZ W8, 0x2
+	0x04DABF90 STR V0, [X31 + 0x65]
+	0x04DABF94 STR V1, [X31 + 0x64]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x16842B8]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x126AD88]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+696], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x126AD88]
+	019 Move X9, [X19]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move W0, W31
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return X0
+	028 Move X0, X31
+	029 Move X1, X31
+	030 Call SortVersion.op_Equality, X0, X1
+	031 Move TEMP, X0
+	032 And TEMP, TEMP, 1
+	033 Compare TEMP, 1
+	034 JumpIfNotEqual {43}
+	035 Move X0, X20
+	036 Move X1, X19
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X30, [X31+32]
+	040 Move X21, [X31+40]
+	041 Call SortVersion.Equals, X0, X1
+	042 Return X0
+	043 Call 0x25A10A4
+
+Method: System.Boolean Equals(System.Globalization.SortVersion other)
+
+Disassembly:
+	0x04DABFB0 LDUR V0, [X20 + 0xC8]
+	0x04DABFB4 LDUR V1, [X20 + 0xB8]
+	0x04DABFB8 ADD X1, X31, 0x640
+	0x04DABFBC ADD X2, X31, 0x620
+	0x04DABFC0 STR V0, [X31 + 0x61]
+	0x04DABFC4 STR V1, [X31 + 0x60]
+	0x04DABFC8 LDUR V0, [X20 + 0xD8]
+	0x04DABFCC LDUR V1, [X20 + 0xE8]
+	0x04DABFD0 STRB W8, [X31 + 0x5C0]
+	0x04DABFD4 ADD X8, X31, 0x5C0
+	0x04DABFD8 STURH W9, [X8 + 0x1]
+	0x04DABFDC LDR W9, [X31 + 0x9F4]
+	0x04DABFE0 ADD X3, X31, 0x600
+	0x04DABFE4 ADD X4, X31, 0x5E0
+	0x04DABFE8 ADD X5, X31, 0x5C0
+	0x04DABFEC ADD X6, X31, 0x9D8
+	0x04DABFF0 MOV W0, W31
+	0x04DABFF4 STRB W10, [X31 + 0x5C3]
+	0x04DABFF8 STR W31, [X31 + 0x5C8]
+	0x04DABFFC STR W31, [X31 + 0x5C4]
+	0x04DAC000 STUR V2, [X8 + 0xC]
+	0x04DAC004 STR V1, [X31 + 0x5F]
+	0x04DAC008 STR V0, [X31 + 0x5E]
+	0x04DAC00C STR W9, [X31 + 0x5DC]
+	0x04DAC010 BL 0x4DA99E4
+	0x04DAC014 CMP W27, 0x0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X20, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call SortVersion.op_Equality, X0, X1
+	009 Move TEMP, X0
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {28}
+	013 Compare X19, 0
+	014 JumpIfEqual {33}
+	015 Move W8, [X20+16]
+	016 Move W9, [X19+16]
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 NotImplemented "Instruction LDUR not yet implemented."
+	019 NotImplemented "Instruction LDUR not yet implemented."
+	020 NotImplemented "Instruction LDUR not yet implemented."
+	021 NotImplemented "Instruction LDUR not yet implemented."
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X4, X31
+	025 Move X30, [X31+32]
+	026 Call Guid.op_Equality, X0, X1
+	027 Return X0
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move W0, W31
+	031 Move X30, [X31+32]
+	032 Return X0
+	033 Call 0x25A10A4
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x04DAC038 CBNZ W8, 0x4DAC050
+	0x04DAC03C ADRP X0, 0x1265000
+	0x04DAC040 LDR X0, [X0 + 0xD90]
+	0x04DAC044 BL 0x259CE10
+	0x04DAC048 MOVZ W8, 0x1
+	0x04DAC04C STRB W8, [X28 + 0x303]
+	0x04DAC050 LDR X0, [X26]
+	0x04DAC054 LDR W8, [X0 + 0xE0]
+	0x04DAC058 CBNZ W8, 0x4DAC064
+	0x04DAC05C BL 0x259CF84
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W19, [X0+16]
+	004 Add X0, X0, 20
+	005 Move X1, X31
+	006 Call Guid.GetHashCode, X0
+	007 Move W8, W19
+	008 ShiftRight W8, 29
+	009 And W8, W8, 0xFFFFFFF
+	010 Subtract W8, W8, W19
+	011 Or W0, W8, W0
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return X0
+
+Method: System.Boolean op_Equality(System.Globalization.SortVersion left, System.Globalization.SortVersion right)
+
+Disassembly:
+	0x04DAC018 CSET W27, NE
+	0x04DAC01C MOVZ W29, 0x1
+	0x04DAC020 TBZ X0, 0x0, 0x4DAC034
+	0x04DAC024 MOV W25, W31
+	0x04DAC028 B 0x4DABF08
+	0x04DAC02C CMP W27, 0x0
+	0x04DAC030 CSET W29, NE
+	0x04DAC034 LDRB W8, [X28 + 0x303]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Call SortVersion.Equals, X0, X1
+	004 Return X0
+	005 Compare X1, 0
+	006 JumpIfEqual {11}
+	007 Move X0, X1
+	008 Move X1, X31
+	009 Call SortVersion.Equals, X0, X1
+	010 Return X0
+	011 Move W0, 1
+	012 Return X0
+
+Method: System.Boolean op_Inequality(System.Globalization.SortVersion left, System.Globalization.SortVersion right)
+
+Disassembly:
+	0x04DABF98 LDUR V0, [X20 + 0xA8]
+	0x04DABF9C LDUR V1, [X20 + 0x98]
+	0x04DABFA0 LDRB W10, [X31 + 0x9D6]
+	0x04DABFA4 LDUR V2, [X24 + 0x64]
+	0x04DABFA8 STR V0, [X31 + 0x63]
+	0x04DABFAC STR V1, [X31 + 0x62]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call SortVersion.op_Equality, X0, X1
+	003 NotImplemented "Instruction ORN not yet implemented."
+	004 And W0, W8, 1
+	005 Move X30, [X31+16]
+	006 Return X0
+

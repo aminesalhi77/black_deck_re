@@ -1,0 +1,56 @@
+Type: BlackDeck.Data.DataEventMoneyBoxChanged
+
+Method: System.Int32 get_Increment()
+
+Disassembly:
+	0x029E46A4 BL 0x259CE10
+	0x029E46A8 ADRP X0, 0x35E6000
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_IsMoneyBoxOfferReady()
+
+Disassembly:
+	0x029E46AC LDR X0, [X0 + 0x4E8]
+	0x029E46B0 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(System.Int32 increment, System.Boolean isMoneyBoxOfferReady)
+
+Disassembly:
+	0x029E46B4 ADRP X0, 0x35E6000
+	0x029E46B8 LDR X0, [X0 + 0x4F0]
+	0x029E46BC BL 0x259CE10
+	0x029E46C0 ADRP X0, 0x35E6000
+	0x029E46C4 LDR X0, [X0 + 0x4F8]
+	0x029E46C8 BL 0x259CE10
+	0x029E46CC ADRP X0, 0x35E6000
+	0x029E46D0 LDR X0, [X0 + 0x500]
+	0x029E46D4 BL 0x259CE10
+	0x029E46D8 ADRP X0, 0x35E6000
+	0x029E46DC LDR X0, [X0 + 0x508]
+	0x029E46E0 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W19, W1
+	006 Move X1, X31
+	007 Move X20, X0
+	008 And W21, W2, 1
+	009 Call Object..ctor, X0
+	010 Move [X20+16], W19
+	011 Move [X20+20], W21
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

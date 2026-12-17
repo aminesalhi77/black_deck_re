@@ -1,0 +1,18 @@
+namespace UnityEngine.Experimental.Rendering.RenderGraphModule;
+
+internal abstract class IRenderGraphResourcePool
+{
+
+	protected IRenderGraphResourcePool() { }
+
+	public abstract void CheckFrameAllocation(bool onException, int frameIndex) { }
+
+	public abstract void Cleanup() { }
+
+	[NullableContext(1)]
+	public abstract void LogResources(RenderGraphLogger logger) { }
+
+	public abstract void PurgeUnusedResources(int currentFrameIndex) { }
+
+}
+

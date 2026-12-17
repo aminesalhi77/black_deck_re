@@ -1,0 +1,86 @@
+Type: System.Runtime.CompilerServices.Unsafe
+
+Method: T ReadUnaligned(ref System.Byte source)
+
+Disassembly:
+	0x037C52F0 MOV X0, X8
+	0x037C52F4 BL 0x25F44FC
+
+ISIL:
+	001 Move D0, [X0]
+	002 Return X0
+
+Method: System.Void WriteUnaligned(ref System.Byte destination, T value)
+
+Disassembly:
+	0x037C5434 MOV X0, X21
+	0x037C5438 MOV X1, X31
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.Void* AsPointer(ref T value)
+
+Disassembly:
+	0x037C52E8 ADD X31, X22, 0x0
+
+ISIL:
+	001 Return X0
+
+Method: System.Int32 SizeOf()
+
+Disassembly:
+	0x037C53B4 STUR X21, [X29 - 0xB0]
+	0x037C53B8 STUR X11, [X29 - 0xD8]
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: T As(System.Object o)
+
+Disassembly:
+	0x037C52DC ADD X11, X11, 0xF
+
+ISIL:
+	001 Return X0
+
+Method: TTo As(ref TFrom source)
+
+Disassembly:
+	0x037C52E0 AND X11, X11, 0x1FFFFFFFF
+
+ISIL:
+	001 Return X0
+
+Method: T Add(ref T source, System.Int32 elementOffset)
+
+Disassembly:
+	0x037C5228 TBNZ X10, 0x0, 0x37C5248
+	0x037C522C MOV X0, X8
+
+ISIL:
+	001 Add X0, X0, W1
+	002 Return X0
+
+Method: T Add(ref T source, System.IntPtr elementOffset)
+
+Disassembly:
+	0x037C5230 BL 0x25F44FC
+	0x037C5234 LDR X9, [X26]
+
+ISIL:
+	001 Add X0, X0, X1
+	002 Return X0
+
+Method: T AddByteOffset(ref T source, System.IntPtr byteOffset)
+
+Disassembly:
+	0x037C52C4 LDRH W10, [X10]
+	0x037C52C8 B 0x37C52D0
+
+ISIL:
+	001 Add X0, X0, X1
+	002 Return X0
+

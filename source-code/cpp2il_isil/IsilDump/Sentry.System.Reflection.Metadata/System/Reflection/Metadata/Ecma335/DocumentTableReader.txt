@@ -1,0 +1,80 @@
+Type: System.Reflection.Metadata.Ecma335.DocumentTableReader
+
+Method: System.Void .ctor(System.Int32 numberOfRows, System.Int32 guidHeapRefSize, System.Int32 blobHeapRefSize, System.Reflection.Internal.MemoryBlock containingBlock, System.Int32 containingBlockOffset)
+
+Disassembly:
+	0x050D1BF8 MOV X1, X31
+	0x050D1BFC BL 0x4E209DC
+	0x050D1C00 LDR X8, [X20]
+	0x050D1C04 MOV X19, X0
+	0x050D1C08 MOVZ W1, 0x2
+	0x050D1C0C MOV X0, X8
+	0x050D1C10 BL 0x259CEF4
+	0x050D1C14 LDR X8, [X28]
+	0x050D1C18 MOV X20, X0
+	0x050D1C1C MOV X1, X31
+	0x050D1C20 MOV X0, X8
+	0x050D1C24 BL 0x4E209DC
+	0x050D1C28 CBZ X20, 0x50D2318
+	0x050D1C2C MOV X21, X0
+	0x050D1C30 CBZ X0, 0x50D1C48
+	0x050D1C34 LDR X8, [X20]
+	0x050D1C38 MOV X0, X21
+	0x050D1C3C LDR X1, [X8 + 0x40]
+	0x050D1C40 BL 0x259CF88
+	0x050D1C44 CBZ X0, 0x50D1DA4
+	0x050D1C48 LDR W8, [X20 + 0x18]
+	0x050D1C4C CBZ W8, 0x50D1DA0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Add W8, W3, W2
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Add W10, W8, W3
+	007 Move [X0+8], W3
+	008 Move [X0+12], W8
+	009 Move [X0+4], W9
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Add W9, W10, W2
+	012 Move [X0+5], W8
+	013 Multiply W8, W9, W1
+	014 Add X11, X8, W6
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Move [X0], W1
+	017 Move [X0+16], W10
+	018 Move [X0+20], W9
+	019 Add X9, X4, W6
+	020 Move [X0+24], X9
+	021 Move [X0+32], X8
+	022 Move X30, [X31+16]
+	023 Return 
+	024 Call Throw.OutOfBounds
+
+Method: System.Reflection.Metadata.DocumentNameBlobHandle GetName(System.Reflection.Metadata.DocumentHandle handle)
+
+Disassembly:
+	0x050D2454 LDUR X11, [X10 - 0x8]
+	0x050D2458 CMP X11, X1
+	0x050D245C B.EQ 0x50D247C
+	0x050D2460 SUBS X9, X9, 0x1
+	0x050D2464 ADD X10, X10, 0x10
+	0x050D2468 B.NE 0x50D2454
+	0x050D246C MOV X0, X19
+	0x050D2470 MOV W2, W31
+	0x050D2474 BL 0x25F4600
+	0x050D2478 B 0x50D2488
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0+20]
+	003 Move W2, [X0+5]
+	004 Subtract W9, W1, 1
+	005 Add X0, X0, 24
+	006 Multiply W1, W8, W9
+	007 Call MemoryBlock.PeekHeapReference, X0, X1, X2
+	008 Move W0, W0
+	009 Move X30, [X31+16]
+	010 Return X0
+

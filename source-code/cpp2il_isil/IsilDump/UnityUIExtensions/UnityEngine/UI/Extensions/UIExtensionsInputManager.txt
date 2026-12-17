@@ -1,0 +1,141 @@
+Type: UnityEngine.UI.Extensions.UIExtensionsInputManager
+
+Method: System.Boolean GetMouseButton(System.Int32 button)
+
+Disassembly:
+	0x05C61F14 BL 0x59D4B40
+	0x05C61F18 CBZ X0, 0x5C61F24
+
+ISIL:
+	001 Move X1, X31
+	002 Call Input.GetMouseButton, X0
+	003 Return X0
+
+Method: System.Boolean GetMouseButtonDown(System.Int32 button)
+
+Disassembly:
+	0x05C61F1C MOVZ W1, 0x1
+	0x05C61F20 B 0x5C61EE0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Input.GetMouseButtonDown, X0
+	003 Return X0
+
+Method: System.Boolean GetMouseButtonUp(System.Int32 button)
+
+Disassembly:
+	0x05C61F24 BL 0x259D0A4
+	0x05C61F28 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Input.GetMouseButtonUp, X0
+	003 Return X0
+
+Method: System.Boolean GetButton(System.String input)
+
+Disassembly:
+	0x05C61F2C STRB W8, [X0 + 0x68]
+	0x05C61F30 RET
+
+ISIL:
+	001 Move X1, X31
+	002 Call Input.GetButton, X0
+	003 Return X0
+
+Method: System.Boolean GetButtonDown(System.String input)
+
+Disassembly:
+	0x05C61F34 STR X30, [X31 - 0x40]!
+	0x05C61F38 STP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Input.GetButtonDown, X0
+	003 Return X0
+
+Method: System.Boolean GetButtonUp(System.String input)
+
+Disassembly:
+	0x05C61F3C STP X22, X21, [X31 + 0x20]
+	0x05C61F40 STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Input.GetButtonUp, X0
+	003 Return X0
+
+Method: System.Boolean GetKey(UnityEngine.KeyCode key)
+
+Disassembly:
+	0x05C59100 LDP S0, S1, [X8]
+	0x05C59104 LDR S2, [X23 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Input.GetKey, X0
+	003 Return X0
+
+Method: System.Boolean GetKeyDown(UnityEngine.KeyCode key)
+
+Disassembly:
+	0x05C590F8 LDR X8, [X8]
+	0x05C590FC LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Input.GetKeyDown, X0
+	003 Return X0
+
+Method: System.Boolean GetKeyUp(UnityEngine.KeyCode key)
+
+Disassembly:
+	0x05C61F44 ADRP X20, 0x7D8000
+	0x05C61F48 LDRB W8, [X20 + 0x23A]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Input.GetKeyUp, X0
+	003 Return X0
+
+Method: System.Single GetAxisRaw(System.String axis)
+
+Disassembly:
+	0x05C61F4C MOV X19, X0
+	0x05C61F50 TBNZ X8, 0x0, 0x5C61F8C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Input.GetAxisRaw, X0
+	003 Return V0
+
+Method: UnityEngine.Vector3 get_MousePosition()
+
+Disassembly:
+	0x05C59F44 ADD W15, W29, 0x1
+	0x05C59F48 CMP W15, W9
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_mousePosition
+	003 Return X0
+
+Method: UnityEngine.Vector3 get_MouseScrollDelta()
+
+Disassembly:
+	0x05C61F54 ADRP X0, 0x355000
+	0x05C61F58 LDR X0, [X0 + 0xD58]
+	0x05C61F5C BL 0x259CE10
+	0x05C61F60 ADRP X0, 0x38B000
+	0x05C61F64 LDR X0, [X0 + 0x938]
+	0x05C61F68 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, X31
+	003 Call Input.get_mouseScrollDelta
+	004 Move S2, W31
+	005 Move X30, [X31+16]
+	006 Return X0
+

@@ -1,0 +1,160 @@
+Type: SRF.SRFFloatExtensions
+
+Method: System.Single Sqr(System.Single f)
+
+Disassembly:
+	0x0523D00C B.NE 0x523D048
+	0x0523D010 LDR D0, [X31 + 0x8]
+
+ISIL:
+	001 Multiply S0, S0, S0
+	002 Return V0
+
+Method: System.Single SqrRt(System.Single f)
+
+Disassembly:
+	0x0523D014 FMOV S1, -1
+	0x0523D018 B 0x523D030
+
+ISIL:
+	001 NotImplemented "Instruction FSQRT not yet implemented."
+	002 Return V0
+
+Method: System.Boolean ApproxZero(System.Single f)
+
+Disassembly:
+	0x0523D01C FMOV D1, 0.5
+	0x0523D020 FCMP D0, D1
+	0x0523D024 B.NE 0x523D058
+	0x0523D028 LDR D0, [X31 + 0x8]
+	0x0523D02C FMOV S1, 1
+	0x0523D030 FCVTZS X8, D0
+	0x00000000 INVALID
+	0x0523D038 FADD S1, S0, S1
+	0x0523D03C ANDS X31, X8, 0x1
+	0x0523D040 FCSEL S0, S0, S1, EQ
+	0x0523D044 B 0x523D064
+	0x0523D048 FMOV S0, -0.5
+	0x0523D04C FADD S0, S8, S0
+	0x0523D050 FRINTP S0, S0
+	0x0523D054 B 0x523D064
+	0x0523D058 FMOV S0, 0.5
+	0x0523D05C FADD S0, S8, S0
+	0x0523D060 FRINTM S0, S0
+	0x0523D064 FMOV S1, 0.5
+	0x0523D068 FMUL S0, S0, S1
+	0x0523D06C FMOV S1, 1
+	0x0523D070 FMAX S0, S0, S1
+	0x0523D074 MOV X0, X20
+	0x0523D078 MOV X1, X31
+	0x0523D07C BL 0x5BDD7FC
+	0x0523D080 LDRB W8, [X19 + 0x30]
+	0x0523D084 CBZ W8, 0x523D0BC
+	0x0523D088 ADRP X8, 0xDAF000
+	0x0523D08C LDR X8, [X8 + 0xA30]
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move W8, [0x11E74AC]
+	005 Move V8, V0
+	006 Compare W8, 0
+	007 Invalid "Jump target not found in method."
+	008 Move X0, [0xD88E28]
+	009 Call 0x25A0E10
+	010 Move W8, 1
+	011 Move [X19+1196], W8
+	012 Move X8, [0xD88E28]
+	013 Move S0, [69666944]
+	014 NotImplemented "Instruction FABS not yet implemented."
+	015 Move X8, [X8]
+	016 Move S3, 8
+	017 Multiply S0, S2, S0
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X8, [X8+184]
+	021 Move S1, [X8]
+	022 Multiply S1, S1, S3
+	023 NotImplemented "Instruction FCMP not yet implemented."
+	024 NotImplemented "Instruction FCSEL not yet implemented."
+	025 NotImplemented "Instruction FCMP not yet implemented."
+	026 NotImplemented "Instruction CSET not yet implemented."
+	027 Move V8, [X31+32]
+	028 Return X0
+
+Method: System.Boolean Approx(System.Single f, System.Single f2)
+
+Disassembly:
+	0x0523D090 MOV X0, X19
+	0x0523D094 LDR X1, [X8]
+	0x0523D098 BL 0x3647674
+	0x0523D09C CBZ X0, 0x523D0D0
+	0x0523D0A0 LDP X20, X19, [X31 + 0x20]
+	0x0523D0A4 LDR X30, [X31 + 0x18]
+	0x0523D0A8 LDR D8, [X31 + 0x10]
+	0x0523D0AC MOV W1, W31
+	0x0523D0B0 MOV X2, X31
+	0x0523D0B4 ADD X31, X31, 0x30
+	0x0523D0B8 B 0x5BD1D84
+	0x0523D0BC LDP X20, X19, [X31 + 0x20]
+	0x0523D0C0 LDR X30, [X31 + 0x18]
+	0x0523D0C4 LDR D8, [X31 + 0x10]
+	0x0523D0C8 ADD X31, X31, 0x30
+	0x0523D0CC RET
+	0x0523D0D0 BL 0x259D0A4
+	0x0523D0D4 STP X30, X19, [X31 - 0x10]!
+	0x0523D0D8 MOV X19, X0
+	0x0523D0DC MOV X0, X31
+	0x0523D0E0 BL 0x59A2CB4
+	0x0523D0E4 LDR S1, [X19 + 0x38]
+	0x0523D0E8 FCMP S0, S1
+	0x0523D0EC B.NE 0x523D0F8
+	0x0523D0F0 LDP X30, X19, [X31], #0x10
+	0x0523D0F4 RET
+	0x0523D0F8 MOV X0, X19
+	0x0523D0FC LDP X30, X19, [X31], #0x10
+	0x0523D100 B 0x523CF50
+	0x0523D104 MOVZ W8, 0x78
+	0x0523D108 MOV X1, X31
+	0x0523D10C STR W8, [X0 + 0x34]
+	0x0523D110 B 0x59DA258
+	0x0523D114 LDR X0, [X0 + 0x110]
+
+ISIL:
+	001 Move [X31-32], D9
+	002 Move [X31-24], D8
+	003 Move [X31+16], X30
+	004 Move [X31+24], X19
+	005 Move W8, [0x11E74AC]
+	006 Move V8, V1
+	007 Move V9, V0
+	008 Compare W8, 0
+	009 Invalid "Jump target not found in method."
+	010 Move X0, [0xD88E28]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1196], W8
+	014 Move X8, [0xD88E28]
+	015 Move S0, [69666944]
+	016 NotImplemented "Instruction FABS not yet implemented."
+	017 Move X8, [X8]
+	018 NotImplemented "Instruction FABS not yet implemented."
+	019 NotImplemented "Instruction FCMP not yet implemented."
+	020 NotImplemented "Instruction FCSEL not yet implemented."
+	021 Move X8, [X8+184]
+	022 Multiply S0, S1, S0
+	023 Move S1, 8
+	024 Move X30, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move S3, [X8]
+	027 Multiply S1, S3, S1
+	028 NotImplemented "Instruction FCMP not yet implemented."
+	029 NotImplemented "Instruction FCSEL not yet implemented."
+	030 NotImplemented "Instruction FABD not yet implemented."
+	031 NotImplemented "Instruction FCMP not yet implemented."
+	032 NotImplemented "Instruction CSET not yet implemented."
+	033 Move D9, [X31+32]
+	034 Move D8, [X31+40]
+	035 Return X0
+

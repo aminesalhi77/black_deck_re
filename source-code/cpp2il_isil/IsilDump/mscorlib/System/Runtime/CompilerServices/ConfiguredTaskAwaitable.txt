@@ -1,0 +1,60 @@
+Type: System.Runtime.CompilerServices.ConfiguredTaskAwaitable
+
+Method: System.Void .ctor(System.Threading.Tasks.Task task, System.Boolean continueOnCapturedContext)
+
+Disassembly:
+	0x04D1FB8C MOV W21, W31
+	0x04D1FB90 MOVZ W20, 0x1505
+	0x04D1FB94 MOV X0, X19
+	0x04D1FB98 MOV W1, W21
+	0x04D1FB9C MOV X2, X31
+	0x04D1FBA0 BL 0x4C5D7BC
+	0x04D1FBA4 LDR W8, [X19 + 0x10]
+	0x04D1FBA8 ADD W9, W20, W20, 0x5, LSL
+	0x04D1FBAC AND W10, W0, 0xFFFF
+	0x04D1FBB0 ADD W21, W21, 0x1
+	0x04D1FBB4 CMP W21, W8
+	0x04D1FBB8 EOR W20, W9, W10, 0x0
+	0x04D1FBBC B.LT 0x4D1FB94
+	0x04D1FBC0 B 0x4D1FBC8
+	0x04D1FBC4 MOVZ W20, 0x1505
+	0x04D1FBC8 MOV W0, W20
+	0x04D1FBCC LDP X20, X19, [X31 + 0x10]
+	0x04D1FBD0 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Add X0, X31, 0
+	008 And W20, W2, 1
+	009 Move [X31], X1
+	010 Call 0x25A0DBC
+	011 Move [X31+8], W20
+	012 Move V0, [X31]
+	013 Move X0, X19
+	014 Move X1, X31
+	015 Move [X19], V0
+	016 Call 0x25A0DBC
+	017 Move X20, [X31+32]
+	018 Move X19, [X31+40]
+	019 Move X30, [X31+16]
+	020 Add X31, X31, 48
+	021 Return 
+
+Method: System.Runtime.CompilerServices.ConfiguredTaskAwaitable+ConfiguredTaskAwaiter GetAwaiter()
+
+Disassembly:
+	0x04D1FBFC ADRP X0, 0x12EF000
+	0x04D1FC00 LDR X0, [X0 + 0x1C8]
+	0x04D1FC04 BL 0x259CE10
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X1, [X0+8]
+	003 Move X0, X8
+	004 Return X0
+

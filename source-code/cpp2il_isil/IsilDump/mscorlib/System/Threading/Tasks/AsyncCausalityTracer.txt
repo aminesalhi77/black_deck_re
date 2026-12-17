@@ -1,0 +1,44 @@
+Type: System.Threading.Tasks.AsyncCausalityTracer
+
+Method: System.Boolean get_LoggingOn()
+
+Disassembly:
+	0x04E97A0C LDP X20, X19, [X31 + 0x10]
+	0x04E97A10 ADD X10, X1, 0x20
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void TraceOperationCreation(System.Threading.Tasks.CausalityTraceLevel traceLevel, System.Int32 taskId, System.String operationName, System.UInt64 relatedContext)
+
+Disassembly:
+	0x04E9B878 LDP X26, X25, [X31 + 0x30]
+
+ISIL:
+	001 Return 
+
+Method: System.Void TraceOperationCompletion(System.Threading.Tasks.CausalityTraceLevel traceLevel, System.Int32 taskId, System.Threading.Tasks.AsyncCausalityStatus status)
+
+Disassembly:
+	0x04E9B87C LDP X28, X27, [X31 + 0x20]
+
+ISIL:
+	001 Return 
+
+Method: System.Void TraceSynchronousWorkStart(System.Threading.Tasks.CausalityTraceLevel traceLevel, System.Int32 taskId, System.Threading.Tasks.CausalitySynchronousWork work)
+
+Disassembly:
+	0x04E9B880 LDP X29, X30, [X31 + 0x10]
+
+ISIL:
+	001 Return 
+
+Method: System.Void TraceSynchronousWorkCompletion(System.Threading.Tasks.CausalityTraceLevel traceLevel, System.Threading.Tasks.CausalitySynchronousWork work)
+
+Disassembly:
+	0x04E97A14 CMP W8, 0x0
+
+ISIL:
+	001 Return 
+

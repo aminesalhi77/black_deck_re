@@ -1,0 +1,222 @@
+Type: UnityEngine.Rendering.TileLayoutUtils
+
+Method: System.Boolean TryLayoutByTiles(UnityEngine.RectInt src, System.UInt32 tileSize, out UnityEngine.RectInt main, out UnityEngine.RectInt topRow, out UnityEngine.RectInt rightCol, out UnityEngine.RectInt topRight)
+
+Disassembly:
+	0x058D8624 CBZ X20, 0x58D8644
+	0x058D8628 LDR X1, [X19 + 0x38]
+	0x058D862C MOV X0, X20
+	0x058D8630 BL 0x58D86D8
+	0x058D8634 MOV X0, X20
+	0x058D8638 LDP X20, X19, [X31 + 0x10]
+	0x058D863C LDP X30, X21, [X31], #0x20
+	0x058D8640 RET
+	0x058D8644 BL 0x259D0A4
+	0x058D8648 STR X30, [X31 - 0x30]!
+	0x058D864C STP X22, X21, [X31 + 0x10]
+	0x058D8650 STP X20, X19, [X31 + 0x20]
+	0x058D8654 ADRP X21, 0xB59000
+	0x058D8658 ADRP X22, 0x77B000
+	0x058D865C ADRP X20, 0x77B000
+	0x058D8660 LDRB W8, [X21 + 0xCBC]
+	0x058D8664 LDR X22, [X22 + 0xF8]
+	0x058D8668 LDR X20, [X20 + 0x100]
+	0x058D866C MOV X19, X0
+	0x058D8670 TBNZ X8, 0x0, 0x58D8694
+	0x058D8674 ADRP X0, 0x77B000
+	0x058D8678 LDR X0, [X0 + 0x100]
+	0x058D867C BL 0x259CE10
+	0x058D8680 ADRP X0, 0x77B000
+	0x058D8684 LDR X0, [X0 + 0xF8]
+	0x058D8688 BL 0x259CE10
+	0x058D868C MOVZ W8, 0x1
+	0x058D8690 STRB W8, [X21 + 0xCBC]
+	0x058D8694 LDR X0, [X22]
+	0x058D8698 BL 0x259D098
+	0x058D869C LDR X1, [X20]
+	0x058D86A0 MOV X20, X0
+	0x058D86A4 BL 0x46723CC
+	0x058D86A8 MOV X0, X19
+	0x058D86AC STR X20, [X0 + 0x10]!
+	0x058D86B0 MOV X1, X20
+	0x058D86B4 BL 0x259CDBC
+	0x058D86B8 MOVZ W8, 0x1
+	0x058D86BC STRB W8, [X19 + 0x20]
+	0x058D86C0 MOV X0, X19
+	0x058D86C4 LDP X20, X19, [X31 + 0x20]
+	0x058D86C8 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 NotImplemented "Instruction SBFM not yet implemented."
+	002 Move X8, W1
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Move W9, W2
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move X14, X1
+	007 ShiftRight X14, 32
+	008 And X14, X14, 0x7FFFFFFF
+	009 NotImplemented "Instruction SDIV not yet implemented."
+	010 NotImplemented "Instruction SDIV not yet implemented."
+	011 Move X11, X0
+	012 ShiftRight X11, 32
+	013 And X11, X11, 0x7FFFFFFF
+	014 Multiply W17, W12, W2
+	015 Multiply W13, W13, W2
+	016 Subtract W12, W1, W17
+	017 Add W15, W17, W0
+	018 Subtract W14, W14, W13
+	019 Add W16, W13, W11
+	020 Move [X3], W0
+	021 Move [X3+4], W11
+	022 Move [X3+8], W17
+	023 Move [X3+12], W13
+	024 Move [X4], W0
+	025 Move [X4+4], W16
+	026 Move [X4+8], W17
+	027 Move [X4+12], W14
+	028 Move [X5], W15
+	029 Move W11, W31
+	030 Move W13, W31
+	031 Move W15, W31
+	032 Move W16, W31
+	033 Move W12, W31
+	034 Move W14, W31
+	035 Move [X3], X31
+	036 Move [X3+8], X31
+	037 Move [X4], X31
+	038 Move [X4+8], X31
+	039 Move [X5], W31
+	040 NotImplemented "Instruction CMP not yet implemented."
+	041 NotImplemented "Instruction CSET not yet implemented."
+	042 NotImplemented "Instruction CMP not yet implemented."
+	043 NotImplemented "Instruction CSET not yet implemented."
+	044 And W0, W10, W8
+	045 Move [X5+4], W11
+	046 Move [X5+8], W12
+	047 Move [X5+12], W13
+	048 Move [X6], W15
+	049 Move [X6+4], W16
+	050 Move [X6+8], W12
+	051 Move [X6+12], W14
+	052 Return X0
+
+Method: System.Boolean TryLayoutByRow(UnityEngine.RectInt src, System.UInt32 tileSize, out UnityEngine.RectInt main, out UnityEngine.RectInt other)
+
+Disassembly:
+	0x058D86CC MOV X1, X31
+	0x058D86D0 LDR X30, [X31], #0x30
+	0x058D86D4 B 0x4E560C0
+	0x058D86D8 SUB X31, X31, 0xB0
+	0x058D86DC STP X29, X30, [X31 + 0x50]
+	0x058D86E0 STP X28, X27, [X31 + 0x60]
+	0x058D86E4 STP X26, X25, [X31 + 0x70]
+	0x058D86E8 STP X24, X23, [X31 + 0x80]
+	0x058D86EC STP X22, X21, [X31 + 0x90]
+	0x058D86F0 STP X20, X19, [X31 + 0xA0]
+	0x058D86F4 ADRP X23, 0xB59000
+	0x058D86F8 ADRP X22, 0x77B000
+	0x058D86FC ADRP X20, 0x77B000
+	0x058D8700 LDRB W8, [X23 + 0xCBE]
+	0x058D8704 LDR X22, [X22 + 0x108]
+	0x058D8708 LDR X20, [X20 + 0x110]
+	0x058D870C MOV X21, X1
+	0x058D8710 MOV X19, X0
+	0x058D8714 TBNZ X8, 0x0, 0x58D87C8
+	0x058D8718 ADRP X0, 0x77B000
+	0x058D871C LDR X0, [X0 + 0x118]
+	0x058D8720 BL 0x259CE10
+	0x058D8724 ADRP X0, 0x726000
+	0x058D8728 LDR X0, [X0 + 0x480]
+
+ISIL:
+	001 NotImplemented "Instruction SBFM not yet implemented."
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Move W9, W2
+	004 Move W10, W31
+	005 Move W11, W31
+	006 Move W0, W31
+	007 Move W13, W31
+	008 Move W1, W31
+	009 Move W12, W31
+	010 Move X12, X1
+	011 ShiftRight X12, 32
+	012 And X12, X12, 0x7FFFFFFF
+	013 NotImplemented "Instruction SDIV not yet implemented."
+	014 Move X10, X0
+	015 ShiftRight X10, 32
+	016 And X10, X10, 0x7FFFFFFF
+	017 Multiply W11, W11, W2
+	018 Subtract W12, W12, W11
+	019 Add W13, W11, W10
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 Move [X3], W0
+	022 Move [X3+4], W10
+	023 Move [X3+8], W1
+	024 Move [X3+12], W11
+	025 Move [X4], W0
+	026 Move [X4+4], W13
+	027 NotImplemented "Instruction CSET not yet implemented."
+	028 Move [X4+8], W1
+	029 Move [X4+12], W12
+	030 Return X0
+
+Method: System.Boolean TryLayoutByCol(UnityEngine.RectInt src, System.UInt32 tileSize, out UnityEngine.RectInt main, out UnityEngine.RectInt other)
+
+Disassembly:
+	0x058D872C BL 0x259CE10
+	0x058D8730 ADRP X0, 0x726000
+	0x058D8734 LDR X0, [X0 + 0x488]
+	0x058D8738 BL 0x259CE10
+	0x058D873C ADRP X0, 0x726000
+	0x058D8740 LDR X0, [X0 + 0x490]
+	0x058D8744 BL 0x259CE10
+	0x058D8748 ADRP X0, 0x77B000
+	0x058D874C LDR X0, [X0 + 0x120]
+	0x058D8750 BL 0x259CE10
+	0x058D8754 ADRP X0, 0x726000
+	0x058D8758 LDR X0, [X0 + 0x498]
+	0x058D875C BL 0x259CE10
+	0x058D8760 ADRP X0, 0x77B000
+	0x058D8764 LDR X0, [X0 + 0x128]
+	0x058D8768 BL 0x259CE10
+	0x058D876C ADRP X0, 0x77B000
+	0x058D8770 LDR X0, [X0 + 0x110]
+	0x058D8774 BL 0x259CE10
+	0x058D8778 ADRP X0, 0x779000
+	0x058D877C LDR X0, [X0 + 0x8]
+	0x058D8780 BL 0x259CE10
+	0x058D8784 ADRP X0, 0x779000
+	0x058D8788 LDR X0, [X0 + 0x10]
+
+ISIL:
+	001 Move X8, W1
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Move W9, W2
+	004 Move W0, W31
+	005 Move W12, W31
+	006 Move W14, W31
+	007 Move W11, W31
+	008 Move W13, W31
+	009 Move W10, W31
+	010 NotImplemented "Instruction SDIV not yet implemented."
+	011 Multiply W12, W12, W2
+	012 Move X10, X1
+	013 ShiftRight X10, 32
+	014 And X10, X10, 0x7FFFFFFF
+	015 Move X11, X0
+	016 ShiftRight X11, 32
+	017 And X11, X11, 0x7FFFFFFF
+	018 Subtract W13, W1, W12
+	019 Add W14, W12, W0
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 Move [X3], W0
+	022 Move [X3+4], W11
+	023 NotImplemented "Instruction CSET not yet implemented."
+	024 Move [X3+8], W12
+	025 Move [X3+12], W10
+	026 Move [X4], W14
+	027 Move [X4+4], W11
+	028 Move [X4+8], W13
+	029 Move [X4+12], W10
+	030 Return X0
+

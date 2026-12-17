@@ -1,0 +1,226 @@
+Type: System.Text.Json.Serialization.Metadata.JsonParameterInfo`1
+
+Method: T get_TypedDefaultValue()
+
+Disassembly:
+	0x04A9A9B0 STR X30, [X31 - 0x50]!
+	0x04A9A9B4 STP X26, X25, [X31 + 0x10]
+	0x04A9A9B8 STP X24, X23, [X31 + 0x20]
+
+ISIL:
+	001 Move X8, [X0+96]
+	002 Move X1, [X0+104]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_TypedDefaultValue(T value)
+
+Disassembly:
+	0x04A9A9BC STP X22, X21, [X31 + 0x30]
+	0x04A9A9C0 STP X20, X19, [X31 + 0x40]
+	0x04A9A9C4 ADRP X25, 0x198F000
+	0x04A9A9C8 LDRB W8, [X25 + 0x7B9]
+
+ISIL:
+	001 Move [X0+96], X1
+	002 Move X1, X31
+	003 Move [X0+8], X2
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Void Initialize(System.Text.Json.Serialization.Metadata.JsonParameterInfoValues parameterInfo, System.Text.Json.Serialization.Metadata.JsonPropertyInfo matchingProperty, System.Text.Json.JsonSerializerOptions options)
+
+Disassembly:
+	0x04A9A9CC MOV X21, X5
+	0x04A9A9D0 MOV X23, X4
+	0x04A9A9D4 MOV X22, X3
+	0x04A9A9D8 MOV X24, X2
+	0x04A9A9DC MOV X20, X1
+	0x04A9A9E0 MOV X19, X0
+	0x04A9A9E4 TBNZ X8, 0x0, 0x4A9AA08
+	0x04A9A9E8 ADRP X0, 0x1567000
+	0x04A9A9EC LDR X0, [X0 + 0x370]
+	0x04A9A9F0 BL 0x259CE10
+	0x04A9A9F4 ADRP X0, 0x151B000
+	0x04A9A9F8 LDR X0, [X0 + 0xB28]
+	0x04A9A9FC BL 0x259CE10
+	0x04A9AA00 MOVZ W8, 0x1
+	0x04A9AA04 STRB W8, [X25 + 0x7B9]
+	0x04A9AA08 CBZ X19, 0x4A9AC48
+	0x04A9AA0C MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X0, 0
+	006 JumpIfEqual {21}
+	007 Move X20, X4
+	008 Move X4, X31
+	009 Move X19, X2
+	010 Move X21, X0
+	011 Call JsonParameterInfo.Initialize, X0, X1, X2, X3
+	012 Move X8, [X20+32]
+	013 Move X1, X19
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X0, X21
+	017 Move X8, [X8+192]
+	018 Move X2, [X8+16]
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call 0x25A10A4
+
+Method: System.Void InitializeDefaultValue(System.Text.Json.Serialization.Metadata.JsonPropertyInfo matchingProperty)
+
+Disassembly:
+	0x04A9AA10 STR X20, [X0 + 0x20]!
+	0x04A9AA14 MOV X1, X20
+	0x04A9AA18 BL 0x259CDBC
+	0x04A9AA1C MOV X0, X19
+	0x04A9AA20 STR X20, [X0 + 0x68]!
+	0x04A9AA24 MOV X1, X20
+	0x04A9AA28 BL 0x259CDBC
+	0x04A9AA2C CBZ X22, 0x4A9AC48
+	0x04A9AA30 LDR X8, [X22]
+	0x04A9AA34 ADRP X26, 0x1567000
+	0x04A9AA38 ADRP X25, 0x151B000
+	0x04A9AA3C MOV X0, X22
+	0x04A9AA40 LDP X9, X1, [X8 + 0x188]
+	0x04A9AA44 LDR X26, [X26 + 0x370]
+	0x04A9AA48 LDR X25, [X25 + 0xB28]
+	0x04A9AA4C BLR X9
+	0x04A9AA50 STRB W0, [X19 + 0x18]
+	0x04A9AA54 MOV X0, X19
+	0x04A9AA58 STR X24, [X0 + 0x10]!
+	0x04A9AA5C MOV X1, X24
+	0x04A9AA60 BL 0x259CDBC
+	0x04A9AA64 LDR X8, [X19]
+	0x04A9AA68 MOV X0, X19
+	0x04A9AA6C MOV X1, X22
+	0x04A9AA70 LDP X9, X2, [X8 + 0x188]
+	0x04A9AA74 BLR X9
+	0x04A9AA78 MOV X24, X19
+	0x04A9AA7C STR X23, [X24 + 0x48]!
+	0x04A9AA80 MOV X0, X24
+	0x04A9AA84 MOV X1, X23
+	0x04A9AA88 BL 0x259CDBC
+	0x04A9AA8C MOVZ W8, 0x1
+	0x04A9AA90 MOVZ W9, 0x101
+	0x04A9AA94 STURB W8, [X24 - 0x1C]
+	0x04A9AA98 STURH W9, [X24 - 0x20]
+	0x04A9AA9C LDRB W8, [X22 + 0x13]
+	0x04A9AAA0 CBZ W8, 0x4A9AAAC
+	0x04A9AAA4 MOV W0, W31
+	0x04A9AAA8 B 0x4A9AAE4
+	0x04A9AAAC LDR X8, [X22]
+	0x04A9AAB0 MOV X0, X22
+	0x04A9AAB4 LDP X9, X1, [X8 + 0x1F8]
+	0x04A9AAB8 BLR X9
+	0x04A9AABC LDR X8, [X25]
+	0x04A9AAC0 MOV X22, X0
+	0x04A9AAC4 LDR W9, [X8 + 0xE0]
+	0x04A9AAC8 CBNZ W9, 0x4A9AAD4
+	0x04A9AACC MOV X0, X8
+	0x04A9AAD0 BL 0x259CF84
+	0x04A9AAD4 MOV X0, X20
+	0x04A9AAD8 MOV X1, X22
+	0x04A9AADC MOV X2, X31
+	0x04A9AAE0 BL 0x4E2AE18
+	0x04A9AAE4 AND W8, W0, 0x1
+	0x04A9AAE8 STRB W8, [X19 + 0x91]
+	0x04A9AAEC LDR X0, [X26]
+	0x04A9AAF0 LDR W8, [X0 + 0xE0]
+	0x04A9AAF4 CBNZ W8, 0x4A9AAFC
+	0x04A9AAF8 BL 0x259CF84
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X0+72]
+	007 Compare X8, 0
+	008 JumpIfEqual {75}
+	009 Move W9, [X8+36]
+	010 Move X21, X2
+	011 Move X19, X0
+	012 Compare W9, 0
+	013 JumpIfEqual {56}
+	014 Move X20, [X8+40]
+	015 Compare X20, 0
+	016 JumpIfNotEqual {22}
+	017 Compare X1, 0
+	018 JumpIfEqual {75}
+	019 Move W8, [X1+128]
+	020 Compare W8, 0
+	021 JumpIfEqual {56}
+	022 Move X0, X19
+	023 Move [X0+32], X20
+	024 Move X1, X20
+	025 Call 0x25A0DBC
+	026 Move X8, [X21+32]
+	027 Move X8, [X8+192]
+	028 Move X1, [X8+8]
+	029 Move W8, [X1+309]
+	030 Move TEMP, X8
+	031 And TEMP, TEMP, 1
+	032 Compare TEMP, 1
+	033 JumpIfEqual {37}
+	034 Move X0, X1
+	035 Call 0x25F84FC
+	036 Move X1, X0
+	037 Compare X20, 0
+	038 JumpIfEqual {75}
+	039 Move X8, [X20]
+	040 Move X9, [X1+64]
+	041 Move X0, X20
+	042 Move X8, [X8+64]
+	043 NotImplemented "Instruction CMP not yet implemented."
+	044 Call 0x25A0F90
+	045 Move V0, [X0]
+	046 Move X30, [X31+16]
+	047 Move X21, [X31+24]
+	048 Move X1, X31
+	049 Move [X19+96], V0
+	050 Move X0, X19
+	051 Move X20, [X31+32]
+	052 Move X19, [X31+40]
+	053 Add X31, X31, 48
+	054 Call 0x25A0DBC
+	055 Return 
+	056 Move X8, [X21+32]
+	057 Move X9, [X19+96]
+	058 Move X10, [X19+104]
+	059 Add X1, X31, 0
+	060 Move X8, [X8+192]
+	061 Move [X31], X9
+	062 Move [X31+8], X10
+	063 Move X0, [X8+8]
+	064 Call 0x25A0F8C
+	065 Move [X19+32], X0
+	066 Move X1, X0
+	067 Move X0, X19
+	068 Call 0x25A0DBC
+	069 Move X20, [X31+32]
+	070 Move X19, [X31+40]
+	071 Move X30, [X31+16]
+	072 Move X21, [X31+24]
+	073 Add X31, X31, 48
+	074 Return 
+	075 Call 0x25A10A4
+	076 Call 0x25A1440
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04A9AAFC ADRP X22, 0x198F000
+	0x04A9AB00 LDRB W8, [X22 + 0x7D1]
+
+ISIL:
+	001 Move X1, X31
+	002 Call JsonParameterInfo..ctor, X0
+	003 Return 
+

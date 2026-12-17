@@ -1,0 +1,219 @@
+Type: Sentry.Internal.FileSystemBase
+
+Method: System.Collections.Generic.IEnumerable`1<System.String> EnumerateFiles(System.String path)
+
+Disassembly:
+	0x0517EBF4 LDUR X11, [X10 - 0x8]
+	0x0517EBF8 CMP X11, X1
+	0x0517EBFC B.EQ 0x517EC1C
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call Directory.EnumerateFiles, X0
+	004 Return X0
+
+Method: System.Collections.Generic.IEnumerable`1<System.String> EnumerateFiles(System.String path, System.String searchPattern)
+
+Disassembly:
+	0x0517EC00 SUBS X9, X9, 0x1
+	0x0517EC04 ADD X10, X10, 0x10
+	0x0517EC08 B.NE 0x517EBF4
+	0x0517EC0C MOV X0, X23
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X2
+	003 Move X2, X31
+	004 Call Directory.EnumerateFiles, X0, X1
+	005 Return X0
+
+Method: System.Boolean DirectoryExists(System.String path)
+
+Disassembly:
+	0x0517EC10 MOV W2, W31
+	0x0517EC14 BL 0x25F4600
+	0x0517EC18 B 0x517EC28
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call Directory.Exists, X0
+	004 Return X0
+
+Method: System.Boolean FileExists(System.String path)
+
+Disassembly:
+	0x0517EC1C LDRSW X9, [X10]
+	0x0517EC20 ADD X8, X8, X9, 0x4, LSL
+	0x0517EC24 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call File.Exists, X0
+	004 Return X0
+
+Method: System.DateTimeOffset GetFileCreationTime(System.String path)
+
+Disassembly:
+	0x0517EC28 LDP X8, X1, [X0]
+	0x0517EC2C MOV X0, X23
+	0x0517EC30 BLR X8
+	0x0517EC34 CBZ W0, 0x517F210
+	0x0517EC38 LDR X8, [X23]
+	0x0517EC3C ADRP X10, 0xE3C000
+	0x0517EC40 LDRH W9, [X8 + 0x12E]
+	0x0517EC44 LDR X10, [X10 + 0x5D0]
+	0x0517EC48 STR X24, [X31]
+	0x0517EC4C LDR X1, [X10]
+	0x0517EC50 CBZ X9, 0x517EC74
+	0x0517EC54 LDR X10, [X8 + 0xB0]
+	0x0517EC58 ADD X10, X10, 0x8
+	0x0517EC5C LDUR X11, [X10 - 0x8]
+	0x0517EC60 CMP X11, X1
+	0x0517EC64 B.EQ 0x517EC84
+	0x0517EC68 SUBS X9, X9, 0x1
+	0x0517EC6C ADD X10, X10, 0x10
+	0x0517EC70 B.NE 0x517EC5C
+	0x0517EC74 MOV X0, X23
+	0x0517EC78 MOV W2, W31
+	0x0517EC7C BL 0x25F4600
+	0x0517EC80 B 0x517EC90
+	0x0517EC84 LDRSW X9, [X10]
+	0x0517EC88 ADD X8, X8, X9, 0x4, LSL
+	0x0517EC8C ADD X0, X8, 0x138
+	0x0517EC90 LDP X8, X1, [X0]
+	0x0517EC94 MOV X0, X23
+	0x0517EC98 BLR X8
+	0x0517EC9C MOV X24, X0
+	0x0517ECA0 CBZ X0, 0x517F290
+	0x0517ECA4 LDR X8, [X24]
+	0x0517ECA8 LDR X1, [X29]
+	0x0517ECAC LDRH W9, [X8 + 0x12E]
+	0x0517ECB0 CBZ X9, 0x517ECD4
+	0x0517ECB4 LDR X10, [X8 + 0xB0]
+	0x0517ECB8 ADD X10, X10, 0x8
+	0x0517ECBC LDUR X11, [X10 - 0x8]
+	0x0517ECC0 CMP X11, X1
+	0x0517ECC4 B.EQ 0x517ECE4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x12B39E3]
+	006 Move X21, [0xE4EDC8]
+	007 Move X19, X1
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0xE491C8]
+	013 Call 0x25A0E10
+	014 Move X0, [0xE4EDC8]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X20+2531], W8
+	018 Move X0, [X21]
+	019 Call 0x25A1098
+	020 Move X1, X19
+	021 Move X2, X31
+	022 Move X20, X0
+	023 Call FileInfo..ctor, X0, X1
+	024 Compare X20, 0
+	025 JumpIfEqual {45}
+	026 Move X19, [0xE491C8]
+	027 Move X0, X20
+	028 Move X1, X31
+	029 Call FileSystemInfo.get_CreationTimeUtc, X0
+	030 Move X8, [X19]
+	031 Move X19, X0
+	032 Move W9, [X8+224]
+	033 Compare W9, 0
+	034 JumpIfNotEqual {37}
+	035 Move X0, X8
+	036 Call 0x25A0F84
+	037 Move X0, X19
+	038 Move X20, [X31+16]
+	039 Move X19, [X31+24]
+	040 Move X1, X31
+	041 Move X30, [X31+32]
+	042 Move X21, [X31+40]
+	043 Call DateTimeOffset.op_Implicit, X0
+	044 Return X0
+	045 Call 0x25A10A4
+
+Method: System.String ReadAllTextFromFile(System.String path)
+
+Disassembly:
+	0x0517ECC8 SUBS X9, X9, 0x1
+	0x0517ECCC ADD X10, X10, 0x10
+	0x0517ECD0 B.NE 0x517ECBC
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call File.ReadAllText, X0
+	004 Return X0
+
+Method: System.IO.Stream OpenFileForReading(System.String path)
+
+Disassembly:
+	0x0517ECD4 MOV X0, X24
+	0x0517ECD8 MOV W2, W31
+	0x0517ECDC BL 0x25F4600
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call File.OpenRead, X0
+	004 Return X0
+
+Method: System.Boolean CreateDirectory(System.String path)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Boolean CreateFileForWriting(System.String path, out System.IO.Stream fileStream)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Boolean WriteAllTextToFile(System.String path, System.String contents)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Boolean MoveFile(System.String sourceFileName, System.String destFileName, System.Boolean overwrite = False)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Boolean DeleteFile(System.String path)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0517ECE0 B 0x517ECF0
+	0x0517ECE4 LDRSW X9, [X10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

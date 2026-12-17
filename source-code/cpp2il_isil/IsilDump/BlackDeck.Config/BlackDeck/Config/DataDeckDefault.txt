@@ -1,0 +1,32 @@
+Type: BlackDeck.Config.DataDeckDefault
+
+Method: System.String BlackDeck.IDataDeckDefault.get_DeckId()
+
+Disassembly:
+	0x0289B474 MOV X23, X0
+	0x0289B478 BL 0x4E560C0
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<System.String> BlackDeck.IDataDeckDefault.get_StartCards()
+
+Disassembly:
+	0x0289B47C STR W20, [X23 + 0x10]
+	0x0289B480 STP W21, W19, [X23 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.String BlackDeck.IDataDeckDefault.get_LeaderId()
+
+Disassembly:
+	0x0289B484 STR S8, [X23 + 0x20]
+	0x0289B488 STR W22, [X23 + 0x24]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+

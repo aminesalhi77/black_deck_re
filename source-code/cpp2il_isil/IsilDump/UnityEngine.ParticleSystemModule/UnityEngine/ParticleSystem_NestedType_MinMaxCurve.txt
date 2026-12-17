@@ -1,0 +1,140 @@
+Type: UnityEngine.ParticleSystem+MinMaxCurve
+
+Method: System.Void .ctor(System.Single constant)
+
+Disassembly:
+	0x05A2F808 B.CS 0x5A2F814
+	0x05A2F80C MOV X0, X31
+	0x05A2F810 B 0x5A2F828
+	0x05A2F814 LDR X9, [X9 + 0xC8]
+	0x05A2F818 ADD X9, X9, X10, 0x3, LSL
+	0x05A2F81C LDUR X9, [X9 - 0x8]
+	0x05A2F820 CMP X9, X8
+	0x05A2F824 CSEL X0, X0, X31, EQ
+	0x05A2F828 LDP X20, X19, [X31 + 0x10]
+	0x05A2F82C LDP X30, X21, [X31], #0x20
+	0x05A2F830 RET
+	0x05A2F834 STR X30, [X31 - 0x20]!
+	0x05A2F838 STP X20, X19, [X31 + 0x10]
+	0x05A2F83C ADRP X20, 0xA08000
+	0x05A2F840 LDR X8, [X20 + 0x2D0]
+	0x05A2F844 MOV X19, X0
+	0x05A2F848 STR X31, [X31 + 0x8]
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move [X0], X31
+	006 Move [X0+8], X31
+	007 Move X1, X31
+	008 Move V8, V0
+	009 Call 0x25A0DBC
+	010 Move [X19+16], X31
+	011 Move X0, X19
+	012 Move X1, X31
+	013 Call 0x25A0DBC
+	014 Move [X19+8], W31
+	015 Move [X19+12], S8
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move V8, [X31+32]
+	019 Return 
+
+Method: UnityEngine.AnimationCurve get_curveMin()
+
+Disassembly:
+	0x05A2F84C CBNZ X8, 0x5A2F864
+	0x05A2F850 ADRP X0, 0xFFFFFFFFFB5CE000
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.Single get_constant()
+
+Disassembly:
+	0x05A2F854 ADD X0, X0, 0x252
+	0x05A2F858 BL 0x259CDD4
+
+ISIL:
+	001 Move S0, [X0+28]
+	002 Return V0
+
+Method: UnityEngine.AnimationCurve get_curve()
+
+Disassembly:
+	0x05A2F85C MOV X8, X0
+	0x05A2F860 STR X0, [X20 + 0x2D0]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: UnityEngine.ParticleSystem+MinMaxCurve op_Implicit(System.Single constant)
+
+Disassembly:
+	0x05A2B70C LDR S0, [X0 + 0x6C]
+	0x05A2B710 RET
+	0x05A2B714 LDR S0, [X0 + 0x70]
+	0x05A2B718 RET
+	0x05A2B71C LDR W0, [X0 + 0x64]
+	0x05A2B720 RET
+	0x05A2B724 ADRP X8, 0xFFFFFFFFFB59D000
+	0x05A2B728 LDR S0, [X0 + 0x44]
+	0x05A2B72C LDR S1, [X8 + 0x8F0]
+	0x05A2B730 FMUL S0, S0, S1
+	0x05A2B734 RET
+	0x05A2B738 ADRP X8, 0xFFFFFFFFFB59D000
+	0x05A2B73C LDR S2, [X8 + 0x8F0]
+	0x05A2B740 LDP S0, S1, [X0 + 0x3C]
+	0x05A2B744 LDR S3, [X0 + 0x44]
+	0x05A2B748 FMUL S0, S0, S2
+	0x05A2B74C FMUL S1, S1, S2
+	0x05A2B750 FMUL S2, S3, S2
+	0x05A2B754 RET
+	0x05A2B758 STP X30, X21, [X31 - 0x20]!
+	0x05A2B75C STP X20, X19, [X31 + 0x10]
+	0x05A2B760 CBZ X1, 0x5A2B7A0
+	0x05A2B764 ADRP X21, 0xA0B000
+	0x05A2B768 LDR X2, [X21 + 0xD08]
+	0x05A2B76C MOV X20, X1
+	0x05A2B770 MOV X19, X0
+	0x05A2B774 CBNZ X2, 0x5A2B78C
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+64], D8
+	003 Move [X31+72], X30
+	004 Move [X31+80], X20
+	005 Move [X31+88], X19
+	006 Move X19, X8
+	007 Add X8, X31, 0
+	008 Move V8, V0
+	009 NotImplemented "Instruction MOVI not yet implemented."
+	010 Or X0, X8, 15
+	011 Move X1, X31
+	012 Move [X31], V0
+	013 Move [X31+8], V0
+	014 Add X20, X8, 16
+	015 Call 0x25A0DBC
+	016 Move X0, X20
+	017 Move X1, X31
+	018 Move [X31+16], X31
+	019 Call 0x25A0DBC
+	020 Move [X31+24], W31
+	021 Move [X31+28], S8
+	022 Move V0, [X31]
+	023 Move V1, [X31+16]
+	024 Move X30, [X31+72]
+	025 Move D8, [X31+64]
+	026 Move [X19], V0
+	027 Move [X19+8], V1
+	028 Move X20, [X31+80]
+	029 Move X19, [X31+88]
+	030 Move [X31+32], V0
+	031 Move [X31+40], V1
+	032 Add X31, X31, 96
+	033 Return X0
+

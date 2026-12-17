@@ -1,0 +1,95 @@
+Type: BlackDeck.Feature.GuildContext
+
+Method: System.String get_GuildId()
+
+Disassembly:
+	0x02B28B90 MOV W2, W31
+	0x02B28B94 BL 0x25F4600
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_GuildId(System.String value)
+
+Disassembly:
+	0x02B28B98 B 0x2B28BA8
+	0x02B28B9C LDRSW X9, [X10]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: BlackDeck.GuildRole get_Role()
+
+Disassembly:
+	0x02B28BA0 ADD X8, X8, X9, 0x4, LSL
+	0x02B28BA4 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Role(BlackDeck.GuildRole value)
+
+Disassembly:
+	0x02B28BA8 LDP X8, X2, [X0]
+	0x02B28BAC MOV X0, X20
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Int32 get_GuildLevel()
+
+Disassembly:
+	0x02B28BB0 MOV X1, X19
+	0x02B28BB4 BLR X8
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_GuildLevel(System.Int32 value)
+
+Disassembly:
+	0x02B28BB8 CBZ X0, 0x2B286E0
+	0x02B28BBC ADRP X10, 0x34A9000
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: System.String get_Shard()
+
+Disassembly:
+	0x02B28BC0 LDR X8, [X0]
+	0x02B28BC4 LDR X10, [X10 + 0x258]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_Shard(System.String value)
+
+Disassembly:
+	0x02B28BC8 MOV X19, X0
+	0x02B28BCC LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02B28464 ADRP X0, 0x34A9000
+	0x02B28468 LDR X0, [X0 + 0x248]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

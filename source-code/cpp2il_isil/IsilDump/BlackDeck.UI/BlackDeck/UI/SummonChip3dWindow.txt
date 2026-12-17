@@ -1,0 +1,104 @@
+Type: BlackDeck.UI.SummonChip3dWindow
+
+Method: BlackDeck.ConfigEnums+WindowType get_WindowType()
+
+Disassembly:
+	0x031D2574 STRH W31, [X19 + 0x160]
+	0x031D2578 STR X31, [X19 + 0x158]
+
+ISIL:
+	001 Move W0, 3
+	002 Return X0
+
+Method: BlackDeck.UI.Summon3dChipWidget get_Summon3dChipWidget()
+
+Disassembly:
+	0x031D257C LDP X20, X19, [X31 + 0x10]
+	0x031D2580 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move X0, [X0+280]
+	002 Return X0
+
+Method: System.Void OnOpen()
+
+Disassembly:
+	0x031D2584 RET
+	0x031D2588 STP X30, X19, [X31 - 0x10]!
+	0x031D258C MOV X19, X1
+	0x031D2590 LDR X1, [X1]
+	0x031D2594 CBZ X1, 0x31D25B4
+	0x031D2598 MOV X2, X31
+	0x031D259C BL 0x59D9E5C
+	0x031D25A0 STR X31, [X19]
+	0x031D25A4 MOV X0, X19
+	0x031D25A8 MOV X1, X31
+	0x031D25AC LDP X30, X19, [X31], #0x10
+	0x031D25B0 B 0x259CDBC
+	0x031D25B4 LDP X30, X19, [X31], #0x10
+	0x031D25B8 RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call BaseWindow.OnOpen, X0
+	006 Move X0, X19
+	007 Move X1, X31
+	008 Call BaseElement.get_Rect, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {18}
+	011 Move S1, [X19+292]
+	012 Move S0, [X19+288]
+	013 Move X1, X31
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Call RectTransform.set_sizeDelta, X0, X1
+	017 Return 
+	018 Call 0x25A10A4
+
+Method: System.Void ResetWindow()
+
+Disassembly:
+	0x031D25BC STP X30, X23, [X31 - 0x30]!
+	0x031D25C0 STP X22, X21, [X31 + 0x10]
+	0x031D25C4 STP X20, X19, [X31 + 0x20]
+	0x031D25C8 ADRP X21, 0x3251000
+	0x031D25CC ADRP X20, 0x2DE4000
+	0x031D25D0 LDRB W8, [X21 + 0xD26]
+	0x031D25D4 LDR X20, [X20 + 0xB60]
+	0x031D25D8 MOV X19, X0
+	0x031D25DC TBNZ X8, 0x0, 0x31D260C
+	0x031D25E0 ADRP X0, 0x2E1F000
+	0x031D25E4 LDR X0, [X0 + 0x1A0]
+	0x031D25E8 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call BaseWindow.ResetWindow, X0
+	006 Move X0, [X19+280]
+	007 Compare X0, 0
+	008 JumpIfEqual {15}
+	009 Move X8, [X0]
+	010 Move X2, [X8+520]
+	011 Move X1, [X8+528]
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 CallNoReturn X2
+	015 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x031D25EC ADRP X0, 0x2DE4000
+	0x031D25F0 LDR X0, [X0 + 0xB60]
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseWindow..ctor, X0
+	003 Return 
+

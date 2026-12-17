@@ -1,0 +1,179 @@
+Type: System.Text.Json.Serialization.Converters.ObjectConverter
+
+Method: System.Void Write(System.Text.Json.Utf8JsonWriter writer, System.Object value, System.Text.Json.JsonSerializerOptions options)
+
+Disassembly:
+	0x0512F00C CBNZ W9, 0x512F018
+	0x0512F010 MOV X0, X8
+	0x0512F014 BL 0x259CF84
+	0x0512F018 ADD X0, X31, 0x28
+	0x0512F01C MOV X1, X31
+	0x0512F020 BL 0x4E77540
+	0x0512F024 MOV X21, X0
+	0x0512F028 CBZ X0, 0x512F040
+	0x0512F02C LDR X8, [X20]
+	0x0512F030 MOV X0, X21
+	0x0512F034 LDR X1, [X8 + 0x40]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {15}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call Utf8JsonWriter.WriteStartObject, X0
+	009 Move X0, X19
+	010 Move X1, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call Utf8JsonWriter.WriteEndObject, X0
+	014 Return 
+	015 Call 0x25A10A4
+
+Method: System.Void WriteAsPropertyNameCore(System.Text.Json.Utf8JsonWriter writer, System.Object value, System.Text.Json.JsonSerializerOptions options, System.Boolean isWritingExtensionDataProperty)
+
+Disassembly:
+	0x0512F038 BL 0x259CF88
+	0x0512F03C CBZ X0, 0x512F474
+	0x0512F040 LDR W8, [X20 + 0x18]
+	0x0512F044 CMP W8, 0x1
+	0x0512F048 B.LS 0x512F470
+	0x0512F04C MOV X0, X20
+	0x0512F050 STR X21, [X0 + 0x28]!
+	0x0512F054 MOV X1, X21
+	0x0512F058 BL 0x259CDBC
+	0x0512F05C LDRB W8, [X19 + 0x40]
+	0x0512F060 CBZ W8, 0x512F08C
+	0x0512F064 MOV X0, X31
+	0x0512F068 BL 0x5974680
+	0x0512F06C LDP X20, X19, [X31 + 0x80]
+	0x0512F070 LDP X22, X21, [X31 + 0x70]
+	0x0512F074 LDP X24, X23, [X31 + 0x60]
+	0x0512F078 LDP X26, X25, [X31 + 0x50]
+	0x0512F07C LDP X28, X27, [X31 + 0x40]
+	0x0512F080 LDP X29, X30, [X31 + 0x30]
+	0x0512F084 ADD X31, X31, 0x90
+	0x0512F088 RET
+	0x0512F08C STP X31, X31, [X31 + 0x10]
+	0x0512F090 STR X31, [X31 + 0x8]
+	0x0512F094 ADRP X23, 0xEE7000
+	0x0512F098 ADRP X24, 0xE8D000
+	0x0512F09C ADRP X22, 0xE86000
+	0x0512F0A0 LDR X23, [X23 + 0xDE0]
+	0x0512F0A4 LDR X24, [X24 + 0xE30]
+	0x0512F0A8 LDR X22, [X22 + 0x968]
+	0x0512F0AC MOV X27, X31
+	0x0512F0B0 MOV X26, X31
+	0x0512F0B4 MOV X25, X31
+	0x0512F0B8 LDR X0, [X23]
+	0x0512F0BC LDR W8, [X0 + 0xE0]
+	0x0512F0C0 CBNZ W8, 0x512F0C8
+	0x0512F0C4 BL 0x259CF84
+	0x0512F0C8 MOV X0, X20
+	0x0512F0CC MOV X1, X31
+	0x0512F0D0 BL 0x4E86D48
+	0x0512F0D4 CMP W0, 0x0
+	0x0512F0D8 B.GT 0x512F064
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Compare X2, 0
+	010 JumpIfEqual {51}
+	011 Move X22, X1
+	012 Move X23, X0
+	013 Move X0, X2
+	014 Move X1, X31
+	015 Move W21, W4
+	016 Move X19, X3
+	017 Move X20, X2
+	018 Call "il2cpp_vm_object_is_inst", X0
+	019 Compare X19, 0
+	020 JumpIfEqual {51}
+	021 Move X25, X0
+	022 Move X0, X19
+	023 Move X1, X25
+	024 Move X2, X31
+	025 Call JsonSerializerOptions.GetConverterInternal, X0, X1
+	026 Move X24, X0
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move X0, X25
+	029 Move X1, X23
+	030 Move X2, X31
+	031 Call ThrowHelper.ThrowNotSupportedException_DictionaryKeyTypeNotSupported, X0, X1
+	032 Compare X24, 0
+	033 JumpIfEqual {51}
+	034 Move X8, [X24]
+	035 And W4, W21, 1
+	036 Move X0, X24
+	037 Move X1, X22
+	038 Move X6, [X8+552]
+	039 Move X5, [X8+560]
+	040 Move X2, X20
+	041 Move X3, X19
+	042 Move X20, [X31+48]
+	043 Move X19, [X31+56]
+	044 Move X22, [X31+32]
+	045 Move X21, [X31+40]
+	046 Move X24, [X31+16]
+	047 Move X23, [X31+24]
+	048 Move X30, [X31+64]
+	049 Move X25, [X31+72]
+	050 CallNoReturn X6
+	051 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05127C80 ADRP X21, 0x1302000
+	0x05127C84 LDRB W8, [X21 + 0x7D0]
+	0x05127C88 CBNZ W8, 0x5127CA0
+	0x05127C8C ADRP X0, 0xED1000
+	0x05127C90 LDR X0, [X0 + 0xE40]
+	0x05127C94 BL 0x259CE10
+	0x05127C98 MOVZ W8, 0x1
+	0x05127C9C STRB W8, [X21 + 0x7D0]
+	0x05127CA0 LDR X0, [X20]
+	0x05127CA4 LDR W8, [X0 + 0xE0]
+	0x05127CA8 CBNZ W8, 0x5127CB4
+	0x05127CAC BL 0x259CF84
+	0x05127CB0 LDR X0, [X20]
+	0x05127CB4 LDR X8, [X0 + 0xB8]
+	0x05127CB8 LDR X0, [X8 + 0x18]
+	0x05127CBC CBZ X0, 0x5127CD8
+	0x05127CC0 LDR X8, [X0]
+	0x05127CC4 LDR X1, [X19 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x130A5CC]
+	006 Move X21, [0xF05B58]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xF05B58]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1484], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call JsonConverter`1<Object>..ctor, X0
+	023 Return 
+

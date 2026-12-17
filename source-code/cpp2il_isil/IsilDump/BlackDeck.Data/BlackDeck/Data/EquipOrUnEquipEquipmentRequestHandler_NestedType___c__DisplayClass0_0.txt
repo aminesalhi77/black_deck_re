@@ -1,0 +1,60 @@
+Type: BlackDeck.Data.EquipOrUnEquipEquipmentRequestHandler+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A7008C CBZ X8, 0x2A6FEDC
+	0x02A70090 LDRSW X10, [X19 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__0(BlackDeck.Data.DataModelEquipment e)
+
+Disassembly:
+	0x02A709FC LDR X2, [X8 + 0x70]
+	0x02A70A00 MOV X0, X20
+	0x02A70A04 MOV X1, X23
+	0x02A70A08 BL 0x3A1082C
+	0x02A70A0C LDR X24, [X22]
+	0x02A70A10 CBZ X24, 0x2A70D9C
+	0x02A70A14 LDR X8, [X24]
+	0x02A70A18 LDR X1, [X26]
+	0x02A70A1C LDRH W9, [X8 + 0x12E]
+	0x02A70A20 CBZ X9, 0x2A70A44
+	0x02A70A24 LDR X10, [X8 + 0xB0]
+	0x02A70A28 ADD X10, X10, 0x8
+	0x02A70A2C LDUR X11, [X10 - 0x8]
+	0x02A70A30 CMP X11, X1
+	0x02A70A34 B.EQ 0x2A70A54
+	0x02A70A38 SUBS X9, X9, 0x1
+	0x02A70A3C ADD X10, X10, 0x10
+	0x02A70A40 B.NE 0x2A70A2C
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {23}
+	006 Move X8, [X1+128]
+	007 Move V1, [X1+96]
+	008 Move V0, [X1+112]
+	009 Move X19, X0
+	010 Add X0, X31, 0
+	011 Move X1, X31
+	012 Move [X31+32], X8
+	013 Move [X31], V1
+	014 Move [X31+8], V0
+	015 Call ObscuredULong.op_Implicit, X0
+	016 Move X8, [X19+16]
+	017 Move X30, [X31+48]
+	018 Move X19, [X31+56]
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 NotImplemented "Instruction CSET not yet implemented."
+	021 Add X31, X31, 64
+	022 Return X0
+	023 Call 0x25A10A4
+

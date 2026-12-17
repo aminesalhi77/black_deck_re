@@ -1,0 +1,31 @@
+Type: UnityEngine.Experimental.Rendering.RenderGraphModule.RenderGraphExecution
+
+Method: System.Void .ctor(UnityEngine.Experimental.Rendering.RenderGraphModule.RenderGraph renderGraph)
+
+Disassembly:
+	0x05873B20 CBNZ X19, 0x5873B80
+	0x05873B24 LDR W9, [X8 + 0xE0]
+
+ISIL:
+	001 Move [X0], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x05873B28 CBNZ W9, 0x5873B38
+	0x05873B2C MOV X0, X8
+	0x05873B30 BL 0x259CF84
+	0x05873B34 LDR X8, [X21]
+	0x05873B38 ADRP X9, 0x7DD000
+	0x05873B3C LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0]
+	003 Compare X0, 0
+	004 JumpIfEqual {6}
+	005 Move X30, [X31+16]
+	006 Call 0x25A10A4
+

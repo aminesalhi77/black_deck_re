@@ -1,0 +1,115 @@
+Type: BlackDeck.Config.ConfigTutorialStepItem
+
+Method: System.String BlackDeck.IConfigTutorialItem.get_ID()
+
+Disassembly:
+	0x0289A1FC LDR X0, [X0 + 0x590]
+	0x0289A200 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IConfigTutorialItem.get_AutoPosition()
+
+Disassembly:
+	0x0289A204 MOVZ W8, 0x1
+	0x0289A208 STRB W8, [X24 + 0x489]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+TutorialArrowType BlackDeck.IConfigTutorialItem.get_ArrowType()
+
+Disassembly:
+	0x0289A20C MOV X0, X19
+	0x0289A210 MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+TutorialArrowDirection BlackDeck.IConfigTutorialItem.get_ArrowDirection()
+
+Disassembly:
+	0x0289A214 BL 0x4E560C0
+	0x0289A218 MOV X0, X19
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: UnityEngine.Vector2 BlackDeck.IConfigTutorialItem.get_ArrowPosition()
+
+Disassembly:
+	0x0289A21C STR W21, [X19 + 0x10]
+	0x0289A220 STR S8, [X19 + 0x14]
+
+ISIL:
+	001 Move S0, [X0+36]
+	002 Move S1, [X0+40]
+	003 Return X0
+
+Method: System.String BlackDeck.IConfigTutorialItem.get_InfoText()
+
+Disassembly:
+	0x0289A224 STR X20, [X0 + 0x18]!
+	0x0289A228 MOV X1, X20
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: UnityEngine.Vector2 BlackDeck.IConfigTutorialItem.get_InfoPosition()
+
+Disassembly:
+	0x0289A22C BL 0x259CDBC
+	0x0289A230 LDR X0, [X23]
+
+ISIL:
+	001 Move S0, [X0+56]
+	002 Move S1, [X0+60]
+	003 Return X0
+
+Method: System.Boolean BlackDeck.IConfigTutorialItem.get_CanInteract()
+
+Disassembly:
+	0x0289A234 BL 0x259D098
+	0x0289A238 LDR X1, [X22]
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IConfigTutorialItem.get_PressToComplete()
+
+Disassembly:
+	0x0289A23C MOV X20, X0
+	0x0289A240 BL 0x3A0FFF8
+
+ISIL:
+	001 Move W0, [X0+65]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IConfigTutorialItem.get_MayBeMissing()
+
+Disassembly:
+	0x0289A244 STR X20, [X19 + 0x20]!
+	0x0289A248 MOV X0, X19
+
+ISIL:
+	001 Move W0, [X0+66]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0289A24C MOV X1, X20
+	0x0289A250 LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

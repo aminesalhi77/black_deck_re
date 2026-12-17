@@ -1,0 +1,48 @@
+Type: System.Net.Security.SslStream+<>c__DisplayClass21_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05663DCC BL 0x259CE10
+	0x05663DD0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Security.Cryptography.X509Certificates.X509Certificate <SetAndVerifySelectionCallback>b__0(System.String t, System.Security.Cryptography.X509Certificates.X509CertificateCollection lc, System.Security.Cryptography.X509Certificates.X509Certificate rc, System.String[] ai)
+
+Disassembly:
+	0x05664598 LDRB W8, [X19 + 0x49A]
+	0x0566459C LDR X20, [X20 + 0xC38]
+	0x056645A0 TBNZ X8, 0x0, 0x56645B8
+	0x056645A4 ADRP X0, 0x9DF000
+	0x056645A8 LDR X0, [X0 + 0xC38]
+	0x056645AC BL 0x259CE10
+	0x056645B0 MOVZ W8, 0x1
+	0x056645B4 STRB W8, [X19 + 0x49A]
+	0x056645B8 LDR X0, [X20]
+	0x056645BC BL 0x259CF24
+	0x056645C0 STR X30, [X31 - 0x20]!
+	0x056645C4 STP X20, X19, [X31 + 0x10]
+	0x056645C8 ADRP X19, 0xDCC000
+	0x056645CC ADRP X20, 0x9DF000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {15}
+	005 Move X5, X4
+	006 Move X4, X3
+	007 Move X3, X2
+	008 Move X2, X1
+	009 Move X1, [X0+24]
+	010 Move X7, [X8+24]
+	011 Move X0, [X8+64]
+	012 Move X6, [X8+40]
+	013 Move X30, [X31+16]
+	014 CallNoReturn X7
+	015 Call 0x25A10A4
+

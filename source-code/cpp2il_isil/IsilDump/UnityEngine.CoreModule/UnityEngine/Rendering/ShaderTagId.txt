@@ -1,0 +1,175 @@
+Type: UnityEngine.Rendering.ShaderTagId
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x05A00480 BL 0x59DC42C
+	0x05A00484 STR W0, [X19]
+	0x05A00488 ADD X8, X31, 0x8
+	0x05A0048C MOV X0, X20
+	0x05A00490 MOV X1, X31
+	0x05A00494 BL 0x59B1454
+	0x05A00498 LDR W8, [X31 + 0x10]
+	0x05A0049C MOVZ W9, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call Shader.TagToID, X0
+	007 Move [X19], W0
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Int32 get_id()
+
+Disassembly:
+	0x059FBAE0 LDR X8, [X23 + 0x28]
+	0x059FBAE4 ADRP X21, 0xA3B000
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Void set_id(System.Int32 value)
+
+Disassembly:
+	0x059FBC9C TBZ X0, 0x0, 0x59FBE14
+	0x059FBCA0 ADD X0, X31, 0x650
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x05A004A0 MOV X0, X20
+	0x05A004A4 MOV X1, X31
+	0x05A004A8 CMP W8, 0x1
+	0x05A004AC CINC W9, W9, NE
+	0x05A004B0 CMP W8, 0x4
+	0x05A004B4 CSEL W8, W31, W9, EQ
+	0x05A004B8 STRB W8, [X19 + 0x5]
+	0x05A004BC BL 0x59B1744
+	0x05A004C0 CMP W0, 0x0
+	0x05A004C4 CSET W8, NE
+	0x05A004C8 MOV X0, X20
+	0x05A004CC MOV X1, X31
+	0x05A004D0 STRB W8, [X19 + 0x4]
+	0x05A004D4 BL 0x59D4B04
+	0x05A004D8 CBZ X0, 0x5A005F8
+	0x05A004DC MOV X1, X31
+	0x05A004E0 BL 0x59E3BA4
+	0x05A004E4 MOV X0, X20
+	0x05A004E8 MOV X1, X31
+	0x05A004EC STP S0, S1, [X19 + 0x8]
+	0x05A004F0 STR S2, [X19 + 0x10]
+	0x05A004F4 BL 0x59D4B04
+	0x05A004F8 CBZ X0, 0x5A005F8
+	0x05A004FC MOV X1, X31
+	0x05A00500 BL 0x59E3F94
+	0x05A00504 MOV X0, X20
+	0x05A00508 STP S0, S1, [X19 + 0x14]
+	0x05A0050C STP S2, S3, [X19 + 0x1C]
+	0x05A00510 BL 0x5A001F0
+	0x05A00514 MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xA3A3A0]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x65C4E0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+928], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x65C4E0]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X0, X20
+	024 Call 0x25A0F90
+	025 Move W8, [X0]
+	026 Move W9, [X19]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSET not yet implemented."
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Move X21, [X31+40]
+	033 Return X0
+
+Method: System.Boolean Equals(UnityEngine.Rendering.ShaderTagId other)
+
+Disassembly:
+	0x059FBF30 CBNZ X21, 0x59FBF1C
+	0x059FBF34 MOV W0, W31
+	0x059FBF38 STR W0, [X31 + 0x610]
+	0x059FBF3C LDR W8, [X20 + 0xA0]
+
+ISIL:
+	001 Move W8, [X0]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x059FF01C LDP X30, X19, [X31], #0x10
+	0x059FF020 RET
+	0x059FF024 BL 0x259D0A4
+	0x059FF028 MOV X1, X31
+	0x059FF02C B 0x59DA34C
+	0x059FF030 MOV X1, X31
+	0x059FF034 B 0x4E560C0
+	0x059FF038 RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X1, X31
+	003 Call Int32.GetHashCode, X0
+	004 Move W8, 0x6916
+	005 NotImplemented "Instruction MOVK not yet implemented."
+	006 Add W0, W0, W8
+	007 Move X30, [X31+16]
+	008 Return X0
+
+Method: System.Boolean op_Equality(UnityEngine.Rendering.ShaderTagId tag1, UnityEngine.Rendering.ShaderTagId tag2)
+
+Disassembly:
+	0x059FEE04 BL 0x59FEE20
+	0x059FEE08 LDR X8, [X19]
+	0x059FEE0C LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean op_Inequality(UnityEngine.Rendering.ShaderTagId tag1, UnityEngine.Rendering.ShaderTagId tag2)
+
+Disassembly:
+	0x05A00518 MOV X1, X31
+	0x05A0051C MOV V8.16B, V0.16B
+	0x05A00520 MOV V9.16B, V1.16B
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+

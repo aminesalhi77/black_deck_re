@@ -1,0 +1,30 @@
+Type: System.Runtime.CompilerServices.RefSafetyRulesAttribute
+
+Method: System.Void .ctor(System.Int32 param_0)
+
+Disassembly:
+	0x0509012C MOV W8, W0
+	0x05090130 LDR X0, [X19 + 0x20]
+	0x05090134 TBZ X8, 0x0, 0x509015C
+	0x05090138 ADRP X8, 0xF95000
+	0x0509013C LDR X8, [X8 + 0x920]
+	0x05090140 ADRP X9, 0xF95000
+	0x05090144 LDR X9, [X9 + 0x910]
+	0x05090148 LDR X1, [X8]
+	0x0509014C LDR X3, [X9]
+	0x05090150 MOV X2, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

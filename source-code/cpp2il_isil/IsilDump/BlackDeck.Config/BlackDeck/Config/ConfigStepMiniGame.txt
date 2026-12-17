@@ -1,0 +1,45 @@
+Type: BlackDeck.Config.ConfigStepMiniGame
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCardMiniGame> get_Enemies()
+
+Disassembly:
+	0x02893CCC TBNZ X8, 0x0, 0x2893CF0
+	0x02893CD0 ADRP X0, 0x3722000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(System.Collections.Generic.List`1<BlackDeck.Config.ConfigCardMiniGame> enemies)
+
+Disassembly:
+	0x028932F8 SUB X31, X31, 0xF0
+	0x028932FC STP X30, X27, [X31 + 0xA0]
+	0x02893300 STP X26, X25, [X31 + 0xB0]
+	0x02893304 STP X24, X23, [X31 + 0xC0]
+	0x02893308 STP X22, X21, [X31 + 0xD0]
+	0x0289330C STP X20, X19, [X31 + 0xE0]
+	0x02893310 ADRP X20, 0x3B8D000
+	0x02893314 LDRB W8, [X20 + 0x448]
+	0x02893318 MOV X19, X0
+	0x0289331C TBNZ X8, 0x0, 0x2893364
+	0x02893320 ADRP X0, 0x372E000
+	0x02893324 LDR X0, [X0 + 0xA20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

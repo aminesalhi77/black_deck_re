@@ -1,0 +1,268 @@
+Type: BlackDeck.Data.DataModelBattlePass
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x029313AC BL 0x4C557BC
+	0x029313B0 TBZ X0, 0x0, 0x2932048
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Id(System.String value)
+
+Disassembly:
+	0x029313B4 ADRP X8, 0x3693000
+	0x029313B8 LDR X8, [X8 + 0x4B8]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredLong get_AdWatchedTime()
+
+Disassembly:
+	0x029313BC LDR X0, [X8]
+	0x029313C0 BL 0x259D098
+	0x029313C4 MOV X1, X31
+	0x029313C8 MOV X19, X0
+	0x029313CC BL 0x29909E4
+	0x029313D0 B 0x2931D50
+
+ISIL:
+	001 Move X9, [X0+56]
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 NotImplemented "Instruction LDUR not yet implemented."
+	004 Move [X8+32], X9
+	005 Move [X8], V1
+	006 Move [X8+8], V0
+	007 Return X0
+
+Method: System.Void set_AdWatchedTime(CodeStage.AntiCheat.ObscuredTypes.ObscuredLong value)
+
+Disassembly:
+	0x029313D4 ADRP X8, 0x3694000
+	0x029313D8 LDR X8, [X8 + 0xB98]
+	0x029313DC MOV X0, X19
+	0x029313E0 MOV X2, X31
+	0x029313E4 LDR X1, [X8]
+	0x029313E8 BL 0x4C557BC
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move V1, [X1]
+	003 Move V0, [X1+16]
+	004 Move [X0+56], X8
+	005 Move [X0+40], V0
+	006 Move [X0+24], V1
+	007 Return 
+
+Method: System.Boolean get_IsTournamentAlert()
+
+Disassembly:
+	0x029313EC TBZ X0, 0x0, 0x2932048
+	0x029313F0 ADRP X8, 0x3695000
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_IsTournamentAlert(System.Boolean value)
+
+Disassembly:
+	0x029313F4 LDR X8, [X8 + 0x760]
+	0x029313F8 LDR X0, [X8]
+	0x029313FC BL 0x259D098
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+64], W8
+	003 Return 
+
+Method: System.String BlackDeck.IDataModelBattlePass.get_Id()
+
+Disassembly:
+	0x02931400 MOV X1, X31
+	0x02931404 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int64 BlackDeck.IDataModelBattlePass.get_AdWatchedTime()
+
+Disassembly:
+	0x02931408 BL 0x2992B88
+	0x0293140C B 0x2931D50
+	0x02931410 ADRP X8, 0x3693000
+	0x02931414 LDR X8, [X8 + 0x3B8]
+	0x02931418 MOV X0, X19
+	0x0293141C MOV X2, X31
+	0x02931420 LDR X1, [X8]
+	0x02931424 BL 0x4C557BC
+	0x02931428 TBZ X0, 0x0, 0x2932048
+	0x0293142C LDR X8, [X22]
+	0x02931430 LDR X1, [X26]
+	0x02931434 LDRH W9, [X8 + 0x12E]
+	0x02931438 CBZ X9, 0x293145C
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move X8, [X0+56]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 NotImplemented "Instruction LDUR not yet implemented."
+	006 Add X0, X31, 0
+	007 Move X1, X31
+	008 Move [X31+32], X8
+	009 Move [X31], V1
+	010 Move [X31+8], V0
+	011 Call ObscuredLong.op_Implicit, X0
+	012 Move X30, [X31+48]
+	013 Add X31, X31, 64
+	014 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelBattlePass.get_IsTournamentAlert()
+
+Disassembly:
+	0x0293143C LDR X10, [X8 + 0xB0]
+	0x02931440 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.String get_IdProto()
+
+Disassembly:
+	0x02931444 LDUR X11, [X10 - 0x8]
+	0x02931448 CMP X11, X1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_IdProto(System.String value)
+
+Disassembly:
+	0x0293144C B.EQ 0x2931AA0
+	0x02931450 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int64 get_AdWatchedTimeProto()
+
+Disassembly:
+	0x02931454 ADD X10, X10, 0x10
+	0x02931458 B.NE 0x2931444
+	0x0293145C MOVZ W2, 0x5
+	0x02931460 MOV X0, X22
+	0x02931464 BL 0x25F4600
+	0x02931468 B 0x2931AB0
+	0x0293146C ADRP X8, 0x3694000
+	0x02931470 LDR X8, [X8 + 0xBF8]
+	0x02931474 MOV X0, X19
+	0x02931478 MOV X2, X31
+	0x0293147C LDR X1, [X8]
+	0x02931480 BL 0x4C557BC
+	0x02931484 TBZ X0, 0x0, 0x2932048
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move X8, [X0+56]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 NotImplemented "Instruction LDUR not yet implemented."
+	006 Add X0, X31, 0
+	007 Move X1, X31
+	008 Move [X31+32], X8
+	009 Move [X31], V1
+	010 Move [X31+8], V0
+	011 Call ObscuredLong.op_Implicit, X0
+	012 Move X30, [X31+48]
+	013 Add X31, X31, 64
+	014 Return X0
+
+Method: System.Void set_AdWatchedTimeProto(System.Int64 value)
+
+Disassembly:
+	0x02931488 ADRP X8, 0x3695000
+	0x0293148C LDR X8, [X8 + 0x6C0]
+	0x02931490 LDR X0, [X8]
+	0x02931494 BL 0x259D098
+	0x02931498 MOV X1, X31
+	0x0293149C MOV X19, X0
+	0x029314A0 BL 0x298D0BC
+	0x029314A4 LDR X8, [X22]
+	0x029314A8 LDR X1, [X26]
+	0x029314AC LDRH W9, [X8 + 0x12E]
+	0x029314B0 CBZ X9, 0x29314D4
+	0x029314B4 LDR X10, [X8 + 0xB0]
+	0x029314B8 ADD X10, X10, 0x8
+	0x029314BC LDUR X11, [X10 - 0x8]
+	0x029314C0 CMP X11, X1
+	0x029314C4 B.EQ 0x2931B0C
+	0x029314C8 SUBS X9, X9, 0x1
+	0x029314CC ADD X10, X10, 0x10
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+80], X30
+	003 Move [X31+88], X19
+	004 Move X19, X0
+	005 Add X8, X31, 40
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call ObscuredLong.op_Implicit, X0
+	009 Move X8, [X31+72]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 NotImplemented "Instruction LDUR not yet implemented."
+	012 Move [X31+32], X8
+	013 Move [X31], V1
+	014 Move [X31+8], V0
+	015 Move [X19+56], X8
+	016 Move [X19+40], V0
+	017 Move [X19+24], V1
+	018 Move X30, [X31+80]
+	019 Move X19, [X31+88]
+	020 Add X31, X31, 96
+	021 Return 
+
+Method: System.Boolean get_IsTournamentAlertProto()
+
+Disassembly:
+	0x029314D0 B.NE 0x29314BC
+	0x029314D4 MOVZ W2, 0x5
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_IsTournamentAlertProto(System.Boolean value)
+
+Disassembly:
+	0x029314D8 MOV X0, X22
+	0x029314DC BL 0x25F4600
+	0x029314E0 B 0x2931B1C
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+64], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029314E4 ADRP X8, 0x3694000
+	0x029314E8 LDR X8, [X8 + 0xB88]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

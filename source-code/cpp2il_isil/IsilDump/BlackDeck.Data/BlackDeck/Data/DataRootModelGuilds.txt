@@ -1,0 +1,723 @@
+Type: BlackDeck.Data.DataRootModelGuilds
+
+Method: System.Boolean get_isFirstGuildProto()
+
+Disassembly:
+	0x02995610 STP X20, X19, [X31 + 0x10]
+	0x02995614 ADRP X21, 0x3A8B000
+	0x02995618 ADRP X20, 0x3633000
+	0x0299561C LDRB W8, [X21 + 0x9FE]
+	0x02995620 LDR X20, [X20 + 0x248]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Move W1, [X0+24]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Void set_isFirstGuildProto(System.Boolean value)
+
+Disassembly:
+	0x02995624 MOV X19, X0
+	0x02995628 TBNZ X8, 0x0, 0x2995640
+	0x0299562C ADRP X0, 0x3633000
+	0x02995630 LDR X0, [X0 + 0x248]
+	0x02995634 BL 0x259CE10
+	0x02995638 MOVZ W8, 0x1
+	0x0299563C STRB W8, [X21 + 0x9FE]
+	0x02995640 LDR X0, [X19 + 0x10]
+	0x02995644 LDR X1, [X20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 And W0, W1, 1
+	005 Move X1, X31
+	006 Call ObscuredBool.op_Implicit, X0
+	007 Move [X19+16], X0
+	008 Move [X19+24], W1
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.String get_guildIdProto()
+
+Disassembly:
+	0x02995648 LDP X20, X19, [X31 + 0x10]
+	0x0299564C LDP X30, X21, [X31], #0x20
+	0x02995650 B 0x3657AE0
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Move X1, X31
+	003 Call ObscuredString.op_Implicit, X0
+	004 Return X0
+
+Method: System.Void set_guildIdProto(System.String value)
+
+Disassembly:
+	0x02995654 STR X30, [X31 - 0x40]!
+	0x02995658 STP X24, X23, [X31 + 0x10]
+	0x0299565C STP X22, X21, [X31 + 0x20]
+	0x02995660 STP X20, X19, [X31 + 0x30]
+	0x02995664 ADRP X23, 0x3A8B000
+	0x02995668 ADRP X24, 0x3633000
+	0x0299566C ADRP X22, 0x3631000
+	0x02995670 ADRP X21, 0x3631000
+	0x02995674 LDRB W8, [X23 + 0x9FF]
+	0x02995678 LDR X24, [X24 + 0x250]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call ObscuredString.op_Implicit, X0
+	007 Move [X19+32], X0
+	008 Move X1, X0
+	009 Move X0, X19
+	010 Move X30, [X31+16]
+	011 Move X19, [X31+24]
+	012 Call 0x25A0DBC
+	013 Return 
+
+Method: System.Int32 get_guildRoleProto()
+
+Disassembly:
+	0x0299567C LDR X22, [X22 + 0x9F0]
+	0x02995680 LDR X21, [X21 + 0x9E8]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_guildRoleProto(System.Int32 value)
+
+Disassembly:
+	0x02995684 MOV X20, X1
+	0x02995688 MOV X19, X0
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.Boolean get_isLegendarySundayActiveProto()
+
+Disassembly:
+	0x0299568C TBNZ X8, 0x0, 0x29956BC
+	0x02995690 ADRP X0, 0x3633000
+	0x02995694 LDR X0, [X0 + 0x250]
+	0x02995698 BL 0x259CE10
+	0x0299569C ADRP X0, 0x3631000
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Move W1, [X0+52]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Void set_isLegendarySundayActiveProto(System.Boolean value)
+
+Disassembly:
+	0x029956A0 LDR X0, [X0 + 0x9E8]
+	0x029956A4 BL 0x259CE10
+	0x029956A8 ADRP X0, 0x3631000
+	0x029956AC LDR X0, [X0 + 0x9F0]
+	0x029956B0 BL 0x259CE10
+	0x029956B4 MOVZ W8, 0x1
+	0x029956B8 STRB W8, [X23 + 0x9FF]
+	0x029956BC LDR X1, [X24]
+	0x029956C0 MOV X0, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 And W0, W1, 1
+	005 Move X1, X31
+	006 Call ObscuredBool.op_Implicit, X0
+	007 Move [X19+44], X0
+	008 Move [X19+52], W1
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Boolean get_isShowJoinedPopUpProto()
+
+Disassembly:
+	0x029956C4 BL 0x3657748
+	0x029956C8 LDR X8, [X22]
+	0x029956CC MOV X20, X0
+	0x029956D0 MOV X0, X8
+	0x029956D4 BL 0x259D098
+
+ISIL:
+	001 Move X8, [X0+56]
+	002 Move W1, [X0+64]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Void set_isShowJoinedPopUpProto(System.Boolean value)
+
+Disassembly:
+	0x029956D8 LDR X2, [X21]
+	0x029956DC MOV X1, X20
+	0x029956E0 MOV X21, X0
+	0x029956E4 BL 0x45F29D0
+	0x029956E8 STR X21, [X19 + 0x10]!
+	0x029956EC MOV X0, X19
+	0x029956F0 MOV X1, X21
+	0x029956F4 LDP X20, X19, [X31 + 0x30]
+	0x029956F8 LDP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 And W0, W1, 1
+	005 Move X1, X31
+	006 Call ObscuredBool.op_Implicit, X0
+	007 Move [X19+56], X0
+	008 Move [X19+64], W1
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Boolean get_isShowKickedPopUpProto()
+
+Disassembly:
+	0x029956FC LDP X24, X23, [X31 + 0x10]
+	0x02995700 LDR X30, [X31], #0x40
+	0x02995704 B 0x259CDBC
+	0x02995708 STP X30, X21, [X31 - 0x20]!
+	0x0299570C STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Move W1, [X0+76]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Void set_isShowKickedPopUpProto(System.Boolean value)
+
+Disassembly:
+	0x02995710 ADRP X21, 0x3A8B000
+	0x02995714 ADRP X20, 0x3633000
+	0x02995718 LDRB W8, [X21 + 0xA00]
+	0x0299571C LDR X20, [X20 + 0x258]
+	0x02995720 MOV X19, X0
+	0x02995724 TBNZ X8, 0x0, 0x299573C
+	0x02995728 ADRP X0, 0x3633000
+	0x0299572C LDR X0, [X0 + 0x258]
+	0x02995730 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 And W0, W1, 1
+	005 Move X1, X31
+	006 Call ObscuredBool.op_Implicit, X0
+	007 Move [X19+68], X0
+	008 Move [X19+76], W1
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Int32 get_guildLevelProto()
+
+Disassembly:
+	0x02995734 MOVZ W8, 0x1
+	0x02995738 STRB W8, [X21 + 0xA00]
+	0x0299573C LDR X0, [X19 + 0x18]
+	0x02995740 LDR X1, [X20]
+	0x02995744 LDP X20, X19, [X31 + 0x10]
+	0x02995748 LDP X30, X21, [X31], #0x20
+	0x0299574C B 0x3657AE0
+	0x02995750 STR X30, [X31 - 0x40]!
+	0x02995754 STP X24, X23, [X31 + 0x10]
+	0x02995758 STP X22, X21, [X31 + 0x20]
+	0x0299575C STP X20, X19, [X31 + 0x30]
+	0x02995760 ADRP X23, 0x3A8B000
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+96]
+	004 Move V0, [X0+5]
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Void set_guildLevelProto(System.Int32 value)
+
+Disassembly:
+	0x02995764 ADRP X24, 0x3633000
+	0x02995768 ADRP X22, 0x3633000
+	0x0299576C ADRP X21, 0x3633000
+	0x02995770 LDRB W8, [X23 + 0xA01]
+	0x02995774 LDR X24, [X24 + 0x260]
+	0x02995778 LDR X22, [X22 + 0x268]
+	0x0299577C LDR X21, [X21 + 0x270]
+	0x02995780 MOV X20, X1
+	0x02995784 MOV X19, X0
+	0x02995788 TBNZ X8, 0x0, 0x29957B8
+	0x0299578C ADRP X0, 0x3633000
+	0x02995790 LDR X0, [X0 + 0x260]
+	0x02995794 BL 0x259CE10
+	0x02995798 ADRP X0, 0x3633000
+	0x0299579C LDR X0, [X0 + 0x270]
+	0x029957A0 BL 0x259CE10
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move [X31+72], X19
+	004 Move X19, X0
+	005 Add X8, X31, 8
+	006 Move W0, W1
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+24]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+48], W8
+	012 Move [X31+2], V0
+	013 Move [X19+96], W8
+	014 Move [X19+5], V0
+	015 Move X30, [X31+64]
+	016 Move X19, [X31+72]
+	017 Add X31, X31, 80
+	018 Return 
+
+Method: System.Int32 get_joinGuildLevelProto()
+
+Disassembly:
+	0x029957A4 ADRP X0, 0x3633000
+	0x029957A8 LDR X0, [X0 + 0x268]
+	0x029957AC BL 0x259CE10
+	0x029957B0 MOVZ W8, 0x1
+	0x029957B4 STRB W8, [X23 + 0xA01]
+	0x029957B8 LDR X1, [X24]
+	0x029957BC MOV X0, X20
+	0x029957C0 BL 0x3657748
+	0x029957C4 LDR X8, [X22]
+	0x029957C8 MOV X20, X0
+	0x029957CC MOV X0, X8
+	0x029957D0 BL 0x259D098
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+116]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Void set_joinGuildLevelProto(System.Int32 value)
+
+Disassembly:
+	0x029957D4 LDR X2, [X21]
+	0x029957D8 MOV X1, X20
+	0x029957DC MOV X21, X0
+	0x029957E0 BL 0x45F29D0
+	0x029957E4 STR X21, [X19 + 0x18]!
+	0x029957E8 MOV X0, X19
+	0x029957EC MOV X1, X21
+	0x029957F0 LDP X20, X19, [X31 + 0x30]
+	0x029957F4 LDP X22, X21, [X31 + 0x20]
+	0x029957F8 LDP X24, X23, [X31 + 0x10]
+	0x029957FC LDR X30, [X31], #0x40
+	0x02995800 B 0x259CDBC
+	0x02995804 STP X30, X21, [X31 - 0x20]!
+	0x02995808 STP X20, X19, [X31 + 0x10]
+	0x0299580C ADRP X21, 0x3A8B000
+	0x02995810 ADRP X20, 0x3633000
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 Move [X31+72], X19
+	004 Move X19, X0
+	005 Add X8, X31, 8
+	006 Move W0, W1
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+24]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+48], W8
+	012 Move [X31+2], V0
+	013 Move [X19+116], W8
+	014 Move [X19+100], V0
+	015 Move X30, [X31+64]
+	016 Move X19, [X31+72]
+	017 Add X31, X31, 80
+	018 Return 
+
+Method: System.Boolean get_isQuestsNewAlertProto()
+
+Disassembly:
+	0x02995814 LDRB W8, [X21 + 0xA02]
+	0x02995818 LDR X20, [X20 + 0x258]
+	0x0299581C MOV X19, X0
+	0x02995820 TBNZ X8, 0x0, 0x2995838
+	0x02995824 ADRP X0, 0x3633000
+
+ISIL:
+	001 Move X8, [X0+120]
+	002 Move W1, [X0+128]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Void set_isQuestsNewAlertProto(System.Boolean value)
+
+Disassembly:
+	0x02995828 LDR X0, [X0 + 0x258]
+	0x0299582C BL 0x259CE10
+	0x02995830 MOVZ W8, 0x1
+	0x02995834 STRB W8, [X21 + 0xA02]
+	0x02995838 LDR X0, [X19 + 0x20]
+	0x0299583C LDR X1, [X20]
+	0x02995840 LDP X20, X19, [X31 + 0x10]
+	0x02995844 LDP X30, X21, [X31], #0x20
+	0x02995848 B 0x3657AE0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 And W0, W1, 1
+	005 Move X1, X31
+	006 Call ObscuredBool.op_Implicit, X0
+	007 Move [X19+120], X0
+	008 Move [X19+128], W1
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Collections.Generic.Dictionary`2<System.Int32, System.Boolean> get_levelRewardsProto()
+
+Disassembly:
+	0x0299584C STR X30, [X31 - 0x40]!
+	0x02995850 STP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+136]
+	002 Return X0
+
+Method: System.Void set_levelRewardsProto(System.Collections.Generic.Dictionary`2<System.Int32, System.Boolean> value)
+
+Disassembly:
+	0x02995854 STP X22, X21, [X31 + 0x20]
+	0x02995858 STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move [X0+136], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String BlackDeck.IDataModelGuilds.get_GuildId()
+
+Disassembly:
+	0x0299585C ADRP X23, 0x3A8B000
+	0x02995860 ADRP X24, 0x3633000
+	0x02995864 ADRP X22, 0x3633000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Move X1, X31
+	003 Call ObscuredString.op_Implicit, X0
+	004 Return X0
+
+Method: BlackDeck.GuildRole BlackDeck.IDataModelGuilds.get_GuildRole()
+
+Disassembly:
+	0x02995868 ADRP X21, 0x3633000
+	0x0299586C LDRB W8, [X23 + 0xA03]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelGuilds.get_IsLegendarySundayActive()
+
+Disassembly:
+	0x02995870 LDR X24, [X24 + 0x260]
+	0x02995874 LDR X22, [X22 + 0x268]
+	0x02995878 LDR X21, [X21 + 0x270]
+	0x0299587C MOV X20, X1
+	0x02995880 MOV X19, X0
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Move W1, [X0+52]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelGuilds.get_IsShowJoinedPopUp()
+
+Disassembly:
+	0x02995884 TBNZ X8, 0x0, 0x29958B4
+	0x02995888 ADRP X0, 0x3633000
+	0x0299588C LDR X0, [X0 + 0x260]
+	0x02995890 BL 0x259CE10
+	0x02995894 ADRP X0, 0x3633000
+
+ISIL:
+	001 Move X8, [X0+56]
+	002 Move W1, [X0+64]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelGuilds.get_IsShowKickedPopUp()
+
+Disassembly:
+	0x02995898 LDR X0, [X0 + 0x270]
+	0x0299589C BL 0x259CE10
+	0x029958A0 ADRP X0, 0x3633000
+	0x029958A4 LDR X0, [X0 + 0x268]
+	0x029958A8 BL 0x259CE10
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Move W1, [X0+76]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelGuilds.get_IsQuestsNewAlert()
+
+Disassembly:
+	0x029958AC MOVZ W8, 0x1
+	0x029958B0 STRB W8, [X23 + 0xA03]
+	0x029958B4 LDR X1, [X24]
+	0x029958B8 MOV X0, X20
+	0x029958BC BL 0x3657748
+
+ISIL:
+	001 Move X8, [X0+120]
+	002 Move W1, [X0+128]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Int32 BlackDeck.IDataModelGuilds.get_GuildLevel()
+
+Disassembly:
+	0x029958C0 LDR X8, [X22]
+	0x029958C4 MOV X20, X0
+	0x029958C8 MOV X0, X8
+	0x029958CC BL 0x259D098
+	0x029958D0 LDR X2, [X21]
+	0x029958D4 MOV X1, X20
+	0x029958D8 MOV X21, X0
+	0x029958DC BL 0x45F29D0
+	0x029958E0 STR X21, [X19 + 0x20]!
+	0x029958E4 MOV X0, X19
+	0x029958E8 MOV X1, X21
+	0x029958EC LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+96]
+	004 Move V0, [X0+5]
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Int32 BlackDeck.IDataModelGuilds.get_JoinGuildLevel()
+
+Disassembly:
+	0x029958F0 LDP X22, X21, [X31 + 0x20]
+	0x029958F4 LDP X24, X23, [X31 + 0x10]
+	0x029958F8 LDR X30, [X31], #0x40
+	0x029958FC B 0x259CDBC
+	0x02995900 SUB X31, X31, 0x40
+	0x02995904 STR X30, [X31 + 0x30]
+	0x02995908 LDR X8, [X0 + 0x48]
+	0x0299590C LDUR V0, [X0 + 0x38]
+	0x02995910 LDUR V1, [X0 + 0x28]
+	0x02995914 ADD X0, X31, 0x0
+	0x02995918 MOV X1, X31
+	0x0299591C STR X8, [X31 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+116]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<System.Int32, System.Boolean> BlackDeck.IDataModelGuilds.get_LevelRewards()
+
+Disassembly:
+	0x02995920 STP V1, V0, [X31]
+	0x02995924 BL 0x2692694
+
+ISIL:
+	001 Move X0, [X0+136]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02995928 LDR X30, [X31 + 0x30]
+	0x0299592C ADD X31, X31, 0x40
+	0x02995930 RET
+	0x02995934 SUB X31, X31, 0x70
+	0x02995938 STP X30, X19, [X31 + 0x60]
+	0x0299593C MOV X19, X0
+	0x02995940 ADD X8, X31, 0x8
+	0x02995944 MOV X0, X1
+	0x02995948 MOV X1, X31
+	0x0299594C BL 0x269263C
+	0x02995950 LDR X8, [X31 + 0x28]
+	0x02995954 LDUR V0, [X31 + 0x18]
+	0x02995958 LDUR V1, [X31 + 0x8]
+	0x0299595C STR X8, [X31 + 0x50]
+	0x02995960 STP V1, V0, [X31 + 0x30]
+	0x02995964 STR X8, [X19 + 0x48]
+	0x02995968 STUR V0, [X19 + 0x38]
+	0x0299596C STUR V1, [X19 + 0x28]
+	0x02995970 LDP X30, X19, [X31 + 0x60]
+	0x02995974 ADD X31, X31, 0x70
+	0x02995978 RET
+	0x0299597C SUB X31, X31, 0x40
+	0x02995980 STR X30, [X31 + 0x30]
+	0x02995984 LDR X8, [X0 + 0x70]
+	0x02995988 LDP V1, V0, [X0 + 0x50]
+	0x0299598C ADD X0, X31, 0x0
+	0x02995990 MOV X1, X31
+	0x02995994 STR X8, [X31 + 0x20]
+	0x02995998 STP V1, V0, [X31]
+	0x0299599C BL 0x2692694
+	0x029959A0 LDR X30, [X31 + 0x30]
+	0x029959A4 ADD X31, X31, 0x40
+	0x029959A8 RET
+	0x029959AC SUB X31, X31, 0x70
+	0x029959B0 STP X30, X19, [X31 + 0x60]
+	0x029959B4 MOV X19, X0
+	0x029959B8 ADD X8, X31, 0x8
+	0x029959BC MOV X0, X1
+	0x029959C0 MOV X1, X31
+	0x029959C4 BL 0x269263C
+	0x029959C8 LDR X8, [X31 + 0x28]
+	0x029959CC LDUR V0, [X31 + 0x18]
+	0x029959D0 LDUR V1, [X31 + 0x8]
+	0x029959D4 STR X8, [X31 + 0x50]
+	0x029959D8 STP V1, V0, [X31 + 0x30]
+	0x029959DC STR X8, [X19 + 0x70]
+	0x029959E0 STP V1, V0, [X19 + 0x50]
+	0x029959E4 LDP X30, X19, [X31 + 0x60]
+	0x029959E8 ADD X31, X31, 0x70
+	0x029959EC RET
+	0x029959F0 SUB X31, X31, 0x40
+	0x029959F4 STR X30, [X31 + 0x30]
+	0x029959F8 LDR X8, [X0 + 0x98]
+	0x029959FC LDUR V0, [X0 + 0x88]
+	0x02995A00 LDUR V1, [X0 + 0x78]
+	0x02995A04 ADD X0, X31, 0x0
+	0x02995A08 MOV X1, X31
+
+ISIL:
+	001 Subtract X31, X31, 144
+	002 Move [X31+96], X30
+	003 Move [X31+112], X22
+	004 Move [X31+120], X21
+	005 Move [X31+128], X20
+	006 Move [X31+136], X19
+	007 Move W8, [0x3A8F9C3]
+	008 Move X21, [0x36372D8]
+	009 Move X20, [0x36372D0]
+	010 Move X19, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {21}
+	015 Move X0, [0x36372D0]
+	016 Call 0x25A0E10
+	017 Move X0, [0x36372D8]
+	018 Call 0x25A0E10
+	019 Move W8, 1
+	020 Move [X22+2499], W8
+	021 Add X8, X31, 32
+	022 Move W0, 1
+	023 Move X1, X31
+	024 Call ObscuredInt.op_Implicit, X0
+	025 Move W8, [X31+48]
+	026 Move V0, [X31+2]
+	027 Move W0, W31
+	028 Move X1, X31
+	029 Move [X31+80], W8
+	030 Move [X31+4], V0
+	031 Move [X19+96], W8
+	032 Add X8, X31, 8
+	033 Move [X19+5], V0
+	034 Call ObscuredInt.op_Implicit, X0
+	035 Move W8, [X31+24]
+	036 NotImplemented "Instruction LDUR not yet implemented."
+	037 Move [X31+48], W8
+	038 Move [X31+2], V0
+	039 Move [X19+116], W8
+	040 Move [X19+100], V0
+	041 Move X0, [X21]
+	042 Call 0x25A1098
+	043 Move X1, [X20]
+	044 Move X20, X0
+	045 Call Dictionary`2<Int32, Boolean>..ctor, X0
+	046 Move X0, X19
+	047 Move [X0+136], X20
+	048 Move X1, X20
+	049 Call 0x25A0DBC
+	050 Move X0, X19
+	051 Move X1, X31
+	052 Call DataModelBase..ctor, X0
+	053 Move X20, [X31+128]
+	054 Move X19, [X31+136]
+	055 Move X22, [X31+112]
+	056 Move X21, [X31+120]
+	057 Move X30, [X31+96]
+	058 Add X31, X31, 144
+	059 Return 
+

@@ -1,0 +1,39 @@
+Type: BlackDeck.Config.SummonConfig+<>c__DisplayClass12_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02879A48 MOV X1, X20
+	0x02879A4C BL 0x3A1082C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetSummonEvent>b__0(BlackDeck.Config.DataSummonEvent item)
+
+Disassembly:
+	0x02879B40 MOV X0, X21
+	0x02879B44 BL 0x259D09C
+	0x02879B48 BL 0x22DA5F4
+	0x02879B4C STR X30, [X31 - 0x10]!
+	0x02879B50 BL 0x2879B68
+	0x02879B54 CBZ X0, 0x2879B64
+	0x02879B58 LDR W0, [X0 + 0x24]
+	0x02879B5C LDR X30, [X31], #0x10
+	0x02879B60 RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+16]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

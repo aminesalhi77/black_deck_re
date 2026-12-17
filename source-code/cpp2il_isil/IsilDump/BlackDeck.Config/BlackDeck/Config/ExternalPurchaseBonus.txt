@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.ExternalPurchaseBonus
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x028754CC LDR X0, [X0 + 0x530]
+	0x028754D0 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.IDataLootConfig get_Bonus()
+
+Disassembly:
+	0x028754D4 ADRP X0, 0x374B000
+	0x028754D8 LDR X0, [X0 + 0x398]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028754DC BL 0x259CE10
+	0x028754E0 ADRP X0, 0x374B000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

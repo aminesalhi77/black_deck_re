@@ -1,0 +1,79 @@
+Type: BlackDeck.DataEventSoftCurrencyChanged
+
+Method: System.String get_SoftCurrencyId()
+
+Disassembly:
+	0x028C96B4 LDUR X11, [X10 - 0x8]
+	0x028C96B8 CMP X11, X1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Count()
+
+Disassembly:
+	0x028C96BC B.EQ 0x28C96DC
+	0x028C96C0 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_NewValue()
+
+Disassembly:
+	0x028C96C4 ADD X10, X10, 0x10
+	0x028C96C8 B.NE 0x28C96B4
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void .ctor(System.String softCurrencyId, System.Int32 count, System.Int32 newValue)
+
+Disassembly:
+	0x028C96CC MOVZ W2, 0x2
+	0x028C96D0 MOV X0, X19
+	0x028C96D4 BL 0x25F4600
+	0x028C96D8 B 0x28C96EC
+	0x028C96DC LDR W9, [X10]
+	0x028C96E0 ADD W9, W9, 0x2
+	0x028C96E4 ADD X8, X8, W9, 0x4, SXTW
+	0x028C96E8 ADD X0, X8, 0x138
+	0x028C96EC LDP X8, X1, [X0]
+	0x028C96F0 MOV X0, X19
+	0x028C96F4 MOV V0.16B, V9.16B
+	0x028C96F8 MOV V1.16B, V8.16B
+	0x028C96FC BLR X8
+	0x028C9700 LDR X0, [X27]
+	0x028C9704 FMOV S1, W25
+	0x028C9708 FCVTZS W9, S0
+	0x028C970C FCMP S0, S1
+	0x028C9710 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X21
+	013 Move X0, X22
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+8], W20
+	017 Move [X22+12], W19
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Return 
+

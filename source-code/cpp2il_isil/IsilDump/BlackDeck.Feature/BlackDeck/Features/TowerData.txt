@@ -1,0 +1,53 @@
+Type: BlackDeck.Features.TowerData
+
+Method: System.Int32 get_TowerMaxProgress()
+
+Disassembly:
+	0x02C244D8 LDR X1, [X10]
+	0x02C244DC LDR X21, [X21 + 0x8E0]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_TowerMaxProgress(System.Int32 value)
+
+Disassembly:
+	0x02C244E0 CBZ X9, 0x2C24504
+	0x02C244E4 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_LastTowerProgress()
+
+Disassembly:
+	0x02C244E8 ADD X10, X10, 0x8
+	0x02C244EC LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_LastTowerProgress(System.Int32 value)
+
+Disassembly:
+	0x02C244F0 CMP X11, X1
+	0x02C244F4 B.EQ 0x2C24514
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02C1E24C LDR W11, [X8 + 0x18]
+	0x02C1E250 MOV X1, X0
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,40 @@
+Type: System.Runtime.InteropServices.HandleRef
+
+Method: System.Void .ctor(System.Object wrapper, System.IntPtr handle)
+
+Disassembly:
+	0x04D19EB4 ADRP X0, 0x12F4000
+	0x04D19EB8 LDR X0, [X0 + 0xF18]
+	0x04D19EBC BL 0x259CE10
+	0x04D19EC0 MOVZ W8, 0x1
+	0x04D19EC4 STRB W8, [X19 + 0xD64]
+	0x04D19EC8 LDR X0, [X20]
+	0x04D19ECC BL 0x259D098
+	0x04D19ED0 MOV X1, X31
+	0x04D19ED4 MOV X19, X0
+	0x04D19ED8 BL 0x4E560C0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X2
+	005 Move X20, X0
+	006 Move [X0], X1
+	007 Call 0x25A0DBC
+	008 Move [X20+8], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.IntPtr get_Handle()
+
+Disassembly:
+	0x04D19EDC LDR X8, [X20]
+	0x04D19EE0 MOV X1, X19
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+

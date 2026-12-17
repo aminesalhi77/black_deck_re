@@ -1,0 +1,113 @@
+Type: BlackDeck.DataEventCardEvolve
+
+Method: BlackDeck.IDeckCard get_Card()
+
+Disassembly:
+	0x028C9344 MOV X1, X23
+	0x028C9348 MOV X2, X24
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.IDeckCard get_OldCard()
+
+Disassembly:
+	0x028C934C BL 0x28C9B40
+	0x028C9350 LDR X8, [X20]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Collections.Generic.List`1<BlackDeck.ICardBase> get_Sacrifices()
+
+Disassembly:
+	0x028C9354 ADRP X10, 0x36F9000
+	0x028C9358 MOV W23, W0
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Collections.Generic.List`1<BlackDeck.IDeckCard> get_SacrificesCards()
+
+Disassembly:
+	0x028C935C LDRH W9, [X8 + 0x12E]
+	0x028C9360 LDR X10, [X10 + 0xE60]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.IDeckCard card, BlackDeck.IDeckCard oldCard, System.Collections.Generic.List`1<BlackDeck.ICardBase> sacrifices, System.Collections.Generic.List`1<BlackDeck.IDeckCard> sacrificesCards)
+
+Disassembly:
+	0x028C9364 LDR X1, [X10]
+	0x028C9368 CBZ X9, 0x28C938C
+	0x028C936C LDR X10, [X8 + 0xB0]
+	0x028C9370 ADD X10, X10, 0x8
+	0x028C9374 LDUR X11, [X10 - 0x8]
+	0x028C9378 CMP X11, X1
+	0x028C937C B.EQ 0x28C939C
+	0x028C9380 SUBS X9, X9, 0x1
+	0x028C9384 ADD X10, X10, 0x10
+	0x028C9388 B.NE 0x28C9374
+	0x028C938C MOVZ W2, 0x3
+	0x028C9390 MOV X0, X20
+	0x028C9394 BL 0x25F4600
+	0x028C9398 B 0x28C93AC
+	0x028C939C LDR W9, [X10]
+	0x028C93A0 ADD W9, W9, 0x3
+	0x028C93A4 ADD X8, X8, W9, 0x4, SXTW
+	0x028C93A8 ADD X0, X8, 0x138
+	0x028C93AC LDP X8, X1, [X0]
+	0x028C93B0 MOV X0, X20
+	0x028C93B4 BLR X8
+	0x028C93B8 CBZ X0, 0x28C9798
+	0x028C93BC LDR X8, [X0]
+	0x028C93C0 LDR X1, [X27]
+	0x028C93C4 MOV X24, X0
+	0x028C93C8 LDRH W9, [X8 + 0x12E]
+	0x028C93CC CBZ X9, 0x28C93F0
+	0x028C93D0 LDR X10, [X8 + 0xB0]
+	0x028C93D4 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call Object..ctor, X0
+	014 Move X0, X23
+	015 Move [X0+16], X22
+	016 Move X1, X22
+	017 Call 0x25A0DBC
+	018 Move X0, X23
+	019 Move [X0+24], X21
+	020 Move X1, X21
+	021 Call 0x25A0DBC
+	022 Move X0, X23
+	023 Move [X0+32], X20
+	024 Move X1, X20
+	025 Call 0x25A0DBC
+	026 Move [X23+40], X19
+	027 Move X1, X19
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X0, X23
+	033 Move X30, [X31+48]
+	034 Move X23, [X31+56]
+	035 Call 0x25A0DBC
+	036 Return 
+

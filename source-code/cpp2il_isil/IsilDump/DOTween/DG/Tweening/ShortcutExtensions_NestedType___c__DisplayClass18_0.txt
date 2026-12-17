@@ -1,0 +1,65 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass18_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033CABD4 ADRP X8, 0x2BF8000
+	0x033CABD8 LDR X1, [X23]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Color <DOColor>b__0()
+
+Disassembly:
+	0x033D2FE4 FADD S1, S1, S3
+	0x033D2FE8 ADD X9, X9, 0x1
+	0x033D2FEC STR D0, [X12 + 0x20]
+	0x033D2FF0 STR S1, [X12 + 0x28]
+	0x033D2FF4 B.NE 0x33D2F50
+	0x033D2FF8 LDR X30, [X31], #0x10
+	0x033D2FFC RET
+	0x033D3000 BL 0x259D0A4
+	0x033D3004 BL 0x259D0AC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, X0
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {11}
+	006 Move W1, [X8+24]
+	007 Move X2, X31
+	008 Move X30, [X31+16]
+	009 Call Material.GetColor, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+
+Method: System.Void <DOColor>b__1(UnityEngine.Color x)
+
+Disassembly:
+	0x033D3008 STR X30, [X31 - 0x20]!
+	0x033D300C STP X20, X19, [X31 + 0x10]
+	0x033D3010 ADRP X20, 0x3051000
+	0x033D3014 LDRB W8, [X20 + 0xD86]
+	0x033D3018 MOV X19, X1
+	0x033D301C TBNZ X8, 0x0, 0x33D3034
+	0x033D3020 ADRP X0, 0x2BE5000
+	0x033D3024 LDR X0, [X0 + 0xA48]
+	0x033D3028 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, X0
+	003 Move X0, [X0+16]
+	004 Compare X0, 0
+	005 JumpIfEqual {11}
+	006 Move W1, [X8+24]
+	007 Move X2, X31
+	008 Move X30, [X31+16]
+	009 Call Material.SetColor, X0, X1, X2
+	010 Return 
+	011 Call 0x25A10A4
+

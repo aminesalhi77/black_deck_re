@@ -1,0 +1,178 @@
+Type: UnityEngine.Touch
+
+Method: System.Int32 get_fingerId()
+
+Disassembly:
+	0x05A28350 ADD X0, X31, 0x8
+	0x05A28354 MOV V0.16B, V8.16B
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: UnityEngine.Vector2 get_position()
+
+Disassembly:
+	0x05A28358 BLR X8
+	0x05A2835C LDP X30, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move S0, [X0+4]
+	002 Move S1, [X0+8]
+	003 Return X0
+
+Method: System.Void set_position(UnityEngine.Vector2 value)
+
+Disassembly:
+	0x05A28360 LDR D8, [X31 + 0x10]
+	0x05A28364 ADD X31, X31, 0x30
+
+ISIL:
+	001 Move [X0+4], S0
+	002 Move [X0+12], S1
+	003 Return 
+
+Method: UnityEngine.Vector2 get_rawPosition()
+
+Disassembly:
+	0x05A28368 RET
+	0x05A2836C STR D8, [X31 - 0x20]!
+
+ISIL:
+	001 Move S0, [X0+12]
+	002 Move S1, [X0+16]
+	003 Return X0
+
+Method: System.Void set_rawPosition(UnityEngine.Vector2 value)
+
+Disassembly:
+	0x05A28370 STR X30, [X31 + 0x8]
+	0x05A28374 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+12], S0
+	002 Move [X0+20], S1
+	003 Return 
+
+Method: UnityEngine.Vector2 get_deltaPosition()
+
+Disassembly:
+	0x05A28378 ADRP X20, 0xA0E000
+	0x05A2837C LDR X1, [X20 + 0xF10]
+
+ISIL:
+	001 Move S0, [X0+20]
+	002 Move S1, [X0+24]
+	003 Return X0
+
+Method: System.Void set_deltaPosition(UnityEngine.Vector2 value)
+
+Disassembly:
+	0x05A28380 MOV V8.16B, V0.16B
+	0x05A28384 MOV X19, X0
+
+ISIL:
+	001 Move [X0+20], S0
+	002 Move [X0+28], S1
+	003 Return 
+
+Method: System.Single get_deltaTime()
+
+Disassembly:
+	0x05A28388 CBNZ X1, 0x5A283A0
+	0x05A2838C ADRP X0, 0xFFFFFFFFFB5C7000
+
+ISIL:
+	001 Move S0, [X0+28]
+	002 Return V0
+
+Method: System.Int32 get_tapCount()
+
+Disassembly:
+	0x05A28390 ADD X0, X0, 0xA62
+	0x05A28394 BL 0x259CDD4
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: UnityEngine.TouchPhase get_phase()
+
+Disassembly:
+	0x05A28398 MOV X1, X0
+	0x05A2839C STR X0, [X20 + 0xF10]
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Single get_pressure()
+
+Disassembly:
+	0x05A283A0 MOV X0, X19
+	0x05A283A4 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move S0, [X0+44]
+	002 Return V0
+
+Method: System.Single get_maximumPossiblePressure()
+
+Disassembly:
+	0x05A283A8 LDR X30, [X31 + 0x8]
+	0x05A283AC MOV V0.16B, V8.16B
+
+ISIL:
+	001 Move S0, [X0+48]
+	002 Return V0
+
+Method: UnityEngine.TouchType get_type()
+
+Disassembly:
+	0x05A283B0 LDR V8, [X31], #0x20
+	0x05A283B4 BR X1
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Single get_altitudeAngle()
+
+Disassembly:
+	0x05A283B8 SUB X31, X31, 0x20
+	0x05A283BC STP X30, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move S0, [X0+60]
+	002 Return V0
+
+Method: System.Single get_azimuthAngle()
+
+Disassembly:
+	0x05A283C0 MOV X1, X0
+	0x05A283C4 STP X31, X0, [X31]
+
+ISIL:
+	001 Move S0, [X0+64]
+	002 Return V0
+
+Method: System.Single get_radius()
+
+Disassembly:
+	0x05A283C8 ADD X0, X31, 0x8
+	0x05A283CC BL 0x259CDBC
+
+ISIL:
+	001 Move S0, [X0+52]
+	002 Return V0
+
+Method: System.Single get_radiusVariance()
+
+Disassembly:
+	0x05A283D0 ADRP X19, 0xA0E000
+	0x05A283D4 LDR X9, [X31 + 0x8]
+
+ISIL:
+	001 Move S0, [X0+56]
+	002 Return V0
+

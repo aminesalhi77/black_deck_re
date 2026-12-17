@@ -1,0 +1,147 @@
+Type: BlackDeck.Data.DataConverterInterface`2
+
+Method: System.Boolean CanConvert(System.Type objectType)
+
+Disassembly:
+	0x044C7EBC STP X30, X25, [X31 - 0x40]!
+	0x044C7EC0 STP X24, X23, [X31 + 0x10]
+	0x044C7EC4 STP X22, X21, [X31 + 0x20]
+	0x044C7EC8 STP X20, X19, [X31 + 0x30]
+	0x044C7ECC ADRP X20, 0x1F61000
+	0x044C7ED0 LDRB W8, [X20 + 0x9A4]
+	0x044C7ED4 MOV X21, X1
+	0x044C7ED8 MOV X19, X0
+	0x044C7EDC TBNZ X8, 0x0, 0x44C7F00
+	0x044C7EE0 ADRP X0, 0x1AEF000
+	0x044C7EE4 LDR X0, [X0 + 0x88]
+	0x044C7EE8 BL 0x259CE10
+	0x044C7EEC ADRP X0, 0x1AEF000
+	0x044C7EF0 LDR X0, [X0 + 0x9D8]
+	0x044C7EF4 BL 0x259CE10
+	0x044C7EF8 MOVZ W8, 0x1
+	0x044C7EFC STRB W8, [X20 + 0x9A4]
+	0x044C7F00 LDR X8, [X19 + 0x20]
+	0x044C7F04 CBZ X8, 0x44C821C
+	0x044C7F08 LDR W10, [X8 + 0x1C]
+	0x044C7F0C LDR X9, [X21 + 0x20]
+	0x044C7F10 ADD W10, W10, 0x1
+	0x044C7F14 LDR X9, [X9 + 0xC0]
+	0x044C7F18 STP W31, W10, [X8 + 0x18]
+	0x044C7F1C LDR X20, [X19 + 0x10]
+	0x044C7F20 CBZ X20, 0x44C821C
+	0x044C7F24 LDR X1, [X9 + 0x28]
+	0x044C7F28 LDRB W8, [X1 + 0x135]
+	0x044C7F2C TBNZ X8, 0x0, 0x44C7F3C
+	0x044C7F30 MOV X0, X1
+	0x044C7F34 BL 0x25F44FC
+	0x044C7F38 MOV X1, X0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x1F659A1]
+	007 Move X21, [0x1AF2B28]
+	008 Move X20, X2
+	009 Move X19, X1
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x1AF2B28]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+2465], W8
+	018 Move X8, [X20+32]
+	019 Move X0, [X21]
+	020 Move X8, [X8+192]
+	021 Move W9, [X0+224]
+	022 Move X20, [X8]
+	023 Compare W9, 0
+	024 JumpIfNotEqual {26}
+	025 Call 0x25A0F84
+	026 Move X0, X20
+	027 Move X1, X31
+	028 Call Type.GetTypeFromHandle, X0
+	029 Move X1, X0
+	030 Move X0, X19
+	031 Move X20, [X31+32]
+	032 Move X19, [X31+40]
+	033 Move X22, [X31+16]
+	034 Move X21, [X31+24]
+	035 Move X2, X31
+	036 Move X30, [X31+48]
+	037 Call Type.op_Equality, X0, X1
+	038 Return X0
+
+Method: System.Object ReadJson(Newtonsoft.Json.JsonReader reader, System.Type objectType, System.Object existingValue, Newtonsoft.Json.JsonSerializer serializer)
+
+Disassembly:
+	0x044C7F3C LDR X8, [X20]
+	0x044C7F40 LDRH W9, [X8 + 0x12E]
+	0x044C7F44 CBZ X9, 0x44C7F68
+	0x044C7F48 LDR X10, [X8 + 0xB0]
+	0x044C7F4C ADD X10, X10, 0x8
+	0x044C7F50 LDUR X11, [X10 - 0x8]
+	0x044C7F54 CMP X11, X1
+	0x044C7F58 B.EQ 0x44C7F78
+	0x044C7F5C SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X4, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X5+32]
+	005 Move X0, X4
+	006 Move X8, [X8+192]
+	007 Move X2, [X8+8]
+	008 Move X30, [X31+16]
+	009 Call JsonSerializer.Deserialize, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+
+Method: System.Void WriteJson(Newtonsoft.Json.JsonWriter writer, System.Object value, Newtonsoft.Json.JsonSerializer serializer)
+
+Disassembly:
+	0x044C7F60 ADD X10, X10, 0x10
+	0x044C7F64 B.NE 0x44C7F50
+	0x044C7F68 MOVZ W2, 0x3
+	0x044C7F6C MOV X0, X20
+	0x044C7F70 BL 0x25F4600
+	0x044C7F74 B 0x44C7F88
+	0x044C7F78 LDR W9, [X10]
+	0x044C7F7C ADD W9, W9, 0x3
+	0x044C7F80 ADD X8, X8, W9, 0x4, SXTW
+	0x044C7F84 ADD X0, X8, 0x138
+	0x044C7F88 LDP X8, X1, [X0]
+	0x044C7F8C MOV X0, X20
+	0x044C7F90 BLR X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X0, [0x1AF3720]
+	005 Move X19, X4
+	006 Call 0x25A0E24
+	007 Call 0x25A1098
+	008 Move X1, X31
+	009 Move X20, X0
+	010 Call NotImplementedException..ctor, X0
+	011 Move X0, X20
+	012 Move X1, X19
+	013 Call 0x25A0F74
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x044C7F94 CBZ X0, 0x44C821C
+	0x044C7F98 LDR X8, [X21 + 0x20]
+
+ISIL:
+	001 Move X1, X31
+	002 Call JsonConverter..ctor, X0
+	003 Return 
+

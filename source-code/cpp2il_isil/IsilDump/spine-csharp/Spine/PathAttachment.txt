@@ -1,0 +1,94 @@
+Type: Spine.PathAttachment
+
+Method: System.Single[] get_Lengths()
+
+Disassembly:
+	0x051C5FD4 LDR X0, [X29]
+	0x051C5FD8 MOV V15.16B, V11.16B
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Boolean get_Closed()
+
+Disassembly:
+	0x051C5FDC LDR W8, [X0 + 0xE0]
+	0x051C5FE0 CBNZ W8, 0x51C5FE8
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+
+Method: System.Boolean get_ConstantSpeed()
+
+Disassembly:
+	0x051C5FE4 BL 0x259CF84
+	0x051C5FE8 MOV V0.16B, V10.16B
+
+ISIL:
+	001 Move W0, [X0+73]
+	002 Return X0
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x051C50CC MOVZ W8, 0x43B40000
+	0x051C50D0 FMOV S2, W8
+	0x051C50D4 FADD S1, S1, S2
+	0x051C50D8 LDP S3, S4, [X19 + 0x58]
+	0x051C50DC LDR S6, [X19 + 0x64]
+	0x051C50E0 FMUL S1, S1, S14
+	0x051C50E4 FADD S2, S0, S1
+	0x051C50E8 MOV X0, X19
+	0x051C50EC MOV V0.16B, V15.16B
+	0x051C50F0 MOV V1.16B, V13.16B
+	0x051C50F4 LDP X20, X19, [X31 + 0xD0]
+	0x051C50F8 LDP X22, X21, [X31 + 0xC0]
+	0x051C50FC LDP X24, X23, [X31 + 0xB0]
+	0x051C5100 LDP X26, X25, [X31 + 0xA0]
+	0x051C5104 LDR X30, [X31 + 0x90]
+	0x051C5108 LDP D9, D8, [X31 + 0x80]
+	0x051C510C LDP D11, D10, [X31 + 0x70]
+	0x051C5110 LDP D13, D12, [X31 + 0x60]
+	0x051C5114 LDP D15, D14, [X31 + 0x50]
+	0x051C5118 ADD X31, X31, 0xE0
+	0x051C511C B 0x51C2F34
+	0x051C5120 FMOV S10, 1
+	0x051C5124 B 0x51C4EA4
+	0x051C5128 BL 0x259D0A4
+	0x051C512C ADRP X0, 0xDF0000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x126CC3C]
+	007 Move X22, [0xE6BC68]
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xE6BC68]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+3132], W8
+	018 Move X0, [X22]
+	019 Move W8, [X0+224]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0x25A0F84
+	023 Move X0, X20
+	024 Move X1, X19
+	025 Move X20, [X31+32]
+	026 Move X19, [X31+40]
+	027 Move X22, [X31+16]
+	028 Move X21, [X31+24]
+	029 Move X30, [X31+48]
+	030 Call VertexAttachment..ctor, X0, X1
+	031 Return 
+

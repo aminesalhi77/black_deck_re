@@ -1,0 +1,97 @@
+Type: SayKitInternal.SKPurchasedProductsInfo
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0505629C ADRP X22, 0xF66000
+	0x050562A0 ADRP X21, 0xFCD000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.String[] get_ProductIds()
+
+Disassembly:
+	0x050562A4 LDR W8, [X0 + 0xE0]
+	0x050562A8 LDR X22, [X22 + 0xE30]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_ProductIds(System.String[] value)
+
+Disassembly:
+	0x050562AC LDR X21, [X21 + 0xD10]
+	0x050562B0 CBNZ W8, 0x50562BC
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: SayKitInternal.SKInAppSubscription[] get_ActiveSubscriptions()
+
+Disassembly:
+	0x050562B4 BL 0x259CF84
+	0x050562B8 LDR X0, [X23]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_ActiveSubscriptions(SayKitInternal.SKInAppSubscription[] value)
+
+Disassembly:
+	0x050562BC LDR X8, [X0 + 0xB8]
+	0x050562C0 LDR X0, [X22]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String[] get_ExpiredSubscriptions()
+
+Disassembly:
+	0x050562C4 LDR X20, [X8 + 0x8]
+	0x050562C8 BL 0x259D098
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_ExpiredSubscriptions(System.String[] value)
+
+Disassembly:
+	0x050562CC LDR X2, [X21]
+	0x050562D0 MOV X1, X19
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: SayKitInternal.SKBillingError get_Error()
+
+Disassembly:
+	0x050562D4 MOV X3, X31
+	0x050562D8 MOV X21, X0
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_Error(SayKitInternal.SKBillingError value)
+
+Disassembly:
+	0x050562DC BL 0x495F5C4
+	0x050562E0 CBZ X20, 0x5056308
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

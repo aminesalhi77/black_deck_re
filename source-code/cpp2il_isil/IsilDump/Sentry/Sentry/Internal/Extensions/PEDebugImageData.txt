@@ -1,0 +1,137 @@
+Type: Sentry.Internal.Extensions.PEDebugImageData
+
+Method: System.String get_Type()
+
+Disassembly:
+	0x0519F014 ADD X8, X8, X9, 0x4, LSL
+	0x0519F018 ADD X0, X8, 0x138
+	0x0519F01C LDP X8, X1, [X0]
+	0x0519F020 MOV X0, X23
+	0x0519F024 BLR X8
+	0x0519F028 TBZ X0, 0x0, 0x519F110
+	0x0519F02C LDR X8, [X23]
+	0x0519F030 LDR X1, [X28]
+	0x0519F034 LDRH W9, [X8 + 0x12E]
+	0x0519F038 CBZ X9, 0x519F05C
+	0x0519F03C LDR X10, [X8 + 0xB0]
+	0x0519F040 ADD X10, X10, 0x8
+	0x0519F044 LDUR X11, [X10 - 0x8]
+	0x0519F048 CMP X11, X1
+	0x0519F04C B.EQ 0x519F06C
+	0x0519F050 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x1292B12]
+	005 Move X20, [0xE91290]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xE91290]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+2834], W8
+	014 Move X0, [X20]
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Return X0
+
+Method: System.String get_DebugId()
+
+Disassembly:
+	0x0519F054 ADD X10, X10, 0x10
+	0x0519F058 B.NE 0x519F044
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_DebugId(System.String value)
+
+Disassembly:
+	0x0519F05C MOV X0, X23
+	0x0519F060 MOV W2, W31
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_DebugChecksum()
+
+Disassembly:
+	0x0519F064 BL 0x25F4600
+	0x0519F068 B 0x519F078
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_DebugChecksum(System.String value)
+
+Disassembly:
+	0x0519F06C LDRSW X9, [X10]
+	0x0519F070 ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_DebugFile()
+
+Disassembly:
+	0x0519F074 ADD X0, X8, 0x138
+	0x0519F078 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_DebugFile(System.String value)
+
+Disassembly:
+	0x0519F07C MOV X0, X23
+	0x0519F080 BLR X8
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_CodeId()
+
+Disassembly:
+	0x0519F084 MOV X25, X0
+	0x0519F088 CBZ X0, 0x519F180
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_CodeId(System.String value)
+
+Disassembly:
+	0x0519F08C LDR X0, [X25 + 0x10]
+	0x0519F090 LDR X1, [X20]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0519F00C B 0x519F01C
+	0x0519F010 LDRSW X9, [X10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

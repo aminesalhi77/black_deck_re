@@ -1,0 +1,52 @@
+Type: BlackDeck.Data.DataHandlerGuildWarUpdateDailyRewards+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A97BA8 BL 0x259CE10
+	0x02A97BAC ADRP X0, 0x352F000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__0(BlackDeck.Data.DataModelGuildWarDailyReward d)
+
+Disassembly:
+	0x02A97BF8 LDR X1, [X19]
+	0x02A97BFC MOV X19, X0
+	0x02A97C00 BL 0x3A0FFF8
+	0x02A97C04 CBZ X22, 0x2A98008
+	0x02A97C08 ADRP X8, 0x352F000
+	0x02A97C0C LDR X8, [X8 + 0xA80]
+	0x02A97C10 ADRP X27, 0x352F000
+	0x02A97C14 ADRP X28, 0x352B000
+	0x02A97C18 LDR X27, [X27 + 0xA70]
+	0x02A97C1C LDR X28, [X28 + 0xE60]
+	0x02A97C20 LDR X1, [X8]
+	0x02A97C24 ADRP X26, 0x352E000
+	0x02A97C28 LDR X26, [X26 + 0xD80]
+	0x02A97C2C ADD X8, X31, 0x20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {19}
+	005 Move X8, [X0+16]
+	006 Compare X8, 0
+	007 JumpIfEqual {19}
+	008 Move X0, [X8+16]
+	009 Move X19, [X1+16]
+	010 Move X1, X31
+	011 Call ObscuredString.op_Implicit, X0
+	012 Move X1, X0
+	013 Move X0, X19
+	014 Move X2, X31
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Call ObscuredString.op_Equality, X0, X1
+	018 Return X0
+	019 Call 0x25A10A4
+

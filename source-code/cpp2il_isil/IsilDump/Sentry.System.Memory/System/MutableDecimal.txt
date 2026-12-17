@@ -1,0 +1,26 @@
+Type: System.MutableDecimal
+
+Method: System.Boolean get_IsNegative()
+
+Disassembly:
+	0x050B28F0 SUB W20, W24, 0x4
+	0x050B28F4 CBNZ W8, 0x50B28FC
+	0x050B28F8 BL 0x259CF84
+
+ISIL:
+	001 Move W8, [X0]
+	002 Move W0, W8
+	003 ShiftRight W0, 31
+	004 And W0, W0, 0x7FFFFFFF
+	005 Return X0
+
+Method: System.Int32 get_Scale()
+
+Disassembly:
+	0x050B28FC ADD X8, X23, W22, SXTW
+	0x050B2900 LDRB W9, [X8 + 0x2]
+
+ISIL:
+	001 Move W0, [X0+2]
+	002 Return X0
+

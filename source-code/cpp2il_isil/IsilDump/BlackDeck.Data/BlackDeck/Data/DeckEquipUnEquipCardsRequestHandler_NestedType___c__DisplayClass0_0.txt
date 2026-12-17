@@ -1,0 +1,57 @@
+Type: BlackDeck.Data.DeckEquipUnEquipCardsRequestHandler+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A662B4 MOV X0, X22
+	0x02A662B8 BLR X8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: BlackDeck.IDeckCard <HandleRequest>b__0(System.String cardId)
+
+Disassembly:
+	0x02A66304 BL 0x259D0A4
+	0x02A66308 BL 0x259D0A4
+	0x02A6630C MOV X0, X21
+	0x02A66310 BL 0x259D09C
+	0x02A66314 BL 0x259D0A4
+	0x02A66318 BL 0x259D0A4
+	0x02A6631C BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X2, X31
+	006 Move X30, [X31+16]
+	007 Call DataFeatureCardCollection.GetCard, X0, X1
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: BlackDeck.IDeckCard <HandleRequest>b__1(System.String cardId)
+
+Disassembly:
+	0x02A66320 BL 0x259D0A4
+	0x02A66324 BL 0x259D0A4
+	0x02A66328 BL 0x259D0A4
+	0x02A6632C B 0x2A66360
+	0x02A66330 B 0x2A66394
+	0x02A66334 B 0x2A66394
+	0x02A66338 B 0x2A66394
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X2, X31
+	006 Move X30, [X31+16]
+	007 Call DataFeatureCardCollection.GetCard, X0, X1
+	008 Return X0
+	009 Call 0x25A10A4
+

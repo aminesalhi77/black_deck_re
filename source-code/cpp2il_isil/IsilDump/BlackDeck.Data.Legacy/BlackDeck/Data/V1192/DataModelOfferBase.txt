@@ -1,0 +1,67 @@
+Type: BlackDeck.Data.V1192.DataModelOfferBase
+
+Method: System.String get_id()
+
+Disassembly:
+	0x028F1440 LDUR V0, [X31 + 0x8]
+	0x028F1444 LDUR V1, [X31 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_id(System.String value)
+
+Disassembly:
+	0x028F1448 LDR X8, [X31 + 0x28]
+	0x028F144C STP V0, V1, [X31 + 0x30]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028F1408 LDR X8, [X31 + 0x50]
+	0x028F140C STP V0, V1, [X31 + 0x60]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String id, System.Collections.Generic.List`1<BlackDeck.Data.V1192.DataModelItem> items)
+
+Disassembly:
+	0x028F1410 STR X8, [X31 + 0x80]
+	0x028F1414 CBZ X20, 0x28F152C
+	0x028F1418 LDR X8, [X31 + 0x80]
+	0x028F141C LDP V1, V0, [X31 + 0x60]
+	0x028F1420 STR X8, [X20 + 0x220]
+	0x028F1424 STP V1, V0, [X20 + 0x200]
+	0x028F1428 CBZ X24, 0x28F1530
+	0x028F142C LDR X20, [X19 + 0x18]
+	0x028F1430 LDR X0, [X24 + 0x10]
+	0x028F1434 ADD X8, X31, 0x8
+	0x028F1438 MOV X1, X31
+	0x028F143C BL 0x2695B28
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

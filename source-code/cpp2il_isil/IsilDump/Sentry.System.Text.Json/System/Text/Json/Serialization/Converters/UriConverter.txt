@@ -1,0 +1,86 @@
+Type: System.Text.Json.Serialization.Converters.UriConverter
+
+Method: System.Void Write(System.Text.Json.Utf8JsonWriter writer, System.Uri value, System.Text.Json.JsonSerializerOptions options)
+
+Disassembly:
+	0x0512F9E4 MOV X0, X23
+	0x0512F9E8 BL 0x2682F48
+	0x0512F9EC MOV X0, X20
+	0x0512F9F0 BL 0x259D09C
+	0x0512F9F4 BL 0x22DA5F4
+	0x0512F9F8 STP X30, X21, [X31 - 0x20]!
+	0x0512F9FC STP X20, X19, [X31 + 0x10]
+	0x0512FA00 LDRB W8, [X0 + 0x40]
+	0x0512FA04 CBZ W8, 0x512FA14
+	0x0512FA08 LDP X20, X19, [X31 + 0x10]
+	0x0512FA0C LDP X30, X21, [X31], #0x20
+	0x0512FA10 RET
+	0x0512FA14 MOV X19, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X2, 0
+	004 JumpIfEqual {18}
+	005 Move X19, X1
+	006 Move X0, X2
+	007 Move X1, X31
+	008 Call Uri.get_OriginalString, X0
+	009 Compare X19, 0
+	010 JumpIfEqual {18}
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Move X2, X31
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Call Utf8JsonWriter.WriteStringValue, X0, X1
+	017 Return 
+	018 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0512833C MOV X0, X20
+	0x05128340 MOV X1, X31
+	0x05128344 BL 0x4E209DC
+	0x05128348 LDR X8, [X19]
+	0x0512834C MOV X20, X0
+	0x05128350 MOV X0, X19
+	0x05128354 LDR X9, [X8 + 0x428]
+	0x05128358 LDR X1, [X8 + 0x430]
+	0x0512835C BLR X9
+	0x05128360 MOV X21, X0
+	0x05128364 B 0x5128434
+	0x05128368 ADRP X22, 0xE8D000
+	0x0512836C LDR X22, [X22 + 0xB28]
+	0x05128370 ADRP X8, 0xE96000
+	0x05128374 LDR X0, [X22]
+	0x05128378 LDR X8, [X8 + 0xED8]
+	0x0512837C LDR W9, [X0 + 0xE0]
+	0x05128380 LDR X20, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x13095D8]
+	006 Move X21, [0xF04BD8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xF04BD8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1496], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call JsonConverter`1<Object>..ctor, X0
+	023 Return 
+

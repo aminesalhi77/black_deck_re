@@ -1,0 +1,30 @@
+Type: System.Runtime.InteropServices.ClassInterfaceAttribute
+
+Method: System.Void .ctor(System.Runtime.InteropServices.ClassInterfaceType classInterfaceType)
+
+Disassembly:
+	0x04D1ACC0 ADD X8, X8, W1, 0x3, SXTW
+	0x04D1ACC4 LDR X0, [X8 + 0x20]
+	0x04D1ACC8 LDR X30, [X31], #0x10
+	0x04D1ACCC RET
+	0x04D1ACD0 BL 0x259D0A4
+	0x04D1ACD4 BL 0x259D0AC
+	0x04D1ACD8 LDP X8, X2, [X0 + 0x10]
+	0x04D1ACDC MOV X0, X1
+	0x04D1ACE0 MOV X3, X31
+	0x04D1ACE4 MOV X1, X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

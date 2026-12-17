@@ -1,0 +1,45 @@
+Type: Nakama.Retry
+
+Method: System.Int32 get_JitterBackoff()
+
+Disassembly:
+	0x04EC29CC MOV X1, X19
+	0x04EC29D0 BLR X9
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(System.Int32 expoBackoff, System.Int32 jitterBackoff)
+
+Disassembly:
+	0x04EC29D4 LDP X20, X19, [X31 + 0x90]
+	0x04EC29D8 LDP X22, X21, [X31 + 0x80]
+	0x04EC29DC LDP X24, X23, [X31 + 0x70]
+	0x04EC29E0 LDR X30, [X31 + 0x60]
+	0x04EC29E4 ADD X31, X31, 0xA0
+	0x04EC29E8 RET
+	0x04EC29EC BL 0x259D0A4
+	0x04EC29F0 BL 0x259D0A4
+	0x04EC29F4 MOV X0, X23
+	0x04EC29F8 BL 0x259D09C
+	0x04EC29FC BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+20], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

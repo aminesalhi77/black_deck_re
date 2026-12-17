@@ -1,0 +1,33 @@
+Type: System.Xml.Serialization.XmlMembersMapping
+
+Method: System.Int32 get_Count()
+
+Disassembly:
+	0x05563B30 CBZ X0, 0x5563C70
+	0x05563B34 LDR W8, [X0 + 0x20]
+	0x05563B38 CMP W8, 0x3
+	0x05563B3C B.NE 0x55637E4
+	0x05563B40 LDR X8, [X28]
+	0x05563B44 LDR X1, [X8 + 0x250]
+	0x05563B48 LDR X9, [X8 + 0x248]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+80]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move W0, [X8+24]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Boolean get_HasWrapperElement()
+
+Disassembly:
+	0x05563B4C MOV X0, X28
+	0x05563B50 BLR X9
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+

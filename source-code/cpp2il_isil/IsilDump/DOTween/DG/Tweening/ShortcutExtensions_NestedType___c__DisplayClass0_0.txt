@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033C8AA4 RET
+	0x033C8AA8 BL 0x259D0A4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Single <DOAspect>b__0()
+
+Disassembly:
+	0x033D2AB4 B 0x4724BDC
+	0x033D2AB8 RET
+	0x033D2ABC STP X30, X21, [X31 - 0x20]!
+	0x033D2AC0 STP X20, X19, [X31 + 0x10]
+	0x033D2AC4 CBZ X1, 0x33D2B1C
+	0x033D2AC8 LDR X8, [X1 + 0x148]
+	0x033D2ACC MOV X19, X1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Camera.get_aspect, X0
+	008 Return V0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOAspect>b__1(System.Single x)
+
+Disassembly:
+	0x033D2AD0 CBZ X8, 0x33D2B1C
+	0x033D2AD4 LDR X9, [X8 + 0x18]
+	0x033D2AD8 LDR X0, [X8 + 0x40]
+	0x033D2ADC LDR X1, [X8 + 0x28]
+	0x033D2AE0 LDR X21, [X19 + 0x130]
+	0x033D2AE4 MOV W20, W2
+	0x033D2AE8 BLR X9
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Camera.set_aspect, X0, V0
+	008 Return 
+	009 Call 0x25A10A4
+

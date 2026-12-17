@@ -1,0 +1,45 @@
+Type: Nakama.ApiValidatePurchaseGoogleRequest
+
+Method: System.Boolean get_Persist()
+
+Disassembly:
+	0x04EA2574 MOV W5, W26
+	0x04EA2578 MOV X6, X27
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Persist(System.Boolean value)
+
+Disassembly:
+	0x04EA257C MOV X7, X25
+	0x04EA2580 STR X9, [X31]
+	0x04EA2584 BLR X8
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.String get_Purchase()
+
+Disassembly:
+	0x04EA2588 CBZ X0, 0x4EA26E0
+	0x04EA258C ADRP X8, 0x1127000
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Purchase(System.String value)
+
+Disassembly:
+	0x04EA2590 LDR X8, [X8 + 0xEA8]
+	0x04EA2594 LDR X1, [X8]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

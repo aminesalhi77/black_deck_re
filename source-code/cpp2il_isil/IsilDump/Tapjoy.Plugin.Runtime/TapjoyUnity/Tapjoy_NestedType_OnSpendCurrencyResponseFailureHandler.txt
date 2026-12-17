@@ -1,0 +1,150 @@
+Type: TapjoyUnity.Tapjoy+OnSpendCurrencyResponseFailureHandler
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x0573F154 LDRB W8, [X26 + 0xD3A]
+	0x0573F158 LDR X25, [X25 + 0x580]
+	0x0573F15C MOV X19, X6
+	0x0573F160 MOV X20, X5
+	0x0573F164 MOV X22, X3
+	0x0573F168 MOV X23, X2
+	0x0573F16C MOV X24, X1
+	0x0573F170 MOV X21, X0
+	0x0573F174 TBNZ X8, 0x0, 0x573F18C
+	0x0573F178 ADRP X0, 0x877000
+	0x0573F17C LDR X0, [X0 + 0x580]
+	0x0573F180 BL 0x259CE10
+	0x0573F184 MOVZ W8, 0x1
+	0x0573F188 STRB W8, [X26 + 0xD3A]
+	0x0573F18C LDR X0, [X25]
+	0x0573F190 ADD X1, X31, 0x3C
+	0x0573F194 STP X31, X31, [X31 + 0x20]
+	0x0573F198 STP X24, X23, [X31 + 0x8]
+	0x0573F19C STR X22, [X31 + 0x18]
+	0x0573F1A0 BL 0x259CF8C
+	0x0573F1A4 STR X0, [X31 + 0x20]
+	0x0573F1A8 ADD X1, X31, 0x8
+	0x0573F1AC MOV X0, X21
+	0x0573F1B0 MOV X2, X20
+	0x0573F1B4 MOV X3, X19
+	0x0573F1B8 BL 0x259CDCC
+	0x0573F1BC LDP X20, X19, [X31 + 0x70]
+	0x0573F1C0 LDP X22, X21, [X31 + 0x60]
+	0x0573F1C4 LDP X24, X23, [X31 + 0x50]
+	0x0573F1C8 LDP X26, X25, [X31 + 0x40]
+	0x0573F1CC LDR X30, [X31 + 0x30]
+	0x0573F1D0 ADD X31, X31, 0x80
+	0x0573F1D4 RET
+	0x0573F1D8 MOV X0, X1
+	0x0573F1DC MOV X1, X31
+	0x0573F1E0 B 0x259CDD0
+	0x0573F1E4 STR X30, [X31 - 0x30]!
+	0x0573F1E8 STP X22, X21, [X31 + 0x10]
+	0x0573F1EC STP X20, X19, [X31 + 0x20]
+	0x0573F1F0 LDR X8, [X2 + 0x8]
+	0x0573F1F4 MOV X19, X0
+	0x0573F1F8 STR X2, [X0 + 0x28]
+	0x0573F1FC MOV X20, X2
+	0x0573F200 STR X8, [X0 + 0x10]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X2+8]
+	007 Move X19, X0
+	008 Move [X0+40], X2
+	009 Move X21, X2
+	010 Move [X0+16], X8
+	011 Move [X0+32], X1
+	012 Move X20, X1
+	013 Call 0x25A0DBC
+	014 Move W22, [X21+82]
+	015 Move X0, X21
+	016 Move [X19+64], X19
+	017 Call 0x25A0F0C
+	018 Move TEMP, X0
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfNotEqual {24}
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Add X8, X8, 1900
+	024 Compare W22, 0
+	025 Invalid "Jump target not found in method."
+	026 Compare X20, 0
+	027 Invalid "Jump target not found in method."
+	028 Move X8, [X19+16]
+	029 Move X9, [X19+32]
+	030 Move [X19+24], X8
+	031 Move [X19+64], X9
+	032 Add X8, X8, 1868
+	033 Move [X19+24], X8
+	034 Add X8, X8, 1796
+	035 Move [X19+56], X8
+	036 Move X20, [X31+32]
+	037 Move X19, [X31+40]
+	038 Move X22, [X31+16]
+	039 Move X21, [X31+24]
+	040 Move X30, [X31+48]
+	041 Return 
+	042 Add X1, X1, 3928
+	043 Move X0, X31
+	044 Call 0x25A10C0
+	045 Move X1, X31
+	046 Call 0x25A0F74
+
+Method: System.Void Invoke(System.String errorMessage)
+
+Disassembly:
+	0x0573F204 STR X1, [X0 + 0x20]!
+	0x0573F208 MOV X21, X1
+	0x0573F20C BL 0x259CDBC
+	0x0573F210 LDRB W22, [X20 + 0x52]
+	0x0573F214 MOV X0, X20
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X3, [X0+24]
+	003 Move X2, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X3
+
+Method: System.IAsyncResult BeginInvoke(System.String errorMessage, System.AsyncCallback callback, System.Object object)
+
+Disassembly:
+	0x0573F218 STR X19, [X19 + 0x40]
+	0x0573F21C BL 0x259CF0C
+	0x0573F220 TBZ X0, 0x0, 0x573F238
+	0x0573F224 CMP W22, 0x1
+	0x0573F228 B.NE 0x573F240
+	0x0573F22C ADRP X8, 0xFFFFFFFFFCE0A000
+	0x0573F230 ADD X8, X8, 0xD14
+	0x0573F234 B 0x573F2B4
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move [X31], X1
+	005 Add X1, X31, 0
+	006 Call 0x25A0DCC
+	007 Move X30, [X31+16]
+	008 Add X31, X31, 32
+	009 Return X0
+
+Method: System.Void EndInvoke(System.IAsyncResult result)
+
+Disassembly:
+	0x0573F238 CBZ W22, 0x573F254
+	0x0573F23C CBZ X21, 0x573F2D4
+	0x0573F240 LDR X8, [X19 + 0x10]
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call 0x25A0DD0
+	004 Return 
+

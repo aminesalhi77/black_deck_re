@@ -1,0 +1,78 @@
+Type: Unity.Properties.ArrayPropertyBag`1
+
+Method: Unity.Properties.InstantiationKind get_InstantiationKind()
+
+Disassembly:
+	0x04945B9C LDR X8, [X8 + 0xC0]
+	0x04945BA0 LDR X1, [X8]
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: TElement[] InstantiateWithCount(System.Int32 count)
+
+Disassembly:
+	0x04945BA4 LDRB W8, [X1 + 0x135]
+	0x04945BA8 TBNZ X8, 0x0, 0x4945BB8
+	0x04945BAC MOV X0, X1
+	0x04945BB0 BL 0x25F44FC
+	0x04945BB4 MOV X1, X0
+	0x04945BB8 CBZ X20, 0x4945C78
+	0x04945BBC LDR X8, [X20]
+	0x04945BC0 LDRH W9, [X8 + 0x12E]
+	0x04945BC4 CBZ X9, 0x4945BE8
+	0x04945BC8 LDR X10, [X8 + 0xB0]
+	0x04945BCC ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X2+32]
+	004 Move W19, W1
+	005 Move X8, [X8+192]
+	006 Move X0, [X8]
+	007 Move W8, [X0+309]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {13}
+	012 Call 0x25F84FC
+	013 Move W1, W19
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Call 0x25A0EF4
+	017 Return X0
+
+Method: TElement[] Instantiate()
+
+Disassembly:
+	0x04945BD0 LDUR X11, [X10 - 0x8]
+	0x04945BD4 CMP X11, X1
+	0x04945BD8 B.EQ 0x4945BF8
+	0x04945BDC SUBS X9, X9, 0x1
+	0x04945BE0 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move X8, [X8+192]
+	003 Move X0, [X8+16]
+	004 Move X1, [X0]
+	005 CallNoReturn X1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04945BE4 B.NE 0x4945BD0
+	0x04945BE8 MOV X0, X20
+	0x04945BEC MOV W2, W31
+	0x04945BF0 BL 0x25F4600
+	0x04945BF4 B 0x4945C04
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move X8, [X8+192]
+	003 Move X1, [X8+24]
+	004 Move X2, [X1]
+	005 CallNoReturn X2
+

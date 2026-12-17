@@ -1,0 +1,34 @@
+Type: SRDebugger.Profiler.ProfilerLateUpdateListener
+
+Method: System.Void LateUpdate()
+
+Disassembly:
+	0x052336E4 ADRP X19, 0xDFC000
+	0x052336E8 LDRB W8, [X20 + 0xF9F]
+	0x052336EC LDR X19, [X19 + 0x618]
+	0x052336F0 TBNZ X8, 0x0, 0x5233720
+	0x052336F4 ADRP X0, 0xDFC000
+	0x052336F8 LDR X0, [X0 + 0xF38]
+	0x052336FC BL 0x259CE10
+
+ISIL:
+	001 Move X8, [X0+32]
+	002 Compare X8, 0
+	003 JumpIfEqual {8}
+	004 Move X2, [X8+24]
+	005 Move X0, [X8+64]
+	006 Move X1, [X8+40]
+	007 CallNoReturn X2
+	008 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05233700 ADRP X0, 0xD83000
+	0x05233704 LDR X0, [X0 + 0xB88]
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

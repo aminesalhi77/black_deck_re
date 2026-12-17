@@ -1,0 +1,65 @@
+Type: UnityEngine.AddressableAssets.AddressablesImpl+<>c__DisplayClass91_0`1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04220B80 CBZ W8, 0x4220E78
+	0x04220B84 MOV X0, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle`1<System.Collections.Generic.IList`1<TObject>> <LoadAssetsWithChain>b__0(UnityEngine.ResourceManagement.AsyncOperations.AsyncOperationHandle op2)
+
+Disassembly:
+	0x04220B88 STR X23, [X0 + 0x20]!
+	0x04220B8C MOV X1, X23
+	0x04220B90 BL 0x259CDBC
+	0x04220B94 LDR X8, [X21 + 0x18]
+	0x04220B98 STR X8, [X31 + 0x38]
+	0x04220B9C CBZ X8, 0x4220BD4
+	0x04220BA0 LDR X0, [X31 + 0x38]
+	0x04220BA4 CBZ X0, 0x4220E88
+	0x04220BA8 LDR X8, [X0]
+	0x04220BAC LDP X9, X1, [X8 + 0x168]
+	0x04220BB0 BLR X9
+	0x04220BB4 MOV X23, X0
+	0x04220BB8 CBZ X0, 0x4220BD8
+	0x04220BBC LDR X8, [X19]
+	0x04220BC0 MOV X0, X23
+	0x04220BC4 LDR X1, [X8 + 0x40]
+	0x04220BC8 BL 0x259CF88
+	0x04220BCC CBNZ X0, 0x4220BD8
+	0x04220BD0 B 0x4220E7C
+	0x04220BD4 MOV X23, X31
+	0x04220BD8 LDR W8, [X19 + 0x18]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move [X31+40], X19
+	004 Move X9, X0
+	005 Move X0, [X0+16]
+	006 Compare X0, 0
+	007 JumpIfEqual {25}
+	008 Move X19, X8
+	009 Move X8, [X2+32]
+	010 Move W3, [X9+40]
+	011 Move X1, [X9+24]
+	012 Move X2, [X9+32]
+	013 Move X8, [X8+192]
+	014 Move X4, [X8+16]
+	015 Add X8, X31, 8
+	016 Call 0x3812DA4, X0, X1, X2, X3
+	017 Move X8, [X31+24]
+	018 NotImplemented "Instruction LDUR not yet implemented."
+	019 Move [X19+16], X8
+	020 Move [X19], V0
+	021 Move X30, [X31+32]
+	022 Move X19, [X31+40]
+	023 Add X31, X31, 48
+	024 Return X0
+	025 Call 0x25A10A4
+

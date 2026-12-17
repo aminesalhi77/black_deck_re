@@ -1,0 +1,68 @@
+Type: BlackDeck.UI.FragmentSummonFilterCardPopUp+FilterChanges
+
+Method: System.Void .ctor(System.ValueTuple`2<System.Int32, System.Int32> quantityValues, BlackDeck.ConfigEnums+RarityType rarityType, BlackDeck.ConfigEnums+CardTypes cardType, BlackDeck.ConfigEnums+FractionType fraction, System.Int32 tribe)
+
+Disassembly:
+	0x02F7F7BC CBZ X0, 0x2F7F8B0
+	0x02F7F7C0 LDR X8, [X0]
+	0x02F7F7C4 LDR X9, [X8 + 0x208]
+	0x02F7F7C8 LDR X1, [X8 + 0x210]
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], W2
+	003 Move [X0+12], W3
+	004 Move [X0+16], W4
+	005 Move [X0+20], W5
+	006 Return 
+
+Method: System.ValueTuple`2<System.Int32, System.Int32> get_QuantityValues()
+
+Disassembly:
+	0x02F7F928 B.NE 0x2F7F914
+	0x02F7F92C MOVZ W2, 0xE
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+RarityType get_RarityType()
+
+Disassembly:
+	0x02F7F930 MOV X0, X19
+	0x02F7F934 BL 0x25F4600
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+CardTypes get_CardType()
+
+Disassembly:
+	0x02F7F938 B 0x2F7F94C
+	0x02F7F93C LDR W9, [X10]
+
+ISIL:
+	001 Move W0, [X0+12]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+FractionType get_Fraction()
+
+Disassembly:
+	0x02F7F940 ADD W9, W9, 0xE
+	0x02F7F944 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Tribe()
+
+Disassembly:
+	0x02F7F948 ADD X0, X8, 0x138
+	0x02F7F94C LDP X8, X7, [X0]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+

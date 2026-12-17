@@ -1,0 +1,11 @@
+namespace System.Net.NetworkInformation;
+
+internal enum AixIoctlRequest
+{
+	SIOCGSIZIFCONF = 1074030954,
+	SIOCGIFCONF = 3222300997,
+	SIOCGIFFLAGS = 3223873809,
+	SIOCGIFNETMASK = 3223873829,
+	SIOCGIFMTU = 3223873878,
+}
+

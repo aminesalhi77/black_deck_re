@@ -1,0 +1,165 @@
+Type: BlackDeck.Network.NetworkBackendResult
+
+Method: BlackDeck.NetworkCode get_Code()
+
+Disassembly:
+	0x03386E50 BL 0x259CE10
+	0x03386E54 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_Code(BlackDeck.NetworkCode value)
+
+Disassembly:
+	0x03386E58 STRB W8, [X20 + 0xF34]
+	0x03386E5C LDR X19, [X19 + 0x8]
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Boolean get_IsOk()
+
+Disassembly:
+	0x03386E60 CBZ X19, 0x3386F00
+	0x03386E64 ADRP X10, 0x2C36000
+	0x03386E68 LDR X8, [X19]
+	0x03386E6C LDR X10, [X10 + 0x5F8]
+
+ISIL:
+	001 Move W8, [X0+32]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Void OnDeserializingMethod(System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x03386E70 LDRH W9, [X8 + 0x12E]
+	0x03386E74 LDR X1, [X10]
+	0x03386E78 CBZ X9, 0x3386E9C
+	0x03386E7C LDR X10, [X8 + 0xB0]
+	0x03386E80 ADD X10, X10, 0x8
+	0x03386E84 LDUR X11, [X10 - 0x8]
+	0x03386E88 CMP X11, X1
+	0x03386E8C B.EQ 0x3386EAC
+	0x03386E90 SUBS X9, X9, 0x1
+	0x03386E94 ADD X10, X10, 0x10
+	0x03386E98 B.NE 0x3386E84
+	0x03386E9C MOVZ W2, 0x2
+	0x03386EA0 MOV X0, X19
+	0x03386EA4 BL 0x25F4600
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move W8, 1
+	005 Move [X31+12], W8
+	006 Move X19, X0
+	007 Move X0, [X0+24]
+	008 Add X1, X31, 12
+	009 Move X2, X31
+	010 Call Int32.TryParse, X0, X1
+	011 Move W8, [X31+12]
+	012 Move [X19+32], W8
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Add X31, X31, 32
+	016 Return 
+
+Method: System.Void OnSerializingMethod(System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x03386EA8 B 0x3386EBC
+	0x03386EAC LDR W9, [X10]
+	0x03386EB0 ADD W9, W9, 0x2
+	0x03386EB4 ADD X8, X8, W9, 0x4, SXTW
+	0x03386EB8 ADD X0, X8, 0x138
+	0x03386EBC LDP X8, X1, [X0]
+	0x03386EC0 MOV X0, X19
+	0x03386EC4 BLR X8
+	0x03386EC8 B 0x3386F00
+	0x03386ECC STR W31, [X19]
+	0x03386ED0 LDR V0, [X31 + 0x4]
+	0x03386ED4 ADD X0, X19, 0x30
+	0x03386ED8 STR V0, [X19 + 0x3]
+	0x03386EDC MOV X1, X31
+	0x03386EE0 BL 0x259CDBC
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move W8, [X0+32]
+	005 Move X19, X0
+	006 Add X0, X31, 12
+	007 Move X1, X31
+	008 Move [X31+12], W8
+	009 Call Int32.ToString, X0
+	010 Move [X19+24], X0
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0DBC
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Add X31, X31, 32
+	017 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0337AFFC LDR S0, [X20 + 0x38]
+	0x0337B000 LDR S1, [X19 + 0x38]
+	0x0337B004 FCMP S0, S1
+	0x0337B008 B.NE 0x337B020
+	0x0337B00C LDR W8, [X20 + 0x3C]
+	0x0337B010 LDR W9, [X19 + 0x3C]
+	0x0337B014 CMP W8, W9
+	0x0337B018 CSET W0, EQ
+	0x0337B01C B 0x337B024
+	0x0337B020 MOV W0, W31
+	0x0337B024 LDP X20, X19, [X31 + 0x20]
+	0x0337B028 LDP X22, X21, [X31 + 0x10]
+	0x0337B02C LDR X30, [X31], #0x30
+	0x0337B030 RET
+	0x0337B034 MOV X0, X19
+	0x0337B038 BL 0x259D440
+	0x0337B03C LDR S0, [X0 + 0x38]
+	0x0337B040 FMOV S1, 1
+	0x0337B044 FCMP S0, S1
+	0x0337B048 B.PL 0x337B054
+	0x0337B04C MOVZ W8, 0x3F800000
+	0x0337B050 STR W8, [X0 + 0x38]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x30AD881]
+	006 Move X21, [0x2C41400]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2C41400]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2177], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move [X0+24], X1
+	019 Call 0x25A0DBC
+	020 Move X0, X19
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X1, X31
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Call Object..ctor, X0
+	027 Return 
+

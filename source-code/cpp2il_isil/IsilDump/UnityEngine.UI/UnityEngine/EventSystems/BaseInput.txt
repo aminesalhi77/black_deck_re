@@ -1,0 +1,226 @@
+Type: UnityEngine.EventSystems.BaseInput
+
+Method: System.String get_compositionString()
+
+Disassembly:
+	0x05C06588 MOV X1, X23
+	0x05C0658C BL 0x259CDBC
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_compositionString
+	003 Return X0
+
+Method: UnityEngine.IMECompositionMode get_imeCompositionMode()
+
+Disassembly:
+	0x05C06590 STR S8, [X24 + 0xEC]
+	0x05C06594 LDR X0, [X26]
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_imeCompositionMode
+	003 Return X0
+
+Method: System.Void set_imeCompositionMode(UnityEngine.IMECompositionMode value)
+
+Disassembly:
+	0x05C06598 LDR W8, [X0 + 0xE0]
+	0x05C0659C CBNZ W8, 0x5C065A4
+	0x05C065A0 BL 0x259CF84
+
+ISIL:
+	001 Move W0, W1
+	002 Move X1, X31
+	003 Call Input.set_imeCompositionMode, X0
+	004 Return 
+
+Method: UnityEngine.Vector2 get_compositionCursorPos()
+
+Disassembly:
+	0x05C065A4 ADRP X8, 0x45E000
+	0x05C065A8 LDR X8, [X8 + 0x9A0]
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_compositionCursorPos
+	003 Return X0
+
+Method: System.Void set_compositionCursorPos(UnityEngine.Vector2 value)
+
+Disassembly:
+	0x05C065AC MOV X0, X21
+	0x05C065B0 LDR X1, [X8]
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.set_compositionCursorPos, X0
+	003 Return 
+
+Method: System.Boolean get_mousePresent()
+
+Disassembly:
+	0x05C065B4 BL 0x36B486C
+	0x05C065B8 MOV X23, X19
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_mousePresent
+	003 Return X0
+
+Method: System.Boolean GetMouseButtonDown(System.Int32 button)
+
+Disassembly:
+	0x05C065BC STR X0, [X23 + 0x40]!
+	0x05C065C0 MOV X1, X0
+	0x05C065C4 MOV X0, X23
+
+ISIL:
+	001 Move W0, W1
+	002 Move X1, X31
+	003 Call Input.GetMouseButtonDown, X0
+	004 Return X0
+
+Method: System.Boolean GetMouseButtonUp(System.Int32 button)
+
+Disassembly:
+	0x05C065C8 BL 0x259CDBC
+	0x05C065CC LDR X0, [X27]
+	0x05C065D0 LDR X24, [X23]
+
+ISIL:
+	001 Move W0, W1
+	002 Move X1, X31
+	003 Call Input.GetMouseButtonUp, X0
+	004 Return X0
+
+Method: System.Boolean GetMouseButton(System.Int32 button)
+
+Disassembly:
+	0x05C065D4 LDR W8, [X0 + 0xE0]
+	0x05C065D8 CBNZ W8, 0x5C065E0
+	0x05C065DC BL 0x259CF84
+
+ISIL:
+	001 Move W0, W1
+	002 Move X1, X31
+	003 Call Input.GetMouseButton, X0
+	004 Return X0
+
+Method: UnityEngine.Vector2 get_mousePosition()
+
+Disassembly:
+	0x05C065E0 MOV X0, X24
+	0x05C065E4 MOV X1, X31
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_mousePosition
+	003 Return X0
+
+Method: UnityEngine.Vector2 get_mouseScrollDelta()
+
+Disassembly:
+	0x05C065E8 MOV X2, X31
+	0x05C065EC BL 0x59D7DBC
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_mouseScrollDelta
+	003 Return X0
+
+Method: System.Boolean get_touchSupported()
+
+Disassembly:
+	0x05C065F0 TBZ X0, 0x0, 0x5C0665C
+	0x05C065F4 LDR X0, [X26]
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_touchSupported
+	003 Return X0
+
+Method: System.Int32 get_touchCount()
+
+Disassembly:
+	0x05C065F8 LDR X23, [X23]
+	0x05C065FC LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move X0, X31
+	002 Call Input.get_touchCount
+	003 Return X0
+
+Method: UnityEngine.Touch GetTouch(System.Int32 index)
+
+Disassembly:
+	0x05C06600 CBNZ W8, 0x5C06608
+	0x05C06604 BL 0x259CF84
+	0x05C06608 ADRP X24, 0x832000
+	0x05C0660C LDRB W8, [X24 + 0xDA8]
+	0x05C06610 CBNZ W8, 0x5C06628
+	0x05C06614 ADRP X0, 0x3ED000
+	0x05C06618 LDR X0, [X0 + 0x928]
+	0x05C0661C BL 0x259CE10
+	0x05C06620 MOVZ W8, 0x1
+	0x05C06624 STRB W8, [X24 + 0xDA8]
+	0x05C06628 LDR X0, [X26]
+	0x05C0662C LDR W8, [X0 + 0xE0]
+	0x05C06630 CBNZ W8, 0x5C0663C
+	0x05C06634 BL 0x259CF84
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+80], X30
+	003 Move [X31+88], X19
+	004 Move W0, W1
+	005 Move X19, X8
+	006 Add X8, X31, 8
+	007 Move X1, X31
+	008 Call Input.GetTouch, X0
+	009 Add X1, X31, 8
+	010 Move W2, 68
+	011 Move X0, X19
+	012 Call 0x5C74370
+	013 Move X30, [X31+80]
+	014 Move X19, [X31+88]
+	015 Add X31, X31, 96
+	016 Return X0
+
+Method: System.Single GetAxisRaw(System.String axisName)
+
+Disassembly:
+	0x05C06638 LDR X0, [X26]
+	0x05C0663C ADRP X9, 0x45E000
+	0x05C06640 LDR X8, [X0 + 0xB8]
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call Input.GetAxisRaw, X0
+	004 Return V0
+
+Method: System.Boolean GetButtonDown(System.String buttonName)
+
+Disassembly:
+	0x05C06644 LDR X9, [X9 + 0x998]
+	0x05C06648 MOV X0, X23
+	0x05C0664C MOV X1, X19
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call Input.GetButtonDown, X0
+	004 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05C06650 LDR X2, [X8 + 0x30]
+	0x05C06654 LDR X3, [X9]
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

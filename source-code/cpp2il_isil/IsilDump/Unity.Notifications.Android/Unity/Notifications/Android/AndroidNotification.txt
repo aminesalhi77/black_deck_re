@@ -1,0 +1,769 @@
+Type: Unity.Notifications.Android.AndroidNotification
+
+Method: System.String get_Title()
+
+Disassembly:
+	0x05867B54 MOV X19, X1
+	0x05867B58 MOV X20, X0
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Void set_Title(System.String value)
+
+Disassembly:
+	0x05867B5C TBNZ X8, 0x0, 0x5867B8C
+	0x05867B60 ADRP X0, 0x7E8000
+
+ISIL:
+	001 Move [X0], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Text()
+
+Disassembly:
+	0x05867B64 LDR X0, [X0 + 0xD68]
+	0x05867B68 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.Void set_Text(System.String value)
+
+Disassembly:
+	0x05867B6C ADRP X0, 0x74E000
+	0x05867B70 LDR X0, [X0 + 0xB78]
+
+ISIL:
+	001 Move [X0+8], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_SmallIcon()
+
+Disassembly:
+	0x05867B74 BL 0x259CE10
+	0x05867B78 ADRP X0, 0x74F000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_SmallIcon(System.String value)
+
+Disassembly:
+	0x05867B7C LDR X0, [X0 + 0x50]
+	0x05867B80 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.DateTime get_FireTime()
+
+Disassembly:
+	0x05867B84 MOVZ W8, 0x1
+	0x05867B88 STRB W8, [X24 + 0x81E]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_FireTime(System.DateTime value)
+
+Disassembly:
+	0x05867B8C LDR X0, [X21]
+	0x05867B90 LDR X20, [X20 + 0x8]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Nullable`1<System.TimeSpan> get_RepeatInterval()
+
+Disassembly:
+	0x05867B94 MOVZ W1, 0x2
+	0x05867B98 BL 0x259CEF4
+	0x05867B9C CBZ X0, 0x5867C64
+	0x05867BA0 MOV X21, X0
+	0x05867BA4 CBZ X22, 0x5867BBC
+	0x05867BA8 LDR X8, [X21]
+	0x05867BAC MOV X0, X22
+	0x05867BB0 LDR X1, [X8 + 0x40]
+	0x05867BB4 BL 0x259CF88
+	0x05867BB8 CBZ X0, 0x5867C68
+	0x05867BBC LDR W8, [X21 + 0x18]
+	0x05867BC0 CBZ W8, 0x5867C60
+	0x05867BC4 ADRP X24, 0x74E000
+	0x05867BC8 LDR X24, [X24 + 0xB78]
+	0x05867BCC MOV X0, X21
+	0x05867BD0 STR X22, [X0 + 0x20]!
+	0x05867BD4 MOV X1, X22
+	0x05867BD8 AND W23, W23, 0x1
+	0x05867BDC BL 0x259CDBC
+	0x05867BE0 LDR X0, [X24]
+	0x05867BE4 ADD X1, X31, 0xC
+	0x05867BE8 STRB W23, [X31 + 0xC]
+	0x05867BEC BL 0x259CF8C
+	0x05867BF0 MOV X22, X0
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0xBCE7EB]
+	007 Move X20, [0x77F318]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x77F318]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+2027], W8
+	017 Move X1, [X19+112]
+	018 Move X2, [X20]
+	019 Add X0, X31, 0
+	020 Move [X31], X31
+	021 Move [X31+8], X31
+	022 Call Nullable`1<TimeSpan>..ctor, X0, X1
+	023 Move X0, [X31]
+	024 Move X1, [X31+8]
+	025 Move X20, [X31+32]
+	026 Move X19, [X31+40]
+	027 Move X30, [X31+16]
+	028 Move X21, [X31+24]
+	029 Add X31, X31, 48
+	030 Return X0
+
+Method: System.Void set_RepeatInterval(System.Nullable`1<System.TimeSpan> value)
+
+Disassembly:
+	0x05867BF4 CBZ X0, 0x5867C0C
+	0x05867BF8 LDR X8, [X21]
+	0x05867BFC MOV X0, X22
+	0x05867C00 LDR X1, [X8 + 0x40]
+	0x05867C04 BL 0x259CF88
+	0x05867C08 CBZ X0, 0x5867C68
+	0x05867C0C LDR W8, [X21 + 0x18]
+	0x05867C10 CMP W8, 0x1
+	0x05867C14 B.LS 0x5867C60
+	0x05867C18 MOV X0, X21
+	0x05867C1C STR X22, [X0 + 0x28]!
+	0x05867C20 MOV X1, X22
+	0x05867C24 BL 0x259CDBC
+	0x05867C28 CBZ X19, 0x5867C64
+	0x05867C2C ADRP X8, 0x7E8000
+	0x05867C30 LDR X8, [X8 + 0xD68]
+	0x05867C34 MOV X0, X19
+	0x05867C38 MOV X1, X20
+	0x05867C3C MOV X2, X21
+	0x05867C40 LDR X3, [X8]
+	0x05867C44 BL 0x381240C
+	0x05867C48 LDP X20, X19, [X31 + 0x30]
+	0x05867C4C LDP X22, X21, [X31 + 0x20]
+	0x05867C50 LDP X24, X23, [X31 + 0x10]
+	0x05867C54 AND W0, W0, 0x1
+	0x05867C58 LDR X30, [X31], #0x40
+	0x05867C5C RET
+	0x05867C60 BL 0x259D0AC
+	0x05867C64 BL 0x259D0A4
+	0x05867C68 BL 0x259D0C8
+	0x05867C6C MOV X1, X31
+	0x05867C70 BL 0x259CF74
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0xBCE7EC]
+	007 Move X20, X1
+	008 Move X19, X0
+	009 Move [X31], X1
+	010 Move [X31+8], X2
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {21}
+	015 Move X0, [0x7960E8]
+	016 Call 0x25A0E10
+	017 Move X0, [0x79A6A8]
+	018 Call 0x25A0E10
+	019 Move W8, 1
+	020 Move [X21+2028], W8
+	021 And W31, W20, 255
+	022 Move X8, [0x79A6A8]
+	023 Add X0, X31, 0
+	024 Move X1, [X8]
+	025 Call Nullable`1<TimeSpan>.get_Value, X0
+	026 Move TEMP, 0
+	027 Not TEMP
+	028 Move X0, TEMP
+	029 Call AndroidNotificationExtensions.ToTimeSpan, X0
+	030 Move [X19+112], X0
+	031 Move X20, [X31+32]
+	032 Move X19, [X31+40]
+	033 Move X30, [X31+16]
+	034 Move X21, [X31+24]
+	035 Add X31, X31, 48
+	036 Return 
+
+Method: System.String get_LargeIcon()
+
+Disassembly:
+	0x05867CCC MOVZ W8, 0x1
+	0x05867CD0 STRB W8, [X24 + 0x81F]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_LargeIcon(System.String value)
+
+Disassembly:
+	0x05867CD4 LDR X0, [X21]
+	0x05867CD8 LDR X20, [X20 + 0x8]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: Unity.Notifications.Android.NotificationStyle get_Style()
+
+Disassembly:
+	0x05867CDC MOVZ W1, 0x2
+	0x05867CE0 BL 0x259CEF4
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_Style(Unity.Notifications.Android.NotificationStyle value)
+
+Disassembly:
+	0x05867CE4 CBZ X0, 0x5867DAC
+	0x05867CE8 MOV X21, X0
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.Nullable`1<UnityEngine.Color> get_Color()
+
+Disassembly:
+	0x05867CEC CBZ X22, 0x5867D04
+	0x05867CF0 LDR X8, [X21]
+	0x05867CF4 MOV X0, X22
+	0x05867CF8 LDR X1, [X8 + 0x40]
+	0x05867CFC BL 0x259CF88
+	0x05867D00 CBZ X0, 0x5867DB0
+	0x05867D04 LDR W8, [X21 + 0x18]
+	0x05867D08 CBZ W8, 0x5867DA8
+	0x05867D0C ADRP X24, 0x74E000
+	0x05867D10 LDR X24, [X24 + 0xB78]
+	0x05867D14 MOV X0, X21
+	0x05867D18 STR X22, [X0 + 0x20]!
+	0x05867D1C MOV X1, X22
+	0x05867D20 AND W23, W23, 0x1
+	0x05867D24 BL 0x259CDBC
+	0x05867D28 LDR X0, [X24]
+	0x05867D2C ADD X1, X31, 0xC
+	0x05867D30 STRB W23, [X31 + 0xC]
+	0x05867D34 BL 0x259CF8C
+	0x05867D38 MOV X22, X0
+	0x05867D3C CBZ X0, 0x5867D54
+	0x05867D40 LDR X8, [X21]
+	0x05867D44 MOV X0, X22
+	0x05867D48 LDR X1, [X8 + 0x40]
+	0x05867D4C BL 0x259CF88
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X8
+	007 Move W8, [0xBCE7ED]
+	008 Move X21, [0x788C90]
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x788C90]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+2029], W8
+	018 Move S0, [X20+92]
+	019 Move S1, [X20+96]
+	020 Move S2, [X20+100]
+	021 Move S3, [X20+104]
+	022 Move X1, [X21]
+	023 Move [X19], X31
+	024 Move [X19+8], X31
+	025 Move [X19+16], W31
+	026 Move X0, X19
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X22, [X31+16]
+	030 Move X21, [X31+24]
+	031 Move X30, [X31+48]
+	032 Call Nullable`1<Color>..ctor, X0, X1
+	033 Return X0
+
+Method: System.Void set_Color(System.Nullable`1<UnityEngine.Color> value)
+
+Disassembly:
+	0x05867D50 CBZ X0, 0x5867DB0
+	0x05867D54 LDR W8, [X21 + 0x18]
+	0x05867D58 CMP W8, 0x1
+	0x05867D5C B.LS 0x5867DA8
+	0x05867D60 MOV X0, X21
+	0x05867D64 STR X22, [X0 + 0x28]!
+	0x05867D68 MOV X1, X22
+	0x05867D6C BL 0x259CDBC
+	0x05867D70 CBZ X19, 0x5867DAC
+	0x05867D74 ADRP X8, 0x7E8000
+	0x05867D78 LDR X8, [X8 + 0xD68]
+	0x05867D7C MOV X0, X19
+	0x05867D80 MOV X1, X20
+	0x05867D84 MOV X2, X21
+	0x05867D88 LDR X3, [X8]
+	0x05867D8C BL 0x381240C
+	0x05867D90 LDP X20, X19, [X31 + 0x30]
+	0x05867D94 LDP X22, X21, [X31 + 0x20]
+	0x05867D98 LDP X24, X23, [X31 + 0x10]
+	0x05867D9C AND W0, W0, 0x1
+	0x05867DA0 LDR X30, [X31], #0x40
+	0x05867DA4 RET
+	0x05867DA8 BL 0x259D0AC
+	0x05867DAC BL 0x259D0A4
+	0x05867DB0 BL 0x259D0C8
+	0x05867DB4 MOV X1, X31
+	0x05867DB8 BL 0x259CF74
+	0x05867DBC STR X30, [X31 - 0x40]!
+	0x05867DC0 STP X24, X23, [X31 + 0x10]
+	0x05867DC4 STP X22, X21, [X31 + 0x20]
+	0x05867DC8 STP X20, X19, [X31 + 0x30]
+	0x05867DCC ADRP X24, 0xBCA000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xBCE7EE]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x7887D8]
+	013 Call 0x25A0E10
+	014 Move X0, [0x797B30]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+2030], W8
+	018 Move W8, [X20]
+	019 Compare W8, 0
+	020 JumpIfEqual {25}
+	021 Move X8, [0x797B30]
+	022 Move X0, X20
+	023 Move X1, [X8]
+	024 Call Nullable`1<Color>.get_Value, X0
+	025 Move S3, W31
+	026 Move S2, W31
+	027 Move S1, W31
+	028 Move S0, W31
+	029 Move [X19+92], S0
+	030 Move [X19+100], S1
+	031 Move [X19+100], S2
+	032 Move [X19+108], S3
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+	037 Return 
+
+Method: System.Int32 get_Number()
+
+Disassembly:
+	0x05867DD0 ADRP X21, 0x74F000
+	0x05867DD4 LDRB W8, [X24 + 0x820]
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Void set_Number(System.Int32 value)
+
+Disassembly:
+	0x05867DD8 LDR X21, [X21 + 0x50]
+	0x05867DDC MOV W22, W3
+
+ISIL:
+	001 Move [X0+44], W1
+	002 Return 
+
+Method: System.Boolean get_ShouldAutoCancel()
+
+Disassembly:
+	0x05867DE0 MOV X23, X2
+	0x05867DE4 MOV X19, X1
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_ShouldAutoCancel(System.Boolean value)
+
+Disassembly:
+	0x05867DE8 MOV X20, X0
+	0x05867DEC TBNZ X8, 0x0, 0x5867E1C
+	0x05867DF0 ADRP X0, 0x7E8000
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+48], W8
+	003 Return 
+
+Method: System.Boolean get_UsesStopwatch()
+
+Disassembly:
+	0x05867DF4 LDR X0, [X0 + 0xB98]
+	0x05867DF8 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+49]
+	002 Return X0
+
+Method: System.Void set_UsesStopwatch(System.Boolean value)
+
+Disassembly:
+	0x05867DFC ADRP X0, 0x74F000
+	0x05867E00 LDR X0, [X0 + 0x580]
+	0x05867E04 BL 0x259CE10
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+49], W8
+	003 Return 
+
+Method: System.String get_Group()
+
+Disassembly:
+	0x05867E08 ADRP X0, 0x74F000
+	0x05867E0C LDR X0, [X0 + 0x50]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_Group(System.String value)
+
+Disassembly:
+	0x05867E10 BL 0x259CE10
+	0x05867E14 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_GroupSummary()
+
+Disassembly:
+	0x05867E18 STRB W8, [X24 + 0x820]
+	0x05867E1C LDR X0, [X21]
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_GroupSummary(System.Boolean value)
+
+Disassembly:
+	0x05867E20 LDR X20, [X20 + 0x10]
+	0x05867E24 MOVZ W1, 0x2
+	0x05867E28 BL 0x259CEF4
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+64], W8
+	003 Return 
+
+Method: Unity.Notifications.Android.GroupAlertBehaviours get_GroupAlertBehaviour()
+
+Disassembly:
+	0x05867E2C CBZ X0, 0x5867EEC
+	0x05867E30 MOV X21, X0
+
+ISIL:
+	001 Move W0, [X0+68]
+	002 Return X0
+
+Method: System.Void set_GroupAlertBehaviour(Unity.Notifications.Android.GroupAlertBehaviours value)
+
+Disassembly:
+	0x05867E34 CBZ X23, 0x5867E4C
+	0x05867E38 LDR X8, [X21]
+
+ISIL:
+	001 Move [X0+68], W1
+	002 Return 
+
+Method: System.String get_SortKey()
+
+Disassembly:
+	0x05867E3C MOV X0, X23
+	0x05867E40 LDR X1, [X8 + 0x40]
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_SortKey(System.String value)
+
+Disassembly:
+	0x05867E44 BL 0x259CF88
+	0x05867E48 CBZ X0, 0x5867EF0
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_IntentData()
+
+Disassembly:
+	0x05867E4C LDR W8, [X21 + 0x18]
+	0x05867E50 CBZ W8, 0x5867EE8
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_IntentData(System.String value)
+
+Disassembly:
+	0x05867E54 ADRP X24, 0x74F000
+	0x05867E58 LDR X24, [X24 + 0x580]
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_ShowTimestamp()
+
+Disassembly:
+	0x05867E5C MOV X0, X21
+	0x05867E60 STR X23, [X0 + 0x20]!
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_ShowTimestamp(System.Boolean value)
+
+Disassembly:
+	0x05867E64 MOV X1, X23
+	0x05867E68 BL 0x259CDBC
+	0x05867E6C LDR X0, [X24]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+88], W8
+	003 Return 
+
+Method: System.DateTime get_CustomTimestamp()
+
+Disassembly:
+	0x05867E70 ADD X1, X31, 0xC
+	0x05867E74 STR W22, [X31 + 0xC]
+
+ISIL:
+	001 Move X0, [X0+120]
+	002 Return X0
+
+Method: System.Void set_CustomTimestamp(System.DateTime value)
+
+Disassembly:
+	0x05867E78 BL 0x259CF8C
+	0x05867E7C MOV X22, X0
+	0x05867E80 CBZ X0, 0x5867E98
+	0x05867E84 LDR X8, [X21]
+
+ISIL:
+	001 Move W8, 1
+	002 Move [X0+89], W8
+	003 Move [X0+120], X1
+	004 Return 
+
+Method: System.Boolean get_ShowInForeground()
+
+Disassembly:
+	0x05867E88 MOV X0, X22
+	0x05867E8C LDR X1, [X8 + 0x40]
+	0x05867E90 BL 0x259CF88
+	0x05867E94 CBZ X0, 0x5867EF0
+
+ISIL:
+	001 Move W8, [X0+128]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Void set_ShowInForeground(System.Boolean value)
+
+Disassembly:
+	0x05867E98 LDR W8, [X21 + 0x18]
+	0x05867E9C CMP W8, 0x1
+	0x05867EA0 B.LS 0x5867EE8
+	0x05867EA4 MOV X0, X21
+
+ISIL:
+	001 NotImplemented "Instruction ORN not yet implemented."
+	002 And W8, W8, 1
+	003 Move [X0+128], W8
+	004 Return 
+
+Method: System.Nullable`1<Unity.Notifications.Android.BigPictureStyle> get_BigPicture()
+
+Disassembly:
+	0x05867EA8 STR X22, [X0 + 0x28]!
+	0x05867EAC MOV X1, X22
+	0x05867EB0 BL 0x259CDBC
+	0x05867EB4 CBZ X19, 0x5867EEC
+	0x05867EB8 ADRP X8, 0x7E8000
+	0x05867EBC LDR X8, [X8 + 0xB98]
+	0x05867EC0 MOV X0, X19
+	0x05867EC4 MOV X1, X20
+
+ISIL:
+	001 Move X9, [X0+184]
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 NotImplemented "Instruction LDUR not yet implemented."
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Move [X8+48], X9
+	006 Move [X8+16], V1
+	007 Move [X8+24], V0
+	008 Move [X8], V2
+	009 Return X0
+
+Method: System.Void set_BigPicture(System.Nullable`1<Unity.Notifications.Android.BigPictureStyle> value)
+
+Disassembly:
+	0x05867EC8 MOV X2, X21
+	0x05867ECC LDR X3, [X8]
+	0x05867ED0 BL 0x381259C
+	0x05867ED4 LDP X20, X19, [X31 + 0x30]
+	0x05867ED8 LDP X22, X21, [X31 + 0x20]
+	0x05867EDC LDP X24, X23, [X31 + 0x10]
+	0x05867EE0 LDR X30, [X31], #0x40
+	0x05867EE4 RET
+	0x05867EE8 BL 0x259D0AC
+	0x05867EEC BL 0x259D0A4
+	0x05867EF0 BL 0x259D0C8
+	0x05867EF4 MOV X1, X31
+	0x05867EF8 BL 0x259CF74
+	0x05867EFC STR X30, [X31 - 0x40]!
+	0x05867F00 STP X24, X23, [X31 + 0x10]
+	0x05867F04 STP X22, X21, [X31 + 0x20]
+	0x05867F08 STP X20, X19, [X31 + 0x30]
+	0x05867F0C ADRP X24, 0xBCA000
+	0x05867F10 ADRP X21, 0x74F000
+	0x05867F14 LDRB W8, [X24 + 0x821]
+	0x05867F18 LDR X21, [X21 + 0x50]
+	0x05867F1C MOV X22, X3
+	0x05867F20 MOV X23, X2
+	0x05867F24 MOV X19, X1
+	0x05867F28 MOV X20, X0
+	0x05867F2C TBNZ X8, 0x0, 0x5867F5C
+	0x05867F30 ADRP X0, 0x7E8000
+	0x05867F34 LDR X0, [X0 + 0xD70]
+	0x05867F38 BL 0x259CE10
+	0x05867F3C ADRP X0, 0x750000
+	0x05867F40 LDR X0, [X0 + 0x200]
+	0x05867F44 BL 0x259CE10
+	0x05867F48 ADRP X0, 0x74F000
+	0x05867F4C LDR X0, [X0 + 0x50]
+	0x05867F50 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xBCE7EF]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x7ECA28]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2031], W8
+	016 Move X8, [X20+48]
+	017 Move V1, [X20+16]
+	018 Move V0, [X20+32]
+	019 Move V2, [X20]
+	020 Add X0, X19, 144
+	021 Move X1, X31
+	022 Move [X19+184], X8
+	023 Move [X19+168], V0
+	024 Move [X19+152], V1
+	025 Move [X19+136], V2
+	026 Call 0x25A0DBC
+	027 Move W9, [X19+136]
+	028 Move W8, [X19+40]
+	029 Compare W9, 0
+	030 JumpIfEqual {35}
+	031 Compare W8, 0
+	032 JumpIfNotEqual {37}
+	033 Move W8, 1
+	034 Move [X19+40], W8
+	035 NotImplemented "Instruction CMP not yet implemented."
+	036 Move [X19+40], W31
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X30, [X31+32]
+	040 Move X21, [X31+40]
+	041 Return 
+
+Method: System.Boolean get_ShowCustomTimestamp()
+
+Disassembly:
+	0x05867F54 MOVZ W8, 0x1
+	0x05867F58 STRB W8, [X24 + 0x821]
+
+ISIL:
+	001 Move W0, [X0+89]
+	002 Return X0
+
+Method: System.Void set_ShowCustomTimestamp(System.Boolean value)
+
+Disassembly:
+	0x05867F5C LDR X0, [X21]
+	0x05867F60 LDR X20, [X20 + 0x18]
+	0x05867F64 MOVZ W1, 0x2
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+89], W8
+	003 Return 
+

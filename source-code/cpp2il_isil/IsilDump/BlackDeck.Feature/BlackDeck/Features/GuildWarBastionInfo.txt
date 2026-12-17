@@ -1,0 +1,179 @@
+Type: BlackDeck.Features.GuildWarBastionInfo
+
+Method: BlackDeck.NetworkGuildWarAction get_Action()
+
+Disassembly:
+	0x02B89600 B.EQ 0x2B89620
+	0x02B89604 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.NetworkGuildWarChampion get_Champion()
+
+Disassembly:
+	0x02B89608 ADD X10, X10, 0x10
+	0x02B8960C B.NE 0x2B895F8
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String get_DeckId()
+
+Disassembly:
+	0x02B89610 MOV X0, X21
+	0x02B89614 MOV W2, W31
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 get_DeckIndex()
+
+Disassembly:
+	0x02B89618 BL 0x25F4600
+	0x02B8961C B 0x2B8962C
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Int32 get_SumAttackPoints()
+
+Disassembly:
+	0x02B89620 LDRSW X9, [X10]
+	0x02B89624 ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.NetworkGuildWarAction action, BlackDeck.NetworkGuildWarChampion champion, System.String deckId, System.Int32 deckIndex, System.Int32 sumAttackPoints)
+
+Disassembly:
+	0x02B89628 ADD X0, X8, 0x138
+	0x02B8962C LDP X8, X1, [X0]
+	0x02B89630 MOV X0, X21
+	0x02B89634 BLR X8
+	0x02B89638 CBZ X0, 0x2B89778
+	0x02B8963C ADRP X10, 0x3438000
+	0x02B89640 LDR X8, [X0]
+	0x02B89644 LDR X10, [X10 + 0x448]
+	0x02B89648 MOV X21, X0
+	0x02B8964C LDRH W9, [X8 + 0x12E]
+	0x02B89650 LDR X1, [X10]
+	0x02B89654 CBZ X9, 0x2B89678
+	0x02B89658 LDR X10, [X8 + 0xB0]
+	0x02B8965C ADD X10, X10, 0x8
+	0x02B89660 LDUR X11, [X10 - 0x8]
+	0x02B89664 CMP X11, X1
+	0x02B89668 B.EQ 0x2B89688
+	0x02B8966C SUBS X9, X9, 0x1
+	0x02B89670 ADD X10, X10, 0x10
+	0x02B89674 B.NE 0x2B89660
+	0x02B89678 MOVZ W2, 0x1
+	0x02B8967C MOV X0, X21
+	0x02B89680 BL 0x25F4600
+	0x02B89684 B 0x2B89698
+	0x02B89688 LDR W9, [X10]
+	0x02B8968C ADD W9, W9, 0x1
+	0x02B89690 ADD X8, X8, W9, 0x4, SXTW
+	0x02B89694 ADD X0, X8, 0x138
+	0x02B89698 LDP X8, X3, [X0]
+	0x02B8969C ADD X2, X31, 0x8
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X23, X1
+	009 Move X1, X31
+	010 Move W19, W5
+	011 Move W20, W4
+	012 Move X21, X3
+	013 Move X22, X2
+	014 Move X24, X0
+	015 Call Object..ctor, X0
+	016 Move X0, X24
+	017 Move [X0+16], X23
+	018 Move X1, X23
+	019 Call 0x25A0DBC
+	020 Move X0, X24
+	021 Move [X0+24], X22
+	022 Move X1, X22
+	023 Call 0x25A0DBC
+	024 Move [X24+32], X21
+	025 Move X0, X24
+	026 Move X1, X21
+	027 Call 0x25A0DBC
+	028 Move [X24+8], W20
+	029 Move [X24+12], W19
+	030 Move X20, [X31+48]
+	031 Move X19, [X31+56]
+	032 Move X22, [X31+32]
+	033 Move X21, [X31+40]
+	034 Move X24, [X31+16]
+	035 Move X23, [X31+24]
+	036 Move X30, [X31+64]
+	037 Return 
+
+Method: System.Void .ctor(BlackDeck.NetworkGuildWarChampion champion, System.String deckId, System.Int32 deckIndex)
+
+Disassembly:
+	0x02B896A0 MOV X0, X21
+	0x02B896A4 MOV X1, X19
+	0x02B896A8 BLR X8
+	0x02B896AC TBZ X0, 0x0, 0x2B89768
+	0x02B896B0 LDR X21, [X31 + 0x8]
+	0x02B896B4 CBZ X21, 0x2B89778
+	0x02B896B8 ADRP X10, 0x3432000
+	0x02B896BC LDR X8, [X21]
+	0x02B896C0 LDR X10, [X10 + 0x400]
+	0x02B896C4 LDRH W9, [X8 + 0x12E]
+	0x02B896C8 LDR X1, [X10]
+	0x02B896CC CBZ X9, 0x2B896F0
+	0x02B896D0 LDR X10, [X8 + 0xB0]
+	0x02B896D4 ADD X10, X10, 0x8
+	0x02B896D8 LDUR X11, [X10 - 0x8]
+	0x02B896DC CMP X11, X1
+	0x02B896E0 B.EQ 0x2B89700
+	0x02B896E4 SUBS X9, X9, 0x1
+	0x02B896E8 ADD X10, X10, 0x10
+	0x02B896EC B.NE 0x2B896D8
+	0x02B896F0 MOVZ W2, 0x7
+	0x02B896F4 MOV X0, X21
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+24], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+32], X20
+	017 Move X0, X22
+	018 Move X1, X20
+	019 Call 0x25A0DBC
+	020 Move [X22+8], W19
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X30, [X31+48]
+	026 Return 
+

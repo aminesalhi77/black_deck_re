@@ -1,0 +1,143 @@
+Type: BlackDeck.WindowOrderData
+
+Method: BlackDeck.UI.IBaseWindow get_Window()
+
+Disassembly:
+	0x02F02D10 BL 0x259CE10
+	0x02F02D14 ADRP X0, 0x30E4000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.UI.WindowData get_WindowData()
+
+Disassembly:
+	0x02F02D18 LDR X0, [X0 + 0x1A8]
+	0x02F02D1C BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_Order()
+
+Disassembly:
+	0x02F02D20 MOVZ W8, 0x1
+	0x02F02D24 STRB W8, [X24 + 0xC9E]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+WindowOpenWhen get_Condition()
+
+Disassembly:
+	0x02F02D28 STR W20, [X21 + 0xC0]
+	0x02F02D2C MOV X20, X21
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Boolean get_NoUseTimeScale()
+
+Disassembly:
+	0x02F02D30 STR X19, [X20 + 0xB8]!
+	0x02F02D34 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Boolean get_Completed()
+
+Disassembly:
+	0x02F02D38 MOV X1, X19
+	0x02F02D3C BL 0x259CDBC
+
+ISIL:
+	001 Move W0, [X0+41]
+	002 Return X0
+
+Method: System.Void set_Completed(System.Boolean value)
+
+Disassembly:
+	0x02F02D40 MOV X0, X21
+	0x02F02D44 BL 0x2F02DEC
+	0x02F02D48 MOV X0, X21
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+41], W8
+	003 Return 
+
+Method: System.Void .ctor(BlackDeck.UI.IBaseWindow window, BlackDeck.UI.WindowData windowData, System.Int32 order, BlackDeck.ConfigEnums+WindowOpenWhen condition, System.Boolean noUseTimeScale = False)
+
+Disassembly:
+	0x02F02D4C BL 0x2F03A84
+	0x02F02D50 LDR X0, [X23]
+	0x02F02D54 LDR X19, [X20]
+	0x02F02D58 BL 0x259D098
+	0x02F02D5C LDR X2, [X22]
+	0x02F02D60 MOV X1, X21
+	0x02F02D64 MOV X3, X31
+	0x02F02D68 MOV X20, X0
+	0x02F02D6C BL 0x4729128
+	0x02F02D70 CBZ X19, 0x2F02DE8
+	0x02F02D74 ADRP X10, 0x30D7000
+	0x02F02D78 LDR X8, [X19]
+	0x02F02D7C LDR X10, [X10 + 0xF78]
+	0x02F02D80 LDRH W9, [X8 + 0x12E]
+	0x02F02D84 LDR X1, [X10]
+	0x02F02D88 CBZ X9, 0x2F02DAC
+	0x02F02D8C LDR X10, [X8 + 0xB0]
+	0x02F02D90 ADD X10, X10, 0x8
+	0x02F02D94 LDUR X11, [X10 - 0x8]
+	0x02F02D98 CMP X11, X1
+	0x02F02D9C B.EQ 0x2F02DBC
+	0x02F02DA0 SUBS X9, X9, 0x1
+	0x02F02DA4 ADD X10, X10, 0x10
+	0x02F02DA8 B.NE 0x2F02D94
+	0x02F02DAC MOV X0, X19
+	0x02F02DB0 MOV W2, W31
+	0x02F02DB4 BL 0x25F4600
+	0x02F02DB8 B 0x2F02DC8
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X22, X1
+	009 Move X1, X31
+	010 Move W19, W4
+	011 Move W20, W3
+	012 Move X21, X2
+	013 Move X23, X0
+	014 And W24, W5, 1
+	015 Call Object..ctor, X0
+	016 Move X0, X23
+	017 Move [X0+16], X22
+	018 Move X1, X22
+	019 Call 0x25A0DBC
+	020 Move [X23+24], X21
+	021 Move X0, X23
+	022 Move X1, X21
+	023 Call 0x25A0DBC
+	024 Move [X23+8], W20
+	025 Move [X23+12], W19
+	026 Move [X23+16], W24
+	027 Move [X23+17], W31
+	028 Move X20, [X31+48]
+	029 Move X19, [X31+56]
+	030 Move X22, [X31+32]
+	031 Move X21, [X31+40]
+	032 Move X24, [X31+16]
+	033 Move X23, [X31+24]
+	034 Move X30, [X31+64]
+	035 Return 
+

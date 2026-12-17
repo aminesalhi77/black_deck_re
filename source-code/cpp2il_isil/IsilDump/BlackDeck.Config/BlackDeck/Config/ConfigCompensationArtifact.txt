@@ -1,0 +1,43 @@
+Type: BlackDeck.Config.ConfigCompensationArtifact
+
+Method: System.String get_SetId()
+
+Disassembly:
+	0x028706D0 RET
+	0x028706D4 LDR X0, [X0 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 get_CountForCompensation()
+
+Disassembly:
+	0x028706D8 RET
+	0x028706DC RET
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Boolean get_IsEquipped()
+
+Disassembly:
+	0x028706E0 STR X30, [X31 - 0x30]!
+	0x028706E4 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0+44]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028706E8 STP X20, X19, [X31 + 0x20]
+	0x028706EC ADRP X21, 0x3BB0000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,360 @@
+Type: BlackDeck.Data.DataRootModelMarket
+
+Method: System.Int64 get_RefreshTimeProto()
+
+Disassembly:
+	0x029970D4 LDRB W8, [X20 + 0xA1C]
+	0x029970D8 MOV X19, X1
+	0x029970DC TBNZ X8, 0x0, 0x29970F4
+	0x029970E0 ADRP X0, 0x362F000
+	0x029970E4 LDR X0, [X0 + 0xAA0]
+	0x029970E8 BL 0x259CE10
+	0x029970EC MOVZ W8, 0x1
+	0x029970F0 STRB W8, [X20 + 0xA1C]
+	0x029970F4 CBZ X19, 0x299716C
+	0x029970F8 ADRP X10, 0x362F000
+	0x029970FC LDR X8, [X19]
+	0x02997100 LDR X10, [X10 + 0xAA0]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move X8, [X0+48]
+	004 Move V1, [X0+16]
+	005 Move V0, [X0+32]
+	006 Add X0, X31, 0
+	007 Move X1, X31
+	008 Move [X31+32], X8
+	009 Move [X31], V1
+	010 Move [X31+8], V0
+	011 Call ObscuredLong.op_Implicit, X0
+	012 Move X30, [X31+48]
+	013 Add X31, X31, 64
+	014 Return X0
+
+Method: System.Void set_RefreshTimeProto(System.Int64 value)
+
+Disassembly:
+	0x02997104 LDRH W9, [X8 + 0x12E]
+	0x02997108 LDR X1, [X10]
+	0x0299710C CBZ X9, 0x2997130
+	0x02997110 LDR X10, [X8 + 0xB0]
+	0x02997114 ADD X10, X10, 0x8
+	0x02997118 LDUR X11, [X10 - 0x8]
+	0x0299711C CMP X11, X1
+	0x02997120 B.EQ 0x2997140
+	0x02997124 SUBS X9, X9, 0x1
+	0x02997128 ADD X10, X10, 0x10
+	0x0299712C B.NE 0x2997118
+	0x02997130 MOV X0, X19
+	0x02997134 MOV W2, W31
+	0x02997138 BL 0x25F4600
+	0x0299713C B 0x299714C
+	0x02997140 LDRSW X9, [X10]
+	0x02997144 ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+96], X30
+	003 Move [X31+104], X19
+	004 Move X19, X0
+	005 Add X8, X31, 8
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call ObscuredLong.op_Implicit, X0
+	009 Move X8, [X31+40]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 NotImplemented "Instruction LDUR not yet implemented."
+	012 Move [X31+80], X8
+	013 Move [X31+48], V1
+	014 Move [X31+56], V0
+	015 Move [X19+48], X8
+	016 Move [X19+16], V1
+	017 Move [X19+24], V0
+	018 Move X30, [X31+96]
+	019 Move X19, [X31+104]
+	020 Add X31, X31, 112
+	021 Return 
+
+Method: System.Collections.Generic.List`1<BlackDeck.Data.DataModelMarketSlot> get_SlotsProto()
+
+Disassembly:
+	0x02997148 ADD X0, X8, 0x138
+	0x0299714C LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_SlotsProto(System.Collections.Generic.List`1<BlackDeck.Data.DataModelMarketSlot> value)
+
+Disassembly:
+	0x02997150 MOV X0, X19
+	0x02997154 BLR X8
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.Dictionary`2<System.String, System.Int32> get_BuyCapProto()
+
+Disassembly:
+	0x02997158 LDP X20, X19, [X31 + 0x10]
+	0x0299715C CMP W0, 0x1
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_BuyCapProto(System.Collections.Generic.Dictionary`2<System.String, System.Int32> value)
+
+Disassembly:
+	0x02997160 CSET W0, EQ
+	0x02997164 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_RefreshedProto()
+
+Disassembly:
+	0x02997168 RET
+	0x0299716C BL 0x259D0A4
+	0x02997170 STP X30, X21, [X31 - 0x20]!
+	0x02997174 STP X20, X19, [X31 + 0x10]
+	0x02997178 ADRP X20, 0x3A89000
+
+ISIL:
+	001 Move X8, [X0+72]
+	002 Move W1, [X0+80]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Void set_RefreshedProto(System.Boolean value)
+
+Disassembly:
+	0x0299717C ADRP X21, 0x362F000
+	0x02997180 LDRB W8, [X20 + 0xA1D]
+	0x02997184 LDR X21, [X21 + 0xD38]
+	0x02997188 MOV X19, X1
+	0x0299718C TBNZ X8, 0x0, 0x29971A4
+	0x02997190 ADRP X0, 0x362F000
+	0x02997194 LDR X0, [X0 + 0xD38]
+	0x02997198 BL 0x259CE10
+	0x0299719C MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 And W0, W1, 1
+	005 Move X1, X31
+	006 Call ObscuredBool.op_Implicit, X0
+	007 Move [X19+72], X0
+	008 Move [X19+80], W1
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.DateTime BlackDeck.IDataModelMarket.get_GetRefreshTime()
+
+Disassembly:
+	0x029971A0 STRB W8, [X20 + 0xA1D]
+	0x029971A4 LDR X1, [X21]
+	0x029971A8 MOV X0, X19
+	0x029971AC BL 0x259CF88
+	0x029971B0 LDP X20, X19, [X31 + 0x10]
+	0x029971B4 CMP X0, 0x0
+	0x029971B8 CSET W0, NE
+	0x029971BC LDP X30, X21, [X31], #0x20
+	0x029971C0 RET
+	0x029971C4 STR X30, [X31 - 0x10]!
+	0x029971C8 CBZ X1, 0x29971E0
+	0x029971CC LDR W8, [X1 + 0x48]
+	0x029971D0 CMP W8, 0x3
+	0x029971D4 CSET W0, EQ
+	0x029971D8 LDR X30, [X31], #0x10
+	0x029971DC RET
+	0x029971E0 BL 0x259D0A4
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move X8, [X0+48]
+	004 Move V1, [X0+16]
+	005 Move V0, [X0+32]
+	006 Add X0, X31, 0
+	007 Move X1, X31
+	008 Move [X31+32], X8
+	009 Move [X31], V1
+	010 Move [X31+8], V0
+	011 Call ObscuredLong.op_Implicit, X0
+	012 Move X1, X0
+	013 Add X0, X31, 56
+	014 Move X2, X31
+	015 Move [X31+56], X31
+	016 Call DateTime..ctor, X0, X1
+	017 Move X30, [X31+48]
+	018 Move X0, [X31+56]
+	019 Add X31, X31, 64
+	020 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelMarketSlot> BlackDeck.IDataModelMarket.get_Slots()
+
+Disassembly:
+	0x029971E4 STP X30, X21, [X31 - 0x20]!
+	0x029971E8 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<System.String, System.Int32> BlackDeck.IDataModelMarket.get_GetBuyCap()
+
+Disassembly:
+	0x029971EC ADRP X20, 0x3A89000
+	0x029971F0 ADRP X21, 0x362D000
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelMarket.get_Refreshed()
+
+Disassembly:
+	0x029971F4 LDRB W8, [X20 + 0xA1E]
+	0x029971F8 LDR X21, [X21 + 0x740]
+	0x029971FC MOV X19, X1
+	0x02997200 TBNZ X8, 0x0, 0x2997218
+	0x02997204 ADRP X0, 0x362D000
+
+ISIL:
+	001 Move X8, [X0+72]
+	002 Move W1, [X0+80]
+	003 Move X2, X31
+	004 Move X0, X8
+	005 Call ObscuredBool.op_Implicit, X0
+	006 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02997208 LDR X0, [X0 + 0x740]
+	0x0299720C BL 0x259CE10
+	0x02997210 MOVZ W8, 0x1
+	0x02997214 STRB W8, [X20 + 0xA1E]
+	0x02997218 LDR X0, [X21]
+	0x0299721C BL 0x259D098
+	0x02997220 MOV X1, X19
+	0x02997224 MOV X2, X31
+	0x02997228 MOV X20, X0
+	0x0299722C BL 0x291F34C
+	0x02997230 MOV X0, X20
+	0x02997234 LDP X20, X19, [X31 + 0x10]
+	0x02997238 LDP X30, X21, [X31], #0x20
+	0x0299723C RET
+	0x02997240 STR X30, [X31 - 0x20]!
+	0x02997244 STP X20, X19, [X31 + 0x10]
+	0x02997248 ADRP X20, 0x3A89000
+	0x0299724C LDRB W8, [X20 + 0xA1F]
+	0x02997250 MOV X19, X1
+	0x02997254 TBNZ X8, 0x0, 0x299726C
+	0x02997258 ADRP X0, 0x3630000
+	0x0299725C LDR X0, [X0 + 0x138]
+	0x02997260 BL 0x259CE10
+	0x02997264 MOVZ W8, 0x1
+	0x02997268 STRB W8, [X20 + 0xA1F]
+	0x0299726C CBZ X19, 0x29972DC
+	0x02997270 ADRP X10, 0x3630000
+	0x02997274 LDR X8, [X19]
+	0x02997278 LDR X10, [X10 + 0x138]
+	0x0299727C LDRH W9, [X8 + 0x12E]
+	0x02997280 LDR X1, [X10]
+	0x02997284 CBZ X9, 0x29972A8
+	0x02997288 LDR X10, [X8 + 0xB0]
+	0x0299728C ADD X10, X10, 0x8
+	0x02997290 LDUR X11, [X10 - 0x8]
+	0x02997294 CMP X11, X1
+	0x02997298 B.EQ 0x29972B8
+	0x0299729C SUBS X9, X9, 0x1
+	0x029972A0 ADD X10, X10, 0x10
+	0x029972A4 B.NE 0x2997290
+	0x029972A8 MOVZ W2, 0x7
+	0x029972AC MOV X0, X19
+	0x029972B0 BL 0x25F4600
+	0x029972B4 B 0x29972C8
+	0x029972B8 LDR W9, [X10]
+	0x029972BC ADD W9, W9, 0x7
+	0x029972C0 ADD X8, X8, W9, 0x4, SXTW
+	0x029972C4 ADD X0, X8, 0x138
+	0x029972C8 LDP X2, X1, [X0]
+	0x029972CC MOV X0, X19
+	0x029972D0 LDP X20, X19, [X31 + 0x10]
+	0x029972D4 LDR X30, [X31], #0x20
+	0x029972D8 BR X2
+	0x029972DC BL 0x259D0A4
+	0x029972E0 STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0x3A8D9D7]
+	009 Move X24, [0x36351A0]
+	010 Move X20, [0x36351A8]
+	011 Move X22, [0x3629550]
+	012 Move X21, [0x3629580]
+	013 Move X19, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {28}
+	018 Move X0, [0x3629580]
+	019 Call 0x25A0E10
+	020 Move X0, [0x3629550]
+	021 Call 0x25A0E10
+	022 Move X0, [0x36351A8]
+	023 Call 0x25A0E10
+	024 Move X0, [0x36351A0]
+	025 Call 0x25A0E10
+	026 Move W8, 1
+	027 Move [X23+2519], W8
+	028 Move X0, [X24]
+	029 Call 0x25A1098
+	030 Move X1, [X20]
+	031 Move X20, X0
+	032 Call List`1<Object>..ctor, X0
+	033 Move X0, X19
+	034 Move [X0+56], X20
+	035 Move X1, X20
+	036 Call 0x25A0DBC
+	037 Move X0, [X22]
+	038 Call 0x25A1098
+	039 Move X1, [X21]
+	040 Move X20, X0
+	041 Call Dictionary`2<Object, Int32>..ctor, X0
+	042 Move X0, X19
+	043 Move [X0+64], X20
+	044 Move X1, X20
+	045 Call 0x25A0DBC
+	046 Move X0, X19
+	047 Move X20, [X31+48]
+	048 Move X19, [X31+56]
+	049 Move X22, [X31+32]
+	050 Move X21, [X31+40]
+	051 Move X24, [X31+16]
+	052 Move X23, [X31+24]
+	053 Move X1, X31
+	054 Move X30, [X31+64]
+	055 Call DataModelBase..ctor, X0
+	056 Return 
+

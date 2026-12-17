@@ -1,0 +1,245 @@
+Type: BlackDeck.Data.DataModelOfferInactive
+
+Method: System.Int32 BlackDeck.IDataOfferInactive.get_DaysInactive()
+
+Disassembly:
+	0x02933130 ADD X0, X8, 0x138
+	0x02933134 LDP X8, X3, [X0]
+	0x02933138 MOV X0, X22
+	0x0293313C MOV W1, W20
+	0x02933140 MOV X2, X19
+	0x02933144 BLR X8
+	0x02933148 MOV W23, W0
+	0x0293314C LDR X0, [X31 + 0x8]
+	0x02933150 CBZ X0, 0x29333C0
+	0x02933154 LDR W8, [X0 + 0x18]
+	0x02933158 CMP W8, W20
+	0x0293315C B.LE 0x2933204
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+56]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredInt get_daysInactive()
+
+Disassembly:
+	0x02933160 ADRP X8, 0x3693000
+	0x02933164 LDR X8, [X8 + 0x410]
+	0x02933168 MOV W1, W20
+	0x0293316C LDR X2, [X8]
+	0x02933170 BL 0x3A1055C
+
+ISIL:
+	001 Move W9, [X0+56]
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 Move [X8+16], W9
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void set_daysInactive(CodeStage.AntiCheat.ObscuredTypes.ObscuredInt value)
+
+Disassembly:
+	0x02933174 CBZ X0, 0x29333C0
+	0x02933178 LDR X22, [X0 + 0x10]
+	0x0293317C ADD X8, X31, 0x70
+	0x02933180 MOV W0, W23
+	0x02933184 MOV X1, X31
+
+ISIL:
+	001 Move W8, [X1+16]
+	002 Move V0, [X1]
+	003 Move [X0+56], W8
+	004 Move [X0+40], V0
+	005 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02933188 BL 0x2691E6C
+	0x0293318C LDR V0, [X31 + 0x7]
+	0x02933190 LDR W8, [X31 + 0x80]
+	0x02933194 STR V0, [X31 + 0x3]
+	0x02933198 STR W8, [X31 + 0x40]
+	0x0293319C CBZ X22, 0x29333C0
+	0x029331A0 LDR V0, [X31 + 0x3]
+	0x029331A4 LDR W8, [X31 + 0x40]
+	0x029331A8 ADRP X10, 0x368C000
+	0x029331AC STR V0, [X31 + 0x5]
+	0x029331B0 STR W8, [X31 + 0x60]
+	0x029331B4 LDR W9, [X22 + 0x1C]
+	0x029331B8 LDR X8, [X22 + 0x10]
+	0x029331BC LDR X10, [X10 + 0xCA8]
+	0x029331C0 ADD W9, W9, 0x1
+	0x029331C4 LDR X10, [X10]
+	0x029331C8 STR W9, [X22 + 0x1C]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Move X19, X0
+	005 Call DataModelOfferBase..ctor, X0
+	006 Add X8, X31, 24
+	007 Move W0, W31
+	008 Move X1, X31
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move W8, [X31+40]
+	011 NotImplemented "Instruction LDUR not yet implemented."
+	012 Move [X31+16], W8
+	013 Move [X31], V0
+	014 Move [X19+56], W8
+	015 Move [X19+40], V0
+	016 Move X30, [X31+48]
+	017 Move X19, [X31+56]
+	018 Add X31, X31, 64
+	019 Return 
+
+Method: System.Void .ctor(System.String id, System.Collections.Generic.List`1<BlackDeck.Data.DataModelItem> item, System.Int32 dayInactive)
+
+Disassembly:
+	0x029331CC CBZ X8, 0x29333C0
+	0x029331D0 LDRSW X9, [X22 + 0x18]
+	0x029331D4 LDR W11, [X8 + 0x18]
+	0x029331D8 CMP W9, W11
+	0x029331DC B.CS 0x2933328
+	0x029331E0 ADD W10, W9, 0x1
+	0x029331E4 STR W10, [X22 + 0x18]
+	0x029331E8 LDR W10, [X31 + 0x60]
+	0x029331EC LDR V0, [X31 + 0x5]
+	0x029331F0 MOVZ W11, 0x14
+	0x029331F4 MADD X8, X9, X11, X8
+	0x029331F8 STR W10, [X8 + 0x30]
+	0x029331FC STR V0, [X8 + 0x2]
+	0x02933200 B 0x2933384
+	0x02933204 ADRP X8, 0x3693000
+	0x02933208 LDR X8, [X8 + 0x928]
+	0x0293320C MOV X21, X19
+	0x02933210 MOV X19, X25
+	0x02933214 MOV X25, X29
+	0x02933218 LDR X0, [X8]
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+48], X30
+	003 Move [X31+64], X20
+	004 Move [X31+72], X19
+	005 Move W19, W3
+	006 Move X20, X0
+	007 Call DataModelOfferBase..ctor, X0, X1, X2
+	008 Add X8, X31, 24
+	009 Move W0, W19
+	010 Move X1, X31
+	011 Call ObscuredInt.op_Implicit, X0
+	012 Move W8, [X31+40]
+	013 NotImplemented "Instruction LDUR not yet implemented."
+	014 Move X30, [X31+48]
+	015 Move [X31+16], W8
+	016 Move [X31], V0
+	017 Move [X20+56], W8
+	018 Move [X20+40], V0
+	019 Move X20, [X31+64]
+	020 Move X19, [X31+72]
+	021 Add X31, X31, 80
+	022 Return 
+
+Method: System.Int32 get_daysInactiveProto()
+
+Disassembly:
+	0x0293321C MOV X29, X28
+	0x02933220 MOV X28, X27
+	0x02933224 MOV X27, X24
+	0x02933228 BL 0x259D098
+	0x0293322C MOV X1, X31
+	0x02933230 MOV X22, X0
+	0x02933234 BL 0x291E6F8
+	0x02933238 ADRP X8, 0x3692000
+	0x0293323C LDR X8, [X8 + 0x308]
+	0x02933240 MOVZ W1, 0x1
+	0x02933244 LDR X0, [X8]
+	0x02933248 BL 0x259CEF4
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move W8, [X0+56]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31+16], W8
+	008 Move [X31], V0
+	009 Call ObscuredInt.op_Implicit, X0
+	010 Move X30, [X31+32]
+	011 Add X31, X31, 48
+	012 Return X0
+
+Method: System.Void set_daysInactiveProto(System.Int32 value)
+
+Disassembly:
+	0x0293324C MOV X24, X0
+	0x02933250 ADD X8, X31, 0x50
+	0x02933254 MOV W0, W23
+	0x02933258 MOV X1, X31
+	0x0293325C BL 0x2691E6C
+	0x02933260 LDR V0, [X31 + 0x5]
+	0x02933264 LDR W8, [X31 + 0x60]
+	0x02933268 STR V0, [X31 + 0x7]
+	0x0293326C STR W8, [X31 + 0x80]
+	0x02933270 CBZ X24, 0x29333C0
+	0x02933274 LDR V0, [X31 + 0x7]
+	0x02933278 LDR W8, [X31 + 0x80]
+	0x0293327C STR V0, [X31 + 0x1]
+	0x02933280 STR W8, [X31 + 0x20]
+	0x02933284 LDR W8, [X24 + 0x18]
+	0x02933288 CBZ W8, 0x29333C4
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Move X19, X0
+	005 Add X8, X31, 24
+	006 Move W0, W1
+	007 Move X1, X31
+	008 Call ObscuredInt.op_Implicit, X0
+	009 Move W8, [X31+40]
+	010 NotImplemented "Instruction LDUR not yet implemented."
+	011 Move [X31+16], W8
+	012 Move [X31], V0
+	013 Move [X19+56], W8
+	014 Move [X19+40], V0
+	015 Move X30, [X31+48]
+	016 Move X19, [X31+56]
+	017 Add X31, X31, 64
+	018 Return 
+
+Method: System.String get_idProto()
+
+Disassembly:
+	0x0293328C LDR W8, [X31 + 0x20]
+	0x02933290 LDR V0, [X31 + 0x1]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_idProto(System.String value)
+
+Disassembly:
+	0x02933294 STR W8, [X24 + 0x30]
+	0x02933298 STR V0, [X24 + 0x2]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

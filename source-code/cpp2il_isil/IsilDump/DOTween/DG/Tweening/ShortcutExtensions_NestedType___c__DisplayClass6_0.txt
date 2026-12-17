@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass6_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033C9424 ADRP X25, 0x2C31000
+	0x033C9428 ADRP X24, 0x2C31000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Rect <DOPixelRect>b__0()
+
+Disassembly:
+	0x033D2C04 FCSEL S0, S1, S0, MI
+	0x033D2C08 RET
+	0x033D2C0C STP D9, D8, [X31 - 0x40]!
+	0x033D2C10 STP X30, X23, [X31 + 0x10]
+	0x033D2C14 STP X22, X21, [X31 + 0x20]
+	0x033D2C18 STP X20, X19, [X31 + 0x30]
+	0x033D2C1C ADRP X23, 0x3052000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Camera.get_pixelRect, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOPixelRect>b__1(UnityEngine.Rect x)
+
+Disassembly:
+	0x033D2C20 LDRB W8, [X23 + 0xD83]
+	0x033D2C24 MOV V8.16B, V1.16B
+	0x033D2C28 MOV X21, X7
+	0x033D2C2C MOV X22, X6
+	0x033D2C30 MOV V9.16B, V0.16B
+	0x033D2C34 MOV X19, X5
+	0x033D2C38 MOV X20, X2
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Camera.set_pixelRect, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

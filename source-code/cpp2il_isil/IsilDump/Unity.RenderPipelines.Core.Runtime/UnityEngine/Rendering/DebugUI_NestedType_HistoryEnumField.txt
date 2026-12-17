@@ -1,0 +1,90 @@
+Type: UnityEngine.Rendering.DebugUI+HistoryEnumField
+
+Method: System.Func`1<System.Int32>[] get_historyIndexGetter()
+
+Disassembly:
+	0x05899158 BL 0x259CE10
+	0x0589915C ADRP X0, 0x7B8000
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Return X0
+
+Method: System.Void set_historyIndexGetter(System.Func`1<System.Int32>[] value)
+
+Disassembly:
+	0x05899160 LDR X0, [X0 + 0x890]
+	0x05899164 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+144], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_historyDepth()
+
+Disassembly:
+	0x05899168 MOVZ W8, 0x1
+	0x0589916C STRB W8, [X21 + 0xA53]
+	0x05899170 LDR X0, [X23]
+	0x05899174 LDR W8, [X0 + 0xE0]
+	0x05899178 CBNZ W8, 0x5899184
+	0x0589917C BL 0x259CF84
+
+ISIL:
+	001 Move X8, [X0+144]
+	002 Compare X8, 0
+	003 JumpIfEqual {6}
+	004 Move W0, [X8+24]
+	005 Return X0
+	006 Move W0, W31
+	007 Return X0
+
+Method: System.Int32 GetHistoryValue(System.Int32 historyIndex)
+
+Disassembly:
+	0x05899180 LDR X0, [X23]
+	0x05899184 LDR X8, [X0 + 0xB8]
+	0x05899188 ADRP X25, 0x7B8000
+	0x0589918C ADRP X24, 0x7B8000
+	0x05899190 LDR X21, [X8 + 0x8]
+	0x05899194 LDR X25, [X25 + 0x850]
+	0x05899198 LDR X24, [X24 + 0x848]
+	0x0589919C CBNZ X21, 0x58991F8
+	0x058991A0 LDR W8, [X0 + 0xE0]
+	0x058991A4 CBNZ W8, 0x58991B0
+	0x058991A8 BL 0x259CF84
+	0x058991AC LDR X0, [X23]
+	0x058991B0 ADRP X9, 0x7B8000
+	0x058991B4 LDR X8, [X0 + 0xB8]
+	0x058991B8 LDR X9, [X9 + 0x880]
+	0x058991BC LDR X22, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+144]
+	003 Compare X8, 0
+	004 JumpIfEqual {16}
+	005 Move W9, [X8+24]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Add X8, X8, W1
+	008 Move X8, [X8+32]
+	009 Compare X8, 0
+	010 JumpIfEqual {16}
+	011 Move X2, [X8+24]
+	012 Move X0, [X8+64]
+	013 Move X1, [X8+40]
+	014 Move X30, [X31+16]
+	015 CallNoReturn X2
+	016 Call 0x25A10A4
+	017 Call 0x25A10AC
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x058991C0 LDR X0, [X9]
+
+ISIL:
+	001 Call EnumField..ctor, X0
+	002 Return 
+

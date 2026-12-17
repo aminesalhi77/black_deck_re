@@ -1,0 +1,55 @@
+Type: System.Reflection.PortableExecutable.PdbChecksumDebugDirectoryData
+
+Method: System.String get_AlgorithmName()
+
+Disassembly:
+	0x050C7A10 ADRP X8, 0xF60000
+	0x050C7A14 LDR X8, [X8 + 0x2D8]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Collections.Immutable.ImmutableArray`1<System.Byte> get_Checksum()
+
+Disassembly:
+	0x050C7A18 LDP X21, X22, [X31 + 0x40]
+	0x050C7A1C ADD X23, X19, 0x50
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: System.Void .ctor(System.String algorithmName, System.Collections.Immutable.ImmutableArray`1<System.Byte> checksum)
+
+Disassembly:
+	0x050C7A20 LDR X0, [X8]
+	0x050C7A24 SUB W20, W21, W20
+	0x050C7A28 LDR W8, [X0 + 0xE0]
+	0x050C7A2C CBNZ W8, 0x50C7A34
+	0x050C7A30 BL 0x259CF84
+	0x050C7A34 ADD X4, X31, 0x88
+	0x050C7A38 MOV X0, X21
+	0x050C7A3C MOV X1, X22
+	0x050C7A40 MOV W2, W20
+	0x050C7A44 MOV X3, X23
+	0x050C7A48 BL 0x50C9670
+	0x050C7A4C B 0x50C7A54
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X2
+	005 Move X20, X0
+	006 Move [X0], X1
+	007 Call 0x25A0DBC
+	008 Move [X20+8], X19
+	009 Move X0, X20
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X1, X31
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

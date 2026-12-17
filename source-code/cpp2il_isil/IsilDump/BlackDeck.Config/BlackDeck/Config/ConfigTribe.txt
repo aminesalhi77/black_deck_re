@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.ConfigTribe
+
+Method: System.String get_Tag()
+
+Disassembly:
+	0x02899A98 ADD X31, X31, 0x30
+	0x02899A9C RET
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_Icon()
+
+Disassembly:
+	0x02899AA0 STP X30, X21, [X31 - 0x20]!
+	0x02899AA4 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02899AA8 MOV W20, W1
+	0x02899AAC MOV X1, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

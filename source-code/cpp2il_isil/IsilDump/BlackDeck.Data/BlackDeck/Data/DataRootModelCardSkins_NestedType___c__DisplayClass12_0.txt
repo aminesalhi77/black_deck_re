@@ -1,0 +1,45 @@
+Type: BlackDeck.Data.DataRootModelCardSkins+<>c__DisplayClass12_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02991DC4 BL 0x269263C
+	0x02991DC8 LDR X8, [X31 + 0x28]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetAttachedSkins>b__0(BlackDeck.Data.DataModelCardSkin skin)
+
+Disassembly:
+	0x02992068 BL 0x259D098
+	0x0299206C LDR X1, [X23]
+	0x02992070 MOV X20, X0
+	0x02992074 BL 0x3A0FFF8
+	0x02992078 MOV X0, X19
+	0x0299207C STR X20, [X0 + 0x20]!
+	0x02992080 MOV X1, X20
+	0x02992084 BL 0x259CDBC
+	0x02992088 ADD X8, X31, 0x30
+	0x0299208C MOVN X0, 0x0
+	0x02992090 MOV X1, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {15}
+	005 Move X19, X0
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call DataModelCardSkin.get_AttachedCardId, X0
+	009 Move X1, [X19+16]
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call String.op_Equality, X0, X1
+	014 Return X0
+	015 Call 0x25A10A4
+

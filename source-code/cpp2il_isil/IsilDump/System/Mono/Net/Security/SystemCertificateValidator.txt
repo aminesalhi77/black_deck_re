@@ -1,0 +1,60 @@
+Type: Mono.Net.Security.SystemCertificateValidator
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x052DA380 LDRSW X9, [X10]
+	0x052DA384 ADD X8, X8, X9, 0x4, LSL
+	0x052DA388 ADD X0, X8, 0x138
+	0x052DA38C LDP X8, X1, [X0]
+	0x052DA390 MOV X0, X19
+	0x052DA394 BLR X8
+	0x052DA398 CBNZ X20, 0x52DA3E4
+	0x052DA39C CMP W21, 0x14
+	0x052DA3A0 B.EQ 0x52DA3A8
+	0x052DA3A4 CBNZ W21, 0x52DA3B4
+	0x052DA3A8 ADRP X8, 0xCDB000
+	0x052DA3AC LDR X8, [X8 + 0x9B8]
+	0x052DA3B0 LDR X23, [X8]
+	0x052DA3B4 MOV X0, X23
+	0x052DA3B8 LDP X20, X19, [X31 + 0x80]
+	0x052DA3BC LDP X22, X21, [X31 + 0x70]
+	0x052DA3C0 LDP X24, X23, [X31 + 0x60]
+	0x052DA3C4 LDP X26, X25, [X31 + 0x50]
+	0x052DA3C8 LDR X30, [X31 + 0x40]
+	0x052DA3CC ADD X31, X31, 0x90
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x11586D2]
+	005 Move X20, [0xD5DBA8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xD5DBA8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1746], W8
+	014 Move X8, [X20]
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move W9, 168
+	018 Move X8, [X8+184]
+	019 Move [X8+4], W9
+	020 Move [X8], W31
+	021 Move X30, [X31+32]
+	022 Return 
+
+Method: System.Boolean NeedsChain(Mono.Security.Interface.MonoTlsSettings settings)
+
+Disassembly:
+	0x052D4DD8 ADRP X8, 0xD5F000
+	0x052D4DDC LDR X8, [X8 + 0x9A0]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+

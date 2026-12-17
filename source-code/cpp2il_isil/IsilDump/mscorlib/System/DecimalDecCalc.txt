@@ -1,0 +1,116 @@
+Type: System.DecimalDecCalc
+
+Method: System.UInt32 D32DivMod1E9(System.UInt32 hi32, ref System.UInt32 lo32)
+
+Disassembly:
+	0x04E367B8 LDR X0, [X0 + 0x3D8]
+	0x04E367BC BL 0x259CE24
+	0x04E367C0 MOV X2, X0
+	0x04E367C4 MOV X0, X19
+	0x04E367C8 MOV X1, X20
+	0x04E367CC MOV X3, X31
+	0x04E367D0 BL 0x4D56518
+	0x04E367D4 ADRP X0, 0x11DF000
+	0x04E367D8 LDR X0, [X0 + 0x4E8]
+	0x04E367DC BL 0x259CE24
+	0x04E367E0 MOV X1, X0
+	0x04E367E4 MOV X0, X19
+	0x04E367E8 BL 0x259CF74
+	0x04E367EC CMP X2, W2, SXTW
+
+ISIL:
+	001 Move W8, [X1]
+	002 Move X9, 0x5A53
+	003 NotImplemented "Instruction MOVK not yet implemented."
+	004 NotImplemented "Instruction MOVK not yet implemented."
+	005 NotImplemented "Instruction BFM not yet implemented."
+	006 NotImplemented "Instruction MOVK not yet implemented."
+	007 Move X10, X8
+	008 ShiftRight X10, 9
+	009 And X10, X10, 0x7FFFFFFF
+	010 NotImplemented "Instruction INVALID not yet implemented."
+	011 Move W10, 0xCA00
+	012 Move X9, X9
+	013 ShiftRight X9, 11
+	014 And X9, X9, 0x7FFFFFFF
+	015 NotImplemented "Instruction MOVK not yet implemented."
+	016 NotImplemented "Instruction MSUB not yet implemented."
+	017 Move [X1], W9
+	018 Return X0
+
+Method: System.UInt32 DecDivMod1E9(ref System.MutableDecimal value)
+
+Disassembly:
+	0x04E367F0 B.NE 0x4E367F8
+	0x04E367F4 B 0x4E35618
+	0x04E367F8 STR X30, [X31 - 0x20]!
+	0x04E367FC STP X20, X19, [X31 + 0x10]
+	0x04E36800 ADRP X0, 0x1180000
+	0x04E36804 LDR X0, [X0 + 0x348]
+	0x04E36808 BL 0x259CE24
+	0x04E3680C BL 0x259D098
+	0x04E36810 MOV X19, X0
+	0x04E36814 ADRP X0, 0x1188000
+	0x04E36818 LDR X0, [X0 + 0x810]
+	0x04E3681C BL 0x259CE24
+	0x04E36820 MOV X20, X0
+	0x04E36824 ADRP X0, 0x11DF000
+	0x04E36828 LDR X0, [X0 + 0x3D8]
+	0x04E3682C BL 0x259CE24
+	0x04E36830 MOV X2, X0
+	0x04E36834 MOV X0, X19
+	0x04E36838 MOV X1, X20
+	0x04E3683C MOV X3, X31
+	0x04E36840 BL 0x4D56518
+	0x04E36844 ADRP X0, 0x11DF000
+	0x04E36848 LDR X0, [X0 + 0x4F0]
+	0x04E3684C BL 0x259CE24
+	0x04E36850 MOV X1, X0
+	0x04E36854 MOV X0, X19
+	0x04E36858 BL 0x259CF74
+	0x04E3685C STP X30, X21, [X31 - 0x20]!
+
+ISIL:
+	001 Move W9, [X0+4]
+	002 Move W12, [X0+8]
+	003 Move W8, 0x4B83
+	004 NotImplemented "Instruction MOVK not yet implemented."
+	005 Move W11, [X0+12]
+	006 Move W13, W9
+	007 ShiftRight W13, 9
+	008 And W13, W13, 0x7FFFFFFF
+	009 Move W10, 0xCA00
+	010 NotImplemented "Instruction UMADDL not yet implemented."
+	011 NotImplemented "Instruction MOVK not yet implemented."
+	012 Move X13, 0x5A53
+	013 Move X14, X8
+	014 ShiftRight X14, 39
+	015 And X14, X14, 0x7FFFFFFF
+	016 NotImplemented "Instruction MOVK not yet implemented."
+	017 NotImplemented "Instruction MSUB not yet implemented."
+	018 NotImplemented "Instruction MOVK not yet implemented."
+	019 NotImplemented "Instruction BFM not yet implemented."
+	020 NotImplemented "Instruction MOVK not yet implemented."
+	021 Move X8, X11
+	022 ShiftRight X8, 9
+	023 And X8, X8, 0x7FFFFFFF
+	024 NotImplemented "Instruction INVALID not yet implemented."
+	025 Move X8, X8
+	026 ShiftRight X8, 11
+	027 And X8, X8, 0x7FFFFFFF
+	028 Move [X0+12], W8
+	029 NotImplemented "Instruction MSUB not yet implemented."
+	030 NotImplemented "Instruction BFM not yet implemented."
+	031 Move X8, X12
+	032 ShiftRight X8, 9
+	033 And X8, X8, 0x7FFFFFFF
+	034 NotImplemented "Instruction INVALID not yet implemented."
+	035 Move X9, X8
+	036 ShiftRight X9, 11
+	037 And X9, X9, 0x7FFFFFFF
+	038 NotImplemented "Instruction MSUB not yet implemented."
+	039 Move [X0+4], W14
+	040 Move [X0+8], W9
+	041 Move W0, W8
+	042 Return X0
+

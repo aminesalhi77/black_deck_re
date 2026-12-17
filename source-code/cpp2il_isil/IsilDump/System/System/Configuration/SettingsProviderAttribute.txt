@@ -1,0 +1,53 @@
+Type: System.Configuration.SettingsProviderAttribute
+
+Method: System.Void .ctor(System.String providerTypeName)
+
+Disassembly:
+	0x0566BA98 STP X30, X25, [X31 - 0x40]!
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor(System.Type providerType)
+
+Disassembly:
+	0x0566BA9C STP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Return 
+
+Method: System.String get_ProviderTypeName()
+
+Disassembly:
+	0x0566BAA0 STP X22, X21, [X31 + 0x20]
+	0x0566BAA4 STP X20, X19, [X31 + 0x30]
+	0x0566BAA8 ADRP X24, 0xDC5000
+	0x0566BAAC ADRP X25, 0x94A000
+	0x0566BAB0 LDRB W8, [X24 + 0x5B0]
+	0x0566BAB4 LDR X25, [X25 + 0xB28]
+	0x0566BAB8 MOV W23, W4
+	0x0566BABC MOV W22, W3
+	0x0566BAC0 MOV X19, X2
+	0x0566BAC4 MOV X20, X1
+	0x0566BAC8 MOV X21, X0
+	0x0566BACC TBNZ X8, 0x0, 0x566BAF0
+	0x0566BAD0 ADRP X0, 0x954000
+	0x0566BAD4 LDR X0, [X0 + 0x30]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xDC958C]
+	005 Move X20, [0x9DD3C8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x9DD3C8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1420], W8
+	014 Move X0, [X20]
+	015 Call 0x25A0F24
+

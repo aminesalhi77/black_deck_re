@@ -1,0 +1,57 @@
+Type: DG.Tweening.DOTweenModuleUI+<>c__DisplayClass31_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AEB954 ADRP X21, 0x3936000
+	0x02AEB958 ADRP X22, 0x34D3000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Single <DOHorizontalNormalizedPos>b__0()
+
+Disassembly:
+	0x02AED2A0 LDP X8, X1, [X0]
+	0x02AED2A4 MOV X0, X22
+	0x02AED2A8 BLR X8
+	0x02AED2AC CBZ X0, 0x2AED60C
+	0x02AED2B0 ADRP X10, 0x34CF000
+	0x02AED2B4 LDR X8, [X0]
+	0x02AED2B8 LDR X10, [X10 + 0x8A0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call ScrollRect.get_horizontalNormalizedPosition, X0
+	008 Return V0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOHorizontalNormalizedPos>b__1(System.Single x)
+
+Disassembly:
+	0x02AED2BC MOV X22, X0
+	0x02AED2C0 LDRH W9, [X8 + 0x12E]
+	0x02AED2C4 LDR X1, [X10]
+	0x02AED2C8 CBZ X9, 0x2AED2EC
+	0x02AED2CC LDR X10, [X8 + 0xB0]
+	0x02AED2D0 ADD X10, X10, 0x8
+	0x02AED2D4 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call ScrollRect.set_horizontalNormalizedPosition, X0, V0
+	008 Return 
+	009 Call 0x25A10A4
+

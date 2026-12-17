@@ -1,0 +1,161 @@
+Type: BlackDeck.Data.DataRootModelLevelsBefore
+
+Method: System.Collections.Generic.List`1<BlackDeck.Data.DataModelProgressCampaign> get_CampaignLevelsProto()
+
+Disassembly:
+	0x0298D1B4 ADRP X22, 0x363B000
+	0x0298D1B8 ADRP X21, 0x363B000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_CampaignLevelsProto(System.Collections.Generic.List`1<BlackDeck.Data.DataModelProgressCampaign> value)
+
+Disassembly:
+	0x0298D1BC LDRB W8, [X23 + 0x979]
+	0x0298D1C0 LDR X24, [X24 + 0x150]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.Dictionary`2<System.String, BlackDeck.Data.DataModelProgressDungeon> get_DungeonModeProgressProto()
+
+Disassembly:
+	0x0298D1C4 LDR X22, [X22 + 0x110]
+	0x0298D1C8 LDR X21, [X21 + 0x158]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_DungeonModeProgressProto(System.Collections.Generic.Dictionary`2<System.String, BlackDeck.Data.DataModelProgressDungeon> value)
+
+Disassembly:
+	0x0298D1CC MOV X20, X1
+	0x0298D1D0 MOV X19, X0
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0298D1D4 TBNZ X8, 0x0, 0x298D204
+	0x0298D1D8 ADRP X0, 0x363B000
+	0x0298D1DC LDR X0, [X0 + 0x150]
+	0x0298D1E0 BL 0x259CE10
+	0x0298D1E4 ADRP X0, 0x363B000
+	0x0298D1E8 LDR X0, [X0 + 0x158]
+	0x0298D1EC BL 0x259CE10
+	0x0298D1F0 ADRP X0, 0x363B000
+	0x0298D1F4 LDR X0, [X0 + 0x110]
+	0x0298D1F8 BL 0x259CE10
+	0x0298D1FC MOVZ W8, 0x1
+	0x0298D200 STRB W8, [X23 + 0x979]
+	0x0298D204 LDR X1, [X24]
+	0x0298D208 MOV X0, X20
+	0x0298D20C BL 0x3657408
+	0x0298D210 LDR X8, [X22]
+	0x0298D214 MOV X20, X0
+	0x0298D218 MOV X0, X8
+	0x0298D21C BL 0x259D098
+	0x0298D220 LDR X2, [X21]
+	0x0298D224 MOV X1, X20
+	0x0298D228 MOV X21, X0
+	0x0298D22C BL 0x3A10120
+	0x0298D230 STR X21, [X19 + 0x18]!
+	0x0298D234 MOV X0, X19
+	0x0298D238 MOV X1, X21
+	0x0298D23C LDP X20, X19, [X31 + 0x30]
+	0x0298D240 LDP X22, X21, [X31 + 0x20]
+	0x0298D244 LDP X24, X23, [X31 + 0x10]
+	0x0298D248 LDR X30, [X31], #0x40
+	0x0298D24C B 0x259CDBC
+	0x0298D250 STP X30, X21, [X31 - 0x20]!
+	0x0298D254 STP X20, X19, [X31 + 0x10]
+	0x0298D258 ADRP X21, 0x3A93000
+	0x0298D25C ADRP X20, 0x363B000
+	0x0298D260 LDRB W8, [X21 + 0x97A]
+	0x0298D264 LDR X20, [X20 + 0x148]
+	0x0298D268 MOV X19, X0
+	0x0298D26C TBNZ X8, 0x0, 0x298D284
+	0x0298D270 ADRP X0, 0x363B000
+	0x0298D274 LDR X0, [X0 + 0x148]
+	0x0298D278 BL 0x259CE10
+	0x0298D27C MOVZ W8, 0x1
+	0x0298D280 STRB W8, [X21 + 0x97A]
+	0x0298D284 LDR X0, [X19 + 0x20]
+	0x0298D288 LDR X1, [X20]
+	0x0298D28C LDP X20, X19, [X31 + 0x10]
+	0x0298D290 LDP X30, X21, [X31], #0x20
+	0x0298D294 B 0x3657408
+	0x0298D298 STR X30, [X31 - 0x40]!
+	0x0298D29C STP X24, X23, [X31 + 0x10]
+	0x0298D2A0 STP X22, X21, [X31 + 0x20]
+	0x0298D2A4 STP X20, X19, [X31 + 0x30]
+	0x0298D2A8 ADRP X23, 0x3A93000
+	0x0298D2AC ADRP X24, 0x363B000
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0x3A97944]
+	009 Move X24, [0x363DA18]
+	010 Move X20, [0x363DA20]
+	011 Move X22, [0x363F2E0]
+	012 Move X21, [0x363F2E8]
+	013 Move X19, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {28}
+	018 Move X0, [0x363F2E8]
+	019 Call 0x25A0E10
+	020 Move X0, [0x363F2E0]
+	021 Call 0x25A0E10
+	022 Move X0, [0x363DA20]
+	023 Call 0x25A0E10
+	024 Move X0, [0x363DA18]
+	025 Call 0x25A0E10
+	026 Move W8, 1
+	027 Move [X23+2372], W8
+	028 Move X0, [X24]
+	029 Call 0x25A1098
+	030 Move X1, [X20]
+	031 Move X20, X0
+	032 Call List`1<Object>..ctor, X0
+	033 Move X0, X19
+	034 Move [X0+16], X20
+	035 Move X1, X20
+	036 Call 0x25A0DBC
+	037 Move X0, [X22]
+	038 Call 0x25A1098
+	039 Move X1, [X21]
+	040 Move X20, X0
+	041 Call Dictionary`2<Object, Object>..ctor, X0
+	042 Move X0, X19
+	043 Move [X0+24], X20
+	044 Move X1, X20
+	045 Call 0x25A0DBC
+	046 Move X0, X19
+	047 Move X20, [X31+48]
+	048 Move X19, [X31+56]
+	049 Move X22, [X31+32]
+	050 Move X21, [X31+40]
+	051 Move X24, [X31+16]
+	052 Move X23, [X31+24]
+	053 Move X1, X31
+	054 Move X30, [X31+64]
+	055 Call DataModelBase..ctor, X0
+	056 Return 
+

@@ -1,0 +1,38 @@
+Type: BlackDeck.Features.CardAbilityComparisonResult+<>c__DisplayClass19_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02CD3310 LDP X20, X19, [X31 + 0x20]
+	0x02CD3314 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetDifference>b__0(BlackDeck.Features.CardDifference d)
+
+Disassembly:
+	0x02CD333C ADRP X8, 0x3305000
+	0x02CD3340 LDR X8, [X8 + 0x740]
+	0x02CD3344 MOV W23, W0
+	0x02CD3348 LDR X8, [X8]
+	0x02CD334C MOV X0, X8
+	0x02CD3350 BL 0x259D098
+	0x02CD3354 AND W3, W23, 0x1
+	0x02CD3358 MOV X1, X21
+	0x02CD335C MOV X2, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {10}
+	004 Move W8, [X1+16]
+	005 Move W9, [X0+16]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Move X30, [X31+16]
+	009 Return X0
+	010 Call 0x25A10A4
+

@@ -1,0 +1,56 @@
+Type: BlackDeck.Data.DataEventClaimMissionReward
+
+Method: BlackDeck.IConfigMission get_MissionConfig()
+
+Disassembly:
+	0x029E3CA0 LDP X20, X19, [X31 + 0x10]
+	0x029E3CA4 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_MissionConfig(BlackDeck.IConfigMission value)
+
+Disassembly:
+	0x029E3CA8 B 0x4A71C38
+	0x029E3CAC SUB X31, X31, 0x60
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_IsRewardFromAd()
+
+Disassembly:
+	0x029E3CB0 STR X30, [X31 + 0x40]
+	0x029E3CB4 STP X20, X19, [X31 + 0x50]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_IsRewardFromAd(System.Boolean value)
+
+Disassembly:
+	0x029E3CB8 CBZ X1, 0x29E3D60
+	0x029E3CBC LDR X8, [X1]
+	0x029E3CC0 MOV X19, X1
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029E3CC4 MOV X0, X19
+	0x029E3CC8 MOV X20, X2
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

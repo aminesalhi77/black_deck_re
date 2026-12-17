@@ -1,0 +1,30 @@
+Type: System.Runtime.CompilerServices.NullablePublicOnlyAttribute
+
+Method: System.Void .ctor(System.Boolean param_0)
+
+Disassembly:
+	0x04C0C448 STP X20, X19, [X31 + 0x40]
+	0x04C0C44C ADRP X20, 0x181E000
+	0x04C0C450 LDRB W8, [X20 + 0x47F]
+	0x04C0C454 MOV X19, X0
+	0x04C0C458 TBNZ X8, 0x0, 0x4C0C4A0
+	0x04C0C45C ADRP X0, 0x13FC000
+	0x04C0C460 LDR X0, [X0 + 0x598]
+	0x04C0C464 BL 0x259CE10
+	0x04C0C468 ADRP X0, 0x13FC000
+	0x04C0C46C LDR X0, [X0 + 0x5A0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 And W20, W1, 1
+	005 Move X1, X31
+	006 Move X19, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X19+16], W20
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

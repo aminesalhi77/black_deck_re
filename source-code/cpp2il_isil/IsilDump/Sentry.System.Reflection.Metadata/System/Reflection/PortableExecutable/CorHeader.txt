@@ -1,0 +1,180 @@
+Type: System.Reflection.PortableExecutable.CorHeader
+
+Method: System.Reflection.PortableExecutable.DirectoryEntry get_MetadataDirectory()
+
+Disassembly:
+	0x050C7B68 BL 0x50C363C
+	0x050C7B6C ADRP X8, 0xF34000
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Return X0
+
+Method: System.Void .ctor(ref System.Reflection.PortableExecutable.PEBinaryReader reader)
+
+Disassembly:
+	0x050C7B70 LDR X8, [X8 + 0x978]
+	0x050C7B74 LDR X0, [X8]
+	0x050C7B78 BL 0x50C35F8
+	0x050C7B7C BL 0x259D0A4
+	0x050C7B80 ADRP X0, 0xF5F000
+	0x050C7B84 LDR X0, [X0 + 0xF90]
+	0x050C7B88 BL 0x259CE24
+	0x050C7B8C BL 0x22DEE88
+	0x050C7B90 BL 0x50C2514
+	0x050C7B94 LDR W8, [X19 + 0xC0]
+	0x050C7B98 MOV X20, X0
+	0x050C7B9C ADRP X0, 0xEEF000
+	0x050C7BA0 STR W8, [X31 + 0xC]
+	0x050C7BA4 LDR X0, [X0 + 0x580]
+	0x050C7BA8 BL 0x259CE24
+	0x050C7BAC ADD X1, X31, 0xC
+	0x050C7BB0 BL 0x259CF8C
+	0x050C7BB4 MOV X1, X0
+	0x050C7BB8 MOV X0, X20
+	0x050C7BBC BL 0x50C1E54
+	0x050C7BC0 MOV X19, X0
+	0x050C7BC4 ADRP X0, 0xF46000
+	0x050C7BC8 LDR X0, [X0 + 0xB50]
+	0x050C7BCC BL 0x259CE24
+	0x050C7BD0 BL 0x259D098
+	0x050C7BD4 MOV X1, X19
+	0x050C7BD8 MOV X2, X31
+	0x050C7BDC MOV X20, X0
+	0x050C7BE0 BL 0x4D5B600
+	0x050C7BE4 ADRP X0, 0xF60000
+	0x050C7BE8 LDR X0, [X0 + 0x300]
+	0x050C7BEC BL 0x259CE24
+	0x050C7BF0 MOV X1, X0
+	0x050C7BF4 MOV X0, X20
+	0x050C7BF8 BL 0x259CF74
+	0x050C7BFC STR W1, [X0]
+	0x050C7C00 RET
+	0x050C7C04 STP X30, X21, [X31 - 0x20]!
+	0x050C7C08 STP X20, X19, [X31 + 0x10]
+	0x050C7C0C ADRP X21, 0x1366000
+	0x050C7C10 LDRB W8, [X21 + 0x1F6]
+	0x050C7C14 MOV X20, X1
+	0x050C7C18 MOV X19, X0
+	0x050C7C1C TBNZ X8, 0x0, 0x50C7C34
+	0x050C7C20 ADRP X0, 0xF60000
+	0x050C7C24 LDR X0, [X0 + 0x308]
+	0x050C7C28 BL 0x259CE10
+	0x050C7C2C MOVZ W8, 0x1
+	0x050C7C30 STRB W8, [X21 + 0x1F6]
+	0x050C7C34 CBZ X20, 0x50C7C50
+	0x050C7C38 ADRP X8, 0xF60000
+	0x050C7C3C LDR X8, [X8 + 0x308]
+	0x050C7C40 LDR X9, [X20]
+	0x050C7C44 LDR X8, [X8]
+	0x050C7C48 CMP X9, X8
+	0x050C7C4C B.EQ 0x50C7C58
+	0x050C7C50 MOV W0, W31
+	0x050C7C54 B 0x50C7C70
+	0x050C7C58 MOV X0, X20
+	0x050C7C5C BL 0x259CF90
+	0x050C7C60 LDR W8, [X0]
+	0x050C7C64 LDR W9, [X19]
+	0x050C7C68 CMP W8, W9
+	0x050C7C6C CSET W0, EQ
+	0x050C7C70 LDP X20, X19, [X31 + 0x10]
+	0x050C7C74 LDP X30, X21, [X31], #0x20
+	0x050C7C78 RET
+	0x050C7C7C LDR W8, [X0]
+	0x050C7C80 CMP W8, W1
+	0x050C7C84 CSET W0, EQ
+	0x050C7C88 RET
+	0x050C7C8C STR X30, [X31 - 0x10]!
+	0x050C7C90 LDR W8, [X0]
+	0x050C7C94 ADD X0, X31, 0xC
+	0x050C7C98 MOV X1, X31
+	0x050C7C9C STR W8, [X31 + 0xC]
+	0x050C7CA0 BL 0x4E0F134
+	0x050C7CA4 LDR X30, [X31], #0x10
+	0x050C7CA8 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call Object..ctor, X0
+	009 Move X0, X20
+	010 Call PEBinaryReader.ReadInt32, X0
+	011 Move X0, X20
+	012 Call PEBinaryReader.ReadUInt16, X0
+	013 NotImplemented "Instruction STRH not yet implemented."
+	014 Move X0, X20
+	015 Call PEBinaryReader.ReadUInt16, X0
+	016 NotImplemented "Instruction STRH not yet implemented."
+	017 Move X0, X20
+	018 Call PEBinaryReader.ReadInt32, X0
+	019 Move W21, W0
+	020 Move X0, X20
+	021 Call PEBinaryReader.ReadInt32, X0
+	022 Move W8, W21
+	023 NotImplemented "Instruction BFM not yet implemented."
+	024 Move X0, X20
+	025 Move [X19+20], X8
+	026 Call PEBinaryReader.ReadUInt32, X0
+	027 Move [X19+28], W0
+	028 Move X0, X20
+	029 Call PEBinaryReader.ReadInt32, X0
+	030 Move [X19+32], W0
+	031 Move X0, X20
+	032 Call PEBinaryReader.ReadInt32, X0
+	033 Move W21, W0
+	034 Move X0, X20
+	035 Call PEBinaryReader.ReadInt32, X0
+	036 Move W8, W21
+	037 NotImplemented "Instruction BFM not yet implemented."
+	038 Move X0, X20
+	039 Move [X19+36], X8
+	040 Call PEBinaryReader.ReadInt32, X0
+	041 Move W21, W0
+	042 Move X0, X20
+	043 Call PEBinaryReader.ReadInt32, X0
+	044 Move W8, W21
+	045 NotImplemented "Instruction BFM not yet implemented."
+	046 Move X0, X20
+	047 Move [X19+44], X8
+	048 Call PEBinaryReader.ReadInt32, X0
+	049 Move W21, W0
+	050 Move X0, X20
+	051 Call PEBinaryReader.ReadInt32, X0
+	052 Move W8, W21
+	053 NotImplemented "Instruction BFM not yet implemented."
+	054 Move X0, X20
+	055 Move [X19+52], X8
+	056 Call PEBinaryReader.ReadInt32, X0
+	057 Move W21, W0
+	058 Move X0, X20
+	059 Call PEBinaryReader.ReadInt32, X0
+	060 Move W8, W21
+	061 NotImplemented "Instruction BFM not yet implemented."
+	062 Move X0, X20
+	063 Move [X19+60], X8
+	064 Call PEBinaryReader.ReadInt32, X0
+	065 Move W21, W0
+	066 Move X0, X20
+	067 Call PEBinaryReader.ReadInt32, X0
+	068 Move W8, W21
+	069 NotImplemented "Instruction BFM not yet implemented."
+	070 Move X0, X20
+	071 Move [X19+68], X8
+	072 Call PEBinaryReader.ReadInt32, X0
+	073 Move W21, W0
+	074 Move X0, X20
+	075 Call PEBinaryReader.ReadInt32, X0
+	076 Move W8, W21
+	077 NotImplemented "Instruction BFM not yet implemented."
+	078 Move [X19+76], X8
+	079 Move X20, [X31+16]
+	080 Move X19, [X31+24]
+	081 Move X30, [X31+32]
+	082 Move X21, [X31+40]
+	083 Return 
+

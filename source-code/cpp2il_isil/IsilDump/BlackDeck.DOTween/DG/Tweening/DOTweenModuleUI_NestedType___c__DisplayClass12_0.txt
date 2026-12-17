@@ -1,0 +1,57 @@
+Type: DG.Tweening.DOTweenModuleUI+<>c__DisplayClass12_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AE96B0 CBZ X0, 0x2AE96C8
+	0x02AE96B4 LDR X8, [X0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Vector2 <DOScale>b__0()
+
+Disassembly:
+	0x02AECC78 ADD X10, X10, 0x8
+	0x02AECC7C LDUR X11, [X10 - 0x8]
+	0x02AECC80 CMP X11, X1
+	0x02AECC84 B.EQ 0x2AECCA4
+	0x02AECC88 SUBS X9, X9, 0x1
+	0x02AECC8C ADD X10, X10, 0x10
+	0x02AECC90 B.NE 0x2AECC7C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move S0, [X8+56]
+	006 Move S1, [X8+60]
+	007 Move X30, [X31+16]
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOScale>b__1(UnityEngine.Vector2 x)
+
+Disassembly:
+	0x02AECC94 MOVZ W2, 0xB
+	0x02AECC98 MOV X0, X21
+	0x02AECC9C BL 0x25F4600
+	0x02AECCA0 B 0x2AECCB4
+	0x02AECCA4 LDR W9, [X10]
+	0x02AECCA8 ADD W9, W9, 0xB
+	0x02AECCAC ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Shadow.set_effectDistance, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

@@ -1,0 +1,138 @@
+Type: BlackDeck.NetworkResultABGroupUtils+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x0337B618 MOV X19, X0
+	0x0337B61C TBNZ X8, 0x0, 0x337B634
+	0x0337B620 ADRP X0, 0x2C6C000
+	0x0337B624 LDR X0, [X0 + 0x828]
+	0x0337B628 BL 0x259CE10
+	0x0337B62C MOVZ W8, 0x1
+	0x0337B630 STRB W8, [X21 + 0x82D]
+	0x0337B634 MOV X0, X19
+	0x0337B638 MOV X1, X31
+	0x0337B63C BL 0x4E560C0
+	0x0337B640 CBZ X20, 0x337B790
+	0x0337B644 LDR X1, [X20 + 0x10]
+	0x0337B648 ADRP X21, 0x2C6C000
+	0x0337B64C LDR X21, [X21 + 0x828]
+	0x0337B650 MOV X0, X19
+	0x0337B654 STR X1, [X0 + 0x10]!
+	0x0337B658 BL 0x259CDBC
+	0x0337B65C LDR X1, [X20 + 0x18]
+	0x0337B660 MOV X0, X19
+	0x0337B664 STR X1, [X0 + 0x18]!
+	0x0337B668 BL 0x259CDBC
+	0x0337B66C LDR X1, [X20 + 0x20]
+	0x0337B670 MOV X0, X19
+	0x0337B674 STR X1, [X0 + 0x20]!
+	0x0337B678 BL 0x259CDBC
+	0x0337B67C LDR X1, [X20 + 0x28]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x30AD802]
+	005 Move X20, [0x2C80E40]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x2C80E40]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+2050], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0337B680 MOV X0, X19
+	0x0337B684 STR X1, [X0 + 0x28]!
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Int32 <GetABGroup>b__0_0(BlackDeck.NetworkResultABGroup group0, BlackDeck.NetworkResultABGroup group1)
+
+Disassembly:
+	0x0337B688 BL 0x259CDBC
+	0x0337B68C LDR X1, [X20 + 0x30]
+	0x0337B690 MOV X0, X19
+	0x0337B694 STR X1, [X0 + 0x30]!
+	0x0337B698 BL 0x259CDBC
+	0x0337B69C LDR W8, [X20 + 0x38]
+	0x0337B6A0 MOV X0, X19
+	0x0337B6A4 STR W8, [X19 + 0x38]
+	0x0337B6A8 LDRB W8, [X20 + 0x3C]
+	0x0337B6AC STRB W8, [X19 + 0x3C]
+	0x0337B6B0 LDR V0, [X20 + 0x4]
+	0x0337B6B4 STR V0, [X19 + 0x4]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {14}
+	004 Move X8, [X1+64]
+	005 Move [X31+8], X8
+	006 Compare X2, 0
+	007 JumpIfEqual {14}
+	008 Move X1, [X2+64]
+	009 Add X0, X31, 8
+	010 Move X2, X31
+	011 Call Int64.CompareTo, X0, X1
+	012 Move X30, [X31+16]
+	013 Return X0
+	014 Call 0x25A10A4
+
+Method: System.Int32 <GetOriginalDeviceId>b__1_0(BlackDeck.NetworkResultABGroup group0, BlackDeck.NetworkResultABGroup group1)
+
+Disassembly:
+	0x0337B6B8 LDR X1, [X20 + 0x50]
+	0x0337B6BC STR X1, [X0 + 0x50]!
+	0x0337B6C0 BL 0x259CDBC
+	0x0337B6C4 LDR X1, [X20 + 0x58]
+	0x0337B6C8 MOV X0, X19
+	0x0337B6CC STR X1, [X0 + 0x58]!
+	0x0337B6D0 BL 0x259CDBC
+	0x0337B6D4 LDR X1, [X20 + 0x60]
+	0x0337B6D8 MOV X0, X19
+	0x0337B6DC STR X1, [X0 + 0x60]!
+	0x0337B6E0 BL 0x259CDBC
+	0x0337B6E4 LDR X1, [X20 + 0x68]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {14}
+	004 Move X8, [X1+64]
+	005 Move [X31+8], X8
+	006 Compare X2, 0
+	007 JumpIfEqual {14}
+	008 Move X1, [X2+64]
+	009 Add X0, X31, 8
+	010 Move X2, X31
+	011 Call Int64.CompareTo, X0, X1
+	012 Move X30, [X31+16]
+	013 Return X0
+	014 Call 0x25A10A4
+

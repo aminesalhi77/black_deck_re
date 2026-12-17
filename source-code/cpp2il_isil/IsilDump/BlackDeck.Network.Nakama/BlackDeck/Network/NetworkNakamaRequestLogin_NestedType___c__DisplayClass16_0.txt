@@ -1,0 +1,34 @@
+Type: BlackDeck.Network.NetworkNakamaRequestLogin+<>c__DisplayClass16_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02EA0968 LDUR X11, [X10 - 0x8]
+	0x02EA096C CMP X11, X1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Int32 <Send>b__0(System.Collections.Generic.IList`1<Nakama.Retry> _, System.Int32 _, System.Random _)
+
+Disassembly:
+	0x02EA0970 B.EQ 0x2EA0990
+	0x02EA0974 SUBS X9, X9, 0x1
+	0x02EA0978 ADD X10, X10, 0x10
+	0x02EA097C B.NE 0x2EA0968
+	0x02EA0980 MOV X0, X21
+	0x02EA0984 MOV W2, W31
+	0x02EA0988 BL 0x25F4600
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move W0, [X8+84]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+

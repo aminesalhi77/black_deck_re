@@ -1,0 +1,129 @@
+Type: Crosstales.ExtensionMethods+<>c__DisplayClass49_0`1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0391F440 MOV X8, X19
+	0x0391F444 LDR W9, [X9 + 0x28]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: T <GetRow>b__0(System.Int32 x)
+
+Disassembly:
+	0x0391F448 LDR X0, [X1]
+	0x0391F44C TBNZ X9, 0x1F, 0x391F454
+	0x0391F450 LDR X8, [X19]
+	0x0391F454 STUR X8, [X29 - 0x18]
+	0x0391F458 LDR X8, [X1 + 0x10]
+	0x0391F45C SUB X3, X29, 0x18
+	0x0391F460 SUB X4, X29, 0xC
+	0x0391F464 MOV X2, X24
+	0x0391F468 BLR X8
+	0x0391F46C LDURB W8, [X29 - 0xC]
+	0x0391F470 CBZ W8, 0x391F4E4
+	0x0391F474 LDR X24, [X22 + 0x20]
+	0x0391F478 LDR X22, [X23 + 0x18]
+	0x0391F47C MOV X0, X19
+	0x0391F480 MOV X2, X21
+	0x0391F484 LDR X8, [X24 + 0xC0]
+	0x0391F488 LDR X8, [X8 + 0x10]
+	0x0391F48C LDR W8, [X8 + 0x28]
+	0x0391F490 CMP W8, 0x0
+	0x0391F494 SUB X8, X29, 0x20
+	0x0391F498 CSEL X1, X20, X8, LT
+	0x0391F49C BL 0x5C70370
+	0x0391F4A0 CBZ X22, 0x391F514
+	0x0391F4A4 LDR X8, [X24 + 0xC0]
+	0x0391F4A8 LDP X9, X1, [X8 + 0x10]
+	0x0391F4AC LDR W8, [X9 + 0x28]
+	0x0391F4B0 LDR X0, [X1]
+	0x0391F4B4 TBNZ X8, 0x1F, 0x391F4BC
+	0x0391F4B8 LDR X19, [X19]
+	0x0391F4BC STUR X19, [X29 - 0x18]
+	0x0391F4C0 LDR X8, [X1 + 0x10]
+	0x0391F4C4 SUB X3, X29, 0x18
+	0x0391F4C8 SUB X4, X29, 0xC
+	0x0391F4CC MOV X2, X22
+	0x0391F4D0 BLR X8
+	0x0391F4D4 LDURB W8, [X29 - 0xC]
+	0x0391F4D8 CMP W8, 0x0
+	0x0391F4DC CSET W0, NE
+	0x0391F4E0 B 0x391F4E8
+	0x0391F4E4 MOV W0, W31
+	0x0391F4E8 LDR X8, [X25 + 0x28]
+	0x0391F4EC LDUR X9, [X29 - 0x8]
+	0x0391F4F0 CMP X8, X9
+	0x0391F4F4 B.NE 0x391F518
+	0x0391F4F8 ADD X31, X29, 0x0
+	0x0391F4FC LDP X20, X19, [X31 + 0x40]
+	0x0391F500 LDP X22, X21, [X31 + 0x30]
+	0x0391F504 LDP X24, X23, [X31 + 0x20]
+	0x0391F508 LDP X26, X25, [X31 + 0x10]
+	0x0391F50C LDP X29, X30, [X31], #0x50
+	0x0391F510 RET
+	0x0391F514 BL 0x259D0A4
+	0x0391F518 BL 0x5C70320
+
+ISIL:
+	001 Move [X31-48], X29
+	002 Move [X31-40], X30
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Add X29, X31, 0
+	008 Subtract X31, X31, 16
+	009 NotImplemented "Instruction MRS not yet implemented."
+	010 Move X8, [X22+40]
+	011 Move [X29-8], X8
+	012 Move X8, [X3+32]
+	013 Move X8, [X8+192]
+	014 Move X8, [X8+16]
+	015 Move W20, [X8+252]
+	016 Add X8, X31, 0
+	017 Add X9, X20, 15
+	018 And X9, X9, 0x1FFFFFFFF
+	019 Subtract X21, X8, X9
+	020 Add X31, X21, 0
+	021 Move X8, [X0+16]
+	022 Compare X8, 0
+	023 JumpIfEqual {56}
+	024 Move X10, [X8+16]
+	025 NotImplemented "Instruction LDRSW not yet implemented."
+	026 Move W11, [X10]
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Move X10, [X10+16]
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 Move X11, [X8]
+	031 Multiply X9, X10, X9
+	032 Add X9, X9, W1
+	033 Move X19, X2
+	034 Move W11, [X11+260]
+	035 Move X0, X21
+	036 Move X2, X20
+	037 NotImplemented "Instruction MADD not yet implemented."
+	038 Add X1, X8, 32
+	039 Call 0x5C74370
+	040 Move X0, X19
+	041 Move X1, X21
+	042 Move X2, X20
+	043 Call 0x5C74370
+	044 Move X8, [X22+40]
+	045 NotImplemented "Instruction LDUR not yet implemented."
+	046 NotImplemented "Instruction CMP not yet implemented."
+	047 Add X31, X29, 0
+	048 Move X20, [X31+32]
+	049 Move X19, [X31+40]
+	050 Move X22, [X31+16]
+	051 Move X21, [X31+24]
+	052 Move X29, [X31+48]
+	053 Move X30, [X31+56]
+	054 Return X0
+	055 Call 0x25A10AC
+	056 Call 0x25A10A4
+	057 Call 0x5C74320
+

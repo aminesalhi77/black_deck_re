@@ -1,0 +1,59 @@
+Type: SRDebugger.UI.Controls.SRTabButton
+
+Method: System.Boolean get_IsActive()
+
+Disassembly:
+	0x0522168C BL 0x3BE075C
+	0x05221690 AND W0, W0, 0x1
+	0x05221694 MOV X1, X31
+	0x05221698 BL 0x59C6A1C
+	0x0522169C STRH W31, [X21]
+	0x052216A0 MOV X21, X19
+	0x052216A4 LDRB W8, [X21 + 0x2C]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+48]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Behaviour.get_enabled, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void set_IsActive(System.Boolean value)
+
+Disassembly:
+	0x0521C9D8 ADD X20, X20, 0x10
+	0x0521C9DC B.NE 0x521C89C
+	0x0521C9E0 LDP X20, X19, [X31 + 0x90]
+	0x0521C9E4 LDP X30, X21, [X31 + 0x80]
+	0x0521C9E8 LDP D9, D8, [X31 + 0x70]
+	0x0521C9EC LDP D11, D10, [X31 + 0x60]
+	0x0521C9F0 LDP D13, D12, [X31 + 0x50]
+	0x0521C9F4 LDP D15, D14, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+48]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 And W1, W1, 1
+	006 Move X2, X31
+	007 Move X30, [X31+16]
+	008 Call Behaviour.set_enabled, X0, X1
+	009 Return 
+	010 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x052216A8 CBZ W8, 0x52216CC
+	0x052216AC ADRP X8, 0xE0E000
+
+ISIL:
+	001 Move X1, X31
+	002 Call SRMonoBehaviourEx..ctor, X0
+	003 Return 
+

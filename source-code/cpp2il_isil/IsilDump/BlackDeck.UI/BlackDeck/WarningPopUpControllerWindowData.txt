@@ -1,0 +1,184 @@
+Type: BlackDeck.WarningPopUpControllerWindowData
+
+Method: System.String get_Label()
+
+Disassembly:
+	0x02F02B8C ADRP X9, 0x30B7000
+	0x02F02B90 LDR X9, [X9 + 0x428]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_Info()
+
+Disassembly:
+	0x02F02B94 LDR X8, [X19]
+	0x02F02B98 LDR X20, [X9]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_Localize()
+
+Disassembly:
+	0x02F02B9C LDRH W9, [X8 + 0x12E]
+	0x02F02BA0 LDR X1, [X20 + 0x20]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 get_Offset()
+
+Disassembly:
+	0x02F02BA4 LDRH W2, [X20 + 0x50]
+	0x02F02BA8 CBZ X9, 0x2F02BCC
+
+ISIL:
+	001 Move W0, [X0+36]
+	002 Return X0
+
+Method: System.Boolean get_CloseEverywhere()
+
+Disassembly:
+	0x02F02BAC LDR X10, [X8 + 0xB0]
+	0x02F02BB0 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Collections.Generic.List`1<BlackDeck.WarningPopUpControllerBTN> get_BTNs()
+
+Disassembly:
+	0x02F02BB4 LDUR X11, [X10 - 0x8]
+	0x02F02BB8 CMP X11, X1
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> get_Items()
+
+Disassembly:
+	0x02F02BBC B.EQ 0x2F02BD8
+	0x02F02BC0 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Boolean get_IsNeedHide()
+
+Disassembly:
+	0x02F02BC4 ADD X10, X10, 0x10
+	0x02F02BC8 B.NE 0x2F02BB4
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Void .ctor(System.String label, System.String info, System.Boolean localize, System.Collections.Generic.List`1<BlackDeck.WarningPopUpControllerBTN> BTNs, System.Int32 offset = 0, System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDataModelItem> items = null, System.Boolean closeEverywhere = False, System.Boolean isNeedHide = True)
+
+Disassembly:
+	0x02F02BCC MOV X0, X19
+	0x02F02BD0 BL 0x25F4600
+	0x02F02BD4 B 0x2F02BE8
+	0x02F02BD8 LDR W9, [X10]
+	0x02F02BDC ADD W9, W9, W2
+	0x02F02BE0 ADD X8, X8, W9, 0x4, SXTW
+	0x02F02BE4 ADD X0, X8, 0x138
+	0x02F02BE8 LDR X0, [X0 + 0x8]
+	0x02F02BEC MOV X1, X20
+	0x02F02BF0 BL 0x259CF80
+	0x02F02BF4 LDR X8, [X0 + 0x8]
+	0x02F02BF8 MOV X1, X0
+	0x02F02BFC MOV X0, X19
+	0x02F02C00 BLR X8
+	0x02F02C04 CBZ X0, 0x2F02C78
+	0x02F02C08 ADRP X10, 0x30B8000
+	0x02F02C0C LDR X8, [X0]
+	0x02F02C10 LDR X10, [X10 + 0xF98]
+	0x02F02C14 MOV X19, X0
+	0x02F02C18 LDRH W9, [X8 + 0x12E]
+	0x02F02C1C LDR X1, [X10]
+	0x02F02C20 CBZ X9, 0x2F02C44
+	0x02F02C24 LDR X10, [X8 + 0xB0]
+	0x02F02C28 ADD X10, X10, 0x8
+	0x02F02C2C LDUR X11, [X10 - 0x8]
+	0x02F02C30 CMP X11, X1
+	0x02F02C34 B.EQ 0x2F02C54
+	0x02F02C38 SUBS X9, X9, 0x1
+	0x02F02C3C ADD X10, X10, 0x10
+	0x02F02C40 B.NE 0x2F02C2C
+	0x02F02C44 MOVZ W2, 0x15
+	0x02F02C48 MOV X0, X19
+	0x02F02C4C BL 0x25F4600
+	0x02F02C50 B 0x2F02C64
+	0x02F02C54 LDR W9, [X10]
+	0x02F02C58 ADD W9, W9, 0x15
+	0x02F02C5C ADD X8, X8, W9, 0x4, SXTW
+	0x02F02C60 ADD X0, X8, 0x138
+	0x02F02C64 LDP X2, X1, [X0]
+	0x02F02C68 MOV X0, X19
+	0x02F02C6C LDP X20, X19, [X31 + 0x10]
+	0x02F02C70 LDR X30, [X31], #0x20
+	0x02F02C74 BR X2
+
+ISIL:
+	001 Move [X31-80], X30
+	002 Move [X31-72], X27
+	003 Move [X31+16], X26
+	004 Move [X31+24], X25
+	005 Move [X31+32], X24
+	006 Move [X31+40], X23
+	007 Move [X31+48], X22
+	008 Move [X31+56], X21
+	009 Move [X31+64], X20
+	010 Move [X31+72], X19
+	011 Move W8, [X31+80]
+	012 Move X23, X1
+	013 Move X1, X31
+	014 Move X19, X6
+	015 Move W20, W5
+	016 Move X21, X4
+	017 Move X22, X2
+	018 Move X24, X0
+	019 And W25, W3, 1
+	020 And W26, W7, 1
+	021 And W27, W8, 1
+	022 Call WindowData..ctor, X0
+	023 Move X0, X24
+	024 Move [X0+16], X23
+	025 Move X1, X23
+	026 Call 0x25A0DBC
+	027 Move X0, X24
+	028 Move [X0+24], X22
+	029 Move X1, X22
+	030 Call 0x25A0DBC
+	031 Move X0, X24
+	032 Move [X24+32], W25
+	033 Move [X0+48], X21
+	034 Move X1, X21
+	035 Call 0x25A0DBC
+	036 Move [X24+56], X19
+	037 Move X0, X24
+	038 Move X1, X19
+	039 Move [X24-20], W20
+	040 Call 0x25A0DBC
+	041 NotImplemented "Instruction STURB not yet implemented."
+	042 Move [X24+8], W27
+	043 Move X20, [X31+64]
+	044 Move X19, [X31+72]
+	045 Move X22, [X31+48]
+	046 Move X21, [X31+56]
+	047 Move X24, [X31+32]
+	048 Move X23, [X31+40]
+	049 Move X26, [X31+16]
+	050 Move X25, [X31+24]
+	051 Move X30, [X31+80]
+	052 Move X27, [X31+88]
+	053 Return 
+

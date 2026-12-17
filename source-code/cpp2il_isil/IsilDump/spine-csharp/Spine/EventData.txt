@@ -1,0 +1,222 @@
+Type: Spine.EventData
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x051C7E2C LDR X20, [X20 + 0x220]
+	0x051C7E30 LDR X25, [X25 + 0x2E8]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Int()
+
+Disassembly:
+	0x051C7E34 LDR X27, [X27 + 0x268]
+	0x051C7E38 B 0x51C8010
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Int(System.Int32 value)
+
+Disassembly:
+	0x051C7E3C B 0x51C7ECC
+	0x051C7E40 B 0x51C7E50
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Single get_Float()
+
+Disassembly:
+	0x051C7E44 B 0x51C7F4C
+	0x051C7E48 B 0x51C7FB0
+
+ISIL:
+	001 Move S0, [X0+28]
+	002 Return V0
+
+Method: System.Void set_Float(System.Single value)
+
+Disassembly:
+	0x051C7E4C B 0x51C8010
+	0x051C7E50 ADRP X29, 0xE66000
+
+ISIL:
+	001 Move [X0+28], S0
+	002 Return 
+
+Method: System.String get_String()
+
+Disassembly:
+	0x051C7E54 ADRP X23, 0xE66000
+	0x051C7E58 ADRP X24, 0xE66000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_String(System.String value)
+
+Disassembly:
+	0x051C7E5C LDR X26, [X31 + 0x8]
+	0x051C7E60 LDR X29, [X29 + 0x2D0]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_AudioPath()
+
+Disassembly:
+	0x051C7E64 LDR X23, [X23 + 0x2A0]
+	0x051C7E68 LDR X24, [X24 + 0x2C8]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_AudioPath(System.String value)
+
+Disassembly:
+	0x051C7E6C CMP W1, 0x1
+	0x051C7E70 B.NE 0x51C7E9C
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Single get_Volume()
+
+Disassembly:
+	0x051C7E74 BL 0x5C702E0
+	0x051C7E78 LDR X21, [X0]
+
+ISIL:
+	001 Move S0, [X0+48]
+	002 Return V0
+
+Method: System.Void set_Volume(System.Single value)
+
+Disassembly:
+	0x051C7E7C BL 0x5C702F0
+	0x051C7E80 ADRP X8, 0xE66000
+
+ISIL:
+	001 Move [X0+48], S0
+	002 Return 
+
+Method: System.Single get_Balance()
+
+Disassembly:
+	0x051C7E84 LDR X8, [X8 + 0x150]
+	0x051C7E88 ADD X0, X31, 0xA0
+
+ISIL:
+	001 Move S0, [X0+52]
+	002 Return V0
+
+Method: System.Void set_Balance(System.Single value)
+
+Disassembly:
+	0x051C7E8C LDR X1, [X8]
+	0x051C7E90 BL 0x47B7DA4
+
+ISIL:
+	001 Move [X0+52], S0
+	002 Return 
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x051C7E94 CBZ X21, 0x51C78FC
+	0x051C7E98 B 0x51C803C
+	0x051C7E9C MOV X19, X0
+	0x051C7EA0 MOV X21, X31
+	0x051C7EA4 B 0x51C7EAC
+	0x051C7EA8 MOV X19, X0
+	0x051C7EAC ADRP X8, 0xE66000
+	0x051C7EB0 LDR X8, [X8 + 0x150]
+	0x051C7EB4 LDR X1, [X8]
+	0x051C7EB8 ADD X0, X31, 0xA0
+	0x051C7EBC BL 0x47B7DA4
+	0x051C7EC0 CBZ X21, 0x51C806C
+	0x051C7EC4 MOV X0, X21
+	0x051C7EC8 BL 0x259D09C
+	0x051C7ECC ADRP X20, 0xE66000
+	0x051C7ED0 ADRP X25, 0xE66000
+	0x051C7ED4 ADRP X27, 0xE66000
+	0x051C7ED8 ADRP X28, 0xE66000
+	0x051C7EDC LDR X20, [X20 + 0x220]
+	0x051C7EE0 LDR X25, [X25 + 0x2E8]
+	0x051C7EE4 LDR X27, [X27 + 0x268]
+	0x051C7EE8 LDR X28, [X28 + 0x228]
+	0x051C7EEC CMP W1, 0x1
+	0x051C7EF0 B.NE 0x51C7F1C
+	0x051C7EF4 BL 0x5C702E0
+	0x051C7EF8 LDR X21, [X0]
+	0x051C7EFC BL 0x5C702F0
+	0x051C7F00 ADRP X8, 0xE66000
+	0x051C7F04 LDR X8, [X8 + 0x1F8]
+	0x051C7F08 ADD X0, X31, 0x80
+	0x051C7F0C LDR X1, [X8]
+	0x051C7F10 BL 0x47B7DA4
+	0x051C7F14 CBZ X21, 0x51C7A58
+	0x051C7F18 B 0x51C803C
+	0x051C7F1C MOV X19, X0
+	0x051C7F20 MOV X21, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Compare X19, 0
+	009 Invalid "Jump target not found in method."
+	010 Move [X20+16], X19
+	011 Move X0, X20
+	012 Move X1, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 Call 0x25A0DBC
+	017 Return 
+	018 Move X0, [0xDF2A80]
+	019 Call 0x25A0E24
+	020 Call 0x25A1098
+	021 Move X19, X0
+	022 Move X0, [0xDF3C00]
+	023 Call 0x25A0E24
+	024 Move X20, X0
+	025 Move X0, [0xE69BF0]
+	026 Call 0x25A0E24
+	027 Move X2, X0
+	028 Move X0, X19
+	029 Move X1, X20
+	030 Move X3, X31
+	031 Call ArgumentNullException..ctor, X0, X1, X2
+	032 Move X0, [0xE6A148]
+	033 Call 0x25A0E24
+	034 Move X1, X0
+	035 Move X0, X19
+	036 Call 0x25A0F74
+
+Method: System.String ToString()
+
+Disassembly:
+	0x051C7F24 B 0x51C7F2C
+	0x051C7F28 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+

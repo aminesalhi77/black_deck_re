@@ -1,0 +1,38 @@
+Type: System.Diagnostics.TypeNameHelper+DisplayNameOptions
+
+Method: System.Void .ctor(System.Boolean fullName, System.Boolean includeGenericParameterNames)
+
+Disassembly:
+	0x051AE5E8 CSEL W22, W28, W9, EQ
+	0x051AE5EC CBNZ W8, 0x51AE600
+	0x051AE5F0 MOV X0, X25
+	0x051AE5F4 BL 0x259CE10
+	0x051AE5F8 MOVZ W8, 0x1
+
+ISIL:
+	001 And W8, W1, 1
+	002 And W9, W2, 1
+	003 Move [X0], W8
+	004 Move [X0+1], W9
+	005 Return 
+
+Method: System.Boolean get_FullName()
+
+Disassembly:
+	0x051AF628 LDR X30, [X31], #0x20
+	0x051AF62C RET
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.Boolean get_IncludeGenericParameterNames()
+
+Disassembly:
+	0x051AF630 LDR X0, [X0 + 0x40]
+	0x051AF634 RET
+
+ISIL:
+	001 Move W0, [X0+1]
+	002 Return X0
+

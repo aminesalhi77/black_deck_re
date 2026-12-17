@@ -1,0 +1,102 @@
+Type: DG.Tweening.DOTweenModuleUI+<>c__DisplayClass30_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AEB7BC LDR X0, [X21]
+	0x02AEB7C0 STRB W8, [X31 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Vector2 <DONormalizedPos>b__0()
+
+Disassembly:
+	0x02AED218 MOV X0, X22
+	0x02AED21C BL 0x25F4600
+	0x02AED220 B 0x2AED364
+	0x02AED224 LDR W9, [X10]
+	0x02AED228 ADD W9, W9, 0x7
+	0x02AED22C ADD X8, X8, W9, 0x4, SXTW
+	0x02AED230 ADD X0, X8, 0x138
+	0x02AED234 LDP X8, X1, [X0]
+	0x02AED238 MOV X0, X22
+	0x02AED23C BLR X8
+	0x02AED240 CBZ X0, 0x2AED60C
+	0x02AED244 ADRP X10, 0x34CF000
+	0x02AED248 LDR X8, [X0]
+	0x02AED24C LDR X10, [X10 + 0x8A8]
+	0x02AED250 MOV X22, X0
+	0x02AED254 LDRH W9, [X8 + 0x12E]
+	0x02AED258 LDR X1, [X10]
+	0x02AED25C CBZ X9, 0x2AED280
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+16]
+	006 Compare X0, 0
+	007 JumpIfEqual {22}
+	008 Move X1, X31
+	009 Call ScrollRect.get_horizontalNormalizedPosition, X0
+	010 Move X0, [X19+16]
+	011 Compare X0, 0
+	012 JumpIfEqual {22}
+	013 Move X1, X31
+	014 Move V8, V0
+	015 Call ScrollRect.get_verticalNormalizedPosition, X0
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move V1, V0
+	019 Move V0, V8
+	020 Move V8, [X31+32]
+	021 Return X0
+	022 Call 0x25A10A4
+
+Method: System.Void <DONormalizedPos>b__1(UnityEngine.Vector2 x)
+
+Disassembly:
+	0x02AED260 LDR X10, [X8 + 0xB0]
+	0x02AED264 ADD X10, X10, 0x8
+	0x02AED268 LDUR X11, [X10 - 0x8]
+	0x02AED26C CMP X11, X1
+	0x02AED270 B.EQ 0x2AED3C4
+	0x02AED274 SUBS X9, X9, 0x1
+	0x02AED278 ADD X10, X10, 0x10
+	0x02AED27C B.NE 0x2AED268
+	0x02AED280 MOVZ W2, 0x1
+	0x02AED284 MOV X0, X22
+	0x02AED288 BL 0x25F4600
+	0x02AED28C B 0x2AED3D4
+	0x02AED290 LDR W9, [X10]
+	0x02AED294 ADD W9, W9, 0x1
+	0x02AED298 ADD X8, X8, W9, 0x4, SXTW
+	0x02AED29C ADD X0, X8, 0x138
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+16]
+	006 Compare X0, 0
+	007 JumpIfEqual {21}
+	008 Move X1, X31
+	009 Move V8, V1
+	010 Call ScrollRect.set_horizontalNormalizedPosition, X0, V0
+	011 Move X0, [X19+16]
+	012 Compare X0, 0
+	013 JumpIfEqual {21}
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move V0, V8
+	017 Move X1, X31
+	018 Move V8, [X31+32]
+	019 Call ScrollRect.set_verticalNormalizedPosition, X0, V0
+	020 Return 
+	021 Call 0x25A10A4
+

@@ -1,0 +1,38 @@
+Type: BlackDeck.Config.ConfigEquipment+<>c__DisplayClass31_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0287C5BC STP X24, X23, [X31 + 0x10]
+	0x0287C5C0 STP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetLockSlotInfo>b__0(BlackDeck.Config.EquipmentLockSlotConfig x)
+
+Disassembly:
+	0x0287C814 LDR X0, [X0 + 0x9A0]
+	0x0287C818 BL 0x259CE10
+	0x0287C81C ADRP X0, 0x3744000
+	0x0287C820 LDR X0, [X0 + 0x9A8]
+	0x0287C824 BL 0x259CE10
+	0x0287C828 ADRP X0, 0x3744000
+	0x0287C82C LDR X0, [X0 + 0x9B0]
+	0x0287C830 BL 0x259CE10
+	0x0287C834 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {10}
+	004 Move W8, [X1+16]
+	005 Move W9, [X0+16]
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Move X30, [X31+16]
+	009 Return X0
+	010 Call 0x25A10A4
+

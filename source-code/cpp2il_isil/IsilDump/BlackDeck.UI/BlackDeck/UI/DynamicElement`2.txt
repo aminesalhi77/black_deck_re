@@ -1,0 +1,288 @@
+Type: BlackDeck.UI.DynamicElement`2
+
+Method: TController get_Controller()
+
+Disassembly:
+	0x04735F24 LDP X30, X27, [X31], #0x50
+	0x04735F28 RET
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: TView get_View()
+
+Disassembly:
+	0x04735F2C BL 0x259D0A4
+	0x04735F30 BL 0x259D0A4
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_IsView()
+
+Disassembly:
+	0x04735F34 BL 0x259D0A4
+	0x04735F38 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.String get_Category()
+
+Disassembly:
+	0x04735F3C BL 0x259D0A4
+	0x04735F40 MOV X0, X24
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Boolean get_IsHide()
+
+Disassembly:
+	0x04735F44 BL 0x259D09C
+	0x04735F48 B 0x4735F64
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_IsHide(System.Boolean value)
+
+Disassembly:
+	0x04735F4C B 0x4735F64
+	0x04735F50 B 0x4735F64
+	0x04735F54 B 0x4735F64
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+48], W8
+	003 Return 
+
+Method: UnityEngine.Vector2 get_Position()
+
+Disassembly:
+	0x04735F58 B 0x4735F64
+	0x04735F5C B 0x4735F64
+
+ISIL:
+	001 Move S0, [X0+52]
+	002 Move S1, [X0+56]
+	003 Return X0
+
+Method: System.Void set_Position(UnityEngine.Vector2 value)
+
+Disassembly:
+	0x04735F60 B 0x4735F64
+	0x04735F64 CMP W1, 0x1
+
+ISIL:
+	001 Move [X0+52], S0
+	002 Move [X0+60], S1
+	003 Return 
+
+Method: System.Void Setup(TController controller, System.String category = )
+
+Disassembly:
+	0x04735F68 B.NE 0x4735F7C
+	0x04735F6C BL 0x5C702E0
+	0x04735F70 LDR X24, [X0]
+	0x04735F74 BL 0x5C702F0
+
+ISIL:
+	001 Move [X0+40], X2
+	002 Move [X0-24], W1
+	003 Move X1, X2
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Void OnSetupView(TView view)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void OnResetView(TView view)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void SetupView(TView view)
+
+Disassembly:
+	0x04735F78 B 0x4735E08
+	0x04735F7C MOV X19, X0
+	0x04735F80 MOV X24, X31
+	0x04735F84 B 0x4735F8C
+	0x04735F88 MOV X19, X0
+	0x04735F8C CBZ X23, 0x4735FE8
+	0x04735F90 LDR X8, [X23]
+	0x04735F94 LDR X1, [X26]
+	0x04735F98 LDRH W9, [X8 + 0x12E]
+	0x04735F9C CBZ X9, 0x4735FC0
+	0x04735FA0 LDR X10, [X8 + 0xB0]
+	0x04735FA4 ADD X10, X10, 0x8
+	0x04735FA8 LDUR X11, [X10 - 0x8]
+	0x04735FAC CMP X11, X1
+	0x04735FB0 B.EQ 0x4735FD0
+	0x04735FB4 SUBS X9, X9, 0x1
+	0x04735FB8 ADD X10, X10, 0x10
+	0x04735FBC B.NE 0x4735FA8
+	0x04735FC0 MOV X0, X23
+	0x04735FC4 MOV W2, W31
+	0x04735FC8 BL 0x25F4600
+	0x04735FCC B 0x4735FDC
+	0x04735FD0 LDRSW X9, [X10]
+	0x04735FD4 ADD X8, X8, X9, 0x4, LSL
+	0x04735FD8 ADD X0, X8, 0x138
+	0x04735FDC LDP X8, X1, [X0]
+	0x04735FE0 MOV X0, X23
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X21, X0
+	006 Move [X21+24], X1
+	007 Move X19, X0
+	008 Move X0, X21
+	009 Move X20, X1
+	010 Call 0x25A0DBC
+	011 Move W8, 1
+	012 Move [X21+8], W8
+	013 Compare X20, 0
+	014 JumpIfEqual {35}
+	015 Move X0, X20
+	016 Move X1, X31
+	017 Call Component.get_transform, X0
+	018 Compare X0, 0
+	019 JumpIfEqual {35}
+	020 Move S0, [X19+52]
+	021 Move S1, [X19+56]
+	022 Move S2, W31
+	023 Move X1, X31
+	024 Call Transform.set_position, X0, X1
+	025 Move X8, [X19]
+	026 Move X1, [X19+24]
+	027 Move X0, X19
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X3, [X8+392]
+	031 Move X2, [X8+400]
+	032 Move X30, [X31+32]
+	033 Move X21, [X31+40]
+	034 CallNoReturn X3
+	035 Call 0x25A10A4
+
+Method: System.Void ResetView(TView view)
+
+Disassembly:
+	0x04735FE4 BLR X8
+	0x04735FE8 CBNZ X24, 0x4735FF4
+	0x04735FEC MOV X0, X19
+	0x04735FF0 BL 0x2682F48
+	0x04735FF4 MOV X0, X24
+	0x04735FF8 BL 0x259D09C
+	0x04735FFC BL 0x22DA5F4
+	0x04736000 LDR X8, [X1 + 0x20]
+	0x04736004 LDRB W9, [X0 + 0x5C]
+	0x04736008 LDR X8, [X8 + 0xC0]
+	0x0473600C CBZ W9, 0x4736018
+	0x04736010 LDR X1, [X8 + 0x140]
+	0x04736014 B 0x47375EC
+	0x04736018 LDR X1, [X8 + 0x148]
+	0x0473601C B 0x473725C
+	0x04736020 SUB X31, X31, 0x70
+	0x04736024 STP X30, X23, [X31 + 0x40]
+	0x04736028 STP X22, X21, [X31 + 0x50]
+	0x0473602C STP X20, X19, [X31 + 0x60]
+	0x04736030 MOV X20, X0
+	0x04736034 STP X31, X31, [X31 + 0x20]
+	0x04736038 STR X31, [X31 + 0x30]
+	0x0473603C CBZ X1, 0x4736080
+	0x04736040 CBZ X20, 0x47361A8
+	0x04736044 LDR X8, [X20]
+	0x04736048 MOV X22, X1
+	0x0473604C MOV X0, X20
+	0x04736050 MOV W21, W3
+	0x04736054 LDR X9, [X8 + 0x208]
+	0x04736058 LDR X1, [X8 + 0x210]
+	0x0473605C MOV W23, W2
+	0x04736060 BLR X9
+	0x04736064 ADDS W31, W23, 0x1
+	0x04736068 B.EQ 0x4736070
+	0x0473606C STR W23, [X20 + 0x80]
+	0x04736070 ADDS W31, W21, 0x1
+	0x04736074 B.EQ 0x4736144
+	0x04736078 STR W21, [X20 + 0x84]
+	0x0473607C B 0x4736148
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [X0+32]
+	006 Move X19, X0
+	007 Move X21, X1
+	008 Compare W8, 0
+	009 JumpIfEqual {16}
+	010 Move X8, [X19]
+	011 Move X1, [X19+24]
+	012 Move X0, X19
+	013 Move X9, [X8+408]
+	014 Move X2, [X8+416]
+	015 NotImplemented "Instruction BLR not yet implemented."
+	016 Compare X21, 0
+	017 JumpIfEqual {49}
+	018 Move X0, X21
+	019 Move X1, X31
+	020 Call Component.get_transform, X0
+	021 Move X20, X0
+	022 Move X0, X21
+	023 Move X1, X31
+	024 Call Component.get_transform, X0
+	025 Compare X0, 0
+	026 JumpIfEqual {49}
+	027 Move X1, X31
+	028 Call Transform.GetSiblingIndex, X0
+	029 Compare X20, 0
+	030 JumpIfEqual {49}
+	031 Move S0, [58104308]
+	032 Move TEMP, 999
+	033 Not TEMP
+	034 Move W8, TEMP
+	035 Multiply W8, W0, W8
+	036 NotImplemented "Instruction SCVTF not yet implemented."
+	037 Add S1, S1, S0
+	038 Move S2, W31
+	039 Move X0, X20
+	040 Move X1, X31
+	041 Call Transform.set_position, X0, X1
+	042 Move [X19+24], X31
+	043 Move [X19+32], W31
+	044 Move X20, [X31+16]
+	045 Move X19, [X31+24]
+	046 Move X30, [X31+32]
+	047 Move X21, [X31+40]
+	048 Return 
+	049 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04736080 LDR X8, [X20 + 0x90]
+	0x04736084 CBZ X8, 0x47361A8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,194 @@
+Type: UnityEngine.UIElements.INotifyValueChangedExtensions
+
+Method: System.Boolean RegisterValueChangedCallback(UnityEngine.UIElements.INotifyValueChanged`1<T> control, UnityEngine.UIElements.EventCallback`1<UnityEngine.UIElements.ChangeEvent`1<T>> callback)
+
+Disassembly:
+	0x036D6354 ADRP X0, 0x2927000
+	0x036D6358 LDR X0, [X0 + 0x6A8]
+	0x036D635C BL 0x259CE10
+	0x036D6360 ADRP X0, 0x2927000
+	0x036D6364 LDR X0, [X0 + 0x6B0]
+	0x036D6368 BL 0x259CE10
+	0x036D636C ADRP X0, 0x2927000
+	0x036D6370 LDR X0, [X0 + 0x6B8]
+	0x036D6374 BL 0x259CE10
+	0x036D6378 ADRP X0, 0x2927000
+	0x036D637C LDR X0, [X0 + 0x6C0]
+	0x036D6380 BL 0x259CE10
+	0x036D6384 ADRP X0, 0x2927000
+	0x036D6388 LDR X0, [X0 + 0x6C8]
+	0x036D638C BL 0x259CE10
+	0x036D6390 LDR X8, [X23 + 0x38]
+	0x036D6394 CBNZ X8, 0x36D63A0
+	0x036D6398 MOV X0, X23
+	0x036D639C BL 0x25F4558
+	0x036D63A0 LDR X19, [X22 + 0x38]
+	0x036D63A4 STRB W31, [X31 + 0x1C]
+	0x036D63A8 ADD X1, X31, 0x1C
+	0x036D63AC MOV X0, X19
+	0x036D63B0 MOV X2, X31
+	0x036D63B4 BL 0x4E80EFC
+	0x036D63B8 LDRB W8, [X31 + 0x20]
+	0x036D63BC CBNZ W8, 0x36D6404
+	0x036D63C0 ADRP X20, 0x2927000
+	0x036D63C4 LDR X20, [X20 + 0x6A0]
+	0x036D63C8 LDR X0, [X20]
+	0x036D63CC LDR W8, [X0 + 0xE0]
+	0x036D63D0 CBNZ W8, 0x36D63DC
+	0x036D63D4 BL 0x259CF84
+	0x036D63D8 LDR X0, [X20]
+	0x036D63DC LDR X8, [X0 + 0xB8]
+	0x036D63E0 ADRP X9, 0x290C000
+	0x036D63E4 LDR X9, [X9 + 0x318]
+	0x036D63E8 LDR X1, [X8]
+	0x036D63EC STP X31, X31, [X31 + 0x8]
+	0x036D63F0 LDR X2, [X9]
+	0x036D63F4 ADD X0, X31, 0x8
+	0x036D63F8 BL 0x3BEB5FC
+	0x036D63FC LDUR V0, [X31 + 0x8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+56]
+	006 Move X20, X2
+	007 Move X19, X1
+	008 Move X21, X0
+	009 Compare X8, 0
+	010 JumpIfNotEqual {16}
+	011 Move X0, [0x292B690]
+	012 Call 0x25A0E10
+	013 Move X8, [X20+56]
+	014 Compare X8, 0
+	015 JumpIfEqual {37}
+	016 Compare X21, 0
+	017 JumpIfEqual {41}
+	018 Move X8, [0x292B690]
+	019 Move X9, [X21]
+	020 Move X8, [X8]
+	021 Move W11, [X9+304]
+	022 Move W10, [X8+304]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X9, [X9+200]
+	025 Add X9, X9, X10
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSEL not yet implemented."
+	029 Compare X0, 0
+	030 JumpIfEqual {47}
+	031 Move X8, [X20+56]
+	032 Move X1, X19
+	033 Move W2, W31
+	034 Move X3, [X8+16]
+	035 Call 0x3643E0C, X0, X1, X2
+	036 Move W0, 1
+	037 Move X0, X20
+	038 Call 0x25F8558
+	039 Compare X21, 0
+	040 Invalid "Jump target not found in method."
+	041 Move W0, W31
+	042 Move X20, [X31+16]
+	043 Move X19, [X31+24]
+	044 Move X30, [X31+32]
+	045 Move X21, [X31+40]
+	046 Return X0
+	047 Call 0x25A10A4
+
+Method: System.Boolean UnregisterValueChangedCallback(UnityEngine.UIElements.INotifyValueChanged`1<T> control, UnityEngine.UIElements.EventCallback`1<UnityEngine.UIElements.ChangeEvent`1<T>> callback)
+
+Disassembly:
+	0x036D680C ADD X10, X10, 0x8
+	0x036D6810 LDUR X11, [X10 - 0x8]
+	0x036D6814 CMP X11, X1
+	0x036D6818 B.EQ 0x36D6838
+	0x036D681C SUBS X9, X9, 0x1
+	0x036D6820 ADD X10, X10, 0x10
+	0x036D6824 B.NE 0x36D6810
+	0x036D6828 MOV X0, X20
+	0x036D682C MOV W2, W31
+	0x036D6830 BL 0x25F4600
+	0x036D6834 B 0x36D6844
+	0x036D6838 LDRSW X9, [X10]
+	0x036D683C ADD X8, X8, X9, 0x4, LSL
+	0x036D6840 ADD X0, X8, 0x138
+	0x036D6844 LDP X8, X1, [X0]
+	0x036D6848 MOV X0, X20
+	0x036D684C BLR X8
+	0x036D6850 CBNZ X21, 0x36D6878
+	0x036D6854 CMP W25, 0x1
+	0x036D6858 B.NE 0x36D6870
+	0x036D685C MOV X0, X23
+	0x036D6860 BL 0x5C702E0
+	0x036D6864 LDR X20, [X0]
+	0x036D6868 BL 0x5C702F0
+	0x036D686C B 0x36D66D0
+	0x036D6870 MOV X20, X31
+	0x036D6874 B 0x36D6894
+	0x036D6878 MOV X0, X21
+	0x036D687C BL 0x259D09C
+	0x036D6880 MOV X23, X0
+	0x036D6884 MOV W25, W1
+	0x036D6888 CBNZ X20, 0x36D67F0
+	0x036D688C B 0x36D6850
+	0x036D6890 MOV X23, X0
+	0x036D6894 LDRB W8, [X31 + 0x1C]
+	0x036D6898 CBZ W8, 0x36D68A8
+	0x036D689C MOV X0, X19
+	0x036D68A0 MOV X1, X31
+	0x036D68A4 BL 0x4E80F94
+	0x036D68A8 CBNZ X20, 0x36D68B4
+	0x036D68AC MOV X0, X23
+	0x036D68B0 BL 0x2682F48
+	0x036D68B4 MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X8, [X2+56]
+	006 Move X20, X2
+	007 Move X19, X1
+	008 Move X21, X0
+	009 Compare X8, 0
+	010 JumpIfNotEqual {16}
+	011 Move X0, [0x292B690]
+	012 Call 0x25A0E10
+	013 Move X8, [X20+56]
+	014 Compare X8, 0
+	015 JumpIfEqual {37}
+	016 Compare X21, 0
+	017 JumpIfEqual {41}
+	018 Move X8, [0x292B690]
+	019 Move X9, [X21]
+	020 Move X8, [X8]
+	021 Move W11, [X9+304]
+	022 Move W10, [X8+304]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move X9, [X9+200]
+	025 Add X9, X9, X10
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 NotImplemented "Instruction CSEL not yet implemented."
+	029 Compare X0, 0
+	030 JumpIfEqual {47}
+	031 Move X8, [X20+56]
+	032 Move X1, X19
+	033 Move W2, W31
+	034 Move X3, [X8+16]
+	035 Call 0x36441DC, X0, X1, X2
+	036 Move W0, 1
+	037 Move X0, X20
+	038 Call 0x25F8558
+	039 Compare X21, 0
+	040 Invalid "Jump target not found in method."
+	041 Move W0, W31
+	042 Move X20, [X31+16]
+	043 Move X19, [X31+24]
+	044 Move X30, [X31+32]
+	045 Move X21, [X31+40]
+	046 Return X0
+	047 Call 0x25A10A4
+

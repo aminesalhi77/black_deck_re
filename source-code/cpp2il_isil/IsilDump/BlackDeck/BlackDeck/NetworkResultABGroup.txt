@@ -1,0 +1,287 @@
+Type: BlackDeck.NetworkResultABGroup
+
+Method: System.Version get_VersionData()
+
+Disassembly:
+	0x0337B0C0 LDP X20, X19, [X31 + 0x10]
+	0x0337B0C4 LDP X30, X21, [X31], #0x20
+	0x0337B0C8 B 0x4E560C0
+	0x0337B0CC LDR X0, [X0 + 0x10]
+	0x0337B0D0 RET
+	0x0337B0D4 LDR X0, [X0 + 0x18]
+	0x0337B0D8 RET
+	0x0337B0DC LDR X0, [X0 + 0x20]
+	0x0337B0E0 RET
+	0x0337B0E4 STP X30, X19, [X31 - 0x10]!
+	0x0337B0E8 MOV X19, X0
+	0x0337B0EC LDR X0, [X0 + 0x28]
+	0x0337B0F0 MOV X1, X31
+	0x0337B0F4 BL 0x4C628A0
+	0x0337B0F8 MOV W8, W0
+	0x0337B0FC MOV X0, X31
+	0x0337B100 TBNZ X8, 0x0, 0x337B108
+	0x0337B104 LDR X0, [X19 + 0x28]
+	0x0337B108 LDP X30, X19, [X31], #0x10
+	0x0337B10C RET
+	0x0337B110 LDR W0, [X0 + 0x38]
+	0x0337B114 RET
+	0x0337B118 LDRB W0, [X0 + 0x3C]
+	0x0337B11C RET
+	0x0337B120 STR X30, [X31 - 0x20]!
+	0x0337B124 STP X20, X19, [X31 + 0x10]
+	0x0337B128 ADRP X19, 0x30A9000
+	0x0337B12C LDRB W8, [X19 + 0x82C]
+	0x0337B130 MOV X20, X0
+	0x0337B134 TBNZ X8, 0x0, 0x337B158
+	0x0337B138 ADRP X0, 0x2C7C000
+	0x0337B13C LDR X0, [X0 + 0xFB0]
+	0x0337B140 BL 0x259CE10
+	0x0337B144 ADRP X0, 0x2C3F000
+	0x0337B148 LDR X0, [X0 + 0x758]
+	0x0337B14C BL 0x259CE10
+	0x0337B150 MOVZ W8, 0x1
+	0x0337B154 STRB W8, [X19 + 0x82C]
+	0x0337B158 MOV X19, X20
+	0x0337B15C LDR X0, [X19 + 0xA0]!
+	0x0337B160 CBNZ X0, 0x337B1B0
+	0x0337B164 ADRP X8, 0x2C3F000
+	0x0337B168 LDR X8, [X8 + 0x758]
+	0x0337B16C LDR X20, [X20 + 0x30]
+	0x0337B170 LDR X0, [X8]
+	0x0337B174 LDR W8, [X0 + 0xE0]
+	0x0337B178 CBNZ W8, 0x337B180
+	0x0337B17C BL 0x259CF84
+	0x0337B180 ADRP X8, 0x2C7C000
+	0x0337B184 LDR X8, [X8 + 0xFB0]
+	0x0337B188 LDR X3, [X8]
+	0x0337B18C MOV X0, X20
+	0x0337B190 MOV W1, W31
+	0x0337B194 MOV W2, W31
+	0x0337B198 BL 0x37DAA64
+	0x0337B19C MOV X1, X0
+	0x0337B1A0 STR X1, [X19]
+	0x0337B1A4 MOV X0, X19
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x30AD7FF]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2C4B0F0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2047], W8
+	016 Move X20, X19
+	017 Add X20, X20, 16
+	018 Move X0, [X20]
+	019 Move X1, X31
+	020 Move X2, X31
+	021 Call Version.op_Equality, X0, X1
+	022 Move TEMP, X0
+	023 And TEMP, TEMP, 1
+	024 Compare TEMP, 1
+	025 JumpIfNotEqual {45}
+	026 Move X0, [X19+48]
+	027 Move X1, X31
+	028 Call String.IsNullOrWhiteSpace, X0
+	029 Move TEMP, X0
+	030 And TEMP, TEMP, 1
+	031 Compare TEMP, 1
+	032 Invalid "Jump target not found in method."
+	033 Move X21, [X19+48]
+	034 Move X8, [0x2C4B0F0]
+	035 Move X0, [X8]
+	036 Call 0x25A1098
+	037 Move X1, X21
+	038 Move X2, X31
+	039 Move X22, X0
+	040 Call Version..ctor, X0, X1
+	041 Move X0, X20
+	042 Move X1, X22
+	043 Move [X19+16], X22
+	044 Call 0x25A0DBC
+	045 Move X0, [X20]
+	046 Move X20, [X31+32]
+	047 Move X19, [X31+40]
+	048 Move X22, [X31+16]
+	049 Move X21, [X31+24]
+	050 Move X30, [X31+48]
+	051 Return X0
+	052 Move X0, [0x2C3E918]
+	053 Call 0x25A0E24
+	054 Call 0x25A1098
+	055 Move X19, X0
+	056 Move X0, [0x2C4BD40]
+	057 Call 0x25A0E24
+	058 Move X1, X0
+	059 Move X0, X19
+	060 Move X2, X31
+	061 Call Exception..ctor, X0, X1
+	062 Move X0, [0x2C80E00]
+	063 Call 0x25A0E24
+	064 Move X1, X0
+	065 Move X0, X19
+	066 Call 0x25A0F74
+
+Method: System.String get_Id()
+
+Disassembly:
+	0x0337B1A8 BL 0x259CDBC
+	0x0337B1AC LDR X0, [X19]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Id(System.String value)
+
+Disassembly:
+	0x0337B1B0 LDP X20, X19, [X31 + 0x10]
+	0x0337B1B4 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_UserId()
+
+Disassembly:
+	0x0337B1B8 RET
+	0x0337B1BC B 0x337B1C0
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_UserId(System.String value)
+
+Disassembly:
+	0x0337B1C0 MOV X20, X0
+	0x0337B1C4 CMP W1, 0x1
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_DeviceId()
+
+Disassembly:
+	0x0337B1C8 B.NE 0x337B24C
+	0x0337B1CC MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_DeviceId(System.String value)
+
+Disassembly:
+	0x0337B1D0 BL 0x5C702E0
+	0x0337B1D4 MOV X20, X0
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Version()
+
+Disassembly:
+	0x0337B1D8 ADRP X0, 0x2C3A000
+	0x0337B1DC LDR X0, [X0 + 0x918]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_Version(System.String value)
+
+Disassembly:
+	0x0337B1E0 BL 0x259CE24
+	0x0337B1E4 LDR X8, [X20]
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_ABGroup()
+
+Disassembly:
+	0x0337B1E8 LDR X1, [X8]
+	0x0337B1EC BL 0x259D4D0
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_ABGroup(System.Int32 value)
+
+Disassembly:
+	0x0337B1F0 TBZ X0, 0x0, 0x337B224
+	0x0337B1F4 BL 0x5C702F0
+
+ISIL:
+	001 Move [X0+56], W1
+	002 Return 
+
+Method: System.Int64 get_CreatedAt()
+
+Disassembly:
+	0x0337B1F8 ADRP X0, 0x2C6C000
+	0x0337B1FC LDR X0, [X0 + 0x828]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_CreatedAt(System.Int64 value)
+
+Disassembly:
+	0x0337B200 BL 0x259CE24
+	0x0337B204 BL 0x259D098
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Return 
+
+Method: System.Int64 get_UpdatedAt()
+
+Disassembly:
+	0x0337B208 MOV X20, X0
+	0x0337B20C BL 0x337B258
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_UpdatedAt(System.Int64 value)
+
+Disassembly:
+	0x0337B210 MOV X0, X19
+	0x0337B214 MOV X1, X20
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0337B218 STR X20, [X19]
+	0x0337B21C BL 0x259CDBC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

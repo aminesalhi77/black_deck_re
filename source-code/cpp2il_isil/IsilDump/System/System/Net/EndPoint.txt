@@ -1,0 +1,85 @@
+Type: System.Net.EndPoint
+
+Method: System.Net.Sockets.AddressFamily get_AddressFamily()
+
+Disassembly:
+	0x055C449C MOV X22, X2
+	0x055C44A0 MOV X21, X0
+	0x055C44A4 TBNZ X8, 0x0, 0x55C44BC
+	0x055C44A8 ADRP X0, 0x9F2000
+	0x055C44AC LDR X0, [X0 + 0x580]
+	0x055C44B0 BL 0x259CE10
+	0x055C44B4 MOVZ W8, 0x1
+	0x055C44B8 STRB W8, [X24 + 0xE26]
+	0x055C44BC LDR X0, [X23]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Call ExceptionHelper.get_PropertyNotImplementedException
+	004 Move X19, X0
+	005 Move X0, [0xA7F948]
+	006 Call 0x25A0E24
+	007 Move X1, X0
+	008 Move X0, X19
+	009 Call 0x25A0F74
+
+Method: System.Net.SocketAddress Serialize()
+
+Disassembly:
+	0x055C4540 STR X19, [X19 + 0x40]
+	0x055C4544 BL 0x259CF0C
+	0x055C4548 TBZ X0, 0x0, 0x55C4560
+	0x055C454C CBNZ W22, 0x55C4564
+	0x055C4550 ADRP X8, 0xFFFFFFFFFCF7D000
+	0x055C4554 ADD X8, X8, 0xD54
+	0x055C4558 STR X8, [X19 + 0x18]
+	0x055C455C B 0x55C4574
+	0x055C4560 CBZ X20, 0x55C4590
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Call ExceptionHelper.get_MethodNotImplementedException
+	004 Move X19, X0
+	005 Move X0, [0xA7F958]
+	006 Call 0x25A0E24
+	007 Move X1, X0
+	008 Move X0, X19
+	009 Call 0x25A0F74
+
+Method: System.Net.EndPoint Create(System.Net.SocketAddress socketAddress)
+
+Disassembly:
+	0x055C45E4 B 0x259CDD0
+	0x055C45E8 STR X30, [X31 - 0x40]!
+	0x055C45EC STP X24, X23, [X31 + 0x10]
+	0x055C45F0 STP X22, X21, [X31 + 0x20]
+	0x055C45F4 STP X20, X19, [X31 + 0x30]
+	0x055C45F8 MOV X19, X1
+	0x055C45FC MOV X1, X31
+	0x055C4600 MOV X20, X0
+	0x055C4604 AND W21, W2, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Call ExceptionHelper.get_MethodNotImplementedException
+	004 Move X19, X0
+	005 Move X0, [0xA7F968]
+	006 Call 0x25A0E24
+	007 Move X1, X0
+	008 Move X0, X19
+	009 Call 0x25A0F74
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x055C4194 BL 0x22DF0F8
+	0x055C4198 MOV X0, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

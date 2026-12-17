@@ -1,0 +1,107 @@
+Type: Spine.Unity.SkeletonGraphic+MeshAssignmentDelegateMultiple
+
+Method: System.Void .ctor(System.Object object, System.IntPtr method)
+
+Disassembly:
+	0x051F9FCC MOV X19, X0
+	0x051F9FD0 LDP X9, X3, [X8 + 0x1B8]
+	0x051F9FD4 BLR X9
+	0x051F9FD8 LDR X0, [X19 + 0xC8]
+	0x051F9FDC LDP X30, X19, [X31], #0x10
+	0x051F9FE0 RET
+	0x051F9FE4 STR X30, [X31 - 0x30]!
+	0x051F9FE8 STP X22, X21, [X31 + 0x10]
+	0x051F9FEC STP X20, X19, [X31 + 0x20]
+	0x051F9FF0 ADRP X21, 0x1234000
+	0x051F9FF4 LDRB W8, [X21 + 0xD6F]
+	0x051F9FF8 MOV X19, X1
+	0x051F9FFC MOV X20, X0
+	0x051FA000 TBNZ X8, 0x0, 0x51FA018
+	0x051FA004 ADRP X0, 0xE33000
+	0x051FA008 LDR X0, [X0 + 0xEC0]
+	0x051FA00C BL 0x259CE10
+	0x051FA010 MOVZ W8, 0x1
+	0x051FA014 STRB W8, [X21 + 0xD6F]
+	0x051FA018 ADRP X22, 0xE33000
+	0x051FA01C LDR X21, [X20 + 0xD0]!
+	0x051FA020 LDR X22, [X22 + 0xEC0]
+	0x051FA024 MOV X0, X21
+	0x051FA028 MOV X1, X19
+	0x051FA02C MOV X2, X31
+	0x051FA030 BL 0x4E595E4
+	0x051FA034 MOV X8, X0
+	0x051FA038 CBZ X0, 0x51FA04C
+	0x051FA03C LDR X1, [X22]
+	0x051FA040 LDR X9, [X8]
+	0x051FA044 CMP X9, X1
+	0x051FA048 B.NE 0x51FA078
+	0x051FA04C MOV X0, X20
+	0x051FA050 MOV X1, X8
+	0x051FA054 MOV X2, X21
+	0x051FA058 BL 0x259B578
+	0x051FA05C CMP X21, X0
+	0x051FA060 MOV X21, X0
+	0x051FA064 B.NE 0x51FA024
+	0x051FA068 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X8, [X2+8]
+	007 Move X19, X0
+	008 Move [X0+40], X2
+	009 Move X21, X2
+	010 Move [X0+16], X8
+	011 Move [X0+32], X1
+	012 Move X20, X1
+	013 Call 0x25A0DBC
+	014 Move W22, [X21+82]
+	015 Move X0, X21
+	016 Move [X19+64], X19
+	017 Call 0x25A0F0C
+	018 Move TEMP, X0
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfNotEqual {25}
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Add X8, X8, 1052
+	024 Move [X19+24], X8
+	025 Compare X20, 0
+	026 Invalid "Jump target not found in method."
+	027 Move X8, [X19+16]
+	028 Move X9, [X19+32]
+	029 Move [X19+24], X8
+	030 Move [X19+64], X9
+	031 Add X8, X8, 940
+	032 Move [X19+56], X8
+	033 Move X20, [X31+32]
+	034 Move X19, [X31+40]
+	035 Move X22, [X31+16]
+	036 Move X21, [X31+24]
+	037 Move X30, [X31+48]
+	038 Return 
+	039 Add X1, X1, 3928
+	040 Move X0, X31
+	041 Call 0x25A10C0
+	042 Move X1, X31
+	043 Call 0x25A0F74
+
+Method: System.Void Invoke(System.Int32 meshCount, UnityEngine.Mesh[] meshes, UnityEngine.Material[] graphicMaterials, UnityEngine.Texture[] textures)
+
+Disassembly:
+	0x051FA06C LDP X22, X21, [X31 + 0x10]
+	0x051FA070 LDR X30, [X31], #0x30
+	0x051FA074 RET
+	0x051FA078 MOV X0, X8
+	0x051FA07C BL 0x259D440
+
+ISIL:
+	001 Move X8, [X0+64]
+	002 Move X6, [X0+24]
+	003 Move X5, [X0+40]
+	004 Move X0, X8
+	005 CallNoReturn X6
+

@@ -1,0 +1,161 @@
+Type: NativeShareNamespace.NSCallbackHelper+<OnApplicationFocus>d__6
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x04EDF2C0 SUB X31, X31, 0x30
+	0x04EDF2C4 STP X30, X21, [X31 + 0x10]
+	0x04EDF2C8 STP X20, X19, [X31 + 0x20]
+	0x04EDF2CC ADRP X21, 0x154C000
+	0x04EDF2D0 LDRB W8, [X21 + 0xE17]
+	0x04EDF2D4 MOV X20, X1
+	0x04EDF2D8 MOV X19, X0
+	0x04EDF2DC TBNZ X8, 0x0, 0x4EDF300
+	0x04EDF2E0 ADRP X0, 0x10D7000
+	0x04EDF2E4 LDR X0, [X0 + 0x580]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x04EDF384 BL 0x4EDF14C
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x04EDF388 ADRP X8, 0x10DA000
+	0x04EDF38C LDR W1, [X31 + 0x4]
+	0x04EDF390 LDR X8, [X8 + 0xDB8]
+	0x04EDF394 ADD X0, X31, 0x8
+	0x04EDF398 STR X31, [X31 + 0x8]
+	0x04EDF39C LDR X2, [X8]
+	0x04EDF3A0 BL 0x3BE5ABC
+	0x04EDF3A4 LDR X0, [X31 + 0x8]
+	0x04EDF3A8 LDP X20, X19, [X31 + 0x20]
+	0x04EDF3AC LDP X30, X21, [X31 + 0x10]
+	0x04EDF3B0 ADD X31, X31, 0x30
+	0x04EDF3B4 RET
+	0x04EDF3B8 MOVZ W1, 0x9
+	0x04EDF3BC MOV X0, X19
+	0x04EDF3C0 MOV X2, X20
+	0x04EDF3C4 MOV W3, W31
+	0x04EDF3C8 BL 0x4EDF14C
+	0x04EDF3CC ADRP X0, 0x10D7000
+	0x04EDF3D0 LDR X0, [X0 + 0x48]
+	0x04EDF3D4 BL 0x259CE24
+	0x04EDF3D8 BL 0x22DEE88
+	0x04EDF3DC MOV X0, X31
+	0x04EDF3E0 BL 0x4DCA7DC
+	0x04EDF3E4 MOV X21, X0
+	0x04EDF3E8 ADRP X0, 0x113A000
+	0x04EDF3EC LDR X0, [X0 + 0xC8]
+	0x04EDF3F0 BL 0x259CE24
+	0x04EDF3F4 MOV X1, X21
+	0x04EDF3F8 MOV X2, X20
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+16]
+	004 Move X19, X0
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Compare W8, 0
+	007 JumpIfNotEqual {21}
+	008 Move W8, [X19+32]
+	009 Move TEMP, 0
+	010 Not TEMP
+	011 Move W9, TEMP
+	012 Move [X19+16], W9
+	013 Compare W8, 0
+	014 JumpIfEqual {21}
+	015 Move [X19+24], X31
+	016 Move X0, X19
+	017 Move X1, X31
+	018 Call 0x25A0DBC
+	019 Move W0, 1
+	020 Move [X19-8], W0
+	021 Move W0, W31
+	022 Move X8, [X19+40]
+	023 Move TEMP, 0
+	024 Not TEMP
+	025 Move W9, TEMP
+	026 Move [X19+16], W9
+	027 Compare X8, 0
+	028 JumpIfEqual {35}
+	029 Move W0, W31
+	030 Move W9, 1
+	031 Move [X8+56], W9
+	032 Move X30, [X31+16]
+	033 Move X19, [X31+24]
+	034 Return X0
+	035 Call 0x25A10A4
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x04EDF3FC MOV X3, X31
+	0x04EDF400 BL 0x4EF47EC
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x04EDF404 MOV X1, X0
+	0x04EDF408 MOV X0, X19
+	0x04EDF40C BL 0x4EDEB94
+	0x04EDF410 MOV X19, X0
+	0x04EDF414 ADRP X0, 0x113A000
+	0x04EDF418 LDR X0, [X0 + 0xD0]
+	0x04EDF41C BL 0x259CE24
+	0x04EDF420 MOV X1, X0
+	0x04EDF424 MOV X0, X19
+	0x04EDF428 BL 0x259CF74
+	0x04EDF42C STR X30, [X31 - 0x30]!
+	0x04EDF430 STP X22, X21, [X31 + 0x10]
+	0x04EDF434 STP X20, X19, [X31 + 0x20]
+	0x04EDF438 ADRP X20, 0x154C000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x10DB400]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0x113DF00]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x04EDF43C LDRB W8, [X20 + 0xE18]
+	0x04EDF440 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

@@ -1,0 +1,126 @@
+Type: Sentry.Internal.PrefixOrPatternMatcher
+
+Method: System.Void .ctor(System.StringComparison comparison = 5)
+
+Disassembly:
+	0x0518841C LDR X8, [X8 + 0xA60]
+	0x05188420 MOV X0, X19
+	0x05188424 MOV X1, X20
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Move X1, X31
+	003 Call Object..ctor, X0
+	004 Return 
+
+Method: System.Boolean IsMatch(Sentry.StringOrRegex stringOrRegex, System.String value)
+
+Disassembly:
+	0x05188428 LDR X2, [X8]
+	0x0518842C BL 0x3F88B0C
+	0x05188430 MOV X0, X20
+	0x05188434 LDP X20, X19, [X31 + 0x10]
+	0x05188438 LDR X30, [X31], #0x20
+	0x0518843C RET
+	0x05188440 BL 0x259D0A4
+	0x05188444 STR X30, [X31 - 0x30]!
+	0x05188448 STP X22, X21, [X31 + 0x10]
+	0x0518844C STP X20, X19, [X31 + 0x20]
+	0x05188450 ADRP X21, 0x12A5000
+	0x05188454 ADRP X22, 0xE9D000
+	0x05188458 LDRB W8, [X21 + 0xA74]
+	0x0518845C LDR X22, [X22 + 0xBA0]
+	0x05188460 MOV W19, W2
+	0x05188464 MOV W20, W1
+	0x05188468 TBNZ X8, 0x0, 0x5188480
+	0x0518846C ADRP X0, 0xE9D000
+	0x05188470 LDR X0, [X0 + 0xBA0]
+	0x05188474 BL 0x259CE10
+	0x05188478 MOVZ W8, 0x1
+	0x0518847C STRB W8, [X21 + 0xA74]
+	0x05188480 LDR X0, [X22]
+	0x05188484 LDR W8, [X0 + 0xE0]
+	0x05188488 CBNZ W8, 0x5188490
+	0x0518848C BL 0x259CF84
+	0x05188490 BL 0x518836C
+	0x05188494 CBZ X0, 0x51884B8
+	0x05188498 LDR X8, [X0]
+	0x0518849C MOV W1, W20
+	0x051884A0 MOV W2, W19
+	0x051884A4 LDP X20, X19, [X31 + 0x20]
+	0x051884A8 LDP X4, X3, [X8 + 0x198]
+	0x051884AC LDP X22, X21, [X31 + 0x10]
+	0x051884B0 LDR X30, [X31], #0x30
+	0x051884B4 BR X4
+	0x051884B8 BL 0x259D0A4
+	0x051884BC STR X30, [X31 - 0x20]!
+	0x051884C0 STP X20, X19, [X31 + 0x10]
+	0x051884C4 ADRP X19, 0x12A5000
+	0x051884C8 ADRP X20, 0xE9D000
+	0x051884CC LDRB W8, [X19 + 0xA75]
+	0x051884D0 LDR X20, [X20 + 0xBA0]
+	0x051884D4 TBNZ X8, 0x0, 0x51884EC
+	0x051884D8 ADRP X0, 0xE9D000
+	0x051884DC LDR X0, [X0 + 0xBA0]
+	0x051884E0 BL 0x259CE10
+	0x051884E4 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x12A9A38]
+	007 Move X19, X2
+	008 Move X20, X1
+	009 Move X21, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0xE3DE80]
+	015 Call 0x25A0E10
+	016 Move X0, [0xE3DE88]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X22+2616], W8
+	020 Compare X20, 0
+	021 JumpIfEqual {57}
+	022 Move X1, [X20+24]
+	023 Compare X1, 0
+	024 JumpIfEqual {36}
+	025 Compare X19, 0
+	026 JumpIfEqual {57}
+	027 Move W2, [X21+16]
+	028 Move X0, X19
+	029 Move X3, X31
+	030 Call String.StartsWith, X0, X1, X2
+	031 Move TEMP, X0
+	032 And TEMP, TEMP, 1
+	033 Compare TEMP, 1
+	034 JumpIfNotEqual {36}
+	035 Move W0, 1
+	036 Move X0, [X20+16]
+	037 Compare X0, 0
+	038 JumpIfEqual {51}
+	039 Move X1, X19
+	040 Move X2, X31
+	041 Call Regex.IsMatch, X0, X1
+	042 Move X8, [0xE3DE88]
+	043 And W1, W0, 1
+	044 Add X0, X31, 12
+	045 NotImplemented "Instruction STRH not yet implemented."
+	046 Move X2, [X8]
+	047 Call Nullable`1<Boolean>..ctor, X0, X1
+	048 NotImplemented "Instruction LDRH not yet implemented."
+	049 NotImplemented "Instruction CMP not yet implemented."
+	050 NotImplemented "Instruction CSET not yet implemented."
+	051 Move X20, [X31+32]
+	052 Move X19, [X31+40]
+	053 Move X22, [X31+16]
+	054 Move X21, [X31+24]
+	055 Move X30, [X31+48]
+	056 Return X0
+	057 Call 0x25A10A4
+

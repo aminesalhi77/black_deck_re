@@ -1,0 +1,55 @@
+Type: BlackDeck.DataEventResourceChanged
+
+Method: BlackDeck.ConfigEnums+ResourceType get_ResourceType()
+
+Disassembly:
+	0x028C9624 LDP X8, X1, [X0]
+	0x028C9628 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Amount()
+
+Disassembly:
+	0x028C962C BLR X8
+	0x028C9630 ADRP X8, 0x36F9000
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.ConfigEnums+ResourceType resourceType, System.Int32 amount)
+
+Disassembly:
+	0x028C9634 LDR X8, [X8 + 0xFA8]
+	0x028C9638 SCVTF S10, W23
+	0x028C963C MOV X0, X21
+	0x028C9640 MOV V9.16B, V0.16B
+	0x028C9644 LDR X1, [X8]
+	0x028C9648 ADD X8, X31, 0x48
+	0x028C964C FMUL S8, S0, S10
+	0x028C9650 BL 0x3A11228
+	0x028C9654 LDUR V0, [X31 + 0x48]
+	0x028C9658 LDR X8, [X31 + 0x58]
+	0x028C965C ADRP X24, 0x36F9000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+20], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

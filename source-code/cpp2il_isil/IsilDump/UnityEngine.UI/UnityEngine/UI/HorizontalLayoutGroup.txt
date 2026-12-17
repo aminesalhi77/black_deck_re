@@ -1,0 +1,75 @@
+Type: UnityEngine.UI.HorizontalLayoutGroup
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05BE3980 STR X23, [X19]
+	0x05BE3984 BL 0x259CDBC
+	0x05BE3988 B 0x5BE3938
+
+ISIL:
+	001 Or W8, W31, 0x1010101
+	002 Move [X0+100], W8
+	003 Call LayoutGroup..ctor, X0
+	004 Return 
+
+Method: System.Void CalculateLayoutInputHorizontal()
+
+Disassembly:
+	0x05BE3998 LDR X0, [X8]
+	0x05BE399C LDR W8, [X0 + 0xE0]
+	0x05BE39A0 CBNZ W8, 0x5BE39A8
+	0x05BE39A4 BL 0x259CF84
+	0x05BE39A8 ADRP X8, 0x41A000
+	0x05BE39AC LDR X8, [X8 + 0x350]
+	0x05BE39B0 MOV X0, X21
+	0x05BE39B4 LDR X1, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call LayoutGroup.CalculateLayoutInputHorizontal, X0
+	005 Move X0, X19
+	006 Move W1, W31
+	007 Move W2, W31
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+
+Method: System.Void CalculateLayoutInputVertical()
+
+Disassembly:
+	0x05BE3C58 MOVZ W8, 0x1
+	0x05BE3C5C STRB W8, [X20 + 0xC25]
+	0x05BE3C60 CBZ X19, 0x5BE3CD0
+
+ISIL:
+	001 Move W1, 1
+	002 Move W2, W31
+	003 Call HorizontalOrVerticalLayoutGroup.CalcAlongAxis, X0, X1, X2
+	004 Return 
+
+Method: System.Void SetLayoutHorizontal()
+
+Disassembly:
+	0x05BE3C64 ADRP X10, 0x44D000
+	0x05BE3C68 LDR X8, [X19]
+	0x05BE3C6C LDR X10, [X10 + 0x268]
+
+ISIL:
+	001 Move W1, W31
+	002 Move W2, W31
+
+Method: System.Void SetLayoutVertical()
+
+Disassembly:
+	0x05BE42C0 LDRB W10, [X8 + 0x130]
+	0x05BE42C4 CMP W11, W10
+	0x05BE42C8 B.CC 0x5BE432C
+
+ISIL:
+	001 Move W1, 1
+	002 Move W2, W31
+	003 Call HorizontalOrVerticalLayoutGroup.SetChildrenAlongAxis, X0, X1, X2
+	004 Return 
+

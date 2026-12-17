@@ -1,0 +1,187 @@
+Type: BlackDeck.Data.EquipOrUnEquipEquipmentsRequestHandler+<>c__DisplayClass0_2
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A726B4 LDR X8, [X8]
+	0x02A726B8 MOV X1, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__2(BlackDeck.Data.DataModelDeck deck)
+
+Disassembly:
+	0x02A72774 CBZ X8, 0x2A729F8
+	0x02A72778 LDR X21, [X8 + 0x10]
+	0x02A7277C ADRP X8, 0x355B000
+	0x02A72780 LDR X8, [X8 + 0x1F0]
+	0x02A72784 LDR X0, [X8]
+	0x02A72788 BL 0x259D098
+	0x02A7278C ADRP X8, 0x354E000
+	0x02A72790 LDR X8, [X8 + 0xA40]
+	0x02A72794 MOV X1, X20
+	0x02A72798 MOV W3, W23
+	0x02A7279C MOV X4, X31
+	0x02A727A0 LDR X2, [X8]
+	0x02A727A4 MOV X22, X0
+	0x02A727A8 BL 0x29E0564
+	0x02A727AC CBZ X21, 0x2A729F8
+	0x02A727B0 ADRP X9, 0x3551000
+	0x02A727B4 LDR X9, [X9 + 0x50]
+	0x02A727B8 LDR W10, [X21 + 0x1C]
+	0x02A727BC LDR X8, [X21 + 0x10]
+	0x02A727C0 LDR X9, [X9]
+	0x02A727C4 ADD W10, W10, 0x1
+	0x02A727C8 STR W10, [X21 + 0x1C]
+	0x02A727CC CBZ X8, 0x2A729F8
+	0x02A727D0 LDRSW X10, [X21 + 0x18]
+	0x02A727D4 LDR W11, [X8 + 0x18]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x39B2E80]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3548D30]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+3712], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {33}
+	018 Move X8, [X20+16]
+	019 Compare X8, 0
+	020 JumpIfEqual {33}
+	021 Move X0, [X19+24]
+	022 Compare X0, 0
+	023 JumpIfEqual {33}
+	024 Move X9, [0x3548D30]
+	025 Move X1, [X8+16]
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X2, [X9]
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 Call List`1<Object>.Contains, X0, X1
+	032 Return X0
+	033 Call 0x25A10A4
+
+Method: System.Boolean <HandleRequest>b__3(System.Collections.Generic.KeyValuePair`2<System.String, System.Collections.Generic.List`1<BlackDeck.IDataModelEquipment>> e)
+
+Disassembly:
+	0x02A727D8 CMP W10, W11
+	0x02A727DC B.CS 0x2A727FC
+	0x02A727E0 ADD W9, W10, 0x1
+	0x02A727E4 ADD X0, X8, X10, 0x3, LSL
+	0x02A727E8 STR W9, [X21 + 0x18]
+	0x02A727EC STR X22, [X0 + 0x20]!
+	0x02A727F0 MOV X1, X22
+	0x02A727F4 BL 0x259CDBC
+	0x02A727F8 B 0x2A72814
+	0x02A727FC LDR X8, [X9 + 0x20]
+	0x02A72800 MOV X0, X21
+	0x02A72804 MOV X1, X22
+	0x02A72808 LDR X8, [X8 + 0xC0]
+	0x02A7280C LDR X2, [X8 + 0x70]
+	0x02A72810 BL 0x3A1082C
+	0x02A72814 LDR X8, [X19]
+	0x02A72818 CBZ X8, 0x2A729F8
+	0x02A7281C LDR X9, [X8 + 0x30]
+	0x02A72820 CBZ X9, 0x2A729F8
+	0x02A72824 LDP W25, W24, [X8 + 0x50]
+	0x02A72828 LDRB W26, [X8 + 0x58]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x39B2E81]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x355F058]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+3713], W8
+	016 Move X8, [X20+16]
+	017 Compare X8, 0
+	018 JumpIfEqual {28}
+	019 Move X1, [X8+16]
+	020 Move X0, X19
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X2, X31
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Call String.op_Equality, X0, X1
+	027 Return X0
+	028 Call 0x25A10A4
+
+Method: System.Boolean <HandleRequest>b__4(System.Collections.Generic.KeyValuePair`2<System.String, System.Collections.Generic.List`1<BlackDeck.IDataModelEquipment>> e)
+
+Disassembly:
+	0x02A7282C ADRP X8, 0x355B000
+	0x02A72830 LDR X21, [X9 + 0x10]
+	0x02A72834 LDR X23, [X20 + 0x10]
+	0x02A72838 LDR X8, [X8 + 0x1E8]
+	0x02A7283C LDR X0, [X8]
+	0x02A72840 BL 0x259D098
+	0x02A72844 LDR X2, [X28]
+	0x02A72848 MOV X1, X23
+	0x02A7284C MOV W3, W24
+	0x02A72850 MOV W4, W25
+	0x02A72854 MOV W5, W26
+	0x02A72858 MOV X6, X31
+	0x02A7285C MOV X22, X0
+	0x02A72860 BL 0x29DF888
+	0x02A72864 CBZ X21, 0x2A729F8
+	0x02A72868 ADRP X23, 0x3551000
+	0x02A7286C LDR X23, [X23 + 0x50]
+	0x02A72870 LDR W10, [X21 + 0x1C]
+	0x02A72874 LDR X8, [X21 + 0x10]
+	0x02A72878 LDR X9, [X23]
+	0x02A7287C ADD W10, W10, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x39B2E82]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x355F058]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+3714], W8
+	016 Move X8, [X20+16]
+	017 Compare X8, 0
+	018 JumpIfEqual {28}
+	019 Move X1, [X8+16]
+	020 Move X0, X19
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X2, X31
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Call String.op_Equality, X0, X1
+	027 Return X0
+	028 Call 0x25A10A4
+

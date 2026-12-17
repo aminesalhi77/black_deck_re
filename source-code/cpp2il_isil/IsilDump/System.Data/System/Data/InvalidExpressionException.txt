@@ -1,0 +1,35 @@
+Type: System.Data.InvalidExpressionException
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x05343458 ADRP X19, 0x10EB000
+	0x0534345C LDRB W8, [X19 + 0xA97]
+
+ISIL:
+	001 Move X4, X31
+	002 Call DataException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05343460 MOV X20, X0
+	0x05343464 TBNZ X8, 0x0, 0x534347C
+
+ISIL:
+	001 Move X1, X31
+	002 Call DataException..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String s)
+
+Disassembly:
+	0x05343468 ADRP X0, 0xC73000
+	0x0534346C LDR X0, [X0 + 0x50]
+
+ISIL:
+	001 Move X2, X31
+	002 Call DataException..ctor, X0, X1
+	003 Return 
+

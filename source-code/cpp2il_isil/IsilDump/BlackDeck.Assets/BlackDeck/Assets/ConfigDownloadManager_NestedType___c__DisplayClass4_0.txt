@@ -1,0 +1,80 @@
+Type: BlackDeck.Assets.ConfigDownloadManager+<>c__DisplayClass4_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02793AB8 MOVZ W2, 0x13
+	0x02793ABC MOV X0, X22
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetMustAwaitTags>b__0(BlackDeck.Assets.ConfigDownloadGroup g)
+
+Disassembly:
+	0x02794444 ADRP X21, 0x3828000
+	0x02794448 ADRP X19, 0x3828000
+	0x0279444C LDRB W8, [X22 + 0xF41]
+	0x02794450 LDR X21, [X21 + 0x950]
+	0x02794454 LDR X19, [X19 + 0x958]
+	0x02794458 MOV X20, X0
+	0x0279445C TBNZ X8, 0x0, 0x27944E0
+	0x02794460 ADRP X0, 0x3828000
+	0x02794464 LDR X0, [X0 + 0x960]
+	0x02794468 BL 0x259CE10
+	0x0279446C ADRP X0, 0x3828000
+	0x02794470 LDR X0, [X0 + 0x968]
+	0x02794474 BL 0x259CE10
+	0x02794478 ADRP X0, 0x3828000
+	0x0279447C LDR X0, [X0 + 0x970]
+	0x02794480 BL 0x259CE10
+	0x02794484 ADRP X0, 0x3828000
+	0x02794488 LDR X0, [X0 + 0x978]
+	0x0279448C BL 0x259CE10
+	0x02794490 ADRP X0, 0x3828000
+	0x02794494 LDR X0, [X0 + 0x980]
+	0x02794498 BL 0x259CE10
+	0x0279449C ADRP X0, 0x3828000
+	0x027944A0 LDR X0, [X0 + 0x988]
+	0x027944A4 BL 0x259CE10
+	0x027944A8 ADRP X0, 0x3828000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {35}
+	006 Move W8, [X1+24]
+	007 Move X19, X1
+	008 Compare W8, 0
+	009 JumpIfEqual {11}
+	010 Move W0, W31
+	011 Move X20, X0
+	012 Move X0, [X19+40]
+	013 Move X1, X31
+	014 Call String.IsNullOrEmpty, X0
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfEqual {27}
+	019 Move X0, [X19+40]
+	020 Move X1, [X20+16]
+	021 Move X2, X31
+	022 Call String.op_Equality, X0, X1
+	023 Move TEMP, X0
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfNotEqual {10}
+	027 Move W8, [X20+24]
+	028 Move W9, [X19+32]
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 NotImplemented "Instruction CSET not yet implemented."
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X30, [X31+32]
+	034 Return X0
+	035 Call 0x25A10A4
+

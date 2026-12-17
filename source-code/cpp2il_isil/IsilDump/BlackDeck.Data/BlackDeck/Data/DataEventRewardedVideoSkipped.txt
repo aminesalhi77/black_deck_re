@@ -1,0 +1,69 @@
+Type: BlackDeck.Data.DataEventRewardedVideoSkipped
+
+Method: BlackDeck.SourceData get_Source()
+
+Disassembly:
+	0x029E48D8 BL 0x259CE10
+	0x029E48DC ADRP X0, 0x35E6000
+	0x029E48E0 LDR X0, [X0 + 0x658]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 Move X1, [X0+24]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_Source(BlackDeck.SourceData value)
+
+Disassembly:
+	0x029E48E4 BL 0x259CE10
+	0x029E48E8 ADRP X0, 0x35E6000
+	0x029E48EC LDR X0, [X0 + 0x660]
+	0x029E48F0 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Move X1, X31
+	003 Move [X0+8], X2
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: System.Void .ctor(BlackDeck.SourceData source)
+
+Disassembly:
+	0x029E48F4 ADRP X0, 0x35E6000
+	0x029E48F8 LDR X0, [X0 + 0x668]
+	0x029E48FC BL 0x259CE10
+	0x029E4900 ADRP X0, 0x35E6000
+	0x029E4904 LDR X0, [X0 + 0x670]
+	0x029E4908 BL 0x259CE10
+	0x029E490C ADRP X0, 0x35E6000
+	0x029E4910 LDR X0, [X0 + 0x678]
+	0x029E4914 BL 0x259CE10
+	0x029E4918 ADRP X0, 0x35E6000
+	0x029E491C LDR X0, [X0 + 0x680]
+	0x029E4920 BL 0x259CE10
+	0x029E4924 ADRP X0, 0x35E6000
+	0x029E4928 LDR X0, [X0 + 0x688]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move [X21+8], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X0, X21
+	015 Move X1, X31
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Call 0x25A0DBC
+	019 Return 
+

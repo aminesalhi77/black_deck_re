@@ -1,0 +1,528 @@
+Type: Cysharp.Net.Http.YetAnotherHttpHandler
+
+Method: System.Void set_PoolIdleTimeout(System.Nullable`1<System.TimeSpan> value)
+
+Disassembly:
+	0x033AFEDC B 0x33AFEF0
+	0x033AFEE0 LDR W9, [X10]
+	0x033AFEE4 ADD W9, W9, 0x1
+	0x033AFEE8 ADD X8, X8, W9, 0x4, SXTW
+	0x033AFEEC ADD X0, X8, 0x138
+	0x033AFEF0 LDP X8, X1, [X0]
+	0x033AFEF4 MOV X0, X22
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move [X8+16], X1
+	006 Move [X8+24], X2
+	007 Move X30, [X31+16]
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void set_MaxIdlePerHost(System.Nullable`1<System.UInt64> value)
+
+Disassembly:
+	0x033AFEF8 BLR X8
+	0x033AFEFC MOV X23, X0
+	0x033AFF00 CBZ X0, 0x33B05F0
+	0x033AFF04 LDR X8, [X23]
+	0x033AFF08 ADRP X10, 0x2C1B000
+	0x033AFF0C LDRH W9, [X8 + 0x12E]
+	0x033AFF10 LDR X10, [X10 + 0xC28]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move [X8+32], X1
+	006 Move [X8+40], X2
+	007 Move X30, [X31+16]
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void set_Http2Only(System.Nullable`1<System.Boolean> value)
+
+Disassembly:
+	0x033AFF14 LDR X1, [X10]
+	0x033AFF18 CBZ X9, 0x33AFF3C
+	0x033AFF1C LDR X10, [X8 + 0xB0]
+	0x033AFF20 ADD X10, X10, 0x8
+	0x033AFF24 LDUR X11, [X10 - 0x8]
+	0x033AFF28 CMP X11, X1
+	0x033AFF2C B.EQ 0x33AFF4C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 NotImplemented "Instruction STRH not yet implemented."
+	006 Move X30, [X31+16]
+	007 Return 
+	008 Call 0x25A10A4
+
+Method: System.Void set_Http2AdaptiveWindow(System.Nullable`1<System.Boolean> value)
+
+Disassembly:
+	0x033AFF30 SUBS X9, X9, 0x1
+	0x033AFF34 ADD X10, X10, 0x10
+	0x033AFF38 B.NE 0x33AFF24
+	0x033AFF3C MOV X0, X23
+	0x033AFF40 MOV W2, W31
+	0x033AFF44 BL 0x25F4600
+	0x033AFF48 B 0x33AFF58
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 NotImplemented "Instruction STRH not yet implemented."
+	006 Move X30, [X31+16]
+	007 Return 
+	008 Call 0x25A10A4
+
+Method: System.Void set_ConnectTimeout(System.Nullable`1<System.TimeSpan> value)
+
+Disassembly:
+	0x033AFF4C LDRSW X9, [X10]
+	0x033AFF50 ADD X8, X8, X9, 0x4, LSL
+	0x033AFF54 ADD X0, X8, 0x138
+	0x033AFF58 LDP X8, X1, [X0]
+	0x033AFF5C MOV X0, X23
+	0x033AFF60 BLR X8
+	0x033AFF64 MOV X24, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move [X8+128], X1
+	006 Move [X8+136], X2
+	007 Move X30, [X31+16]
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void set_Http2KeepAliveInterval(System.Nullable`1<System.TimeSpan> value)
+
+Disassembly:
+	0x033AFF68 CBZ X0, 0x33B03CC
+	0x033AFF6C LDR X8, [X24]
+	0x033AFF70 LDR X1, [X25]
+	0x033AFF74 LDRH W9, [X8 + 0x12E]
+	0x033AFF78 CBZ X9, 0x33AFF9C
+	0x033AFF7C LDR X10, [X8 + 0xB0]
+	0x033AFF80 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move [X8+144], X1
+	006 Move [X8+152], X2
+	007 Move X30, [X31+16]
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void set_Http2KeepAliveTimeout(System.Nullable`1<System.TimeSpan> value)
+
+Disassembly:
+	0x033AFF84 LDUR X11, [X10 - 0x8]
+	0x033AFF88 CMP X11, X1
+	0x033AFF8C B.EQ 0x33AFFAC
+	0x033AFF90 SUBS X9, X9, 0x1
+	0x033AFF94 ADD X10, X10, 0x10
+	0x033AFF98 B.NE 0x33AFF84
+	0x033AFF9C MOV X0, X24
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move [X8+160], X1
+	006 Move [X8+168], X2
+	007 Move X30, [X31+16]
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void set_Http2KeepAliveWhileIdle(System.Nullable`1<System.Boolean> value)
+
+Disassembly:
+	0x033AFFA0 MOV W2, W31
+	0x033AFFA4 BL 0x25F4600
+	0x033AFFA8 B 0x33AFFB8
+	0x033AFFAC LDRSW X9, [X10]
+	0x033AFFB0 ADD X8, X8, X9, 0x4, LSL
+	0x033AFFB4 ADD X0, X8, 0x138
+	0x033AFFB8 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 NotImplemented "Instruction STRH not yet implemented."
+	006 Move X30, [X31+16]
+	007 Return 
+	008 Call 0x25A10A4
+
+Method: System.Void set_Http2InitialMaxSendStreams(System.Nullable`1<System.UInt64> value)
+
+Disassembly:
+	0x033AFFBC MOV X0, X24
+	0x033AFFC0 BLR X8
+	0x033AFFC4 TBZ X0, 0x0, 0x33B006C
+	0x033AFFC8 LDR X8, [X24]
+	0x033AFFCC LDR X1, [X29]
+	0x033AFFD0 LDRH W9, [X8 + 0x12E]
+	0x033AFFD4 CBZ X9, 0x33AFFF8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {9}
+	005 Move [X8+216], X1
+	006 Move [X8+224], X2
+	007 Move X30, [X31+16]
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: System.Void set_ResponsePipeOptions(System.IO.Pipelines.PipeOptions value)
+
+Disassembly:
+	0x033AFFD8 LDR X10, [X8 + 0xB0]
+	0x033AFFDC ADD X10, X10, 0x8
+	0x033AFFE0 LDUR X11, [X10 - 0x8]
+	0x033AFFE4 CMP X11, X1
+	0x033AFFE8 B.EQ 0x33B0008
+	0x033AFFEC SUBS X9, X9, 0x1
+	0x033AFFF0 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move [X0+240], X1
+	006 Move X30, [X31+16]
+	007 Call 0x25A0DBC
+	008 Return 
+	009 Call 0x25A10A4
+
+Method: Cysharp.Net.Http.NativeHttpHandlerCore SetupHandler()
+
+Disassembly:
+	0x033AFFF4 B.NE 0x33AFFE0
+	0x033AFFF8 MOV X0, X24
+	0x033AFFFC MOV W2, W31
+	0x033B0000 BL 0x25F4600
+	0x033B0004 B 0x33B0014
+	0x033B0008 LDRSW X9, [X10]
+	0x033B000C ADD X8, X8, X9, 0x4, LSL
+	0x033B0010 ADD X0, X8, 0x138
+	0x033B0014 LDP X8, X1, [X0]
+	0x033B0018 MOV X0, X24
+	0x033B001C BLR X8
+	0x033B0020 LDR X8, [X19 + 0x50]
+	0x033B0024 CBZ X8, 0x33B037C
+	0x033B0028 LDR W9, [X8 + 0x18]
+	0x033B002C MOV W23, W0
+	0x033B0030 SUB W9, W9, 0x1
+	0x033B0034 CMP W27, W9
+	0x033B0038 B.LE 0x33B004C
+	0x033B003C MOV X0, X19
+	0x033B0040 BL 0x33B0934
+	0x033B0044 LDR X8, [X19 + 0x50]
+	0x033B0048 CBZ X8, 0x33B03BC
+	0x033B004C LDR W9, [X8 + 0x18]
+	0x033B0050 CMP W27, W9
+	0x033B0054 B.CS 0x33B0384
+	0x033B0058 ADD W9, W23, W28
+	0x033B005C ADD X8, X8, W27, 0x2, SXTW
+	0x033B0060 ADD W27, W27, 0x1
+	0x033B0064 STR W9, [X8 + 0x20]
+	0x033B0068 B 0x33AFF6C
+	0x033B006C MOV X26, X31
+	0x033B0070 MOVZ W23, 0x7
+	0x033B0074 CBZ X24, 0x33B00D8
+	0x033B0078 LDR X8, [X24]
+	0x033B007C ADRP X10, 0x2C06000
+	0x033B0080 LDRH W9, [X8 + 0x12E]
+	0x033B0084 LDR X10, [X10 + 0x88]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3079C1E]
+	006 Move X19, X0
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {15}
+	011 Move X0, [0x2C4D040]
+	012 Call 0x25A0E10
+	013 Move W8, 1
+	014 Move [X20+3102], W8
+	015 Move X0, [X19+16]
+	016 Compare X0, 0
+	017 JumpIfEqual {44}
+	018 Move X20, [0x2C4D040]
+	019 Call NativeClientSettings.Clone, X0
+	020 Move X8, [X20]
+	021 Move X21, X0
+	022 Move X0, X8
+	023 Call 0x25A1098
+	024 Move X1, X21
+	025 Move X20, X0
+	026 Call NativeHttpHandlerCore..ctor, X0, X1
+	027 Add X19, X19, 32
+	028 Move X0, X19
+	029 Move X1, X20
+	030 Move X2, X31
+	031 Call 0x259F578
+	032 Compare X0, 0
+	033 JumpIfEqual {38}
+	034 Compare X20, 0
+	035 JumpIfEqual {44}
+	036 Move X0, X20
+	037 Call NativeHttpHandlerCore.Dispose, X0
+	038 Move X0, [X19]
+	039 Move X20, [X31+16]
+	040 Move X19, [X31+24]
+	041 Move X30, [X31+32]
+	042 Move X21, [X31+40]
+	043 Return X0
+	044 Call 0x25A10A4
+
+Method: System.Threading.Tasks.Task`1<System.Net.Http.HttpResponseMessage> SendAsync(System.Net.Http.HttpRequestMessage request, System.Threading.CancellationToken cancellationToken)
+
+Disassembly:
+	0x033B01D0 LDUR X11, [X10 - 0x8]
+	0x033B01D4 CMP X11, X1
+	0x033B01D8 B.EQ 0x33B01F8
+	0x033B01DC SUBS X9, X9, 0x1
+	0x033B01E0 ADD X10, X10, 0x10
+	0x033B01E4 B.NE 0x33B01D0
+	0x033B01E8 MOV X0, X22
+	0x033B01EC MOV W2, W31
+	0x033B01F0 BL 0x25F4600
+	0x033B01F4 B 0x33B0204
+	0x033B01F8 LDRSW X9, [X10]
+	0x033B01FC ADD X8, X8, X9, 0x4, LSL
+	0x033B0200 ADD X0, X8, 0x138
+	0x033B0204 LDP X8, X1, [X0]
+	0x033B0208 MOV X0, X22
+	0x033B020C BLR X8
+	0x033B0210 TBZ X0, 0x0, 0x33B030C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X2
+	006 Move X20, X1
+	007 Move X21, X0
+	008 Call YetAnotherHttpHandler.ThrowIfDisposed, X0
+	009 Move X0, [X21+32]
+	010 Compare X0, 0
+	011 JumpIfNotEqual {16}
+	012 Move X0, X21
+	013 Call YetAnotherHttpHandler.SetupHandler, X0
+	014 Compare X0, 0
+	015 JumpIfEqual {24}
+	016 Move X1, X20
+	017 Move X2, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call NativeHttpHandlerCore.SendAsync, X0, X1, X2
+	023 Return X0
+	024 Call 0x25A10A4
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	0x033B028C SUB W9, W9, 0x1
+	0x033B0290 CMP W28, W9
+	0x033B0294 STR V0, [X31 + 0x1]
+	0x033B0298 B.LE 0x33B02AC
+	0x033B029C MOV X0, X19
+	0x033B02A0 BL 0x33B0934
+	0x033B02A4 LDR X8, [X19 + 0x38]
+	0x033B02A8 CBZ X8, 0x33B03C4
+	0x033B02AC LDR W9, [X8 + 0x18]
+	0x033B02B0 CMP W28, W9
+	0x033B02B4 B.CS 0x33B0394
+	0x033B02B8 SXTW X9, W28
+	0x033B02BC MADD X8, X9, X21, X8
+	0x033B02C0 STR D9, [X8 + 0x20]
+	0x033B02C4 STR S10, [X8 + 0x28]
+	0x033B02C8 LDR X8, [X19 + 0x40]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X19, X0
+	006 Add X20, X20, 32
+	007 Move X0, [X20]
+	008 Compare X0, 0
+	009 JumpIfEqual {11}
+	010 Call NativeHttpHandlerCore.Dispose, X0
+	011 Move X0, X20
+	012 Move X1, X31
+	013 Move [X19+32], X31
+	014 Call 0x25A0DBC
+	015 Move W8, 1
+	016 Move [X19+24], W8
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X30, [X31+32]
+	020 Return 
+
+Method: System.Void ThrowIfDisposed()
+
+Disassembly:
+	0x033B0214 LDR X8, [X22]
+	0x033B0218 LDR X1, [X20]
+	0x033B021C LDRH W9, [X8 + 0x12E]
+	0x033B0220 CBZ X9, 0x33B0244
+	0x033B0224 LDR X10, [X8 + 0xB0]
+	0x033B0228 ADD X10, X10, 0x8
+	0x033B022C LDUR X11, [X10 - 0x8]
+	0x033B0230 CMP X11, X1
+	0x033B0234 B.EQ 0x33B0254
+	0x033B0238 SUBS X9, X9, 0x1
+	0x033B023C ADD X10, X10, 0x10
+	0x033B0240 B.NE 0x33B022C
+	0x033B0244 MOV X0, X22
+	0x033B0248 MOV W2, W31
+	0x033B024C BL 0x25F4600
+	0x033B0250 B 0x33B0260
+	0x033B0254 LDRSW X9, [X10]
+	0x033B0258 ADD X8, X8, X9, 0x4, LSL
+	0x033B025C ADD X0, X8, 0x138
+	0x033B0260 LDP X9, X1, [X0]
+	0x033B0264 ADD X8, X31, 0x28
+	0x033B0268 MOV X0, X22
+	0x033B026C BLR X9
+	0x033B0270 LDR X8, [X19 + 0x38]
+	0x033B0274 CBZ X8, 0x33B039C
+	0x033B0278 LDR W9, [X8 + 0x18]
+	0x033B027C LDR D9, [X31 + 0x28]
+	0x033B0280 LDR S10, [X31 + 0x30]
+	0x033B0284 LDUR V8, [X31 + 0x34]
+	0x033B0288 LDUR V0, [X31 + 0x3C]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [X0+24]
+	005 Compare W8, 0
+	006 JumpIfNotEqual {11}
+	007 Move X20, [X31+16]
+	008 Move X19, [X31+24]
+	009 Move X30, [X31+32]
+	010 Return 
+	011 Move X1, X31
+	012 Call "il2cpp_vm_object_is_inst", X0
+	013 Move X19, X0
+	014 Call 0x22E1698
+	015 Move X8, [X19]
+	016 Move X0, X19
+	017 Move X9, [X8+440]
+	018 Move X1, [X8+448]
+	019 NotImplemented "Instruction BLR not yet implemented."
+	020 Move X19, X0
+	021 Move X0, [0x2C0A9E0]
+	022 Call 0x25A0E24
+	023 Call 0x25A1098
+	024 Move X1, X19
+	025 Move X2, X31
+	026 Move X20, X0
+	027 Call ObjectDisposedException..ctor, X0, X1
+	028 Move X0, [0x2C4DBB8]
+	029 Call 0x25A0E24
+	030 Move X1, X0
+	031 Move X0, X20
+	032 Call 0x25A0F74
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033B02CC CBZ X8, 0x33B03A4
+	0x033B02D0 LDR W10, [X8 + 0x18]
+	0x033B02D4 CMP W28, W10
+	0x033B02D8 B.CS 0x33B03B4
+	0x033B02DC ADD X8, X8, X9, 0x3, LSL
+	0x033B02E0 STR D8, [X8 + 0x20]
+	0x033B02E4 LDR X8, [X19 + 0x48]
+	0x033B02E8 CBZ X8, 0x33B038C
+	0x033B02EC LDR W10, [X8 + 0x18]
+	0x033B02F0 CMP W28, W10
+	0x033B02F4 B.CS 0x33B03AC
+	0x033B02F8 LDR V0, [X31 + 0x1]
+	0x033B02FC ADD X8, X8, X9, 0x4, LSL
+	0x033B0300 ADD W28, W28, 0x1
+	0x033B0304 STR V0, [X8 + 0x2]
+	0x033B0308 B 0x33B01B8
+	0x033B030C MOV X24, X31
+	0x033B0310 CBZ X22, 0x33B0374
+	0x033B0314 LDR X8, [X22]
+	0x033B0318 ADRP X10, 0x2C06000
+	0x033B031C LDRH W9, [X8 + 0x12E]
+	0x033B0320 LDR X10, [X10 + 0x88]
+	0x033B0324 LDR X1, [X10]
+	0x033B0328 CBZ X9, 0x33B034C
+	0x033B032C LDR X10, [X8 + 0xB0]
+	0x033B0330 ADD X10, X10, 0x8
+	0x033B0334 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3078C1F]
+	006 Move X21, [0x2C4DBB0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2C4DBB0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3103], W8
+	016 Move X0, [X21]
+	017 Call 0x25A1098
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call Object..ctor, X0
+	021 Move X0, X19
+	022 Move [X0+16], X20
+	023 Move X1, X20
+	024 Call 0x25A0DBC
+	025 Move X0, X19
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X1, X31
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 Call HttpMessageHandler..ctor, X0
+	032 Return 
+

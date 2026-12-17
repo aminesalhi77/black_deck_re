@@ -1,0 +1,253 @@
+Type: System.Reflection.MonoMethodInfo
+
+Method: System.Void get_method_info(System.IntPtr handle, out System.Reflection.MonoMethodInfo info)
+
+Disassembly:
+	0x04D3D360 BL 0x4E209DC
+
+ISIL:
+	001 Call 0x25E5170
+	002 Return 
+
+Method: System.Int32 get_method_attributes(System.IntPtr handle)
+
+Disassembly:
+	0x04D3D364 LDR X8, [X20 + 0x40]
+
+ISIL:
+	001 Call 0x25B2F00
+	002 Return X0
+
+Method: System.Reflection.MonoMethodInfo GetMethodInfo(System.IntPtr handle)
+
+Disassembly:
+	0x04D3D368 CBZ X8, 0x4D3D4FC
+	0x04D3D36C ADRP X9, 0x12D1000
+	0x04D3D370 LDR X9, [X9 + 0x688]
+	0x04D3D374 MOV X20, X0
+	0x04D3D378 LDR W8, [X8 + 0x30]
+	0x04D3D37C ADD X1, X31, 0x1C
+	0x04D3D380 LDR X0, [X9]
+	0x04D3D384 STR W8, [X31 + 0x1C]
+	0x04D3D388 BL 0x259CF8C
+	0x04D3D38C MOV X2, X0
+	0x04D3D390 ADD X0, X31, 0x0
+	0x04D3D394 MOV X1, X20
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move [X31+40], X19
+	004 NotImplemented "Instruction MOVI not yet implemented."
+	005 Add X1, X31, 0
+	006 Move X19, X8
+	007 Move [X31], V0
+	008 Move [X31+8], V0
+	009 Call 0x25E5170
+	010 Move V1, [X31]
+	011 Move V0, [X31+16]
+	012 Move [X19], V1
+	013 Move [X19+8], V0
+	014 Move X30, [X31+32]
+	015 Move X19, [X31+40]
+	016 Add X31, X31, 48
+	017 Return X0
+
+Method: System.Type GetDeclaringType(System.IntPtr handle)
+
+Disassembly:
+	0x04D3D398 MOV X3, X31
+	0x04D3D39C STP X31, X31, [X31]
+	0x04D3D3A0 BL 0x4D2B248
+	0x04D3D3A4 CBZ X21, 0x4D3D4FC
+	0x04D3D3A8 LDR W8, [X21 + 0x18]
+	0x04D3D3AC CBZ W8, 0x4D3D500
+	0x04D3D3B0 LDR V0, [X31]
+	0x04D3D3B4 ADRP X20, 0x12D1000
+	0x04D3D3B8 ADRP X22, 0x1281000
+	0x04D3D3BC LDR X20, [X20 + 0x670]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction MOVI not yet implemented."
+	004 Add X1, X31, 0
+	005 Move [X31], V0
+	006 Move [X31+8], V0
+	007 Call 0x25E5170
+	008 Move X0, [X31]
+	009 Move X30, [X31+32]
+	010 Add X31, X31, 48
+	011 Return X0
+
+Method: System.Type GetReturnType(System.IntPtr handle)
+
+Disassembly:
+	0x04D3D3C0 LDR X22, [X22 + 0xEF0]
+	0x04D3D3C4 MOV X0, X21
+	0x04D3D3C8 STR V0, [X0 + 0x20]!
+	0x04D3D3CC MOV X1, X31
+	0x04D3D3D0 BL 0x259CDBC
+	0x04D3D3D4 LDR X0, [X20]
+	0x04D3D3D8 MOV X1, X31
+	0x04D3D3DC BL 0x4E209DC
+	0x04D3D3E0 LDR X8, [X22]
+	0x04D3D3E4 MOV X20, X0
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction MOVI not yet implemented."
+	004 Add X1, X31, 0
+	005 Move [X31], V0
+	006 Move [X31+8], V0
+	007 Call 0x25E5170
+	008 Move X0, [X31+8]
+	009 Move X30, [X31+32]
+	010 Add X31, X31, 48
+	011 Return X0
+
+Method: System.Reflection.MethodAttributes GetAttributes(System.IntPtr handle)
+
+Disassembly:
+	0x04D3D3E8 MOVZ W1, 0x1
+
+ISIL:
+	001 Call 0x25B2F00
+	002 Return X0
+
+Method: System.Reflection.CallingConventions GetCallingConvention(System.IntPtr handle)
+
+Disassembly:
+	0x04D3D3EC MOV X0, X8
+	0x04D3D3F0 BL 0x259CEF4
+	0x04D3D3F4 LDR X8, [X26]
+	0x04D3D3F8 MOV X22, X0
+	0x04D3D3FC MOV X1, X31
+	0x04D3D400 MOV X0, X8
+	0x04D3D404 BL 0x4E209DC
+	0x04D3D408 CBZ X22, 0x4D3D4FC
+	0x04D3D40C MOV X23, X0
+	0x04D3D410 CBZ X0, 0x4D3D428
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction MOVI not yet implemented."
+	004 Add X1, X31, 0
+	005 Move [X31], V0
+	006 Move [X31+8], V0
+	007 Call 0x25E5170
+	008 Move W0, [X31+24]
+	009 Move X30, [X31+32]
+	010 Add X31, X31, 48
+	011 Return X0
+
+Method: System.Reflection.MethodImplAttributes GetMethodImplementationFlags(System.IntPtr handle)
+
+Disassembly:
+	0x04D3D414 LDR X8, [X22]
+	0x04D3D418 MOV X0, X23
+	0x04D3D41C LDR X1, [X8 + 0x40]
+	0x04D3D420 BL 0x259CF88
+	0x04D3D424 CBZ X0, 0x4D3D504
+	0x04D3D428 LDR W8, [X22 + 0x18]
+	0x04D3D42C CBZ W8, 0x4D3D500
+	0x04D3D430 MOV X0, X22
+	0x04D3D434 STR X23, [X0 + 0x20]!
+	0x04D3D438 MOV X1, X23
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 NotImplemented "Instruction MOVI not yet implemented."
+	004 Add X1, X31, 0
+	005 Move [X31], V0
+	006 Move [X31+8], V0
+	007 Call 0x25E5170
+	008 Move W0, [X31+20]
+	009 Move X30, [X31+32]
+	010 Add X31, X31, 48
+	011 Return X0
+
+Method: System.Reflection.ParameterInfo[] get_parameter_info(System.IntPtr handle, System.Reflection.MemberInfo member)
+
+Disassembly:
+	0x04D3D43C BL 0x259CDBC
+
+ISIL:
+	001 Call 0x25E51D4
+	002 Return X0
+
+Method: System.Reflection.ParameterInfo[] GetParametersInfo(System.IntPtr handle, System.Reflection.MemberInfo member)
+
+Disassembly:
+	0x04D3D440 CBZ X20, 0x4D3D4FC
+
+ISIL:
+	001 Call 0x25E51D4
+	002 Return X0
+
+Method: System.Runtime.InteropServices.MarshalAsAttribute get_retval_marshal(System.IntPtr handle)
+
+Disassembly:
+	0x04D3D444 ADRP X23, 0x12D1000
+
+ISIL:
+	001 Call 0x2590698
+	002 Return X0
+
+Method: System.Reflection.ParameterInfo GetReturnParameterInfo(System.Reflection.RuntimeMethodInfo method)
+
+Disassembly:
+	0x04D3D448 LDR X23, [X23 + 0x660]
+	0x04D3D44C MOV X0, X20
+	0x04D3D450 MOV X1, X22
+	0x04D3D454 MOV X2, X31
+	0x04D3D458 BL 0x4E2C49C
+	0x04D3D45C LDR X8, [X23]
+	0x04D3D460 MOV X22, X0
+	0x04D3D464 LDR W9, [X8 + 0xE0]
+	0x04D3D468 CBNZ W9, 0x4D3D478
+	0x04D3D46C MOV X0, X8
+	0x04D3D470 BL 0x259CF84
+	0x04D3D474 LDR X8, [X23]
+	0x04D3D478 LDR X8, [X8 + 0xB8]
+	0x04D3D47C LDR X0, [X24]
+	0x04D3D480 LDR X23, [X8]
+	0x04D3D484 BL 0x259D098
+	0x04D3D488 MOV X1, X22
+	0x04D3D48C MOV X2, X21
+	0x04D3D490 MOV X3, X23
+	0x04D3D494 MOV X20, X0
+	0x04D3D498 BL 0x4D359F4
+	0x04D3D49C CBZ X19, 0x4D3D4FC
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+32], X30
+	003 Move [X31+48], X20
+	004 Move [X31+56], X19
+	005 Compare X0, 0
+	006 JumpIfEqual {26}
+	007 Move X19, X0
+	008 Move X0, [X0+16]
+	009 NotImplemented "Instruction MOVI not yet implemented."
+	010 Add X1, X31, 0
+	011 Move [X31], V0
+	012 Move [X31+8], V0
+	013 Call 0x25E5170
+	014 Move X0, [X19+16]
+	015 Move X20, [X31+8]
+	016 Call 0x2590698
+	017 Move X2, X0
+	018 Move X0, X20
+	019 Move X1, X19
+	020 Call RuntimeParameterInfo.New, X0, X1, X2
+	021 Move X20, [X31+48]
+	022 Move X19, [X31+56]
+	023 Move X30, [X31+32]
+	024 Add X31, X31, 64
+	025 Return X0
+	026 Call 0x25A10A4
+

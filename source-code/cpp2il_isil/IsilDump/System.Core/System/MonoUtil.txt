@@ -1,0 +1,66 @@
+Type: System.MonoUtil
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x05248914 UBFM W22, W27, 0x8, 0xF
+	0x05248918 CMP W22, W15
+	0x0524891C B.CS 0x5249918
+	0x05248920 ADD X3, X8, W3, 0x2, UXTW
+	0x05248924 ADD X4, X10, W4, 0x2, UXTW
+	0x05248928 ADD X5, X11, W5, 0x2, UXTW
+	0x0524892C LDR W3, [X3 + 0x20]
+	0x05248930 LDR W4, [X4 + 0x20]
+	0x05248934 LDR W5, [X5 + 0x20]
+	0x05248938 ADD X7, X12, W7, 0x2, UXTW
+	0x0524893C LDR W7, [X7 + 0x20]
+	0x05248940 LDR W19, [X30 + 0x94]
+	0x05248944 EOR W3, W4, W3, 0x0
+	0x05248948 EOR W3, W3, W5, 0x0
+	0x0524894C EOR W3, W3, W7, 0x0
+	0x05248950 EOR W19, W3, W19, 0x0
+	0x05248954 AND W25, W19, 0xFF
+	0x05248958 CMP W25, W16
+	0x0524895C B.CS 0x5249918
+	0x05248960 CMP W17, 0x20
+	0x05248964 B.LS 0x5249918
+	0x05248968 UBFM W3, W19, 0x18, 0x1F
+	0x0524896C CMP W3, W13
+	0x05248970 B.CS 0x5249918
+	0x05248974 UBFM W4, W2, 0x10, 0x17
+	0x05248978 CMP W4, W14
+	0x0524897C B.CS 0x5249918
+	0x05248980 UBFM W5, W24, 0x8, 0xF
+	0x05248984 CMP W5, W15
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [0x11EA06C]
+	004 Move TEMP, X8
+	005 And TEMP, TEMP, 1
+	006 Compare TEMP, 1
+	007 JumpIfEqual {12}
+	008 Move X0, [0xDEC690]
+	009 Call 0x25A0E10
+	010 Move W8, 1
+	011 Move [X19+108], W8
+	012 Move X0, X31
+	013 Call Environment.get_OSVersion
+	014 Compare X0, 0
+	015 JumpIfEqual {29}
+	016 Move W10, [X0+24]
+	017 Move X8, [0xDEC690]
+	018 Move W9, 1
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W9, W31
+	023 Move X8, [X8]
+	024 Move X8, [X8+184]
+	025 Move [X8], W9
+	026 Move X30, [X31+16]
+	027 Move X19, [X31+24]
+	028 Return 
+	029 Call 0x25A10A4
+

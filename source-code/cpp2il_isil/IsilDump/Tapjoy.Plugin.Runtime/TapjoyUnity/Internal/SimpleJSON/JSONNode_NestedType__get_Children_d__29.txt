@@ -1,0 +1,204 @@
+Type: TapjoyUnity.Internal.SimpleJSON.JSONNode+<get_Children>d__29
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x0574A47C LDR X0, [X0 + 0xE50]
+	0x0574A480 BL 0x259CE10
+	0x0574A484 ADRP X0, 0x8FF000
+	0x0574A488 LDR X0, [X0 + 0xE58]
+	0x0574A48C BL 0x259CE10
+	0x0574A490 ADRP X0, 0x8FF000
+	0x0574A494 LDR X0, [X0 + 0xCE8]
+	0x0574A498 BL 0x259CE10
+	0x0574A49C MOVZ W8, 0x1
+	0x0574A4A0 STRB W8, [X21 + 0xDDB]
+	0x0574A4A4 LDR X0, [X20 + 0x10]
+	0x0574A4A8 CBZ X0, 0x574A518
+	0x0574A4AC ADRP X8, 0x8FF000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move X0, X31
+	009 Move [X20+16], W19
+	010 Call Environment.get_CurrentManagedThreadId
+	011 Move [X20+32], W0
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x0574CCA4 ADRP X21, 0x8FD000
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x0574CCA8 LDRB W8, [X20 + 0xE12]
+	0x0574CCAC LDR X21, [X21 + 0xCD0]
+	0x0574CCB0 MOV X19, X0
+	0x0574CCB4 TBNZ X8, 0x0, 0x574CCCC
+	0x0574CCB8 ADRP X0, 0x8FD000
+	0x0574CCBC LDR X0, [X0 + 0xCD0]
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 Compare W8, 0
+	003 JumpIfNotEqual {8}
+	004 Move TEMP, 0
+	005 Not TEMP
+	006 Move W8, TEMP
+	007 Move [X0+16], W8
+	008 Move W0, W31
+	009 Return X0
+
+Method: TapjoyUnity.Internal.SimpleJSON.JSONNode System.Collections.Generic.IEnumerator<TapjoyUnity.Internal.SimpleJSON.JSONNode>.get_Current()
+
+Disassembly:
+	0x0574CCC0 BL 0x259CE10
+	0x0574CCC4 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x0574CCC8 STRB W8, [X20 + 0xE12]
+	0x0574CCCC LDR X0, [X21]
+	0x0574CCD0 BL 0x259D098
+	0x0574CCD4 MOV X20, X0
+	0x0574CCD8 BL 0x5747CD4
+	0x0574CCDC MOV X0, X19
+	0x0574CCE0 MOV X1, X20
+	0x0574CCE4 BL 0x574C570
+	0x0574CCE8 MOV X0, X20
+	0x0574CCEC LDP X20, X19, [X31 + 0x10]
+	0x0574CCF0 LDP X30, X21, [X31], #0x20
+	0x0574CCF4 RET
+	0x0574CCF8 STR X30, [X31 - 0x20]!
+	0x0574CCFC STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x86E400]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0x901DC0]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x0574CD00 ADRP X20, 0xCE4000
+	0x0574CD04 LDRB W8, [X20 + 0xE13]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Collections.Generic.IEnumerator`1<TapjoyUnity.Internal.SimpleJSON.JSONNode> System.Collections.Generic.IEnumerable<TapjoyUnity.Internal.SimpleJSON.JSONNode>.GetEnumerator()
+
+Disassembly:
+	0x0574CD08 MOV X19, X1
+	0x0574CD0C TBNZ X8, 0x0, 0x574CD24
+	0x0574CD10 ADRP X0, 0x870000
+	0x0574CD14 LDR X0, [X0 + 0x608]
+	0x0574CD18 BL 0x259CE10
+	0x0574CD1C MOVZ W8, 0x1
+	0x0574CD20 STRB W8, [X20 + 0xE13]
+	0x0574CD24 CBZ X19, 0x574CD48
+	0x0574CD28 ADRP X8, 0x870000
+	0x0574CD2C LDR X8, [X8 + 0x608]
+	0x0574CD30 MOV X0, X19
+	0x0574CD34 LDP X20, X19, [X31 + 0x10]
+	0x0574CD38 MOV X2, X31
+	0x0574CD3C LDR X1, [X8]
+	0x0574CD40 LDR X30, [X31], #0x20
+	0x0574CD44 B 0x4C6A794
+	0x0574CD48 BL 0x259D0A4
+	0x0574CD4C STP X30, X21, [X31 - 0x20]!
+	0x0574CD50 STP X20, X19, [X31 + 0x10]
+	0x0574CD54 ADRP X20, 0xCE4000
+	0x0574CD58 ADRP X21, 0x8FD000
+	0x0574CD5C LDRB W8, [X20 + 0xE14]
+	0x0574CD60 LDR X21, [X21 + 0xCE0]
+	0x0574CD64 MOV X19, X0
+	0x0574CD68 TBNZ X8, 0x0, 0x574CD80
+	0x0574CD6C ADRP X0, 0x8FD000
+	0x0574CD70 LDR X0, [X0 + 0xCE0]
+	0x0574CD74 BL 0x259CE10
+	0x0574CD78 MOVZ W8, 0x1
+	0x0574CD7C STRB W8, [X20 + 0xE14]
+	0x0574CD80 LDR X0, [X21]
+	0x0574CD84 LDR W8, [X0 + 0xE0]
+	0x0574CD88 CBNZ W8, 0x574CD90
+	0x0574CD8C BL 0x259CF84
+	0x0574CD90 MOV X0, X19
+	0x0574CD94 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xCE8DC4]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x901CB8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+3524], W8
+	014 Move W8, [X19+16]
+	015 Add W31, W8, 2
+	016 Move W20, [X19+32]
+	017 Move X0, X31
+	018 Call Environment.get_CurrentManagedThreadId
+	019 NotImplemented "Instruction CMP not yet implemented."
+	020 Move [X19+16], W31
+	021 Move X8, [0x901CB8]
+	022 Move X0, [X8]
+	023 Call 0x25A1098
+	024 Move X1, X31
+	025 Move X19, X0
+	026 Call Object..ctor, X0
+	027 Move X0, X31
+	028 Move [X19+16], W31
+	029 Call Environment.get_CurrentManagedThreadId
+	030 Move [X19+32], W0
+	031 Move X0, X19
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Return X0
+
+Method: System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+
+Disassembly:
+	0x0574CD98 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Call <get_Children>d__29.System.Collections.Generic.IEnumerable<TapjoyUnity.Internal.SimpleJSON.JSONNode>.GetEnumerator, X0
+	002 Return X0
+

@@ -1,0 +1,130 @@
+Type: System.Threading.Tasks.ForceAsyncAwaiter
+
+Method: System.Void .ctor(System.Threading.Tasks.Task task)
+
+Disassembly:
+	0x04E8F0A8 LDP X29, X30, [X31 + 0x20]
+	0x04E8F0AC ADD X31, X31, 0x80
+
+ISIL:
+	001 Move [X0], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Threading.Tasks.ForceAsyncAwaiter GetAwaiter()
+
+Disassembly:
+	0x04E8F0B0 RET
+	0x04E8F0B4 LDP X9, X3, [X8 + 0x178]
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.Boolean get_IsCompleted()
+
+Disassembly:
+	0x04E8F0B8 MOV X0, X20
+	0x04E8F0BC MOV X1, X19
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void GetResult()
+
+Disassembly:
+	0x04E8F0C0 MOV W2, W21
+	0x04E8F0C4 BLR X9
+	0x04E8F0C8 B 0x4E8F064
+	0x04E8F0CC MOV X0, X24
+	0x04E8F0D0 MOV X1, X26
+	0x04E8F0D4 BL 0x259D440
+	0x04E8F0D8 MOV X0, X22
+	0x04E8F0DC BL 0x259D09C
+	0x04E8F0E0 CMP W1, 0x1
+	0x04E8F0E4 MOV X23, X0
+	0x04E8F0E8 B.NE 0x4E8F104
+	0x04E8F0EC MOV X0, X23
+	0x04E8F0F0 BL 0x5C702E0
+	0x04E8F0F4 LDR X22, [X0]
+	0x04E8F0F8 BL 0x5C702F0
+	0x04E8F0FC MOV W23, W31
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+8], X31
+	003 Move [X31+16], X30
+	004 Move X1, [X0]
+	005 Compare X1, 0
+	006 JumpIfEqual {18}
+	007 Add X0, X31, 24
+	008 Move [X31+24], X1
+	009 Call 0x25A0DBC
+	010 Move X8, [X31+24]
+	011 Add X0, X31, 8
+	012 Move X1, X31
+	013 Move [X31+8], X8
+	014 Call TaskAwaiter.GetResult, X0
+	015 Move X30, [X31+16]
+	016 Add X31, X31, 32
+	017 Return 
+	018 Call 0x25A10A4
+
+Method: System.Void UnsafeOnCompleted(System.Action action)
+
+Disassembly:
+	0x04E8F100 B 0x4E8ECAC
+	0x04E8F104 MOV X22, X31
+	0x04E8F108 B 0x4E8F110
+	0x04E8F10C MOV X23, X0
+	0x04E8F110 LDRB W8, [X31 + 0xC]
+	0x04E8F114 CBZ W8, 0x4E8F120
+	0x04E8F118 MOV X0, X20
+	0x04E8F11C BL 0x25AB70C
+	0x04E8F120 CBNZ X22, 0x4E8F12C
+	0x04E8F124 MOV X0, X23
+	0x04E8F128 BL 0x2682F48
+	0x04E8F12C MOV X0, X22
+	0x04E8F130 BL 0x259D09C
+	0x04E8F134 BL 0x22DA5F4
+	0x04E8F138 STR X30, [X31 - 0x20]!
+	0x04E8F13C STP X20, X19, [X31 + 0x10]
+	0x04E8F140 LDR X8, [X0]
+	0x04E8F144 MOV X19, X0
+	0x04E8F148 LDR X1, [X8 + 0x210]
+	0x04E8F14C LDR X9, [X8 + 0x208]
+	0x04E8F150 BLR X9
+	0x04E8F154 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move [X31+40], X19
+	004 Move [X31], X31
+	005 Move [X31+8], X31
+	006 Move X8, [X0]
+	007 Compare X8, 0
+	008 JumpIfEqual {29}
+	009 Move X19, X1
+	010 Add X0, X31, 16
+	011 Move X1, X8
+	012 Move W2, W31
+	013 Move X3, X31
+	014 Move [X31+16], X31
+	015 Move [X31+24], X31
+	016 Call ConfiguredTaskAwaitable..ctor, X0, X1, X2
+	017 Move X8, [X31+16]
+	018 Move X9, [X31+24]
+	019 Add X0, X31, 0
+	020 Move X1, X19
+	021 Move X2, X31
+	022 Move [X31], X8
+	023 Move [X31+8], X9
+	024 Call ConfiguredTaskAwaiter.UnsafeOnCompleted, X0, X1
+	025 Move X30, [X31+32]
+	026 Move X19, [X31+40]
+	027 Add X31, X31, 48
+	028 Return 
+	029 Call 0x25A10A4
+

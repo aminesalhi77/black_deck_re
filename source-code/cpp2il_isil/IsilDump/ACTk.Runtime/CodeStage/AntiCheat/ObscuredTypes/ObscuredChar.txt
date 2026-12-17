@@ -1,0 +1,1260 @@
+Type: CodeStage.AntiCheat.ObscuredTypes.ObscuredChar
+
+Method: System.Void .ctor(System.Char value)
+
+Disassembly:
+	0x026933B0 MOV V2.16B, V10.16B
+	0x026933B4 MOV V3.16B, V11.16B
+	0x026933B8 STR W0, [X19]
+	0x026933BC BL 0x2692BA8
+	0x026933C0 STUR X0, [X19 + 0x4]
+	0x026933C4 STUR X1, [X19 + 0xC]
+	0x026933C8 LDP X20, X19, [X31 + 0x30]
+	0x026933CC LDP X30, X21, [X31 + 0x20]
+	0x026933D0 LDP D9, D8, [X31 + 0x10]
+	0x026933D4 LDP D11, D10, [X31], #0x40
+	0x026933D8 RET
+	0x026933DC MOV X0, X8
+	0x026933E0 MOVI V4.2D, 0x0
+	0x026933E4 STUR V4, [X8 + 0x1C]
+	0x026933E8 STP V4, V4, [X8]
+	0x026933EC B 0x2692AC8
+	0x026933F0 STP X30, X21, [X31 - 0x20]!
+	0x026933F4 STP X20, X19, [X31 + 0x10]
+	0x026933F8 ADRP X20, 0x3D8C000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X20, X0
+	006 Call RandomUtils.GenerateCharKey
+	007 NotImplemented "Instruction STRH not yet implemented."
+	008 Xor W8, W0, W19
+	009 Move X0, X31
+	010 NotImplemented "Instruction STRH not yet implemented."
+	011 Call ObscuredCheatingDetector.get_ExistsAndIsRunning
+	012 And W8, W0, 1
+	013 Move W9, 1
+	014 NotImplemented "Instruction CSEL not yet implemented."
+	015 Move [X20+8], W8
+	016 NotImplemented "Instruction STRH not yet implemented."
+	017 Move [X20+4], W9
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Return 
+
+Method: System.Char Encrypt(System.Char value, System.Char key)
+
+Disassembly:
+	0x02693400 LDRB W8, [X20 + 0x99F]
+	0x02693404 LDR X21, [X21 + 0xCC8]
+
+ISIL:
+	001 Xor W0, W1, W0
+	002 Return X0
+
+Method: System.Char Decrypt(System.Char value, System.Char key)
+
+Disassembly:
+	0x02693408 MOV X19, X0
+	0x0269340C TBNZ X8, 0x0, 0x2693424
+
+ISIL:
+	001 Xor W0, W1, W0
+	002 Return X0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredChar FromEncrypted(System.Char encrypted, System.Char key)
+
+Disassembly:
+	0x02693410 ADRP X0, 0x3922000
+	0x02693414 LDR X0, [X0 + 0xCC8]
+	0x02693418 BL 0x259CE10
+	0x0269341C MOVZ W8, 0x1
+	0x02693420 STRB W8, [X20 + 0x99F]
+	0x02693424 LDR X0, [X21]
+	0x02693428 LDR W8, [X0 + 0xE0]
+	0x0269342C CBNZ W8, 0x2693434
+	0x02693430 BL 0x259CF84
+	0x02693434 MOV X0, X19
+	0x02693438 LDP X20, X19, [X31 + 0x10]
+	0x0269343C LDP X30, X21, [X31], #0x20
+	0x02693440 B 0x2693124
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move W2, W1
+	004 Move W1, W0
+	005 Add X0, X31, 0
+	006 NotImplemented "Instruction STRH not yet implemented."
+	007 Move [X31], X31
+	008 Call ObscuredChar.SetEncrypted, X0, X1, X2
+	009 Move X0, [X31]
+	010 NotImplemented "Instruction LDRH not yet implemented."
+	011 Move X30, [X31+16]
+	012 Add X31, X31, 32
+	013 Return X0
+
+Method: System.Char GenerateKey()
+
+Disassembly:
+	0x026933FC ADRP X21, 0x3922000
+
+ISIL:
+	001 Call RandomUtils.GenerateCharKey
+	002 Return X0
+
+Method: System.Char GetEncrypted(out System.Char key)
+
+Disassembly:
+	0x0269348C BL 0x259CF84
+	0x02693490 MOV X0, X19
+	0x02693494 BL 0x2693124
+	0x02693498 ADD X8, X31, 0x0
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 NotImplemented "Instruction STRH not yet implemented."
+	003 NotImplemented "Instruction LDRH not yet implemented."
+	004 Return X0
+
+Method: System.Void SetEncrypted(System.Char encrypted, System.Char key)
+
+Disassembly:
+	0x02693444 SUB X31, X31, 0x40
+	0x02693448 STR X30, [X31 + 0x10]
+	0x0269344C STP X22, X21, [X31 + 0x20]
+	0x02693450 STP X20, X19, [X31 + 0x30]
+	0x02693454 ADRP X20, 0x3D8C000
+	0x02693458 ADRP X21, 0x3922000
+	0x0269345C LDRB W8, [X20 + 0x9A0]
+	0x02693460 LDR X21, [X21 + 0xCC8]
+	0x02693464 MOV X19, X0
+	0x02693468 TBNZ X8, 0x0, 0x2693480
+	0x0269346C ADRP X0, 0x3922000
+	0x02693470 LDR X0, [X0 + 0xCC8]
+	0x02693474 BL 0x259CE10
+	0x02693478 MOVZ W8, 0x1
+	0x0269347C STRB W8, [X20 + 0x9A0]
+	0x02693480 LDR X0, [X21]
+	0x02693484 LDR W8, [X0 + 0xE0]
+	0x02693488 CBNZ W8, 0x2693490
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W20, 1
+	005 Move X19, X0
+	006 NotImplemented "Instruction STRH not yet implemented."
+	007 Move [X0+4], W20
+	008 NotImplemented "Instruction STRH not yet implemented."
+	009 Move X0, X31
+	010 Call ObscuredCheatingDetector.get_ExistsAndIsRunning
+	011 Move [X19+8], W31
+	012 Move TEMP, X0
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfNotEqual {20}
+	016 Move X0, X19
+	017 Call ObscuredChar.InternalDecrypt, X0
+	018 NotImplemented "Instruction STRH not yet implemented."
+	019 Move [X19+8], W20
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X30, [X31+32]
+	023 Return 
+
+Method: System.Char GetDecrypted()
+
+Disassembly:
+	0x0269357C LDP X30, X21, [X31 + 0x10]
+
+ISIL:
+	001 Call ObscuredChar.InternalDecrypt, X0
+	002 Return X0
+
+Method: System.Void RandomizeCryptoKey()
+
+Disassembly:
+	0x02693580 ADD X31, X31, 0x30
+	0x02693584 RET
+	0x02693588 SUB X31, X31, 0x40
+	0x0269358C STR X30, [X31 + 0x10]
+	0x02693590 STP X22, X21, [X31 + 0x20]
+	0x02693594 STP X20, X19, [X31 + 0x30]
+	0x02693598 ADRP X21, 0x3D8C000
+	0x0269359C ADRP X22, 0x3922000
+	0x026935A0 LDRB W8, [X21 + 0x9A2]
+	0x026935A4 LDR X22, [X22 + 0xCC8]
+	0x026935A8 MOV X19, X1
+	0x026935AC MOV X20, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Call ObscuredChar.InternalDecrypt, X0
+	006 Move W20, W0
+	007 Call RandomUtils.GenerateCharKey
+	008 Xor W8, W0, W20
+	009 NotImplemented "Instruction STRH not yet implemented."
+	010 NotImplemented "Instruction STRH not yet implemented."
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Return 
+
+Method: System.Char InternalDecrypt()
+
+Disassembly:
+	0x0269349C ADD X0, X31, 0x0
+	0x026934A0 MOV X1, X31
+	0x026934A4 STP S0, S1, [X31]
+	0x026934A8 ORR X19, X8, 0x7
+	0x026934AC ADD X20, X8, 0x8
+	0x026934B0 ADD X21, X8, 0xC
+	0x026934B4 STP S2, S3, [X31 + 0x8]
+	0x026934B8 BL 0x4E24538
+	0x026934BC MOV W22, W0
+	0x026934C0 MOV X0, X19
+	0x026934C4 MOV X1, X31
+	0x026934C8 BL 0x4E24538
+	0x026934CC MOV W19, W0
+	0x026934D0 MOV X0, X20
+	0x026934D4 MOV X1, X31
+	0x026934D8 BL 0x4E24538
+	0x026934DC MOV W20, W0
+	0x026934E0 MOV X0, X21
+	0x026934E4 MOV X1, X31
+	0x026934E8 BL 0x4E24538
+	0x026934EC EOR W8, W22, W19, 0x2
+	0x026934F0 EOR W8, W8, W20, 0x2
+	0x026934F4 LDP X20, X19, [X31 + 0x30]
+	0x026934F8 LDP X22, X21, [X31 + 0x20]
+	0x026934FC LDR X30, [X31 + 0x10]
+	0x02693500 EOR W0, W8, W0, 0x1
+	0x02693504 ADD X31, X31, 0x40
+	0x02693508 RET
+	0x0269350C SUB X31, X31, 0x30
+	0x02693510 STP X30, X21, [X31 + 0x10]
+	0x02693514 STP X20, X19, [X31 + 0x20]
+	0x02693518 ADRP X20, 0x3D8C000
+	0x0269351C ADRP X21, 0x3922000
+	0x02693520 LDRB W8, [X20 + 0x9A1]
+	0x02693524 LDR X21, [X21 + 0xCC8]
+	0x02693528 MOV X19, X0
+	0x0269352C TBNZ X8, 0x0, 0x2693544
+	0x02693530 ADRP X0, 0x3922000
+	0x02693534 LDR X0, [X0 + 0xCC8]
+	0x02693538 BL 0x259CE10
+	0x0269353C MOVZ W8, 0x1
+	0x02693540 STRB W8, [X20 + 0x9A1]
+	0x02693544 LDR X0, [X21]
+	0x02693548 LDR W8, [X0 + 0xE0]
+	0x0269354C CBNZ W8, 0x2693554
+	0x02693550 BL 0x259CF84
+	0x02693554 MOV X0, X19
+	0x02693558 BL 0x2693124
+	0x0269355C ADD X0, X31, 0x0
+	0x02693560 MOV X1, X31
+	0x02693564 MOV X2, X31
+	0x02693568 MOV X3, X31
+	0x0269356C STP S0, S1, [X31]
+	0x02693570 STP S2, S3, [X31 + 0x8]
+	0x02693574 BL 0x269DE9C
+	0x02693578 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x3D90975]
+	005 Move X20, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x3926B70]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+2421], W8
+	014 Move W8, [X20+4]
+	015 Compare W8, 0
+	016 JumpIfEqual {56}
+	017 NotImplemented "Instruction LDRH not yet implemented."
+	018 NotImplemented "Instruction LDRH not yet implemented."
+	019 Move X0, X31
+	020 Xor W19, W9, W8
+	021 Call ObscuredCheatingDetector.get_ExistsAndIsRunning
+	022 Move TEMP, X0
+	023 And TEMP, TEMP, 1
+	024 Compare TEMP, 1
+	025 JumpIfNotEqual {64}
+	026 Move W8, [X20+8]
+	027 Compare W8, 0
+	028 JumpIfEqual {64}
+	029 NotImplemented "Instruction LDRH not yet implemented."
+	030 NotImplemented "Instruction CMP not yet implemented."
+	031 Move X8, [0x3926B70]
+	032 Move X8, [X8]
+	033 Move X0, [X8+32]
+	034 Move W8, [X0+309]
+	035 Move TEMP, X8
+	036 And TEMP, TEMP, 1
+	037 Compare TEMP, 1
+	038 JumpIfEqual {40}
+	039 Call 0x25F84FC
+	040 Move X8, [X0+192]
+	041 Move X0, [X8+16]
+	042 Move W8, [X0+309]
+	043 Move TEMP, X8
+	044 And TEMP, TEMP, 1
+	045 Compare TEMP, 1
+	046 JumpIfEqual {48}
+	047 Call 0x25F84FC
+	048 Move X8, [X0+184]
+	049 Move X0, [X8]
+	050 Compare X0, 0
+	051 JumpIfEqual {69}
+	052 Move X8, [X0]
+	053 Move X9, [X8+488]
+	054 Move X1, [X8+496]
+	055 NotImplemented "Instruction BLR not yet implemented."
+	056 Call RandomUtils.GenerateCharKey
+	057 Move W8, 1
+	058 Move W19, W31
+	059 NotImplemented "Instruction STRH not yet implemented."
+	060 NotImplemented "Instruction STRH not yet implemented."
+	061 NotImplemented "Instruction STRH not yet implemented."
+	062 Move [X20+8], W31
+	063 Move [X20+4], W8
+	064 Move W0, W19
+	065 Move X20, [X31+16]
+	066 Move X19, [X31+24]
+	067 Move X30, [X31+32]
+	068 Return X0
+	069 Call 0x25A10A4
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredChar op_Implicit(System.Char value)
+
+Disassembly:
+	0x026935B0 TBNZ X8, 0x0, 0x26935C8
+	0x026935B4 ADRP X0, 0x3922000
+	0x026935B8 LDR X0, [X0 + 0xCC8]
+	0x026935BC BL 0x259CE10
+	0x026935C0 MOVZ W8, 0x1
+	0x026935C4 STRB W8, [X21 + 0x9A2]
+	0x026935C8 LDR X0, [X22]
+	0x026935CC LDR W8, [X0 + 0xE0]
+	0x026935D0 CBNZ W8, 0x26935D8
+	0x026935D4 BL 0x259CF84
+	0x026935D8 MOV X0, X20
+	0x026935DC BL 0x2693124
+	0x026935E0 ADD X0, X31, 0x0
+	0x026935E4 MOV X1, X19
+	0x026935E8 MOV X2, X31
+	0x026935EC MOV X3, X31
+	0x026935F0 STP S0, S1, [X31]
+	0x026935F4 STP S2, S3, [X31 + 0x8]
+	0x026935F8 BL 0x269DE9C
+	0x026935FC LDP X20, X19, [X31 + 0x30]
+	0x02693600 LDP X22, X21, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W19, W0
+	006 Call RandomUtils.GenerateCharKey
+	007 Move W20, W0
+	008 Xor W21, W0, W19
+	009 Move X0, X31
+	010 Call ObscuredCheatingDetector.get_ExistsAndIsRunning
+	011 Move X9, 1
+	012 Move X8, 1
+	013 And W31, W0, 1
+	014 NotImplemented "Instruction BFM not yet implemented."
+	015 NotImplemented "Instruction CSEL not yet implemented."
+	016 NotImplemented "Instruction BFM not yet implemented."
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 And X10, X21, 0xFFFF
+	020 NotImplemented "Instruction BFM not yet implemented."
+	021 And X1, X0, 1
+	022 Move X0, X8
+	023 Move X30, [X31+32]
+	024 Move X21, [X31+40]
+	025 Return X0
+
+Method: System.Char op_Implicit(CodeStage.AntiCheat.ObscuredTypes.ObscuredChar value)
+
+Disassembly:
+	0x02693604 LDR X30, [X31 + 0x10]
+	0x02693608 ADD X31, X31, 0x40
+	0x0269360C RET
+	0x02693610 RET
+	0x02693614 RET
+	0x02693618 STP X30, X19, [X31 - 0x10]!
+	0x0269361C ADRP X0, 0x3922000
+	0x02693620 LDR X0, [X0 + 0x918]
+	0x02693624 BL 0x259CE24
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31], X0
+	004 Add X0, X31, 0
+	005 NotImplemented "Instruction STRH not yet implemented."
+	006 Call ObscuredChar.InternalDecrypt, X0
+	007 Move X30, [X31+16]
+	008 Add X31, X31, 32
+	009 Return X0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredChar op_Increment(CodeStage.AntiCheat.ObscuredTypes.ObscuredChar input)
+
+Disassembly:
+	0x02693628 BL 0x259D098
+	0x0269362C MOV X1, X31
+	0x02693630 MOV X19, X0
+	0x02693634 BL 0x4E4A978
+	0x02693638 ADRP X0, 0x3922000
+	0x0269363C LDR X0, [X0 + 0xCD0]
+	0x02693640 BL 0x259CE24
+
+ISIL:
+	001 Move [X31-16], X30
+	002 And X1, X1, 0xFFFF
+	003 Move W2, 1
+	004 Call ObscuredChar.Increment, X0, X1
+	005 And X1, X1, 0xFFFF
+	006 Move X30, [X31+16]
+	007 Return X0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredChar op_Decrement(CodeStage.AntiCheat.ObscuredTypes.ObscuredChar input)
+
+Disassembly:
+	0x026936A4 BL 0x4E4A978
+	0x026936A8 ADRP X0, 0x3922000
+	0x026936AC LDR X0, [X0 + 0xCE0]
+	0x026936B0 BL 0x259CE24
+	0x026936B4 MOV X1, X0
+	0x026936B8 MOV X0, X19
+	0x026936BC BL 0x259CF74
+
+ISIL:
+	001 Move [X31-16], X30
+	002 And X1, X1, 0xFFFF
+	003 Move TEMP, 0
+	004 Not TEMP
+	005 Move W2, TEMP
+	006 Call ObscuredChar.Increment, X0, X1
+	007 And X1, X1, 0xFFFF
+	008 Move X30, [X31+16]
+	009 Return X0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredChar Increment(CodeStage.AntiCheat.ObscuredTypes.ObscuredChar input, System.Int32 increment)
+
+Disassembly:
+	0x02693644 MOV X1, X0
+	0x02693648 MOV X0, X19
+	0x0269364C BL 0x259CF74
+	0x02693650 STP X30, X19, [X31 - 0x10]!
+	0x02693654 ADRP X0, 0x3922000
+	0x02693658 LDR X0, [X0 + 0x918]
+	0x0269365C BL 0x259CE24
+	0x02693660 BL 0x259D098
+	0x02693664 MOV X1, X31
+	0x02693668 MOV X19, X0
+	0x0269366C BL 0x4E4A978
+	0x02693670 ADRP X0, 0x3922000
+	0x02693674 LDR X0, [X0 + 0xCD8]
+	0x02693678 BL 0x259CE24
+	0x0269367C MOV X1, X0
+	0x02693680 MOV X0, X19
+	0x02693684 BL 0x259CF74
+	0x02693688 STP X30, X19, [X31 - 0x10]!
+	0x0269368C ADRP X0, 0x3922000
+	0x02693690 LDR X0, [X0 + 0x918]
+	0x02693694 BL 0x259CE24
+	0x02693698 BL 0x259D098
+	0x0269369C MOV X1, X31
+	0x026936A0 MOV X19, X0
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move [X31], X0
+	005 Add X0, X31, 0
+	006 Move W19, W2
+	007 NotImplemented "Instruction STRH not yet implemented."
+	008 Call ObscuredChar.InternalDecrypt, X0
+	009 NotImplemented "Instruction LDRH not yet implemented."
+	010 Add W19, W0, W19
+	011 Move X0, X31
+	012 Xor W8, W8, W19
+	013 NotImplemented "Instruction STRH not yet implemented."
+	014 Call ObscuredCheatingDetector.get_ExistsAndIsRunning
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {21}
+	019 Move W8, 1
+	020 NotImplemented "Instruction STRH not yet implemented."
+	021 Move W8, W31
+	022 Move [X31+8], W8
+	023 Move X0, [X31]
+	024 NotImplemented "Instruction LDRH not yet implemented."
+	025 Move X30, [X31+16]
+	026 Move X19, [X31+24]
+	027 Add X31, X31, 32
+	028 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x026936C0 RET
+	0x026936C4 STR X30, [X31 - 0x20]!
+	0x026936C8 STP X20, X19, [X31 + 0x10]
+	0x026936CC ADRP X19, 0x3D8C000
+	0x026936D0 LDRB W8, [X19 + 0x9A3]
+	0x026936D4 TBNZ X8, 0x0, 0x26936EC
+	0x026936D8 ADRP X0, 0x3922000
+	0x026936DC LDR X0, [X0 + 0xCC8]
+	0x026936E0 BL 0x259CE10
+	0x026936E4 MOVZ W8, 0x1
+	0x026936E8 STRB W8, [X19 + 0x9A3]
+	0x026936EC ADRP X20, 0x3D8C000
+	0x026936F0 ADRP X19, 0x3922000
+	0x026936F4 LDRB W8, [X20 + 0xA36]
+	0x026936F8 LDR X19, [X19 + 0xCC8]
+	0x026936FC CBNZ W8, 0x2693714
+	0x02693700 ADRP X0, 0x3922000
+	0x02693704 LDR X0, [X0 + 0xA58]
+	0x02693708 BL 0x259CE10
+	0x0269370C MOVZ W8, 0x1
+	0x02693710 STRB W8, [X20 + 0xA36]
+	0x02693714 ADRP X8, 0x3922000
+	0x02693718 LDR X8, [X8 + 0xA58]
+	0x0269371C LDR X9, [X19]
+	0x02693720 LDP X20, X19, [X31 + 0x10]
+	0x02693724 LDR X8, [X8]
+	0x02693728 LDR X8, [X8 + 0xB8]
+	0x0269372C LDR V0, [X8]
+	0x02693730 LDR X8, [X9 + 0xB8]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3D90976]
+	007 Move X20, [0x3926BD0]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x3926BD0]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+2422], W8
+	017 Move X0, X19
+	018 Call ObscuredChar.InternalDecrypt, X0
+	019 Move X8, [X20]
+	020 NotImplemented "Instruction STRH not yet implemented."
+	021 Move W9, [X8+224]
+	022 Compare W9, 0
+	023 JumpIfNotEqual {26}
+	024 Move X0, X8
+	025 Call 0x25A0F84
+	026 Add X0, X31, 12
+	027 Move X1, X31
+	028 Call Char.GetHashCode, X0
+	029 Move X20, [X31+32]
+	030 Move X19, [X31+40]
+	031 Move X30, [X31+16]
+	032 Move X21, [X31+24]
+	033 Add X31, X31, 48
+	034 Return X0
+
+Method: System.String ToString()
+
+Disassembly:
+	0x02693734 STR V0, [X8]
+	0x02693738 LDR X30, [X31], #0x20
+	0x0269373C RET
+	0x02693740 STR X30, [X31 - 0x20]!
+	0x02693744 STP X20, X19, [X31 + 0x10]
+	0x02693748 MOV W19, W1
+	0x0269374C MOV X20, X0
+	0x02693750 BL 0x2687840
+	0x02693754 STRB W0, [X20]
+	0x02693758 EOR W8, W0, W19, 0x0
+	0x0269375C MOV X0, X31
+	0x02693760 STRB W8, [X20 + 0x1]
+	0x02693764 BL 0x26A02B0
+	0x02693768 ANDS W8, W0, 0x1
+	0x0269376C MOVZ W9, 0x1
+	0x02693770 CSEL W10, W19, W31, NE
+	0x02693774 STRB W8, [X20 + 0x4]
+	0x02693778 STRB W10, [X20 + 0x3]
+	0x0269377C STRB W9, [X20 + 0x2]
+	0x02693780 LDP X20, X19, [X31 + 0x10]
+	0x02693784 LDR X30, [X31], #0x20
+	0x02693788 RET
+	0x0269378C B 0x2687840
+	0x02693790 EOR W0, W1, W0, 0x0
+	0x02693794 RET
+	0x02693798 EOR W0, W1, W0, 0x0
+	0x0269379C RET
+	0x026937A0 STR X30, [X31 - 0x10]!
+	0x026937A4 MOV W2, W1
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3D90977]
+	007 Move X20, [0x3926BD0]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x3926BD0]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+2423], W8
+	017 Move X0, X19
+	018 Call ObscuredChar.InternalDecrypt, X0
+	019 Move X8, [X20]
+	020 NotImplemented "Instruction STRH not yet implemented."
+	021 Move W9, [X8+224]
+	022 Compare W9, 0
+	023 JumpIfNotEqual {26}
+	024 Move X0, X8
+	025 Call 0x25A0F84
+	026 Add X0, X31, 12
+	027 Move X1, X31
+	028 Call Char.ToString, X0
+	029 Move X20, [X31+32]
+	030 Move X19, [X31+40]
+	031 Move X30, [X31+16]
+	032 Move X21, [X31+24]
+	033 Add X31, X31, 48
+	034 Return X0
+
+Method: System.String ToString(System.IFormatProvider provider)
+
+Disassembly:
+	0x026937A8 MOV W1, W0
+	0x026937AC ADD X0, X31, 0x8
+	0x026937B0 STRB W31, [X31 + 0xC]
+	0x026937B4 STR W31, [X31 + 0x8]
+	0x026937B8 BL 0x26937D0
+	0x026937BC LDRB W8, [X31 + 0xC]
+	0x026937C0 LDR W0, [X31 + 0x8]
+	0x026937C4 BFM X0, X8, 0x20, 0x7
+	0x026937C8 LDR X30, [X31], #0x10
+	0x026937CC RET
+	0x026937D0 STR X30, [X31 - 0x20]!
+	0x026937D4 STP X20, X19, [X31 + 0x10]
+	0x026937D8 MOVZ W20, 0x1
+	0x026937DC MOV X19, X0
+	0x026937E0 STRB W1, [X0 + 0x1]
+	0x026937E4 STRB W20, [X0 + 0x2]
+	0x026937E8 STRB W2, [X0]
+	0x026937EC MOV X0, X31
+	0x026937F0 BL 0x26A02B0
+	0x026937F4 STRB W31, [X19 + 0x4]
+	0x026937F8 TBZ X0, 0x0, 0x269380C
+	0x026937FC MOV X0, X19
+	0x02693800 BL 0x2693828
+	0x02693804 STRB W0, [X19 + 0x3]
+	0x02693808 STRB W20, [X19 + 0x4]
+	0x0269380C LDP X20, X19, [X31 + 0x10]
+	0x02693810 LDR X30, [X31], #0x20
+	0x02693814 RET
+	0x02693818 LDRB W8, [X0]
+	0x0269381C STRB W8, [X1]
+	0x02693820 LDRB W0, [X0 + 0x1]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3D90978]
+	007 Move X21, [0x3926BD0]
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x3926BD0]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+2424], W8
+	018 Move X0, X20
+	019 Call ObscuredChar.InternalDecrypt, X0
+	020 Move X8, [X21]
+	021 NotImplemented "Instruction STRH not yet implemented."
+	022 Move W9, [X8+224]
+	023 Compare W9, 0
+	024 JumpIfNotEqual {27}
+	025 Move X0, X8
+	026 Call 0x25A0F84
+	027 Add X0, X31, 12
+	028 Move X1, X19
+	029 Move X2, X31
+	030 Call Char.ToString, X0, X1
+	031 Move X20, [X31+32]
+	032 Move X19, [X31+40]
+	033 Move X22, [X31+16]
+	034 Move X21, [X31+24]
+	035 Move X30, [X31+48]
+	036 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x02693824 RET
+	0x02693828 STR X30, [X31 - 0x20]!
+	0x0269382C STP X20, X19, [X31 + 0x10]
+	0x02693830 ADRP X19, 0x3D8C000
+	0x02693834 LDRB W8, [X19 + 0x9A4]
+	0x02693838 MOV X20, X0
+	0x0269383C TBNZ X8, 0x0, 0x2693854
+	0x02693840 ADRP X0, 0x3922000
+	0x02693844 LDR X0, [X0 + 0xB70]
+	0x02693848 BL 0x259CE10
+	0x0269384C MOVZ W8, 0x1
+	0x02693850 STRB W8, [X19 + 0x9A4]
+	0x02693854 LDRB W8, [X20 + 0x2]
+	0x02693858 CBZ W8, 0x26938D4
+	0x0269385C LDRB W8, [X20 + 0x1]
+	0x02693860 LDRB W9, [X20]
+	0x02693864 MOV X0, X31
+	0x02693868 EOR W19, W9, W8, 0x0
+	0x0269386C BL 0x26A02B0
+	0x02693870 TBZ X0, 0x0, 0x26938F0
+	0x02693874 LDRB W8, [X20 + 0x4]
+	0x02693878 CBZ W8, 0x26938F0
+	0x0269387C LDRB W8, [X20 + 0x3]
+	0x02693880 CMP W8, W19, UXTB
+	0x02693884 B.EQ 0x26938F0
+	0x02693888 ADRP X8, 0x3922000
+	0x0269388C LDR X8, [X8 + 0xB70]
+	0x02693890 LDR X8, [X8]
+	0x02693894 LDR X0, [X8 + 0x20]
+	0x02693898 LDRB W8, [X0 + 0x135]
+	0x0269389C TBNZ X8, 0x0, 0x26938A4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3D90979]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3926BD8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2425], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x3926BD8]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move W0, W31
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return X0
+	028 Move X0, X20
+	029 Call 0x25A0F90
+	030 Move X1, [X0]
+	031 NotImplemented "Instruction LDRH not yet implemented."
+	032 Move X0, X19
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+
+Method: System.Boolean Equals(CodeStage.AntiCheat.ObscuredTypes.ObscuredChar obj)
+
+Disassembly:
+	0x026938A0 BL 0x25F44FC
+	0x026938A4 LDR X8, [X0 + 0xC0]
+	0x026938A8 LDR X0, [X8 + 0x10]
+	0x026938AC LDRB W8, [X0 + 0x135]
+	0x026938B0 TBNZ X8, 0x0, 0x26938B8
+	0x026938B4 BL 0x25F44FC
+	0x026938B8 LDR X8, [X0 + 0xB8]
+	0x026938BC LDR X0, [X8]
+	0x026938C0 CBZ X0, 0x2693900
+	0x026938C4 LDR X8, [X0]
+	0x026938C8 LDP X9, X1, [X8 + 0x1E8]
+	0x026938CC BLR X9
+	0x026938D0 B 0x26938F0
+	0x026938D4 BL 0x2687840
+	0x026938D8 MOVZ W8, 0x1
+	0x026938DC MOV W19, W31
+	0x026938E0 STRB W0, [X20]
+	0x026938E4 STRB W0, [X20 + 0x1]
+	0x026938E8 STRB W31, [X20 + 0x4]
+	0x026938EC STRH W8, [X20 + 0x2]
+	0x026938F0 MOV W0, W19
+	0x026938F4 LDP X20, X19, [X31 + 0x10]
+	0x026938F8 LDR X30, [X31], #0x20
+	0x026938FC RET
+	0x02693900 BL 0x259D0A4
+	0x02693904 B 0x2693828
+	0x02693908 STR X30, [X31 - 0x20]!
+	0x0269390C STP X20, X19, [X31 + 0x10]
+	0x02693910 MOV X19, X0
+	0x02693914 BL 0x2693828
+	0x02693918 MOV W20, W0
+	0x0269391C BL 0x2687840
+	0x02693920 EOR W8, W0, W20, 0x0
+	0x02693924 STRB W0, [X19]
+	0x02693928 STRB W8, [X19 + 0x1]
+	0x0269392C LDP X20, X19, [X31 + 0x10]
+	0x02693930 LDR X30, [X31], #0x20
+	0x02693934 RET
+	0x02693938 STP X30, X21, [X31 - 0x20]!
+	0x0269393C STP X20, X19, [X31 + 0x10]
+	0x02693940 MOV W19, W0
+	0x02693944 BL 0x2687840
+	0x02693948 MOV W20, W0
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3D9097A]
+	007 Move X20, X1
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x3926BD0]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+2426], W8
+	017 NotImplemented "Instruction LDRH not yet implemented."
+	018 Move X8, [0x3926BD0]
+	019 Move X21, X20
+	020 ShiftRight X21, 16
+	021 And X21, X21, 0x7FFFFFFF
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move X0, [X8]
+	024 Move W8, [X0+224]
+	025 Compare W8, 0
+	026 JumpIfNotEqual {28}
+	027 Call 0x25A0F84
+	028 Move X0, X19
+	029 Move W1, W21
+	030 NotImplemented "Instruction LDRH not yet implemented."
+	031 Move X0, [X8]
+	032 Xor W19, W21, W20
+	033 Xor W8, W10, W9
+	034 NotImplemented "Instruction STRH not yet implemented."
+	035 Move W8, [X0+224]
+	036 Compare W8, 0
+	037 JumpIfNotEqual {39}
+	038 Call 0x25A0F84
+	039 Add X0, X31, 12
+	040 Move W1, W19
+	041 Move X2, X31
+	042 Call Char.Equals, X0, X1
+	043 Move X20, [X31+32]
+	044 Move X19, [X31+40]
+	045 Move X30, [X31+16]
+	046 Move X21, [X31+24]
+	047 And W0, W0, 1
+	048 Add X31, X31, 48
+	049 Return X0
+
+Method: System.Int32 CompareTo(CodeStage.AntiCheat.ObscuredTypes.ObscuredChar other)
+
+Disassembly:
+	0x0269394C EOR W21, W0, W19, 0x0
+	0x02693950 MOV X0, X31
+	0x02693954 BL 0x26A02B0
+	0x02693958 MOVZ X9, 0x10000
+	0x0269395C AND X8, X19, 0xFF
+	0x02693960 MOVK X9, 0x1
+	0x02693964 ANDS W31, W0, 0x1
+	0x02693968 MOVZ W10, 0x10000
+	0x0269396C BFM X9, X8, 0x28, 0x7
+	0x02693970 CSEL X0, X9, X10, NE
+	0x02693974 BFM X0, X20, 0x0, 0x7
+	0x02693978 LDP X20, X19, [X31 + 0x10]
+	0x0269397C AND X8, X21, 0xFF
+	0x02693980 BFM X0, X8, 0x38, 0x7
+	0x02693984 LDP X30, X21, [X31], #0x20
+	0x02693988 RET
+	0x0269398C STR X30, [X31 - 0x10]!
+	0x02693990 STR W0, [X31 + 0x8]
+	0x02693994 UBFM X8, X0, 0x20, 0x3F
+	0x02693998 ADD X0, X31, 0x8
+	0x0269399C STRB W8, [X31 + 0xC]
+	0x026939A0 BL 0x2693828
+	0x026939A4 LDR X30, [X31], #0x10
+	0x026939A8 RET
+	0x026939AC STR X30, [X31 - 0x10]!
+	0x026939B0 AND X0, X0, 0xFF
+	0x026939B4 MOVZ W1, 0x1
+	0x026939B8 BL 0x26939C8
+	0x026939BC AND X0, X0, 0xFF
+	0x026939C0 LDR X30, [X31], #0x10
+	0x026939C4 RET
+	0x026939C8 SUB X31, X31, 0x20
+	0x026939CC STP X30, X19, [X31 + 0x10]
+	0x026939D0 STR W0, [X31 + 0x8]
+	0x026939D4 UBFM X8, X0, 0x20, 0x3F
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+32], X30
+	003 Move [X31+40], X21
+	004 Move [X31+48], X20
+	005 Move [X31+56], X19
+	006 Move [X31+16], X1
+	007 NotImplemented "Instruction STRH not yet implemented."
+	008 Move W8, [0x3D9097B]
+	009 Move X20, [0x3926BD0]
+	010 Move X19, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {19}
+	015 Move X0, [0x3926BD0]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X21+2427], W8
+	019 Move X0, X19
+	020 Call ObscuredChar.InternalDecrypt, X0
+	021 NotImplemented "Instruction STRH not yet implemented."
+	022 Add X0, X31, 16
+	023 Call ObscuredChar.InternalDecrypt, X0
+	024 Move X8, [X20]
+	025 Move W19, W0
+	026 Move W9, [X8+224]
+	027 Compare W9, 0
+	028 JumpIfNotEqual {31}
+	029 Move X0, X8
+	030 Call 0x25A0F84
+	031 Add X0, X31, 12
+	032 Move W1, W19
+	033 Move X2, X31
+	034 Call Char.CompareTo, X0, X1
+	035 Move X20, [X31+48]
+	036 Move X19, [X31+56]
+	037 Move X30, [X31+32]
+	038 Move X21, [X31+40]
+	039 Add X31, X31, 64
+	040 Return X0
+
+Method: System.Int32 CompareTo(System.Char other)
+
+Disassembly:
+	0x026939D8 ADD X0, X31, 0x8
+	0x026939DC MOV W19, W1
+	0x026939E0 STRB W8, [X31 + 0xC]
+	0x026939E4 BL 0x2693828
+	0x026939E8 LDRB W8, [X31 + 0x8]
+	0x026939EC ADD W19, W0, W19
+	0x026939F0 MOV X0, X31
+	0x026939F4 EOR W8, W8, W19, 0x0
+	0x026939F8 STRB W8, [X31 + 0x9]
+	0x026939FC BL 0x26A02B0
+	0x02693A00 TBZ X0, 0x0, 0x2693A10
+	0x02693A04 MOVZ W8, 0x1
+	0x02693A08 STRB W19, [X31 + 0xB]
+	0x02693A0C B 0x2693A14
+	0x02693A10 MOV W8, W31
+	0x02693A14 LDR W0, [X31 + 0x8]
+	0x02693A18 LDP X30, X19, [X31 + 0x10]
+	0x02693A1C STRB W8, [X31 + 0xC]
+	0x02693A20 AND W8, W8, 0xFF
+	0x02693A24 BFM X0, X8, 0x20, 0x7
+	0x02693A28 ADD X31, X31, 0x20
+	0x02693A2C RET
+	0x02693A30 STR X30, [X31 - 0x10]!
+	0x02693A34 AND X0, X0, 0xFF
+	0x02693A38 MOVN W1, 0x0
+	0x02693A3C BL 0x26939C8
+	0x02693A40 AND X0, X0, 0xFF
+	0x02693A44 LDR X30, [X31], #0x10
+	0x02693A48 RET
+	0x02693A4C STR X30, [X31 - 0x10]!
+	0x02693A50 BL 0x2693828
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3D9097C]
+	007 Move X21, [0x3926BD0]
+	008 Move W19, W1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x3926BD0]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+2428], W8
+	018 Move X0, X20
+	019 Call ObscuredChar.InternalDecrypt, X0
+	020 Move X8, [X21]
+	021 NotImplemented "Instruction STRH not yet implemented."
+	022 Move W9, [X8+224]
+	023 Compare W9, 0
+	024 JumpIfNotEqual {27}
+	025 Move X0, X8
+	026 Call 0x25A0F84
+	027 Add X0, X31, 12
+	028 Move W1, W19
+	029 Move X2, X31
+	030 Call Char.CompareTo, X0, X1
+	031 Move X20, [X31+32]
+	032 Move X19, [X31+40]
+	033 Move X22, [X31+16]
+	034 Move X21, [X31+24]
+	035 Move X30, [X31+48]
+	036 Return X0
+
+Method: System.Int32 CompareTo(System.Object obj)
+
+Disassembly:
+	0x02693A54 STRB W0, [X31 + 0xC]
+	0x02693A58 ADD X0, X31, 0xC
+	0x02693A5C MOV X1, X31
+	0x02693A60 BL 0x4E2351C
+	0x02693A64 LDR X30, [X31], #0x10
+	0x02693A68 RET
+	0x02693A6C STR X30, [X31 - 0x10]!
+	0x02693A70 BL 0x2693828
+	0x02693A74 STRB W0, [X31 + 0xC]
+	0x02693A78 ADD X0, X31, 0xC
+	0x02693A7C MOV X1, X31
+	0x02693A80 BL 0x4E23528
+	0x02693A84 LDR X30, [X31], #0x10
+	0x02693A88 RET
+	0x02693A8C SUB X31, X31, 0x20
+	0x02693A90 STP X30, X19, [X31 + 0x10]
+	0x02693A94 MOV X19, X1
+	0x02693A98 BL 0x2693828
+	0x02693A9C STRB W0, [X31 + 0xC]
+	0x02693AA0 ADD X0, X31, 0xC
+	0x02693AA4 MOV X1, X19
+	0x02693AA8 MOV X2, X31
+	0x02693AAC BL 0x4E2365C
+	0x02693AB0 LDP X30, X19, [X31 + 0x10]
+	0x02693AB4 ADD X31, X31, 0x20
+	0x02693AB8 RET
+	0x02693ABC SUB X31, X31, 0x20
+	0x02693AC0 STP X30, X19, [X31 + 0x10]
+	0x02693AC4 MOV X19, X1
+	0x02693AC8 BL 0x2693828
+	0x02693ACC STRB W0, [X31 + 0xC]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3D9097D]
+	007 Move X21, [0x3926BD0]
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x3926BD0]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+2429], W8
+	018 Move X0, X20
+	019 Call ObscuredChar.InternalDecrypt, X0
+	020 Move X8, [X21]
+	021 NotImplemented "Instruction STRH not yet implemented."
+	022 Move W9, [X8+224]
+	023 Compare W9, 0
+	024 JumpIfNotEqual {27}
+	025 Move X0, X8
+	026 Call 0x25A0F84
+	027 Add X0, X31, 12
+	028 Move X1, X19
+	029 Move X2, X31
+	030 Call Char.CompareTo, X0, X1
+	031 Move X20, [X31+32]
+	032 Move X19, [X31+40]
+	033 Move X22, [X31+16]
+	034 Move X21, [X31+24]
+	035 Move X30, [X31+48]
+	036 Return X0
+
+Method: System.Void SetNewCryptoKey(System.Char newKey)
+
+Disassembly:
+	0x02693AD0 ADD X0, X31, 0xC
+
+ISIL:
+	001 Return 
+
+Method: System.Void ApplyNewCryptoKey()
+
+Disassembly:
+	0x02693AD4 MOV X1, X19
+
+ISIL:
+	001 Return 
+
+Method: System.Char EncryptDecrypt(System.Char value)
+
+Disassembly:
+	0x02693AD8 MOV X2, X31
+	0x02693ADC BL 0x4E235C0
+	0x02693AE0 LDP X30, X19, [X31 + 0x10]
+	0x02693AE4 ADD X31, X31, 0x20
+	0x02693AE8 RET
+	0x02693AEC STR X30, [X31 - 0x20]!
+	0x02693AF0 STP X20, X19, [X31 + 0x10]
+	0x02693AF4 MOV X19, X2
+	0x02693AF8 MOV X20, X1
+	0x02693AFC BL 0x2693828
+	0x02693B00 STRB W0, [X31 + 0xC]
+	0x02693B04 ADD X0, X31, 0xC
+	0x02693B08 MOV X1, X20
+	0x02693B0C MOV X2, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x3926918]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call Exception..ctor, X0
+	009 Move X0, [0x3926BE0]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Char EncryptDecrypt(System.Char value, System.Char key)
+
+Disassembly:
+	0x02693B10 MOV X3, X31
+	0x02693B14 BL 0x4E23664
+
+ISIL:
+	001 Xor W0, W1, W0
+	002 Return X0
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredChar FromEncrypted(System.Char encrypted)
+
+Disassembly:
+	0x02693B18 LDP X20, X19, [X31 + 0x10]
+	0x02693B1C LDR X30, [X31], #0x20
+	0x02693B20 RET
+	0x02693B24 STP X30, X21, [X31 - 0x20]!
+	0x02693B28 STP X20, X19, [X31 + 0x10]
+	0x02693B2C ADRP X21, 0x3D8C000
+	0x02693B30 LDRB W8, [X21 + 0x9A5]
+	0x02693B34 MOV X20, X1
+	0x02693B38 MOV X19, X0
+	0x02693B3C TBNZ X8, 0x0, 0x2693B54
+	0x02693B40 ADRP X0, 0x3922000
+	0x02693B44 LDR X0, [X0 + 0xCE8]
+	0x02693B48 BL 0x259CE10
+	0x02693B4C MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x3926918]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call Exception..ctor, X0
+	009 Move X0, [0x3926BE8]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Char GetEncrypted()
+
+Disassembly:
+	0x02693B50 STRB W8, [X21 + 0x9A5]
+	0x02693B54 CBZ X20, 0x2693B70
+	0x02693B58 ADRP X8, 0x3922000
+	0x02693B5C LDR X8, [X8 + 0xCE8]
+	0x02693B60 LDR X9, [X20]
+	0x02693B64 LDR X8, [X8]
+	0x02693B68 CMP X9, X8
+	0x02693B6C B.EQ 0x2693B80
+	0x02693B70 LDP X20, X19, [X31 + 0x10]
+	0x02693B74 MOV W0, W31
+	0x02693B78 LDP X30, X21, [X31], #0x20
+	0x02693B7C RET
+	0x02693B80 MOV X0, X20
+	0x02693B84 BL 0x259CF90
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x3926918]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call Exception..ctor, X0
+	009 Move X0, [0x3926BF0]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Void SetEncrypted(System.Char encrypted)
+
+Disassembly:
+	0x02693B88 LDRB W8, [X0 + 0x4]
+
+ISIL:
+	001 Return 
+

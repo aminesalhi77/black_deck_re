@@ -1,0 +1,203 @@
+Type: System.Security.Cryptography.CryptoAPITransform
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04CB6BC0 B.LS 0x4CB6BEC
+	0x04CB6BC4 UBFM W9, W23, 0x8, 0x1F
+	0x04CB6BC8 CMP W8, 0x7
+	0x04CB6BCC STRB W9, [X19 + 0x26]
+	0x04CB6BD0 B.EQ 0x4CB6BEC
+	0x04CB6BD4 STRB W23, [X19 + 0x27]
+	0x04CB6BD8 LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Object..ctor, X0
+	006 Move [X19+16], W31
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+
+Method: System.Boolean get_CanReuseTransform()
+
+Disassembly:
+	0x04CB6BDC LDP X22, X21, [X31 + 0x20]
+	0x04CB6BE0 LDP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Boolean get_CanTransformMultipleBlocks()
+
+Disassembly:
+	0x04CB6BE4 LDP X30, X25, [X31], #0x40
+	0x04CB6BE8 RET
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Int32 get_InputBlockSize()
+
+Disassembly:
+	0x04CB6BEC BL 0x259D0AC
+	0x04CB6BF0 BL 0x259D0A4
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.IntPtr get_KeyHandle()
+
+Disassembly:
+	0x04CB6BF4 STR X30, [X31 - 0x10]!
+	0x04CB6BF8 CBZ X0, 0x4CB6C68
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Int32 get_OutputBlockSize()
+
+Disassembly:
+	0x04CB6BFC LDR W8, [X0 + 0x18]
+	0x04CB6C00 CBZ W8, 0x4CB6C64
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void Dispose()
+
+Disassembly:
+	0x04CB6C04 CMP W8, 0x3
+	0x04CB6C08 B.LS 0x4CB6C64
+	0x04CB6C0C LDRB W9, [X0 + 0x20]
+	0x04CB6C10 LDRB W10, [X0 + 0x23]
+	0x04CB6C14 LDRB W11, [X0 + 0x21]
+	0x04CB6C18 LDRB W12, [X0 + 0x22]
+	0x04CB6C1C CMP W8, 0x4
+	0x04CB6C20 STRB W10, [X0 + 0x20]
+	0x04CB6C24 STRB W9, [X0 + 0x23]
+	0x04CB6C28 STRB W12, [X0 + 0x21]
+	0x04CB6C2C STRB W11, [X0 + 0x22]
+	0x04CB6C30 B.EQ 0x4CB6C64
+	0x04CB6C34 CMP W8, 0x7
+	0x04CB6C38 B.LS 0x4CB6C64
+	0x04CB6C3C LDRB W8, [X0 + 0x27]
+	0x04CB6C40 LDRB W9, [X0 + 0x24]
+	0x04CB6C44 LDRB W10, [X0 + 0x26]
+	0x04CB6C48 LDRB W11, [X0 + 0x25]
+	0x04CB6C4C STRB W8, [X0 + 0x24]
+	0x04CB6C50 STRB W9, [X0 + 0x27]
+	0x04CB6C54 STRB W10, [X0 + 0x25]
+	0x04CB6C58 STRB W11, [X0 + 0x26]
+	0x04CB6C5C LDR X30, [X31], #0x10
+	0x04CB6C60 RET
+	0x04CB6C64 BL 0x259D0AC
+	0x04CB6C68 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x1778A07]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 Invalid "Jump target not found in method."
+	010 Move X0, [0x1304FD8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+2567], W8
+	014 Move W9, [X19+16]
+	015 Move X8, [0x1304FD8]
+	016 Compare W9, 0
+	017 JumpIfNotEqual {20}
+	018 Move W9, 1
+	019 Move [X19+16], W9
+	020 Move X0, [X8]
+	021 Move W8, [X0+224]
+	022 Compare W8, 0
+	023 JumpIfNotEqual {25}
+	024 Call 0x25A0F84
+	025 Move X0, X19
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X1, X31
+	029 Move X30, [X31+32]
+	030 Call GC.SuppressFinalize, X0
+	031 Return 
+
+Method: System.Void Clear()
+
+Disassembly:
+	0x04CB6C84 LDRB W8, [X22 + 0xA16]
+	0x04CB6C88 LDR X24, [X24 + 0x1B0]
+	0x04CB6C8C MOV X19, X2
+	0x04CB6C90 MOV X21, X1
+	0x04CB6C94 MOV X20, X0
+	0x04CB6C98 TBNZ X8, 0x0, 0x4CB6CB0
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move W8, 1
+	006 Move [X0+16], W8
+	007 Return 
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	0x04CB6C6C STR X30, [X31 - 0x40]!
+	0x04CB6C70 STP X24, X23, [X31 + 0x10]
+	0x04CB6C74 STP X22, X21, [X31 + 0x20]
+	0x04CB6C78 STP X20, X19, [X31 + 0x30]
+	0x04CB6C7C ADRP X22, 0x1774000
+	0x04CB6C80 ADRP X24, 0x1355000
+
+ISIL:
+	001 Move W8, [X0+16]
+	002 Compare W8, 0
+	003 JumpIfEqual {5}
+	004 Return 
+	005 Move W8, 1
+	006 Move [X0+16], W8
+	007 Return 
+
+Method: System.Int32 TransformBlock(System.Byte[] inputBuffer, System.Int32 inputOffset, System.Int32 inputCount, System.Byte[] outputBuffer, System.Int32 outputOffset)
+
+Disassembly:
+	0x04CB6C9C ADRP X0, 0x1355000
+	0x04CB6CA0 LDR X0, [X0 + 0x1B0]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Byte[] TransformFinalBlock(System.Byte[] inputBuffer, System.Int32 inputOffset, System.Int32 inputCount)
+
+Disassembly:
+	0x04CB6CA4 BL 0x259CE10
+	0x04CB6CA8 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x04CB6CAC STRB W8, [X22 + 0xA16]
+
+ISIL:
+	001 Return 
+

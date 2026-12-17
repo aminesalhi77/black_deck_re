@@ -1,0 +1,24 @@
+Type: System.Linq.Expressions.Interpreter.ExceptionHelpers
+
+Method: System.Void UnwrapAndRethrow(System.Reflection.TargetInvocationException exception)
+
+Disassembly:
+	0x052A4B58 STP X20, X19, [X31 + 0x10]
+	0x052A4B5C ADRP X19, 0x118A000
+	0x052A4B60 ADRP X20, 0xD8E000
+	0x052A4B64 LDRB W8, [X19 + 0x4D2]
+	0x052A4B68 LDR X20, [X20 + 0xA80]
+	0x052A4B6C TBNZ X8, 0x0, 0x52A4B84
+	0x052A4B70 ADRP X0, 0xD8E000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {9}
+	004 Move X0, [X0+40]
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call ExceptionDispatchInfo.Throw, X0
+	008 Return 
+	009 Call 0x25A10A4
+

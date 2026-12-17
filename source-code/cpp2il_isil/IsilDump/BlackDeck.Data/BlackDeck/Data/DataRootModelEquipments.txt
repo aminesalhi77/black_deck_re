@@ -1,0 +1,149 @@
+Type: BlackDeck.Data.DataRootModelEquipments
+
+Method: System.Collections.Generic.List`1<BlackDeck.Data.DataModelEquipment> get_EquipmentsProto()
+
+Disassembly:
+	0x029926D8 MOV X1, X31
+	0x029926DC B 0x4E560C0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_EquipmentsProto(System.Collections.Generic.List`1<BlackDeck.Data.DataModelEquipment> value)
+
+Disassembly:
+	0x029926E0 STR X30, [X31 - 0x10]!
+	0x029926E4 CBZ X1, 0x29926F4
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: BlackDeck.Data.DataModelIndexEquipmentLevelUp get_EquipmentsLevelUpIndexesProto()
+
+Disassembly:
+	0x029926E8 LDR X0, [X1 + 0x10]
+	0x029926EC LDR X30, [X31], #0x10
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_EquipmentsLevelUpIndexesProto(BlackDeck.Data.DataModelIndexEquipmentLevelUp value)
+
+Disassembly:
+	0x029926F0 RET
+	0x029926F4 BL 0x259D0A4
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029926F8 STR X30, [X31 - 0x10]!
+	0x029926FC CBZ X1, 0x299270C
+	0x02992700 LDR X0, [X1 + 0x10]
+	0x02992704 LDR X30, [X31], #0x10
+	0x02992708 RET
+	0x0299270C BL 0x259D0A4
+	0x02992710 STR X30, [X31 - 0x10]!
+	0x02992714 CBZ X1, 0x2992730
+	0x02992718 LDR X8, [X1 + 0x20]
+	0x0299271C LDR X1, [X0 + 0x10]
+	0x02992720 MOV X2, X31
+	0x02992724 MOV X0, X8
+	0x02992728 LDR X30, [X31], #0x10
+	0x0299272C B 0x4C557BC
+	0x02992730 BL 0x259D0A4
+	0x02992734 STR X30, [X31 - 0x10]!
+	0x02992738 CBZ X1, 0x2992754
+	0x0299273C LDR X8, [X1 + 0x20]
+	0x02992740 LDR X1, [X0 + 0x10]
+	0x02992744 MOV X2, X31
+	0x02992748 MOV X0, X8
+	0x0299274C LDR X30, [X31], #0x10
+	0x02992750 B 0x4C557BC
+	0x02992754 BL 0x259D0A4
+	0x02992758 LDR X0, [X0 + 0x10]
+	0x0299275C RET
+	0x02992760 STR X1, [X0 + 0x10]!
+	0x02992764 B 0x259CDBC
+	0x02992768 STP X30, X21, [X31 - 0x20]!
+	0x0299276C STP X20, X19, [X31 + 0x10]
+	0x02992770 ADRP X21, 0x3A8E000
+	0x02992774 ADRP X20, 0x3634000
+	0x02992778 LDRB W8, [X21 + 0x9CD]
+	0x0299277C LDR X20, [X20 + 0x3E0]
+	0x02992780 MOV X19, X0
+	0x02992784 TBNZ X8, 0x0, 0x299279C
+	0x02992788 ADRP X0, 0x3634000
+	0x0299278C LDR X0, [X0 + 0x3E0]
+	0x02992790 BL 0x259CE10
+	0x02992794 MOVZ W8, 0x1
+	0x02992798 STRB W8, [X21 + 0x9CD]
+	0x0299279C LDR X0, [X19 + 0x18]
+	0x029927A0 LDR X1, [X20]
+	0x029927A4 LDP X20, X19, [X31 + 0x10]
+	0x029927A8 LDP X30, X21, [X31], #0x20
+	0x029927AC B 0x3657464
+	0x029927B0 STR X30, [X31 - 0x40]!
+	0x029927B4 STP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x3A9298F]
+	008 Move X23, [0x36382E8]
+	009 Move X20, [0x3638830]
+	010 Move X21, [0x36386A0]
+	011 Move X19, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {24}
+	016 Move X0, [0x36386A0]
+	017 Call 0x25A0E10
+	018 Move X0, [0x3638830]
+	019 Call 0x25A0E10
+	020 Move X0, [0x36382E8]
+	021 Call 0x25A0E10
+	022 Move W8, 1
+	023 Move [X22+2447], W8
+	024 Move X0, [X23]
+	025 Call 0x25A1098
+	026 Move X1, [X20]
+	027 Move X20, X0
+	028 Call List`1<Object>..ctor, X0
+	029 Move X0, X19
+	030 Move [X0+16], X20
+	031 Move X1, X20
+	032 Call 0x25A0DBC
+	033 Move X0, [X21]
+	034 Call 0x25A1098
+	035 Move X1, X31
+	036 Move X20, X0
+	037 Call DataModelIndexEquipmentLevelUp..ctor, X0
+	038 Move X0, X19
+	039 Move [X0+24], X20
+	040 Move X1, X20
+	041 Call 0x25A0DBC
+	042 Move X0, X19
+	043 Move X20, [X31+32]
+	044 Move X19, [X31+40]
+	045 Move X22, [X31+16]
+	046 Move X21, [X31+24]
+	047 Move X1, X31
+	048 Move X30, [X31+48]
+	049 Move X23, [X31+56]
+	050 Call DataModelBase..ctor, X0
+	051 Return 
+

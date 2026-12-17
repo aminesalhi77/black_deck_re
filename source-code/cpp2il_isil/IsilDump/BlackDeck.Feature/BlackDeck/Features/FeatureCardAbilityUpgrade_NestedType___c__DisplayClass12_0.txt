@@ -1,0 +1,49 @@
+Type: BlackDeck.Features.FeatureCardAbilityUpgrade+<>c__DisplayClass12_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02CE687C B.NE 0x2CE6834
+	0x02CE6880 LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: BlackDeck.ICardBase <GetAllSacrificeCards>b__0()
+
+Disassembly:
+	0x02CE6F0C CBZ X0, 0x2CE76C4
+	0x02CE6F10 ADRP X10, 0x32D3000
+	0x02CE6F14 LDR X8, [X0]
+	0x02CE6F18 LDR X10, [X10 + 0xA20]
+	0x02CE6F1C MOV X22, X0
+	0x02CE6F20 LDRH W9, [X8 + 0x12E]
+	0x02CE6F24 LDR X1, [X10]
+	0x02CE6F28 CBZ X9, 0x2CE6F4C
+	0x02CE6F2C LDR X10, [X8 + 0xB0]
+	0x02CE6F30 ADD X10, X10, 0x8
+	0x02CE6F34 LDUR X11, [X10 - 0x8]
+	0x02CE6F38 CMP X11, X1
+	0x02CE6F3C B.EQ 0x2CE6F5C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X9, [X0+24]
+	003 Compare X9, 0
+	004 JumpIfEqual {17}
+	005 Move X8, X0
+	006 Move X0, [X9+56]
+	007 Compare X0, 0
+	008 JumpIfEqual {17}
+	009 Move W1, [X8+16]
+	010 Move W2, [X8+20]
+	011 Move W3, 1
+	012 Move W4, W31
+	013 Move X5, X31
+	014 Move X30, [X31+16]
+	015 Call DataFeatureCardAbilityUpgrade.GetAbilityCard, X0, X1, X2, X3, X4
+	016 Return X0
+	017 Call 0x25A10A4
+

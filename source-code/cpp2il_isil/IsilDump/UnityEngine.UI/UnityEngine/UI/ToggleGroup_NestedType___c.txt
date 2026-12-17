@@ -1,0 +1,112 @@
+Type: UnityEngine.UI.ToggleGroup+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x05BF9A88 ADRP X0, 0x45B000
+	0x05BF9A8C LDR X0, [X0 + 0xFA8]
+	0x05BF9A90 BL 0x259CE10
+	0x05BF9A94 MOVZ W8, 0x1
+	0x05BF9A98 STRB W8, [X20 + 0xD00]
+	0x05BF9A9C LDR X1, [X21]
+	0x05BF9AA0 MOV X0, X19
+	0x05BF9AA4 LDP X20, X19, [X31 + 0x10]
+	0x05BF9AA8 LDP X30, X21, [X31], #0x20
+	0x05BF9AAC B 0x3F1D4F8
+	0x05BF9AB0 LDRB W0, [X0 + 0x14]
+	0x05BF9AB4 RET
+	0x05BF9AB8 LDR S0, [X0 + 0x10]
+	0x05BF9ABC RET
+	0x05BF9AC0 LDR X0, [X0 + 0x20]
+	0x05BF9AC4 RET
+	0x05BF9AC8 STP X30, X21, [X31 - 0x20]!
+	0x05BF9ACC STP X20, X19, [X31 + 0x10]
+	0x05BF9AD0 ADRP X21, 0x83F000
+	0x05BF9AD4 LDRB W8, [X21 + 0xD01]
+	0x05BF9AD8 MOV X19, X1
+	0x05BF9ADC MOV X20, X0
+	0x05BF9AE0 TBNZ X8, 0x0, 0x5BF9AF8
+	0x05BF9AE4 ADRP X0, 0x404000
+	0x05BF9AE8 LDR X0, [X0 + 0xC8]
+	0x05BF9AEC BL 0x259CE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x843CD2]
+	005 Move X20, [0x46F158]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x46F158]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+3282], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05BF9AF0 MOVZ W8, 0x1
+	0x05BF9AF4 STRB W8, [X21 + 0xD01]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <AnyTogglesOn>b__13_0(UnityEngine.UI.Toggle x)
+
+Disassembly:
+	0x05BF9AF8 CBZ X19, 0x5BF9B30
+	0x05BF9AFC ADRP X9, 0x404000
+	0x05BF9B00 LDR X9, [X9 + 0xC8]
+	0x05BF9B04 LDR X8, [X19]
+	0x05BF9B08 LDR X1, [X9]
+	0x05BF9B0C LDRB W10, [X8 + 0x130]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {7}
+	004 Move W0, [X1+288]
+	005 Move X30, [X31+16]
+	006 Return X0
+	007 Call 0x25A10A4
+
+Method: System.Boolean <ActiveToggles>b__14_0(UnityEngine.UI.Toggle x)
+
+Disassembly:
+	0x05BF9B10 LDRB W9, [X1 + 0x130]
+	0x05BF9B14 CMP W10, W9
+	0x05BF9B18 B.CC 0x5BF9B74
+	0x05BF9B1C LDR X8, [X8 + 0xC8]
+	0x05BF9B20 ADD X8, X8, X9, 0x3, LSL
+	0x05BF9B24 LDUR X8, [X8 - 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {7}
+	004 Move W0, [X1+288]
+	005 Move X30, [X31+16]
+	006 Return X0
+	007 Call 0x25A10A4
+

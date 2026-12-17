@@ -1,0 +1,69 @@
+Type: BlackDeck.Data.DataLogicUtils+<>c__DisplayClass163_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0299CC0C LDR X20, [X31]
+	0x0299CC10 CBZ X20, 0x299CC80
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <ValidateHistoricalDeckPower>b__1(BlackDeck.Data.DataModelCard card)
+
+Disassembly:
+	0x0299CC14 ADRP X10, 0x3619000
+	0x0299CC18 LDR X8, [X20]
+	0x0299CC1C LDRH W21, [X31 + 0x8]
+	0x0299CC20 LDR X10, [X10 + 0xFF0]
+	0x0299CC24 LDRH W9, [X8 + 0x12E]
+	0x0299CC28 LDR X1, [X10]
+	0x0299CC2C CBZ X9, 0x299CC50
+	0x0299CC30 LDR X10, [X8 + 0xB0]
+	0x0299CC34 ADD X10, X10, 0x8
+	0x0299CC38 LDUR X11, [X10 - 0x8]
+	0x0299CC3C CMP X11, X1
+	0x0299CC40 B.EQ 0x299CC60
+	0x0299CC44 SUBS X9, X9, 0x1
+	0x0299CC48 ADD X10, X10, 0x10
+	0x0299CC4C B.NE 0x299CC38
+	0x0299CC50 MOVZ W2, 0x2
+	0x0299CC54 MOV X0, X20
+	0x0299CC58 BL 0x25F4600
+	0x0299CC5C B 0x299CC70
+	0x0299CC60 LDR W9, [X10]
+	0x0299CC64 ADD W9, W9, 0x2
+	0x0299CC68 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3A88A3F]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3625ED8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2623], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {28}
+	018 Move X8, [0x3625ED8]
+	019 Move X0, [X20+16]
+	020 Move X1, [X19+16]
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X2, [X8]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Call Enumerable.Contains, X0, X1
+	027 Return X0
+	028 Call 0x25A10A4
+

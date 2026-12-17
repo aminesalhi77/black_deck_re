@@ -1,0 +1,62 @@
+Type: Cysharp.Threading.Tasks.AsyncUnit
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x057CDB50 MOV X19, X31
+	0x057CDB54 B 0x57CDB5C
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean Equals(Cysharp.Threading.Tasks.AsyncUnit other)
+
+Disassembly:
+	0x057CDB58 MOV X22, X0
+	0x057CDB5C LDRB W8, [X31 + 0xC]
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.String ToString()
+
+Disassembly:
+	0x057CDB60 CBZ W8, 0x57CDB70
+	0x057CDB64 MOV X0, X21
+	0x057CDB68 MOV X1, X31
+	0x057CDB6C BL 0x4E80F94
+	0x057CDB70 CBZ X19, 0x57CDBC4
+	0x057CDB74 MOV X0, X19
+	0x057CDB78 BL 0x259D09C
+	0x057CDB7C MOV X22, X0
+	0x057CDB80 CMP W1, 0x1
+	0x057CDB84 B.NE 0x57CDBA0
+	0x057CDB88 MOV X0, X22
+	0x057CDB8C BL 0x5C702E0
+	0x057CDB90 LDR X23, [X0]
+	0x057CDB94 BL 0x5C702F0
+	0x057CDB98 MOV W22, W31
+	0x057CDB9C B 0x57CD9D0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xC68042]
+	005 Move X20, [0x7EF478]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x7EF478]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+66], W8
+	014 Move X0, [X20]
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Return X0
+

@@ -1,0 +1,127 @@
+Type: System.ComponentModel.WeakHashtable+EqualityWeakReference
+
+Method: System.Void .ctor(System.Object o)
+
+Disassembly:
+	0x05705DF4 BL 0x259CF74
+	0x05705DF8 STP X30, X19, [X31 - 0x10]!
+	0x05705DFC LDR X8, [X0 + 0x10]
+	0x05705E00 CBZ X8, 0x5705E2C
+	0x05705E04 LDR W9, [X0 + 0x20]
+	0x05705E08 LDR W8, [X8 + 0x18]
+	0x05705E0C CMP W9, W8
+	0x05705E10 B.NE 0x5705E30
+	0x05705E14 STR X31, [X0 + 0x18]!
+	0x05705E18 MOVZ W8, 0x1
+	0x05705E1C STRB W8, [X0 + 0xD]
+	0x05705E20 MOV X1, X31
+	0x05705E24 LDP X30, X19, [X31], #0x10
+	0x05705E28 B 0x259CDBC
+	0x05705E2C BL 0x259D0A4
+	0x05705E30 ADRP X0, 0x8B1000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X2, X31
+	005 Move X20, X1
+	006 Move X19, X0
+	007 Call WeakReference..ctor, X0, X1
+	008 Compare X20, 0
+	009 JumpIfEqual {20}
+	010 Move X8, [X20]
+	011 Move X0, X20
+	012 Move X9, [X8+344]
+	013 Move X1, [X8+352]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move [X19+32], W0
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X30, [X31+32]
+	019 Return 
+	020 Call 0x25A10A4
+
+Method: System.Boolean Equals(System.Object o)
+
+Disassembly:
+	0x05706038 LDP X20, X19, [X31 + 0x20]
+	0x0570603C LDP X22, X21, [X31 + 0x10]
+	0x05706040 LDR X30, [X31], #0x30
+	0x05706044 B 0x570ABE8
+	0x05706048 STP X30, X23, [X31 - 0x30]!
+	0x0570604C STP X22, X21, [X31 + 0x10]
+	0x05706050 STP X20, X19, [X31 + 0x20]
+	0x05706054 ADRP X22, 0xD2A000
+	0x05706058 ADRP X23, 0x942000
+	0x0570605C LDRB W8, [X22 + 0xB25]
+	0x05706060 LDR X23, [X23 + 0x488]
+	0x05706064 MOV X21, X2
+	0x05706068 MOV W19, W1
+	0x0570606C MOV X20, X0
+	0x05706070 TBNZ X8, 0x0, 0x5706088
+	0x05706074 ADRP X0, 0x942000
+	0x05706078 LDR X0, [X0 + 0x488]
+	0x0570607C BL 0x259CE10
+	0x05706080 MOVZ W8, 0x1
+	0x05706084 STRB W8, [X22 + 0xB25]
+	0x05706088 LDR X0, [X23]
+	0x0570608C LDR W8, [X0 + 0xE0]
+	0x05706090 CBNZ W8, 0x5706098
+	0x05706094 BL 0x259CF84
+	0x05706098 MOV X0, X20
+	0x0570609C MOV X1, X21
+	0x057060A0 BL 0x570AA8C
+	0x057060A4 MOV X0, X20
+	0x057060A8 MOV W1, W19
+	0x057060AC LDP X20, X19, [X31 + 0x20]
+	0x057060B0 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {31}
+	006 Move X8, [X1]
+	007 Move X19, X1
+	008 Move X20, X0
+	009 Move X0, X19
+	010 Move X9, [X8+344]
+	011 Move X1, [X8+352]
+	012 NotImplemented "Instruction BLR not yet implemented."
+	013 Move W8, [X20+32]
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 NotImplemented "Instruction CMP not yet implemented."
+	016 Move X8, [X20]
+	017 Move X0, X20
+	018 Move X9, [X8+392]
+	019 Move X1, [X8+400]
+	020 NotImplemented "Instruction BLR not yet implemented."
+	021 Move TEMP, X0
+	022 And TEMP, TEMP, 1
+	023 Compare TEMP, 1
+	024 JumpIfNotEqual {31}
+	025 Move X8, [X20]
+	026 Move X0, X20
+	027 Move X9, [X8+408]
+	028 Move X1, [X8+416]
+	029 NotImplemented "Instruction BLR not yet implemented."
+	030 NotImplemented "Instruction CMP not yet implemented."
+	031 Move W0, W31
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Return X0
+	036 Move W0, 1
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x057060B4 LDP X30, X23, [X31], #0x30
+	0x057060B8 B 0x570ABE8
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+

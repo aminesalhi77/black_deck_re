@@ -1,0 +1,94 @@
+Type: Cysharp.Threading.Tasks.YieldAwaitable+Awaiter
+
+Method: System.Void .ctor(Cysharp.Threading.Tasks.PlayerLoopTiming timing)
+
+Disassembly:
+	0x057DAB00 BL 0x259CDBC
+	0x057DAB04 LDR X8, [X19]
+
+ISIL:
+	001 Move [X0], W1
+	002 Return 
+
+Method: System.Boolean get_IsCompleted()
+
+Disassembly:
+	0x057DA9D8 MOV X19, X0
+	0x057DA9DC B.NE 0x57DAA60
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void GetResult()
+
+Disassembly:
+	0x057DA9E0 MOV X0, X19
+
+ISIL:
+	001 Return 
+
+Method: System.Void UnsafeOnCompleted(System.Action continuation)
+
+Disassembly:
+	0x057DAB08 MOVZ W1, 0x10
+	0x057DAB0C LDR X8, [X8 + 0xB8]
+	0x057DAB10 STR W31, [X8 + 0x18]
+	0x057DAB14 LDR X0, [X20]
+	0x057DAB18 BL 0x259CEF4
+	0x057DAB1C LDR X8, [X19]
+	0x057DAB20 MOV X1, X0
+	0x057DAB24 LDR X8, [X8 + 0xB8]
+	0x057DAB28 STR X0, [X8 + 0x20]!
+	0x057DAB2C MOV X0, X8
+	0x057DAB30 BL 0x259CDBC
+	0x057DAB34 LDP X20, X19, [X31 + 0x20]
+	0x057DAB38 LDP X30, X21, [X31 + 0x10]
+	0x057DAB3C ADD X31, X31, 0x30
+	0x057DAB40 RET
+	0x057DAB44 SUB X31, X31, 0x30
+	0x057DAB48 STR X30, [X31 + 0x10]
+	0x057DAB4C STP X20, X19, [X31 + 0x20]
+	0x057DAB50 ADRP X20, 0xC57000
+	0x057DAB54 LDRB W8, [X20 + 0x133]
+	0x057DAB58 MOV X19, X0
+	0x057DAB5C TBNZ X8, 0x0, 0x57DAB80
+	0x057DAB60 ADRP X0, 0x871000
+	0x057DAB64 LDR X0, [X0 + 0x738]
+	0x057DAB68 BL 0x259CE10
+	0x057DAB6C ADRP X0, 0x871000
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, ""
+	007 Move X21, [0x7E0030]
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x7E0030]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+253], W8
+	018 Move X0, [X21]
+	019 Move W20, [X20]
+	020 Move W8, [X0+224]
+	021 Compare W8, 0
+	022 JumpIfNotEqual {24}
+	023 Call 0x25A0F84
+	024 Move W0, W20
+	025 Move X1, X19
+	026 Move X20, [X31+32]
+	027 Move X19, [X31+40]
+	028 Move X22, [X31+16]
+	029 Move X21, [X31+24]
+	030 Move X30, [X31+48]
+	031 Call PlayerLoopHelper.AddContinuation, X0, X1
+	032 Return 
+

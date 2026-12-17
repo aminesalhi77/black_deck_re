@@ -1,0 +1,40 @@
+Type: BlackDeck.Data.DataEventGuildShopChanged
+
+Method: BlackDeck.GuildShopChangedType get_GuildShopChangedType()
+
+Disassembly:
+	0x029E41DC MOV X19, X0
+	0x029E41E0 ADRP X0, 0x35E0000
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.GuildShopChangedType guildShopChangedType)
+
+Disassembly:
+	0x029E41E4 LDR X0, [X0 + 0xC30]
+	0x029E41E8 BL 0x259CE24
+	0x029E41EC MOV X1, X0
+	0x029E41F0 MOV X0, X19
+	0x029E41F4 MOV X2, X31
+	0x029E41F8 BL 0x4EDD6B0
+	0x029E41FC ADRP X0, 0x35E6000
+	0x029E4200 LDR X0, [X0 + 0x400]
+	0x029E4204 BL 0x259CE24
+	0x029E4208 MOV X1, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

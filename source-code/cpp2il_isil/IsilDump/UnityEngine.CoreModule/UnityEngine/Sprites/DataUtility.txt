@@ -1,0 +1,101 @@
+Type: UnityEngine.Sprites.DataUtility
+
+Method: UnityEngine.Vector4 GetInnerUV(UnityEngine.Sprite sprite)
+
+Disassembly:
+	0x059ED260 ADD X0, X0, 0x204
+	0x059ED264 BL 0x259CDD4
+	0x059ED268 MOV X8, X0
+	0x059ED26C STR X0, [X23 + 0xA8]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Call Sprite.GetInnerUVs, X0
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0x25A10A4
+
+Method: UnityEngine.Vector4 GetOuterUV(UnityEngine.Sprite sprite)
+
+Disassembly:
+	0x059ED270 MOV W0, W21
+	0x059ED274 BLR X8
+	0x059ED278 CBZ W0, 0x59ED2B8
+	0x059ED27C ADRP X21, 0xA49000
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Call Sprite.GetOuterUVs, X0
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0x25A10A4
+
+Method: UnityEngine.Vector4 GetPadding(UnityEngine.Sprite sprite)
+
+Disassembly:
+	0x059ED280 LDR X2, [X21 + 0xB0]
+	0x059ED284 LDR W20, [X20]
+	0x059ED288 CBNZ X2, 0x59ED2A0
+	0x059ED28C ADRP X0, 0xFFFFFFFFFB600000
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {5}
+	003 Call Sprite.GetPadding, X0
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Call 0x25A10A4
+
+Method: UnityEngine.Vector2 GetMinSize(UnityEngine.Sprite sprite)
+
+Disassembly:
+	0x059ED290 ADD X0, X0, 0x862
+	0x059ED294 BL 0x259CDD4
+	0x059ED298 MOV X2, X0
+	0x059ED29C STR X0, [X21 + 0xB0]
+	0x059ED2A0 MOV W0, W20
+	0x059ED2A4 MOV X1, X19
+	0x059ED2A8 LDP X20, X19, [X31 + 0x20]
+	0x059ED2AC LDP X22, X21, [X31 + 0x10]
+	0x059ED2B0 LDP X30, X23, [X31], #0x30
+	0x059ED2B4 BR X2
+	0x059ED2B8 LDP X20, X19, [X31 + 0x20]
+	0x059ED2BC LDP X22, X21, [X31 + 0x10]
+	0x059ED2C0 LDP X30, X23, [X31], #0x30
+	0x059ED2C4 RET
+	0x059ED2C8 BL 0x259D0A4
+	0x059ED2CC ADRP X0, 0x5C9000
+	0x059ED2D0 LDR X0, [X0 + 0x790]
+	0x059ED2D4 BL 0x259CE24
+	0x059ED2D8 BL 0x259D098
+	0x059ED2DC MOV X19, X0
+
+ISIL:
+	001 Move [X31-32], D9
+	002 Move [X31-24], D8
+	003 Move [X31+16], X30
+	004 Move [X31+24], X19
+	005 Compare X0, 0
+	006 JumpIfEqual {25}
+	007 Move X19, X0
+	008 Call Sprite.get_border, X0
+	009 Move X0, X19
+	010 Move V8, V0
+	011 Call Sprite.get_border, X0
+	012 Move X0, X19
+	013 Add S8, S8, S2
+	014 Call Sprite.get_border, X0
+	015 Move X0, X19
+	016 Move V9, V1
+	017 Call Sprite.get_border, X0
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Add S1, S9, S3
+	021 Move V0, V8
+	022 Move D9, [X31+32]
+	023 Move D8, [X31+40]
+	024 Return X0
+	025 Call 0x25A10A4
+

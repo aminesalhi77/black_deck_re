@@ -1,0 +1,56 @@
+Type: DG.Tweening.DOTweenModuleUI+<>c__DisplayClass5_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AE8AD4 MOV X0, X20
+	0x02AE8AD8 MOV X1, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Single <DOFillAmount>b__0()
+
+Disassembly:
+	0x02AED6F0 CMP X11, X1
+	0x02AED6F4 B.EQ 0x2AED714
+	0x02AED6F8 SUBS X9, X9, 0x1
+	0x02AED6FC ADD X10, X10, 0x10
+	0x02AED700 B.NE 0x2AED6EC
+	0x02AED704 MOVZ W2, 0x10
+	0x02AED708 MOV X0, X21
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move S0, [X8+244]
+	006 Move X30, [X31+16]
+	007 Return V0
+	008 Call 0x25A10A4
+
+Method: System.Void <DOFillAmount>b__1(System.Single x)
+
+Disassembly:
+	0x02AED70C BL 0x25F4600
+	0x02AED710 B 0x2AED724
+	0x02AED714 LDR W9, [X10]
+	0x02AED718 ADD W9, W9, 0x10
+	0x02AED71C ADD X8, X8, W9, 0x4, SXTW
+	0x02AED720 ADD X0, X8, 0x138
+	0x02AED724 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Image.set_fillAmount, X0, V0
+	008 Return 
+	009 Call 0x25A10A4
+

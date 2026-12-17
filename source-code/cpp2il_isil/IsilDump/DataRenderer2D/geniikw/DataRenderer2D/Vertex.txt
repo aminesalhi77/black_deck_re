@@ -1,0 +1,62 @@
+Type: geniikw.DataRenderer2D.Vertex
+
+Method: System.Void .ctor(UnityEngine.Vector3 pos, UnityEngine.Vector2 u, UnityEngine.Color c)
+
+Disassembly:
+	0x033B38C8 STRB W8, [X20 + 0xC64]
+	0x033B38CC LDR X8, [X19 + 0x68]
+	0x033B38D0 CBZ X8, 0x33B3954
+	0x033B38D4 ADRP X21, 0x306C000
+	0x033B38D8 LDRB W9, [X21 + 0xA35]
+	0x033B38DC LDR W20, [X8 + 0x18]
+
+ISIL:
+	001 Move V5, [X31]
+	002 Move [X0], S0
+	003 Move [X0+8], S1
+	004 Move [X0+8], S2
+	005 Move [X0+16], S3
+	006 Move [X0+16], S4
+	007 Move [X0+20], V5
+	008 Return 
+
+Method: geniikw.DataRenderer2D.Vertex New(UnityEngine.Vector3 pos, UnityEngine.Vector2 uv, UnityEngine.Color color)
+
+Disassembly:
+	0x033B1FD0 BL 0x36C927C
+	0x033B1FD4 ADD X8, X31, 0x8
+	0x033B1FD8 MOV X19, X0
+	0x033B1FDC BL 0x33B202C
+	0x033B1FE0 CBZ X19, 0x33B2028
+	0x033B1FE4 ADD X0, X19, 0x120
+
+ISIL:
+	001 Move V5, [X31]
+	002 Move [X8], S0
+	003 Move [X8+8], S1
+	004 Move [X8+8], S2
+	005 Move [X8+16], S3
+	006 Move [X8+16], S4
+	007 Move [X8+20], V5
+	008 Return X0
+
+Method: geniikw.DataRenderer2D.Vertex New(System.Single x, System.Single y, System.Single z, System.Single u, System.Single v, UnityEngine.Color color)
+
+Disassembly:
+	0x033B38E0 CBNZ W9, 0x33B38F8
+	0x033B38E4 ADRP X0, 0x2C02000
+	0x033B38E8 LDR X0, [X0 + 0xA68]
+	0x033B38EC BL 0x259CE10
+	0x033B38F0 MOVZ W8, 0x1
+	0x033B38F4 STRB W8, [X21 + 0xA35]
+
+ISIL:
+	001 Move V5, [X31]
+	002 Move [X8], S0
+	003 Move [X8+8], S1
+	004 Move [X8+8], S2
+	005 Move [X8+16], S3
+	006 Move [X8+16], S4
+	007 Move [X8+20], V5
+	008 Return X0
+

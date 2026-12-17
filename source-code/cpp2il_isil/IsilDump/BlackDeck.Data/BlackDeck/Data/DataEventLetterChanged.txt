@@ -1,0 +1,34 @@
+Type: BlackDeck.Data.DataEventLetterChanged
+
+Method: BlackDeck.IDataModelLetter get_Letter()
+
+Disassembly:
+	0x029E42D4 LDUR V1, [X20 + 0x18]
+	0x029E42D8 ADD X0, X31, 0x0
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Letter(BlackDeck.IDataModelLetter value)
+
+Disassembly:
+	0x029E42DC MOV X1, X31
+	0x029E42E0 STR X8, [X31 + 0x20]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029E42E4 STP V1, V0, [X31]
+	0x029E42E8 BL 0x2692694
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

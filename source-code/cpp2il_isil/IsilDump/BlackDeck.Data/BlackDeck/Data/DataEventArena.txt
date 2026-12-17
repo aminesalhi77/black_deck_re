@@ -1,0 +1,99 @@
+Type: BlackDeck.Data.DataEventArena
+
+Method: BlackDeck.DataTypes+Leagues get_OldLeague()
+
+Disassembly:
+	0x029E3560 TBNZ X8, 0x0, 0x29E3590
+	0x029E3564 ADRP X0, 0x35E4000
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_OldLeague(BlackDeck.DataTypes+Leagues value)
+
+Disassembly:
+	0x029E3568 LDR X0, [X0 + 0x998]
+	0x029E356C BL 0x259CE10
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: BlackDeck.DataTypes+Leagues get_NewLeague()
+
+Disassembly:
+	0x029E3570 ADRP X0, 0x35D7000
+	0x029E3574 LDR X0, [X0 + 0x860]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_NewLeague(BlackDeck.DataTypes+Leagues value)
+
+Disassembly:
+	0x029E3578 BL 0x259CE10
+	0x029E357C ADRP X0, 0x35D8000
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: BlackDeck.DataTypes+Leagues get_LeagueDown()
+
+Disassembly:
+	0x029E3580 LDR X0, [X0 + 0xC28]
+	0x029E3584 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_LeagueDown(BlackDeck.DataTypes+Leagues value)
+
+Disassembly:
+	0x029E3588 MOVZ W8, 0x1
+	0x029E358C STRB W8, [X20 + 0xC00]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Boolean get_UpdateUI()
+
+Disassembly:
+	0x029E3590 STR X31, [X31 + 0x8]
+	0x029E3594 CBZ X19, 0x29E3638
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_UpdateUI(System.Boolean value)
+
+Disassembly:
+	0x029E3598 LDR X8, [X19]
+	0x029E359C MOV X0, X19
+	0x029E35A0 LDP X9, X1, [X8 + 0x1F8]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+28], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x029E35A4 BLR X9
+	0x029E35A8 LDR X8, [X19]
+	0x029E35AC MOV X20, X0
+	0x029E35B0 MOV X0, X19
+
+ISIL:
+	001 Move W8, 1
+	002 Move X1, X31
+	003 Move [X0+28], W8
+	004 Call Object..ctor, X0
+	005 Return 
+

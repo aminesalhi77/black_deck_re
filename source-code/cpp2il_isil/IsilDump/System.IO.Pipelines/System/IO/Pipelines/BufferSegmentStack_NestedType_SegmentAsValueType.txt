@@ -1,0 +1,43 @@
+Type: System.IO.Pipelines.BufferSegmentStack+SegmentAsValueType
+
+Method: System.Void .ctor(System.IO.Pipelines.BufferSegment value)
+
+Disassembly:
+	0x053E8940 CBZ W8, 0x53E8950
+	0x053E8944 MOV X0, X20
+
+ISIL:
+	001 Move [X0], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.IO.Pipelines.BufferSegmentStack+SegmentAsValueType op_Implicit(System.IO.Pipelines.BufferSegment s)
+
+Disassembly:
+	0x053E8868 MOV X1, X26
+	0x053E886C STR X26, [X23]
+	0x053E8870 BL 0x259CDBC
+	0x053E8874 ADRP X8, 0xC18000
+	0x053E8878 LDR X8, [X8 + 0x9D0]
+	0x053E887C MOV X0, X22
+	0x053E8880 LDR X1, [X8]
+	0x053E8884 BL 0x3B8BF90
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X1, X0
+	003 Move [X31+8], X0
+	004 Add X0, X31, 8
+	005 Call 0x25A0DBC
+	006 Move X0, [X31+8]
+	007 Move X30, [X31+16]
+	008 Return X0
+
+Method: System.IO.Pipelines.BufferSegment op_Implicit(System.IO.Pipelines.BufferSegmentStack+SegmentAsValueType s)
+
+Disassembly:
+	0x053E8948 MOV X1, X31
+
+ISIL:
+	001 Return X0
+

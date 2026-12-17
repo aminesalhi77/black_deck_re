@@ -1,0 +1,32 @@
+Type: MS.Internal.Xml.Cache.XPathNodePageInfo
+
+Method: System.Int32 get_PageNumber()
+
+Disassembly:
+	0x054F2558 ADRP X0, 0xB4A000
+	0x054F255C LDR X0, [X0 + 0xCB0]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_NodeCount()
+
+Disassembly:
+	0x054F2560 BL 0x259CE10
+	0x054F2564 ADRP X0, 0xB4A000
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: MS.Internal.Xml.Cache.XPathNode[] get_NextPage()
+
+Disassembly:
+	0x054F2568 LDR X0, [X0 + 0xCB8]
+	0x054F256C BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

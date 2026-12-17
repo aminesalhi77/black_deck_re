@@ -1,0 +1,39 @@
+Type: BlackDeck.UI.LiveOpsBasePanel+<>c__DisplayClass23_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0308C534 MOVZ W8, 0x1
+	0x0308C538 STRB W8, [X21 + 0xA40]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <SetupEventPanel>b__0(BlackDeck.UI.LiveOpsItemPanel p)
+
+Disassembly:
+	0x0308CAFC MOV X4, X31
+	0x0308CB00 BL 0x57D0908
+	0x0308CB04 STP X0, X1, [X31 + 0x20]
+	0x0308CB08 ADD X0, X31, 0x20
+	0x0308CB0C MOV X1, X31
+	0x0308CB10 BL 0x259CDBC
+	0x0308CB14 ADRP X20, 0x3393000
+	0x0308CB18 LDP X8, X9, [X31 + 0x20]
+	0x0308CB1C LDRB W10, [X20 + 0xA40]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+184]
+	005 Move X1, [X0+16]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call String.op_Equality, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+

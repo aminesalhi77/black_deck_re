@@ -1,0 +1,76 @@
+Type: TMPro.GlyphValueRecord_Legacy
+
+Method: System.Void .ctor(UnityEngine.TextCore.LowLevel.GlyphValueRecord valueRecord)
+
+Disassembly:
+	0x0593B5AC LDRB W8, [X21 + 0x9]
+	0x0593B5B0 MOV W19, W1
+	0x0593B5B4 MOV X20, X0
+	0x0593B5B8 TBNZ X8, 0x0, 0x593B5D0
+	0x0593B5BC ADRP X0, 0x71A000
+	0x0593B5C0 LDR X0, [X0 + 0x6C0]
+	0x0593B5C4 BL 0x259CE10
+	0x0593B5C8 MOVZ W8, 0x1
+	0x0593B5CC STRB W8, [X21 + 0x9]
+	0x0593B5D0 LDR W8, [X20 + 0x190]
+	0x0593B5D4 ADD X0, X20, 0x2DC
+	0x0593B5D8 CBZ W8, 0x593B5F8
+	0x0593B5DC ADRP X8, 0x71A000
+	0x0593B5E0 LDR X8, [X8 + 0x6C0]
+	0x0593B5E4 MOV W1, W19
+	0x0593B5E8 LDP X20, X19, [X31 + 0x10]
+	0x0593B5EC LDR X2, [X8]
+	0x0593B5F0 LDP X30, X21, [X31], #0x20
+	0x0593B5F4 B 0x377AB18
+	0x0593B5F8 LDP X20, X19, [X31 + 0x10]
+	0x0593B5FC MOVZ W8, 0x1
+	0x0593B600 STR W8, [X0]
+	0x0593B604 LDP X30, X21, [X31], #0x20
+	0x0593B608 RET
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Add X0, X31, 0
+	006 Move X1, X31
+	007 Move [X31], S0
+	008 Move [X31+8], S1
+	009 Move [X31+8], S2
+	010 Move [X31+16], S3
+	011 Call GlyphValueRecord.get_xPlacement, X0
+	012 Add X0, X31, 0
+	013 Move X1, X31
+	014 Move [X19], S0
+	015 Call GlyphValueRecord.get_yPlacement, X0
+	016 Add X0, X31, 0
+	017 Move X1, X31
+	018 Move [X19+4], S0
+	019 Call GlyphValueRecord.get_xAdvance, X0
+	020 Add X0, X31, 0
+	021 Move X1, X31
+	022 Move [X19+8], S0
+	023 Call GlyphValueRecord.get_yAdvance, X0
+	024 Move [X19+12], S0
+	025 Move X30, [X31+16]
+	026 Move X19, [X31+24]
+	027 Add X31, X31, 32
+	028 Return 
+
+Method: TMPro.GlyphValueRecord_Legacy op_Addition(TMPro.GlyphValueRecord_Legacy a, TMPro.GlyphValueRecord_Legacy b)
+
+Disassembly:
+	0x0593B60C LDR W0, [X0 + 0x184]
+	0x0593B610 RET
+	0x0593B614 STR X30, [X31 - 0x30]!
+	0x0593B618 STP X22, X21, [X31 + 0x10]
+	0x0593B61C STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Add S0, S0, S4
+	002 Add S1, S1, S5
+	003 Add S2, S2, S6
+	004 Add S3, S3, S7
+	005 Return X0
+

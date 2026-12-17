@@ -1,0 +1,68 @@
+Type: System.Runtime.CompilerServices.CompilationRelaxationsAttribute
+
+Method: System.Void .ctor(System.Int32 relaxations)
+
+Disassembly:
+	0x04D21768 LDR X8, [X19 + 0x10]
+	0x04D2176C CBZ X8, 0x4D217DC
+	0x04D21770 LDR X8, [X8 + 0x10]
+	0x04D21774 CBZ X8, 0x4D217DC
+	0x04D21778 LDR X0, [X8 + 0x40]
+	0x04D2177C MOVZ W1, 0x234
+	0x04D21780 MOV X2, X31
+	0x04D21784 MOV X3, X20
+	0x04D21788 MOV X4, X31
+	0x04D2178C MOV X5, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void .ctor(System.Runtime.CompilerServices.CompilationRelaxations relaxations)
+
+Disassembly:
+	0x04D21790 MOV X6, X31
+	0x04D21794 BL 0x4E3C6C8
+	0x04D21798 MOV X21, X0
+	0x04D2179C CBZ X0, 0x4D214FC
+	0x04D217A0 ADRP X9, 0x12ED000
+	0x04D217A4 LDR X9, [X9 + 0x2A0]
+	0x04D217A8 LDR X8, [X21]
+	0x04D217AC LDR X1, [X9]
+	0x04D217B0 LDRB W10, [X8 + 0x130]
+	0x04D217B4 LDRB W9, [X1 + 0x130]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Int32 get_CompilationRelaxations()
+
+Disassembly:
+	0x04D217B8 CMP W10, W9
+	0x04D217BC B.CC 0x4D217D4
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+

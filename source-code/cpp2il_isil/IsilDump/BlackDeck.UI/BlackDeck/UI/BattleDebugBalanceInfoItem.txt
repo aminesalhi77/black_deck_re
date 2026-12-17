@@ -1,0 +1,38 @@
+Type: BlackDeck.UI.BattleDebugBalanceInfoItem
+
+Method: System.Void set_InfoText(System.String value)
+
+Disassembly:
+	0x032B9E68 ADD X0, X8, 0x138
+	0x032B9E6C LDP X8, X1, [X0]
+	0x032B9E70 MOV X0, X21
+	0x032B9E74 BLR X8
+	0x032B9E78 CBNZ X22, 0x32B9E84
+	0x032B9E7C MOV X0, X19
+	0x032B9E80 BL 0x2682F48
+	0x032B9E84 MOV X0, X22
+	0x032B9E88 BL 0x259D09C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+32]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X3, [X8+1368]
+	007 Move X2, [X8+1376]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X3
+	010 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x032B9E8C BL 0x22DA5F4
+	0x032B9E90 STP X30, X25, [X31 - 0x40]!
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

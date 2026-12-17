@@ -1,0 +1,176 @@
+Type: System.ComponentModel.InvalidEnumArgumentException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x056B1FC8 LDP X22, X21, [X31 + 0x30]
+	0x056B1FCC LDP X24, X23, [X31 + 0x20]
+	0x056B1FD0 LDP X26, X25, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Move X2, X31
+	003 Call ArgumentException..ctor, X0, X1
+	004 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x056B1FD4 MOV X5, X31
+	0x056B1FD8 LDR X30, [X31], #0x50
+
+ISIL:
+	001 Move X2, X31
+	002 Call ArgumentException..ctor, X0, X1
+	003 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception innerException)
+
+Disassembly:
+	0x056B1FDC B 0x56ECEB8
+	0x056B1FE0 ADRP X8, 0x904000
+
+ISIL:
+	001 Move X3, X31
+	002 Call ArgumentException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void .ctor(System.String argumentName, System.Int32 invalidValue, System.Type enumClass)
+
+Disassembly:
+	0x056B1FE4 LDR X8, [X8 + 0x9B8]
+	0x056B1FE8 LDP X20, X19, [X31 + 0x40]
+	0x056B1FEC LDP X22, X21, [X31 + 0x30]
+	0x056B1FF0 LDP X24, X23, [X31 + 0x20]
+	0x056B1FF4 LDR X0, [X8]
+	0x056B1FF8 LDP X26, X25, [X31 + 0x10]
+	0x056B1FFC LDR X30, [X31], #0x50
+	0x056B2000 RET
+	0x056B2004 SUB X31, X31, 0x40
+	0x056B2008 STP X30, X23, [X31 + 0x10]
+	0x056B200C STP X22, X21, [X31 + 0x20]
+	0x056B2010 STP X20, X19, [X31 + 0x30]
+	0x056B2014 ADRP X23, 0xD7E000
+	0x056B2018 LDRB W8, [X23 + 0x836]
+	0x056B201C MOV X19, X3
+	0x056B2020 MOV X20, X2
+	0x056B2024 MOV X21, X1
+	0x056B2028 MOV X22, X0
+	0x056B202C TBNZ X8, 0x0, 0x56B2050
+	0x056B2030 ADRP X0, 0x903000
+	0x056B2034 LDR X0, [X0 + 0xBD0]
+	0x056B2038 BL 0x259CE10
+	0x056B203C ADRP X0, 0x903000
+	0x056B2040 LDR X0, [X0 + 0xA30]
+	0x056B2044 BL 0x259CE10
+	0x056B2048 MOVZ W8, 0x1
+	0x056B204C STRB W8, [X23 + 0x836]
+	0x056B2050 CBZ X19, 0x56B206C
+	0x056B2054 ADRP X8, 0x903000
+	0x056B2058 LDR X8, [X8 + 0xA30]
+	0x056B205C LDR X9, [X19]
+	0x056B2060 LDR X8, [X8]
+	0x056B2064 CMP X9, X8
+	0x056B2068 B.EQ 0x56B2094
+	0x056B206C MOV X0, X22
+	0x056B2070 MOV X1, X21
+	0x056B2074 MOV X2, X20
+	0x056B2078 MOV X3, X19
+	0x056B207C LDP X20, X19, [X31 + 0x30]
+	0x056B2080 LDP X22, X21, [X31 + 0x20]
+	0x056B2084 LDP X30, X23, [X31 + 0x10]
+	0x056B2088 MOV X4, X31
+	0x056B208C ADD X31, X31, 0x40
+	0x056B2090 B 0x56ECB64
+	0x056B2094 LDR W8, [X19 + 0x10]
+	0x056B2098 CMP W8, 0x1
+	0x056B209C B.LE 0x56B20B4
+	0x056B20A0 MOV X0, X19
+	0x056B20A4 MOV X1, X31
+	0x056B20A8 BL 0x4C66C98
+	0x056B20AC MOV X19, X0
+	0x056B20B0 CBZ X0, 0x56B2188
+	0x056B20B4 LDR W8, [X19 + 0x10]
+	0x056B20B8 CMP W8, 0x1
+	0x056B20BC B.LT 0x56B20F0
+	0x056B20C0 B.NE 0x56B211C
+	0x056B20C4 MOV X0, X19
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move [X31+12], W2
+	009 Move W8, [0xD83803]
+	010 Call 0x5C741D8
+	011 Return 
+	012 Move X21, X3
+	013 Move X19, X1
+	014 Move X20, X0
+	015 Move TEMP, X8
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfEqual {25}
+	019 Move X0, [0x908048]
+	020 Call 0x25A0E10
+	021 Move X0, [0x998248]
+	022 Call 0x25A0E10
+	023 Move W8, 1
+	024 Move [X22+2051], W8
+	025 Move X0, [X23]
+	026 Move W8, [X0+224]
+	027 Compare W8, 0
+	028 JumpIfNotEqual {30}
+	029 Call 0x25A0F84
+	030 Move X0, X31
+	031 Call CultureInfo.get_CurrentCulture
+	032 Move X1, X0
+	033 Add X0, X31, 12
+	034 Move X2, X31
+	035 Call Int32.ToString, X0, X1
+	036 Compare X21, 0
+	037 JumpIfEqual {65}
+	038 Move X8, [X21]
+	039 Move X22, X0
+	040 Move X0, X21
+	041 Move X9, [X8+440]
+	042 Move X1, [X8+448]
+	043 Move X23, [0x998248]
+	044 NotImplemented "Instruction BLR not yet implemented."
+	045 Move X8, [X23]
+	046 Move X3, X0
+	047 Move X1, X19
+	048 Move X2, X22
+	049 Move X0, X8
+	050 Move X4, X31
+	051 Call SR.Format, X0, X1, X2, X3
+	052 Move X1, X0
+	053 Move X0, X20
+	054 Move X2, X19
+	055 Move X3, X31
+	056 Call ArgumentException..ctor, X0, X1, X2
+	057 Move X20, [X31+48]
+	058 Move X19, [X31+56]
+	059 Move X22, [X31+32]
+	060 Move X21, [X31+40]
+	061 Move X30, [X31+16]
+	062 Move X23, [X31+24]
+	063 Add X31, X31, 64
+	064 Return 
+	065 Call 0x25A10A4
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x056B20C8 MOV W1, W31
+	0x056B20CC MOV X2, X31
+
+ISIL:
+	001 Move X4, X31
+	002 Call ArgumentException..ctor, X0, X1, X2
+	003 Return 
+

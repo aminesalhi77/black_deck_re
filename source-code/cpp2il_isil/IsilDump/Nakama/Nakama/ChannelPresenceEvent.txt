@@ -1,0 +1,283 @@
+Type: Nakama.ChannelPresenceEvent
+
+Method: System.String get_ChannelId()
+
+Disassembly:
+	0x04EC204C CBZ X1, 0x4EC208C
+	0x04EC2050 LDR X8, [X19 + 0xA8]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_ChannelId(System.String value)
+
+Disassembly:
+	0x04EC2054 CBZ X8, 0x4EC23B0
+	0x04EC2058 LDR X0, [X8 + 0x40]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<Nakama.IUserPresence> get_Joins()
+
+Disassembly:
+	0x04EC205C LDR X9, [X8 + 0x18]
+	0x04EC2060 LDR X2, [X8 + 0x28]
+	0x04EC2064 BLR X9
+	0x04EC2068 B 0x4EC23B0
+	0x04EC206C BL 0x259D0A4
+	0x04EC2070 MOV X0, X25
+	0x04EC2074 BL 0x259D09C
+	0x04EC2078 BL 0x259D0C8
+	0x04EC207C MOV X1, X31
+	0x04EC2080 BL 0x259CF74
+	0x04EC2084 BL 0x259D0A4
+	0x04EC2088 BL 0x259D0A4
+	0x04EC208C LDR X1, [X21 + 0x188]
+	0x04EC2090 CBZ X1, 0x4EC20CC
+	0x04EC2094 LDR X8, [X19 + 0xA0]
+	0x04EC2098 CBZ X8, 0x4EC23B0
+	0x04EC209C LDR X0, [X8 + 0x40]
+	0x04EC20A0 LDR X9, [X8 + 0x18]
+	0x04EC20A4 LDR X2, [X8 + 0x28]
+	0x04EC20A8 BLR X9
+	0x04EC20AC B 0x4EC23B0
+	0x04EC20B0 BL 0x259D0A4
+	0x04EC20B4 BL 0x259D0AC
+	0x04EC20B8 BL 0x259D0A4
+	0x04EC20BC BL 0x259D0C8
+	0x04EC20C0 MOV X1, X31
+	0x04EC20C4 BL 0x259CF74
+	0x04EC20C8 BL 0x259D0A4
+	0x04EC20CC LDR X21, [X19 + 0xB0]
+	0x04EC20D0 CBZ X21, 0x4EC23B0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x156DCFF]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x115A398]
+	011 Call 0x25A0E10
+	012 Move X0, [0x115A3A0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3327], W8
+	016 Move X19, [X19+24]
+	017 Compare X19, 0
+	018 JumpIfNotEqual {27}
+	019 Move X8, [0x115A3A0]
+	020 Move X0, [X8]
+	021 Call 0x25A1098
+	022 Move X8, [0x115A398]
+	023 Move W1, W31
+	024 Move X19, X0
+	025 Move X2, [X8]
+	026 Call List`1<Object>..ctor, X0, X1
+	027 Move X0, X19
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return X0
+
+Method: System.Collections.Generic.List`1<Nakama.UserPresence> get__joins()
+
+Disassembly:
+	0x04EC20D4 LDR X0, [X27]
+	0x04EC20D8 MOVZ W1, 0x1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set__joins(System.Collections.Generic.List`1<Nakama.UserPresence> value)
+
+Disassembly:
+	0x04EC20DC BL 0x259CEF4
+	0x04EC20E0 MOV X22, X0
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<Nakama.IUserPresence> get_Leaves()
+
+Disassembly:
+	0x04EC20E4 CBZ X0, 0x4EC219C
+	0x04EC20E8 CBZ X20, 0x4EC2100
+	0x04EC20EC LDR X8, [X22]
+	0x04EC20F0 LDR X1, [X8 + 0x40]
+	0x04EC20F4 MOV X0, X20
+	0x04EC20F8 BL 0x259CF88
+	0x04EC20FC CBZ X0, 0x4EC21A4
+	0x04EC2100 LDR W8, [X22 + 0x18]
+	0x04EC2104 CBZ W8, 0x4EC21A0
+	0x04EC2108 MOV X0, X22
+	0x04EC210C STR X20, [X0 + 0x20]!
+	0x04EC2110 MOV X1, X20
+	0x04EC2114 BL 0x259CDBC
+	0x04EC2118 ADRP X10, 0x1156000
+	0x04EC211C LDR X8, [X21]
+	0x04EC2120 LDR X1, [X26]
+	0x04EC2124 LDR X10, [X10 + 0x510]
+	0x04EC2128 LDRH W9, [X8 + 0x12E]
+	0x04EC212C LDR X20, [X10]
+	0x04EC2130 CBZ X9, 0x4EC2154
+	0x04EC2134 LDR X10, [X8 + 0xB0]
+	0x04EC2138 ADD X10, X10, 0x8
+	0x04EC213C LDUR X11, [X10 - 0x8]
+	0x04EC2140 CMP X11, X1
+	0x04EC2144 B.EQ 0x4EC2164
+	0x04EC2148 SUBS X9, X9, 0x1
+	0x04EC214C ADD X10, X10, 0x10
+	0x04EC2150 B.NE 0x4EC213C
+	0x04EC2154 MOVZ W2, 0x1
+	0x04EC2158 MOV X0, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x156DD00]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x115A398]
+	011 Call 0x25A0E10
+	012 Move X0, [0x115A3A0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3328], W8
+	016 Move X19, [X19+32]
+	017 Compare X19, 0
+	018 JumpIfNotEqual {27}
+	019 Move X8, [0x115A3A0]
+	020 Move X0, [X8]
+	021 Call 0x25A1098
+	022 Move X8, [0x115A398]
+	023 Move W1, W31
+	024 Move X19, X0
+	025 Move X2, [X8]
+	026 Call List`1<Object>..ctor, X0, X1
+	027 Move X0, X19
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return X0
+
+Method: System.Collections.Generic.List`1<Nakama.UserPresence> get__leaves()
+
+Disassembly:
+	0x04EC215C BL 0x25F4600
+	0x04EC2160 B 0x4EC2174
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set__leaves(System.Collections.Generic.List`1<Nakama.UserPresence> value)
+
+Disassembly:
+	0x04EC2164 LDR W9, [X10]
+	0x04EC2168 ADD W9, W9, 0x1
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_RoomName()
+
+Disassembly:
+	0x04EC216C ADD X8, X8, W9, 0x4, SXTW
+	0x04EC2170 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_RoomName(System.String value)
+
+Disassembly:
+	0x04EC2174 LDP X8, X3, [X0]
+	0x04EC2178 MOV X0, X21
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_GroupId()
+
+Disassembly:
+	0x04EC217C MOV X1, X20
+	0x04EC2180 MOV X2, X22
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_GroupId(System.String value)
+
+Disassembly:
+	0x04EC2184 BLR X8
+	0x04EC2188 B 0x4EC23B0
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_UserIdOne()
+
+Disassembly:
+	0x04EC218C BL 0x259D0A4
+	0x04EC2190 BL 0x259D0A4
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_UserIdOne(System.String value)
+
+Disassembly:
+	0x04EC2194 MOV X0, X23
+	0x04EC2198 BL 0x259D09C
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_UserIdTwo()
+
+Disassembly:
+	0x04EC219C BL 0x259D0A4
+	0x04EC21A0 BL 0x259D0AC
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_UserIdTwo(System.String value)
+
+Disassembly:
+	0x04EC21A4 BL 0x259D0C8
+	0x04EC21A8 MOV X1, X31
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

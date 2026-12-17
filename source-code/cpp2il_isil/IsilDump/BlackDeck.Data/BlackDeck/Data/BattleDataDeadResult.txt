@@ -1,0 +1,118 @@
+Type: BlackDeck.Data.BattleDataDeadResult
+
+Method: System.String get_CardConfigId()
+
+Disassembly:
+	0x0291E9B4 STR W8, [X31 + 0x10]
+	0x0291E9B8 BL 0x2691EBC
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_CardConfigId(System.String value)
+
+Disassembly:
+	0x0291E9BC LDP X20, X19, [X31 + 0x40]
+	0x0291E9C0 LDP X30, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IReadOnlyList`1<System.String> get_LastAttackingCardTags()
+
+Disassembly:
+	0x0291E9C4 ADD X31, X31, 0x50
+	0x0291E9C8 RET
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_LastAttackingCardTags(System.Collections.Generic.IReadOnlyList`1<System.String> value)
+
+Disassembly:
+	0x0291E9CC BL 0x259D0A4
+	0x0291E9D0 SUB X31, X31, 0x70
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_TurnWhenDied()
+
+Disassembly:
+	0x0291E9D4 STR X30, [X31 + 0x40]
+	0x0291E9D8 STP X22, X21, [X31 + 0x50]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_TurnWhenDied(System.Int32 value)
+
+Disassembly:
+	0x0291E9DC STP X20, X19, [X31 + 0x60]
+	0x0291E9E0 ADRP X22, 0x3B02000
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Void .ctor(System.String cardConfigId, System.Collections.Generic.IReadOnlyList`1<System.String> lastAttackingCardTags, System.Int32 turnWhenDied)
+
+Disassembly:
+	0x0291E9E4 LDRB W8, [X22 + 0x7E6]
+	0x0291E9E8 MOV W19, W2
+	0x0291E9EC MOV X20, X1
+	0x0291E9F0 MOV X21, X0
+	0x0291E9F4 TBNZ X8, 0x0, 0x291EA24
+	0x0291E9F8 ADRP X0, 0x369B000
+	0x0291E9FC LDR X0, [X0 + 0x748]
+	0x0291EA00 BL 0x259CE10
+	0x0291EA04 ADRP X0, 0x36A8000
+	0x0291EA08 LDR X0, [X0 + 0x410]
+	0x0291EA0C BL 0x259CE10
+	0x0291EA10 ADRP X0, 0x36A7000
+	0x0291EA14 LDR X0, [X0 + 0x300]
+	0x0291EA18 BL 0x259CE10
+	0x0291EA1C MOVZ W8, 0x1
+	0x0291EA20 STRB W8, [X22 + 0x7E6]
+	0x0291EA24 CBZ X20, 0x291EB78
+	0x0291EA28 ADRP X22, 0x369B000
+	0x0291EA2C LDR X8, [X20]
+	0x0291EA30 LDR X22, [X22 + 0x748]
+	0x0291EA34 LDR X21, [X21 + 0x10]
+	0x0291EA38 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+16], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+24], X20
+	017 Move X0, X22
+	018 Move X1, X20
+	019 Call 0x25A0DBC
+	020 Move [X22+8], W19
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X30, [X31+48]
+	026 Return 
+

@@ -1,0 +1,162 @@
+Type: SRF.Coroutines+<WaitForSecondsRealTime>d__0
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x0523CF1C MOVK W8, 0x3C230000
+	0x0523CF20 STR W8, [X19 + 0x238]
+	0x0523CF24 STR V0, [X19 + 0x24]
+	0x0523CF28 LDR X0, [X20]
+	0x0523CF2C LDR W8, [X0 + 0xE0]
+	0x0523CF30 CBNZ W8, 0x523CF38
+	0x0523CF34 BL 0x259CF84
+	0x0523CF38 MOV X0, X19
+	0x0523CF3C LDP X20, X19, [X31 + 0x10]
+	0x0523CF40 MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x0523CF44 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x0523CF48 B 0x5BD2C98
+	0x0523CF4C B 0x523CF50
+	0x0523CF50 SUB X31, X31, 0x30
+	0x0523CF54 STR D8, [X31 + 0x10]
+	0x0523CF58 STR X30, [X31 + 0x18]
+	0x0523CF5C STP X20, X19, [X31 + 0x20]
+	0x0523CF60 ADRP X20, 0x11F2000
+	0x0523CF64 LDRB W8, [X20 + 0x7]
+	0x0523CF68 MOV X19, X0
+	0x0523CF6C TBNZ X8, 0x0, 0x523CF90
+	0x0523CF70 ADRP X0, 0xD7C000
+	0x0523CF74 LDR X0, [X0 + 0xA18]
+	0x0523CF78 BL 0x259CE10
+	0x0523CF7C ADRP X0, 0xDB0000
+	0x0523CF80 LDR X0, [X0 + 0xA30]
+	0x0523CF84 BL 0x259CE10
+	0x0523CF88 MOVZ W8, 0x1
+	0x0523CF8C STRB W8, [X20 + 0x7]
+	0x0523CF90 MOV X0, X31
+	0x0523CF94 BL 0x59A2CB4
+	0x0523CF98 FCMP S0, 0x0
+	0x0523CF9C STR S0, [X19 + 0x38]
+	0x0523CFA0 B.LS 0x523D0BC
+	0x0523CFA4 ADRP X8, 0xD7C000
+	0x0523CFA8 LDR X8, [X8 + 0xA18]
+	0x0523CFAC MOV X0, X19
+	0x0523CFB0 MOV V8.16B, V0.16B
+	0x0523CFB4 LDR X1, [X8]
+	0x0523CFB8 BL 0x3647674
+	0x0523CFBC CBZ X0, 0x523D0D0
+	0x0523CFC0 ADRP X9, 0xFFFFFFFFFBD8C000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+16]
+	004 Move X19, X0
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Compare W8, 0
+	007 JumpIfNotEqual {31}
+	008 Move TEMP, 0
+	009 Not TEMP
+	010 Move W8, TEMP
+	011 Move X0, X31
+	012 Move [X19+16], W8
+	013 Call Time.get_realtimeSinceStartup
+	014 Move S1, [X19+32]
+	015 Add S0, S0, S1
+	016 Move [X19+36], S0
+	017 Move TEMP, 0
+	018 Not TEMP
+	019 Move W8, TEMP
+	020 Move [X19+16], W8
+	021 Move X0, X31
+	022 Call Time.get_realtimeSinceStartup
+	023 Move S1, [X19+36]
+	024 NotImplemented "Instruction FCMP not yet implemented."
+	025 Move [X19+24], X31
+	026 Move X0, X19
+	027 Move X1, X31
+	028 Call 0x25A0DBC
+	029 Move W0, 1
+	030 Move [X19-8], W0
+	031 Move W0, W31
+	032 Move X30, [X31+16]
+	033 Move X19, [X31+24]
+	034 Return X0
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x0523CFC4 STR W31, [X0 + 0x20]
+	0x0523CFC8 LDR S0, [X9 + 0x760]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x0523CFCC LDR S1, [X19 + 0x34]
+	0x0523CFD0 MOVZ W8, 0x42F00000
+	0x0523CFD4 FMOV S2, W8
+	0x0523CFD8 FCMP S8, S2
+	0x0523CFDC FCSEL S0, S8, S0, HI
+	0x0523CFE0 SCVTF S1, S1
+	0x0523CFE4 FDIV S0, S0, S1
+	0x0523CFE8 FADD S8, S0, S0
+	0x0523CFEC MOV X20, X0
+	0x0523CFF0 FCVT S0, S8
+	0x0523CFF4 ADD X0, X31, 0x8
+	0x0523CFF8 BL 0x5C70340
+	0x0523CFFC FCMP S8, 0x0
+	0x0523D000 B.GE 0x523D01C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0xD7E400]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0xDF80E0]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x0523D004 FMOV D1, -0.5
+	0x0523D008 FCMP D0, D1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

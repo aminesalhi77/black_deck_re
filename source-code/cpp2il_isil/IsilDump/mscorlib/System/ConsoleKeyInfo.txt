@@ -1,0 +1,238 @@
+Type: System.ConsoleKeyInfo
+
+Method: System.Void .ctor(System.Char keyChar, System.ConsoleKey key, System.Boolean shift, System.Boolean alt, System.Boolean control)
+
+Disassembly:
+	0x04E3662C LDR X0, [X0 + 0x3D8]
+	0x04E36630 BL 0x259CE24
+	0x04E36634 MOV X2, X0
+	0x04E36638 MOV X0, X19
+	0x04E3663C MOV X1, X20
+	0x04E36640 MOV X3, X31
+	0x04E36644 BL 0x4D56518
+	0x04E36648 ADRP X0, 0x11DF000
+	0x04E3664C LDR X0, [X0 + 0x4D8]
+	0x04E36650 BL 0x259CE24
+	0x04E36654 MOV X1, X0
+	0x04E36658 MOV X0, X19
+	0x04E3665C BL 0x259CF74
+	0x04E36660 STR X30, [X31 - 0x30]!
+	0x04E36664 STP X22, X21, [X31 + 0x10]
+	0x04E36668 STP X20, X19, [X31 + 0x20]
+	0x04E3666C CBZ X0, 0x4E366BC
+	0x04E36670 MOV X20, X1
+	0x04E36674 CBZ X1, 0x4E366DC
+	0x04E36678 MOV W1, W31
+	0x04E3667C MOV W19, W2
+	0x04E36680 MOV X21, X0
+	0x04E36684 BL 0x25A3EE4
+	0x04E36688 MOV W22, W0
+	0x04E3668C MOV X0, X20
+	0x04E36690 MOV W1, W31
+	0x04E36694 BL 0x25A3EE4
+	0x04E36698 MOV W3, W0
+	0x04E3669C MOV X0, X21
+	0x04E366A0 MOV W1, W22
+	0x04E366A4 MOV X2, X20
+	0x04E366A8 MOV W4, W19
+	0x04E366AC LDP X20, X19, [X31 + 0x20]
+	0x04E366B0 LDP X22, X21, [X31 + 0x10]
+	0x04E366B4 LDR X30, [X31], #0x30
+	0x04E366B8 B 0x4E356CC
+	0x04E366BC ADRP X0, 0x117F000
+	0x04E366C0 LDR X0, [X0 + 0xA80]
+	0x04E366C4 BL 0x259CE24
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 And W31, W3, 1
+	006 Move W8, 2
+	007 NotImplemented "Instruction CSEL not yet implemented."
+	008 NotImplemented "Instruction BFM not yet implemented."
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 And W31, W5, 1
+	012 Or W9, W8, 4
+	013 NotImplemented "Instruction CSEL not yet implemented."
+	014 NotImplemented "Instruction STRH not yet implemented."
+	015 Move [X0+4], W2
+	016 Move [X0+8], W8
+	017 Move X30, [X31+32]
+	018 Return 
+	019 Move X0, [0x1184348]
+	020 Call 0x25A0E24
+	021 Call 0x25A1098
+	022 Move X19, X0
+	023 Move X0, [0x1183A88]
+	024 Call 0x25A0E24
+	025 Move X20, X0
+	026 Move X0, [0x11E30B0]
+	027 Call 0x25A0E24
+	028 Move X2, X0
+	029 Move X0, X19
+	030 Move X1, X20
+	031 Move X3, X31
+	032 Call ArgumentOutOfRangeException..ctor, X0, X1, X2
+	033 Move X0, [0x11E30B8]
+	034 Call 0x25A0E24
+	035 Move X1, X0
+	036 Move X0, X19
+	037 Call 0x25A0F74
+
+Method: System.Char get_KeyChar()
+
+Disassembly:
+	0x04E366C8 BL 0x259D098
+	0x04E366CC MOV X19, X0
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.ConsoleKey get_Key()
+
+Disassembly:
+	0x04E366D0 ADRP X0, 0x11DF000
+	0x04E366D4 LDR X0, [X0 + 0x478]
+
+ISIL:
+	001 Move W0, [X0+4]
+	002 Return X0
+
+Method: System.Boolean Equals(System.Object value)
+
+Disassembly:
+	0x04E366D8 B 0x4E366F8
+	0x04E366DC ADRP X0, 0x117F000
+	0x04E366E0 LDR X0, [X0 + 0xA80]
+	0x04E366E4 BL 0x259CE24
+	0x04E366E8 BL 0x259D098
+	0x04E366EC MOV X19, X0
+	0x04E366F0 ADRP X0, 0x11DF000
+	0x04E366F4 LDR X0, [X0 + 0x480]
+	0x04E366F8 BL 0x259CE24
+	0x04E366FC MOV X1, X0
+	0x04E36700 MOV X0, X19
+	0x04E36704 MOV X2, X31
+	0x04E36708 BL 0x4D4EE6C
+	0x04E3670C ADRP X0, 0x11DF000
+	0x04E36710 LDR X0, [X0 + 0x4E0]
+	0x04E36714 BL 0x259CE24
+	0x04E36718 MOV X1, X0
+	0x04E3671C MOV X0, X19
+	0x04E36720 BL 0x259CF74
+	0x04E36724 STR X30, [X31 - 0x20]!
+	0x04E36728 STP X20, X19, [X31 + 0x10]
+	0x04E3672C CMP X1, W1, SXTW
+	0x04E36730 B.NE 0x4E36750
+	0x04E36734 CMP X3, W3, SXTW
+	0x04E36738 B.NE 0x4E36770
+	0x04E3673C CMP X4, W4, SXTW
+	0x04E36740 B.NE 0x4E36790
+	0x04E36744 LDP X20, X19, [X31 + 0x10]
+	0x04E36748 LDR X30, [X31], #0x20
+	0x04E3674C B 0x4E356CC
+	0x04E36750 ADRP X0, 0x1180000
+	0x04E36754 LDR X0, [X0 + 0x348]
+	0x04E36758 BL 0x259CE24
+	0x04E3675C BL 0x259D098
+	0x04E36760 MOV X19, X0
+	0x04E36764 ADRP X0, 0x11D4000
+	0x04E36768 LDR X0, [X0 + 0x1A0]
+	0x04E3676C B 0x4E367AC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x15F97F3]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x11E30C0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2035], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {36}
+	018 Move X8, [0x11E30C0]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X0, X20
+	023 Call 0x25A0F90
+	024 Move X8, [X0]
+	025 NotImplemented "Instruction LDRH not yet implemented."
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 Move W9, [X19+4]
+	028 Move X8, X8
+	029 ShiftRight X8, 32
+	030 And X8, X8, 0x7FFFFFFF
+	031 NotImplemented "Instruction CMP not yet implemented."
+	032 Move W8, [X0+8]
+	033 Move W9, [X19+8]
+	034 NotImplemented "Instruction CMP not yet implemented."
+	035 NotImplemented "Instruction CSET not yet implemented."
+	036 Move W0, W31
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X30, [X31+32]
+	040 Move X21, [X31+40]
+	041 Return X0
+
+Method: System.Boolean Equals(System.ConsoleKeyInfo obj)
+
+Disassembly:
+	0x04E36770 ADRP X0, 0x1180000
+	0x04E36774 LDR X0, [X0 + 0x348]
+	0x04E36778 BL 0x259CE24
+	0x04E3677C BL 0x259D098
+	0x04E36780 MOV X19, X0
+	0x04E36784 ADRP X0, 0x11D4000
+	0x04E36788 LDR X0, [X0 + 0x1A8]
+	0x04E3678C B 0x4E367AC
+	0x04E36790 ADRP X0, 0x1180000
+	0x04E36794 LDR X0, [X0 + 0x348]
+	0x04E36798 BL 0x259CE24
+	0x04E3679C BL 0x259D098
+	0x04E367A0 MOV X19, X0
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Move W8, [X0+4]
+	004 Move X9, X1
+	005 ShiftRight X9, 32
+	006 And X9, X9, 0x7FFFFFFF
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move W8, [X0+8]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Return X0
+	012 Move W0, W31
+	013 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x04E367A4 ADRP X0, 0x11C6000
+	0x04E367A8 LDR X0, [X0 + 0xE68]
+	0x04E367AC BL 0x259CE24
+	0x04E367B0 MOV X20, X0
+	0x04E367B4 ADRP X0, 0x11DF000
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Move W9, [X0+4]
+	003 Move W10, [X0+8]
+	004 NotImplemented "Instruction BFM not yet implemented."
+	005 Or W0, W8, W10
+	006 Return X0
+

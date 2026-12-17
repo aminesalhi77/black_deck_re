@@ -1,0 +1,87 @@
+Type: System.ComponentModel.ExpandableObjectConverter
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x056C2464 STR X30, [X31 - 0x30]!
+	0x056C2468 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call TypeConverter..ctor, X0
+	003 Return 
+
+Method: System.ComponentModel.PropertyDescriptorCollection GetProperties(System.ComponentModel.ITypeDescriptorContext context, System.Object value, System.Attribute[] attributes)
+
+Disassembly:
+	0x056C246C STP X20, X19, [X31 + 0x20]
+	0x056C2470 ADRP X20, 0xD6E000
+	0x056C2474 ADRP X22, 0x946000
+	0x056C2478 LDRB W8, [X20 + 0x8DD]
+	0x056C247C LDR X22, [X22 + 0x5A0]
+	0x056C2480 MOV X19, X1
+	0x056C2484 MOV X21, X0
+	0x056C2488 TBNZ X8, 0x0, 0x56C24A0
+	0x056C248C ADRP X0, 0x946000
+	0x056C2490 LDR X0, [X0 + 0x5A0]
+	0x056C2494 BL 0x259CE10
+	0x056C2498 MOVZ W8, 0x1
+	0x056C249C STRB W8, [X20 + 0x8DD]
+	0x056C24A0 LDR X0, [X22]
+	0x056C24A4 BL 0x259D098
+	0x056C24A8 MOV X1, X31
+	0x056C24AC MOV X22, X0
+	0x056C24B0 BL 0x4DDDDF4
+	0x056C24B4 MOV X20, X21
+	0x056C24B8 STR X22, [X20 + 0x10]!
+	0x056C24BC MOV X0, X20
+	0x056C24C0 MOV X1, X22
+	0x056C24C4 BL 0x259CDBC
+	0x056C24C8 MOV X0, X21
+	0x056C24CC MOV X1, X31
+	0x056C24D0 BL 0x4E560C0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0xD728A1]
+	007 Move X22, [0x9421E0]
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x9421E0]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+2209], W8
+	018 Move X0, [X22]
+	019 Move W8, [X0+224]
+	020 Compare W8, 0
+	021 JumpIfNotEqual {23}
+	022 Call 0x25A0F84
+	023 Move X0, X20
+	024 Move X1, X19
+	025 Move X20, [X31+32]
+	026 Move X19, [X31+40]
+	027 Move X22, [X31+16]
+	028 Move X21, [X31+24]
+	029 Move X2, X31
+	030 Move X30, [X31+48]
+	031 Call TypeDescriptor.GetProperties, X0, X1
+	032 Return X0
+
+Method: System.Boolean GetPropertiesSupported(System.ComponentModel.ITypeDescriptorContext context)
+
+Disassembly:
+	0x056C24D4 CBZ X19, 0x56C2524
+	0x056C24D8 LDR X8, [X19 + 0x18]
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+

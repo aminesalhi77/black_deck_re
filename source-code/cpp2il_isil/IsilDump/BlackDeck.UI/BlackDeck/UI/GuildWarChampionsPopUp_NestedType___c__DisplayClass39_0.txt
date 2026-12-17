@@ -1,0 +1,42 @@
+Type: BlackDeck.UI.GuildWarChampionsPopUp+<>c__DisplayClass39_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03031CEC ADD X10, X10, 0x8
+	0x03031CF0 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <OnGuildWarsChanged>b__0(BlackDeck.NetworkGuildWarChampion champion)
+
+Disassembly:
+	0x03032160 BL 0x25F4600
+	0x03032164 B 0x3032178
+	0x03032168 LDR W9, [X10]
+	0x0303216C ADD W9, W9, 0x3A
+	0x03032170 ADD X8, X8, W9, 0x4, SXTW
+	0x03032174 ADD X0, X8, 0x138
+	0x03032178 LDP X8, X2, [X0]
+	0x0303217C MOVZ W1, 0x7
+	0x03032180 MOV X0, X20
+	0x03032184 BLR X8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move X8, [X0+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {13}
+	007 Move X0, [X1+24]
+	008 Move X1, [X8+16]
+	009 Move X2, X31
+	010 Move X30, [X31+16]
+	011 Call String.op_Equality, X0, X1
+	012 Return X0
+	013 Call 0x25A10A4
+

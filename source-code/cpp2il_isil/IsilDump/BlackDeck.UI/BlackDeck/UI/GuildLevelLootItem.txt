@@ -1,0 +1,93 @@
+Type: BlackDeck.UI.GuildLevelLootItem
+
+Method: System.Void SetCollectedState(System.Boolean isCollected)
+
+Disassembly:
+	0x02FE1BA0 LDR V8, [X31], #0x70
+	0x02FE1BA4 B 0x33CBE78
+	0x02FE1BA8 BL 0x259D0A4
+	0x02FE1BAC STP X30, X23, [X31 - 0x30]!
+	0x02FE1BB0 STP X22, X21, [X31 + 0x10]
+	0x02FE1BB4 STP X20, X19, [X31 + 0x20]
+	0x02FE1BB8 ADRP X20, 0x3442000
+	0x02FE1BBC LDRB W8, [X20 + 0x1FA]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+344]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 And W1, W1, 1
+	006 Move X2, X31
+	007 Move X30, [X31+16]
+	008 Call GameObject.SetActive, X0, X1
+	009 Return 
+	010 Call 0x25A10A4
+
+Method: System.Void SetCollectedMarkState(System.Boolean isCollected)
+
+Disassembly:
+	0x02FE1BC0 MOV X19, X0
+	0x02FE1BC4 TBNZ X8, 0x0, 0x2FE1BE8
+	0x02FE1BC8 ADRP X0, 0x3008000
+	0x02FE1BCC LDR X0, [X0 + 0x990]
+	0x02FE1BD0 BL 0x259CE10
+	0x02FE1BD4 ADRP X0, 0x2FD5000
+	0x02FE1BD8 LDR X0, [X0 + 0xB60]
+	0x02FE1BDC BL 0x259CE10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+352]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 And W1, W1, 1
+	006 Move X2, X31
+	007 Move X30, [X31+16]
+	008 Call GameObject.SetActive, X0, X1
+	009 Return 
+	010 Call 0x25A10A4
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x02FE1BE0 MOVZ W8, 0x1
+	0x02FE1BE4 STRB W8, [X20 + 0x1FA]
+	0x02FE1BE8 LDR X0, [X19 + 0x118]
+	0x02FE1BEC CBZ X0, 0x2FE1ED4
+	0x02FE1BF0 LDR X8, [X0]
+	0x02FE1BF4 LDR X9, [X8 + 0x208]
+	0x02FE1BF8 LDR X1, [X8 + 0x210]
+	0x02FE1BFC BLR X9
+	0x02FE1C00 LDR X0, [X19 + 0x140]
+	0x02FE1C04 CBZ X0, 0x2FE1ED4
+	0x02FE1C08 LDR X8, [X0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call GameItem.ResetElement, X0
+	006 Move X0, [X19+352]
+	007 Compare X0, 0
+	008 JumpIfEqual {15}
+	009 Move W1, 1
+	010 Move X2, X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call GameObject.SetActive, X0, X1
+	014 Return 
+	015 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02FE1C0C LDR X9, [X8 + 0x208]
+	0x02FE1C10 LDR X1, [X8 + 0x210]
+
+ISIL:
+	001 Move X1, X31
+	002 Call GameItem..ctor, X0
+	003 Return 
+

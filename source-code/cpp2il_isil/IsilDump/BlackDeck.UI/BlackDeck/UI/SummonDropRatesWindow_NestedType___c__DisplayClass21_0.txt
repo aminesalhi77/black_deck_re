@@ -1,0 +1,71 @@
+Type: BlackDeck.UI.SummonDropRatesWindow+<>c__DisplayClass21_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x031D5250 MOV X1, X31
+	0x031D5254 BL 0x59D4B40
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <OnPanelOpenChanged>b__0(BlackDeck.UI.DynamicElement`2<SummonDropRateCardUI, BlackDeck.UI.SummonDropRateDynamicController> dynamicElement)
+
+Disassembly:
+	0x031D5C84 ADD W9, W9, W2
+	0x031D5C88 ADD X8, X8, W9, 0x4, SXTW
+	0x031D5C8C ADD X0, X8, 0x138
+	0x031D5C90 LDR X0, [X0 + 0x8]
+	0x031D5C94 MOV X1, X22
+	0x031D5C98 BL 0x259CF80
+	0x031D5C9C MOV X7, X0
+	0x031D5CA0 LDR X8, [X0 + 0x8]
+	0x031D5CA4 MOV X0, X20
+	0x031D5CA8 MOV X1, X21
+	0x031D5CAC MOV X2, X19
+	0x031D5CB0 LDP X20, X19, [X31 + 0x20]
+	0x031D5CB4 LDP X22, X21, [X31 + 0x10]
+	0x031D5CB8 MOVZ W3, 0x63
+	0x031D5CBC MOV W4, W31
+	0x031D5CC0 MOV W5, W31
+	0x031D5CC4 MOV W6, W31
+	0x031D5CC8 LDP X30, X23, [X31], #0x30
+	0x031D5CCC BR X8
+	0x031D5CD0 BL 0x259D0A4
+	0x031D5CD4 STR X30, [X31 - 0x40]!
+	0x031D5CD8 STP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3252D20]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2E20178]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+3360], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {30}
+	018 Move X8, [X20+16]
+	019 Compare X8, 0
+	020 JumpIfEqual {30}
+	021 Move X0, [X19+40]
+	022 Move X1, [X8+200]
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X2, X31
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call String.op_Equality, X0, X1
+	029 Return X0
+	030 Call 0x25A10A4
+

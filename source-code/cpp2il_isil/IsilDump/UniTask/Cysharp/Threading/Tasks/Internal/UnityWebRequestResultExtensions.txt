@@ -1,0 +1,35 @@
+Type: Cysharp.Threading.Tasks.Internal.UnityWebRequestResultExtensions
+
+Method: System.Boolean IsError(UnityEngine.Networking.UnityWebRequest unityWebRequest)
+
+Disassembly:
+	0x057DFEA0 ADRP X20, 0x86C000
+	0x057DFEA4 LDRB W8, [X21 + 0x191]
+	0x057DFEA8 LDR X22, [X22 + 0x988]
+	0x057DFEAC LDR X20, [X20 + 0x980]
+	0x057DFEB0 MOV X19, X0
+	0x057DFEB4 TBNZ X8, 0x0, 0x57DFED8
+	0x057DFEB8 ADRP X0, 0x86C000
+	0x057DFEBC LDR X0, [X0 + 0x980]
+	0x057DFEC0 BL 0x259CE10
+	0x057DFEC4 ADRP X0, 0x86C000
+	0x057DFEC8 LDR X0, [X0 + 0x988]
+	0x057DFECC BL 0x259CE10
+	0x057DFED0 MOVZ W8, 0x1
+	0x057DFED4 STRB W8, [X21 + 0x191]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {13}
+	004 Move X1, X31
+	005 Call UnityWebRequest.get_result, X0
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Move W0, 1
+	008 Subtract W8, W0, 3
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+

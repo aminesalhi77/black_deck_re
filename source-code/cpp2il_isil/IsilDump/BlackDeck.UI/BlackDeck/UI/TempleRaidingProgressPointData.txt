@@ -1,0 +1,90 @@
+Type: BlackDeck.UI.TempleRaidingProgressPointData
+
+Method: System.Int32 get_Id()
+
+Disassembly:
+	0x031E8E38 MOV W1, W20
+	0x031E8E3C BLR X8
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.IDataModelItem get_Loot()
+
+Disassembly:
+	0x031E8E40 LDR X8, [X31 + 0x90]
+	0x031E8E44 CBZ X8, 0x31E9A34
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.UI.TempleRaidingProgressPointData+ProgressState get_State()
+
+Disassembly:
+	0x031E8E48 MOVZ W9, 0x1
+	0x031E8E4C STRB W9, [X8 + 0xB9]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_State(BlackDeck.UI.TempleRaidingProgressPointData+ProgressState value)
+
+Disassembly:
+	0x031E8E50 ADRP X20, 0x2DCD000
+	0x031E8E54 LDR X20, [X20 + 0xF50]
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Void .ctor(System.Int32 id, BlackDeck.IDataModelItem loot, BlackDeck.UI.TempleRaidingProgressPointData+ProgressState state)
+
+Disassembly:
+	0x031E81F8 STP X24, X23, [X31 + 0x20]
+	0x031E81FC STP X22, X21, [X31 + 0x30]
+	0x031E8200 STP X20, X19, [X31 + 0x40]
+	0x031E8204 ADRP X25, 0x323B000
+	0x031E8208 ADRP X26, 0x2E09000
+	0x031E820C ADRP X20, 0x2E09000
+	0x031E8210 ADRP X24, 0x2E09000
+	0x031E8214 ADRP X23, 0x2E09000
+	0x031E8218 ADRP X22, 0x2E09000
+	0x031E821C ADRP X21, 0x2E09000
+	0x031E8220 LDR X26, [X26 + 0x6D8]
+	0x031E8224 LDRB W8, [X25 + 0xDBC]
+	0x031E8228 LDR X20, [X20 + 0x6E0]
+	0x031E822C LDR X24, [X24 + 0x6E8]
+	0x031E8230 LDR X23, [X23 + 0x6F0]
+	0x031E8234 LDR X22, [X22 + 0x6F8]
+	0x031E8238 LDR X21, [X21 + 0x700]
+	0x031E823C MOV X19, X0
+	0x031E8240 TBNZ X8, 0x0, 0x31E8294
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W21, W1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+24], X20
+	013 Move X0, X22
+	014 Move X1, X20
+	015 Move [X22-8], W21
+	016 Call 0x25A0DBC
+	017 Move [X22+8], W19
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Return 
+

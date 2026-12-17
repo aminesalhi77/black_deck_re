@@ -1,0 +1,285 @@
+Type: BlackDeck.Data.DataEventCardSkinReset
+
+Method: BlackDeck.IDataModelCard get_Card()
+
+Disassembly:
+	0x029E2EF0 BL 0x2690028
+	0x029E2EF4 LDR X8, [X19]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_SkinId()
+
+Disassembly:
+	0x029E2EF8 FCVT S0, S0
+	0x029E2EFC MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: BlackDeck.SourceData get_Source()
+
+Disassembly:
+	0x029E2F00 LDR X9, [X8 + 0x338]
+	0x029E2F04 LDR X1, [X8 + 0x340]
+	0x029E2F08 BLR X9
+
+ISIL:
+	001 Move X8, [X0+32]
+	002 Move X1, [X0+40]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Int32 get_Level()
+
+Disassembly:
+	0x029E2F0C LDR X8, [X20 + 0x78]
+	0x029E2F10 LDUR V0, [X20 + 0x68]
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Boolean get_IsSelected()
+
+Disassembly:
+	0x029E2F14 LDUR V1, [X20 + 0x58]
+	0x029E2F18 ADD X0, X31, 0x30
+
+ISIL:
+	001 Move W0, [X0+52]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.ConfigEnums+ResourceType, System.Int32> get_AddResources()
+
+Disassembly:
+	0x029E2F1C MOV X1, X31
+	0x029E2F20 STR X8, [X31 + 0x50]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.ConfigEnums+ResourceType, System.Int32> get_RemoveResources()
+
+Disassembly:
+	0x029E2F24 STP V1, V0, [X31 + 0x30]
+	0x029E2F28 BL 0x2692694
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.IDataModelCard oldCard, System.String skinId, BlackDeck.SourceData source, System.Int32 level, System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.ConfigEnums+ResourceType, System.Int32> addResources, System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.ConfigEnums+ResourceType, System.Int32> removeResources, System.Boolean isSelected)
+
+Disassembly:
+	0x029E2F2C LDR X8, [X21]
+	0x029E2F30 MOV X21, X0
+	0x029E2F34 LDR W9, [X8 + 0xE0]
+	0x029E2F38 CBNZ W9, 0x29E2F44
+	0x029E2F3C MOV X0, X8
+	0x029E2F40 BL 0x259CF84
+	0x029E2F44 MOV X0, X21
+	0x029E2F48 MOV X1, X31
+	0x029E2F4C BL 0x4E73848
+	0x029E2F50 LDR X8, [X19]
+	0x029E2F54 MOV X2, X0
+	0x029E2F58 MOV X4, X1
+	0x029E2F5C MOV X0, X19
+	0x029E2F60 LDR X9, [X8 + 0x3A8]
+	0x029E2F64 LDR X3, [X8 + 0x3B0]
+	0x029E2F68 MOV X1, X2
+	0x029E2F6C MOV X2, X4
+	0x029E2F70 BLR X9
+	0x029E2F74 LDR X8, [X20 + 0xA0]
+	0x029E2F78 LDP V1, V0, [X20 + 0x80]
+	0x029E2F7C ADD X0, X31, 0x0
+	0x029E2F80 MOV X1, X31
+	0x029E2F84 STR X8, [X31 + 0x20]
+	0x029E2F88 STP V1, V0, [X31]
+	0x029E2F8C BL 0x2692694
+	0x029E2F90 MOV X1, X31
+	0x029E2F94 BL 0x4E73848
+	0x029E2F98 LDR X8, [X19]
+	0x029E2F9C MOV X2, X0
+	0x029E2FA0 MOV X4, X1
+	0x029E2FA4 MOV X0, X19
+	0x029E2FA8 LDR X9, [X8 + 0x3A8]
+	0x029E2FAC LDR X3, [X8 + 0x3B0]
+	0x029E2FB0 MOV X1, X2
+	0x029E2FB4 MOV X2, X4
+	0x029E2FB8 BLR X9
+	0x029E2FBC LDR X0, [X20 + 0xA8]
+	0x029E2FC0 LDR W1, [X20 + 0xB0]
+	0x029E2FC4 MOV X2, X31
+	0x029E2FC8 BL 0x268E7A8
+	0x029E2FCC LDR X8, [X19]
+	0x029E2FD0 AND W1, W0, 0x1
+	0x029E2FD4 MOV X0, X19
+	0x029E2FD8 LDR X9, [X8 + 0x2E8]
+	0x029E2FDC LDR X2, [X8 + 0x2F0]
+	0x029E2FE0 BLR X9
+
+ISIL:
+	001 Move [X31-80], X30
+	002 Move [X31-72], X27
+	003 Move [X31+16], X26
+	004 Move [X31+24], X25
+	005 Move [X31+32], X24
+	006 Move [X31+40], X23
+	007 Move [X31+48], X22
+	008 Move [X31+56], X21
+	009 Move [X31+64], X20
+	010 Move [X31+72], X19
+	011 Move W8, [X31+80]
+	012 Move X25, X1
+	013 Move X1, X31
+	014 Move X19, X7
+	015 Move X20, X6
+	016 Move W21, W5
+	017 Move X22, X4
+	018 Move X23, X3
+	019 Move X24, X2
+	020 Move X26, X0
+	021 And W27, W8, 1
+	022 Call Object..ctor, X0
+	023 Move X0, X26
+	024 Move [X0+16], X25
+	025 Move X1, X25
+	026 Call 0x25A0DBC
+	027 Move X0, X26
+	028 Move [X0+24], X24
+	029 Move X1, X24
+	030 Call 0x25A0DBC
+	031 Move X0, X26
+	032 Move [X0+32], X23
+	033 Move X1, X31
+	034 Move [X26+40], X22
+	035 Call 0x25A0DBC
+	036 Move X0, X26
+	037 Move [X26+48], W21
+	038 Move [X0+56], X20
+	039 Move X1, X20
+	040 Call 0x25A0DBC
+	041 Move [X26+64], X19
+	042 Move X0, X26
+	043 Move X1, X19
+	044 Call 0x25A0DBC
+	045 NotImplemented "Instruction STURB not yet implemented."
+	046 Move X20, [X31+64]
+	047 Move X19, [X31+72]
+	048 Move X22, [X31+48]
+	049 Move X21, [X31+56]
+	050 Move X24, [X31+32]
+	051 Move X23, [X31+40]
+	052 Move X26, [X31+16]
+	053 Move X25, [X31+24]
+	054 Move X30, [X31+80]
+	055 Move X27, [X31+88]
+	056 Return 
+
+Method: System.Void .ctor(BlackDeck.IDataModelCard oldCard, System.String skinId, BlackDeck.SourceData source, System.Int32 level, System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.ConfigEnums+ResourceType, System.Int32> addResources, System.Boolean isSelected)
+
+Disassembly:
+	0x029E2FE4 LDUR X0, [X20 + 0xB4]
+	0x029E2FE8 LDR W1, [X20 + 0xBC]
+	0x029E2FEC MOV X2, X31
+	0x029E2FF0 BL 0x268E7A8
+	0x029E2FF4 LDR X8, [X19]
+	0x029E2FF8 AND W1, W0, 0x1
+	0x029E2FFC MOV X0, X19
+	0x029E3000 LDR X9, [X8 + 0x2E8]
+	0x029E3004 LDR X2, [X8 + 0x2F0]
+	0x029E3008 BLR X9
+	0x029E300C LDR X0, [X20 + 0xC0]
+	0x029E3010 LDR W1, [X20 + 0xC8]
+	0x029E3014 MOV X2, X31
+	0x029E3018 BL 0x268E7A8
+	0x029E301C LDR X8, [X19]
+	0x029E3020 AND W1, W0, 0x1
+	0x029E3024 MOV X0, X19
+	0x029E3028 LDR X9, [X8 + 0x2E8]
+	0x029E302C LDR X2, [X8 + 0x2F0]
+	0x029E3030 BLR X9
+	0x029E3034 LDUR X0, [X20 + 0xCC]
+	0x029E3038 LDR W1, [X20 + 0xD4]
+	0x029E303C MOV X2, X31
+	0x029E3040 BL 0x268E7A8
+	0x029E3044 LDR X8, [X19]
+	0x029E3048 AND W1, W0, 0x1
+	0x029E304C MOV X0, X19
+	0x029E3050 LDR X9, [X8 + 0x2E8]
+	0x029E3054 LDR X2, [X8 + 0x2F0]
+	0x029E3058 BLR X9
+	0x029E305C LDR X0, [X20 + 0xD8]
+	0x029E3060 LDR W1, [X20 + 0xE0]
+	0x029E3064 MOV X2, X31
+	0x029E3068 BL 0x268E7A8
+	0x029E306C LDR X8, [X19]
+	0x029E3070 AND W1, W0, 0x1
+	0x029E3074 MOV X0, X19
+	0x029E3078 LDR X9, [X8 + 0x2E8]
+	0x029E307C LDR X2, [X8 + 0x2F0]
+	0x029E3080 BLR X9
+	0x029E3084 LDR X8, [X19]
+	0x029E3088 MOV X0, X19
+	0x029E308C LDP X9, X1, [X8 + 0x1E8]
+	0x029E3090 BLR X9
+
+ISIL:
+	001 Move [X31-80], X30
+	002 Move [X31+16], X26
+	003 Move [X31+24], X25
+	004 Move [X31+32], X24
+	005 Move [X31+40], X23
+	006 Move [X31+48], X22
+	007 Move [X31+56], X21
+	008 Move [X31+64], X20
+	009 Move [X31+72], X19
+	010 Move X24, X1
+	011 Move X1, X31
+	012 Move X19, X6
+	013 Move W20, W5
+	014 Move X21, X4
+	015 Move X22, X3
+	016 Move X23, X2
+	017 Move X25, X0
+	018 And W26, W7, 1
+	019 Call Object..ctor, X0
+	020 Move X0, X25
+	021 Move [X0+16], X24
+	022 Move X1, X24
+	023 Call 0x25A0DBC
+	024 Move X0, X25
+	025 Move [X0+24], X23
+	026 Move X1, X23
+	027 Call 0x25A0DBC
+	028 Move X0, X25
+	029 Move [X0+32], X22
+	030 Move X1, X31
+	031 Move [X25+40], X21
+	032 Call 0x25A0DBC
+	033 Move X0, X25
+	034 Move [X25+48], W20
+	035 Move [X0+56], X19
+	036 Move X1, X19
+	037 Call 0x25A0DBC
+	038 Move [X25+64], X31
+	039 Move X0, X25
+	040 Move X1, X31
+	041 Call 0x25A0DBC
+	042 NotImplemented "Instruction STURB not yet implemented."
+	043 Move X20, [X31+64]
+	044 Move X19, [X31+72]
+	045 Move X22, [X31+48]
+	046 Move X21, [X31+56]
+	047 Move X24, [X31+32]
+	048 Move X23, [X31+40]
+	049 Move X26, [X31+16]
+	050 Move X25, [X31+24]
+	051 Move X30, [X31+80]
+	052 Return 
+

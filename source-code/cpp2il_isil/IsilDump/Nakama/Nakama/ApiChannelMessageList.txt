@@ -1,0 +1,153 @@
+Type: Nakama.ApiChannelMessageList
+
+Method: System.String get_CacheableCursor()
+
+Disassembly:
+	0x04EA0C5C MOV X1, X20
+	0x04EA0C60 STR X20, [X31 + 0x28]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_CacheableCursor(System.String value)
+
+Disassembly:
+	0x04EA0C64 BL 0x259CDBC
+	0x04EA0C68 ADD X0, X28, 0x30
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<Nakama.IApiChannelMessage> get_Messages()
+
+Disassembly:
+	0x04EA0C6C MOV X1, X19
+	0x04EA0C70 STR X19, [X31 + 0x30]
+	0x04EA0C74 BL 0x259CDBC
+	0x04EA0C78 ADD X0, X28, 0x60
+	0x04EA0C7C MOV X1, X31
+	0x04EA0C80 STP X27, X29, [X31 + 0x58]
+	0x04EA0C84 BL 0x259CDBC
+	0x04EA0C88 ADRP X8, 0x1177000
+	0x04EA0C8C LDR X8, [X8 + 0xAD8]
+	0x04EA0C90 ADD X1, X31, 0x0
+	0x04EA0C94 MOV X0, X25
+	0x04EA0C98 LDR X2, [X8]
+	0x04EA0C9C MOVN W8, 0x0
+	0x04EA0CA0 STR W8, [X31]
+	0x04EA0CA4 BL 0x3438B68
+	0x04EA0CA8 ADRP X8, 0x1142000
+	0x04EA0CAC LDR X8, [X8 + 0x5D0]
+	0x04EA0CB0 MOV X0, X25
+	0x04EA0CB4 LDR X1, [X8]
+	0x04EA0CB8 BL 0x40DB3A0
+	0x04EA0CBC LDP X20, X19, [X31 + 0xC0]
+	0x04EA0CC0 LDP X22, X21, [X31 + 0xB0]
+	0x04EA0CC4 LDP X24, X23, [X31 + 0xA0]
+	0x04EA0CC8 LDP X26, X25, [X31 + 0x90]
+	0x04EA0CCC LDP X28, X27, [X31 + 0x80]
+	0x04EA0CD0 LDP X29, X30, [X31 + 0x70]
+	0x04EA0CD4 ADD X31, X31, 0xD0
+	0x04EA0CD8 RET
+	0x04EA0CDC SUB X31, X31, 0xC0
+	0x04EA0CE0 STR X30, [X31 + 0x70]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x158FC33]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x117B908]
+	011 Call 0x25A0E10
+	012 Move X0, [0x117B910]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3123], W8
+	016 Move X19, [X19+24]
+	017 Compare X19, 0
+	018 JumpIfNotEqual {27}
+	019 Move X8, [0x117B910]
+	020 Move X0, [X8]
+	021 Call 0x25A1098
+	022 Move X8, [0x117B908]
+	023 Move W1, W31
+	024 Move X19, X0
+	025 Move X2, [X8]
+	026 Call List`1<Object>..ctor, X0, X1
+	027 Move X0, X19
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return X0
+
+Method: System.Collections.Generic.List`1<Nakama.ApiChannelMessage> get__messages()
+
+Disassembly:
+	0x04EA0CE4 STP X26, X25, [X31 + 0x80]
+	0x04EA0CE8 STP X24, X23, [X31 + 0x90]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set__messages(System.Collections.Generic.List`1<Nakama.ApiChannelMessage> value)
+
+Disassembly:
+	0x04EA0CEC STP X22, X21, [X31 + 0xA0]
+	0x04EA0CF0 STP X20, X19, [X31 + 0xB0]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_NextCursor()
+
+Disassembly:
+	0x04EA0CF4 ADRP X25, 0x158B000
+	0x04EA0CF8 ADRP X24, 0x111E000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_NextCursor(System.String value)
+
+Disassembly:
+	0x04EA0CFC LDRB W8, [X25 + 0xC5A]
+	0x04EA0D00 LDR X24, [X24 + 0xEA8]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_PrevCursor()
+
+Disassembly:
+	0x04EA0D04 MOV X19, X4
+	0x04EA0D08 MOV X20, X3
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_PrevCursor(System.String value)
+
+Disassembly:
+	0x04EA0D0C MOV X21, X2
+	0x04EA0D10 MOV X22, X1
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

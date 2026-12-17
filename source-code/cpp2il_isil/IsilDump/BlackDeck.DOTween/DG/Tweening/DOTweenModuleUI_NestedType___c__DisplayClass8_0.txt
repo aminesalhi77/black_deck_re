@@ -1,0 +1,117 @@
+Type: DG.Tweening.DOTweenModuleUI+<>c__DisplayClass8_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02AE9020 BL 0x59E29E0
+	0x02AE9024 FMOV S2, W31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Vector2 <DOMinSize>b__0()
+
+Disassembly:
+	0x02AED7D0 TBNZ X8, 0x0, 0x2AED7E8
+	0x02AED7D4 ADRP X0, 0x34CF000
+	0x02AED7D8 LDR X0, [X0 + 0xB60]
+	0x02AED7DC BL 0x259CE10
+	0x02AED7E0 MOVZ W8, 0x1
+	0x02AED7E4 STRB W8, [X20 + 0xD2]
+	0x02AED7E8 ADD X1, X31, 0xC
+	0x02AED7EC MOV X0, X19
+	0x02AED7F0 STR W31, [X31 + 0xC]
+	0x02AED7F4 BL 0x2AEF4C8
+	0x02AED7F8 TBZ X0, 0x0, 0x2AED804
+	0x02AED7FC LDR W0, [X31 + 0xC]
+	0x02AED800 B 0x2AED870
+	0x02AED804 LDR X19, [X19 + 0x18]
+	0x02AED808 CBZ X19, 0x2AED87C
+	0x02AED80C ADRP X10, 0x34CF000
+	0x02AED810 LDR X8, [X19]
+	0x02AED814 LDR X10, [X10 + 0xB60]
+	0x02AED818 LDRH W9, [X8 + 0x12E]
+	0x02AED81C LDR X1, [X10]
+	0x02AED820 CBZ X9, 0x2AED844
+	0x02AED824 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+16]
+	006 Compare X0, 0
+	007 JumpIfEqual {26}
+	008 Move X8, [X0]
+	009 Move X9, [X8+808]
+	010 Move X1, [X8+816]
+	011 NotImplemented "Instruction BLR not yet implemented."
+	012 Move X0, [X19+16]
+	013 Compare X0, 0
+	014 JumpIfEqual {26}
+	015 Move X8, [X0]
+	016 Move V8, V0
+	017 Move X9, [X8+840]
+	018 Move X1, [X8+848]
+	019 NotImplemented "Instruction BLR not yet implemented."
+	020 Move X30, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move V1, V0
+	023 Move V0, V8
+	024 Move V8, [X31+32]
+	025 Return X0
+	026 Call 0x25A10A4
+
+Method: System.Void <DOMinSize>b__1(UnityEngine.Vector2 x)
+
+Disassembly:
+	0x02AED828 ADD X10, X10, 0x8
+	0x02AED82C LDUR X11, [X10 - 0x8]
+	0x02AED830 CMP X11, X1
+	0x02AED834 B.EQ 0x2AED854
+	0x02AED838 SUBS X9, X9, 0x1
+	0x02AED83C ADD X10, X10, 0x10
+	0x02AED840 B.NE 0x2AED82C
+	0x02AED844 MOVZ W2, 0x10
+	0x02AED848 MOV X0, X19
+	0x02AED84C BL 0x25F4600
+	0x02AED850 B 0x2AED864
+	0x02AED854 LDR W9, [X10]
+	0x02AED858 ADD W9, W9, 0x10
+	0x02AED85C ADD X8, X8, W9, 0x4, SXTW
+	0x02AED860 ADD X0, X8, 0x138
+	0x02AED864 LDP X8, X1, [X0]
+	0x02AED868 MOV X0, X19
+	0x02AED86C BLR X8
+	0x02AED870 LDP X20, X19, [X31 + 0x10]
+	0x02AED874 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+16]
+	006 Compare X0, 0
+	007 JumpIfEqual {24}
+	008 Move X8, [X0]
+	009 Move V8, V1
+	010 Move X9, [X8+824]
+	011 Move X1, [X8+832]
+	012 NotImplemented "Instruction BLR not yet implemented."
+	013 Move X0, [X19+16]
+	014 Compare X0, 0
+	015 JumpIfEqual {24}
+	016 Move X8, [X0]
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move V0, V8
+	020 Move X2, [X8+856]
+	021 Move X1, [X8+864]
+	022 Move V8, [X31+32]
+	023 CallNoReturn X2
+	024 Call 0x25A10A4
+

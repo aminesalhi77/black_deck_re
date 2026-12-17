@@ -1,0 +1,47 @@
+Type: BlackDeck.Features.FeatureAdRewards+<>c__DisplayClass103_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02B34FE4 B.EQ 0x2B3500C
+	0x02B34FE8 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <ShowVideo>b__0(System.Boolean isShowed)
+
+Disassembly:
+	0x02B388D8 ADD X0, X8, 0x138
+	0x02B388DC LDP X8, X2, [X0]
+	0x02B388E0 MOV X0, X20
+	0x02B388E4 MOV W1, W21
+	0x02B388E8 BLR X8
+	0x02B388EC LDRB W8, [X19 + 0x30]
+	0x02B388F0 CMP W8, 0x0
+	0x02B388F4 CSET W20, NE
+	0x02B388F8 B 0x2B3891C
+	0x02B388FC LDRSW X9, [X10]
+	0x02B38900 ADD X8, X8, X9, 0x4, LSL
+	0x02B38904 ADD X0, X8, 0x138
+	0x02B38908 LDP X8, X2, [X0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X9, [X0+16]
+	003 Compare X9, 0
+	004 JumpIfEqual {15}
+	005 Move X8, [X0+24]
+	006 Move X2, [X0+32]
+	007 Move X3, [X0+40]
+	008 Move X6, [X9+24]
+	009 Move X0, [X9+64]
+	010 Move X5, [X9+40]
+	011 And W4, W1, 1
+	012 Move X1, X8
+	013 Move X30, [X31+16]
+	014 CallNoReturn X6
+	015 Call 0x25A10A4
+

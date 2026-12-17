@@ -1,0 +1,120 @@
+Type: System.Text.UnicodeUtility
+
+Method: System.Int32 GetUtf16SequenceLength(System.UInt32 value)
+
+Disassembly:
+	0x050D7BE4 MOVZ W12, 0x3030
+	0x050D7BE8 SUB W8, W10, W9
+	0x050D7BEC ORR W9, W9, W12, 0x0
+	0x050D7BF0 AND W8, W11, W8, 0x4
+
+ISIL:
+	001 Move W8, 0x1FF0000
+	002 Add W8, W0, W8
+	003 Move W0, W8
+	004 ShiftRight W0, 24
+	005 And W0, W0, 0x7FFFFFFF
+	006 Return X0
+
+Method: System.Void GetUtf16SurrogatesFromSupplementaryPlaneScalar(System.UInt32 value, out System.Char highSurrogateCodePoint, out System.Char lowSurrogateCodePoint)
+
+Disassembly:
+	0x050D7BF4 CMP W24, 0xB
+	0x050D7BF8 ADD W25, W8, W9
+	0x050D7BFC B.HI 0x50D7C08
+	0x050D7C00 MOV X0, X31
+	0x050D7C04 BL 0x50AD648
+	0x050D7C08 ADD X8, X22, X23
+	0x050D7C0C ADD X9, X23, 0x16
+	0x050D7C10 CMP X22, 0x0
+
+ISIL:
+	001 Move W8, 0x35F0000
+	002 Move W9, 0xDC00
+	003 Add W8, W0, W8
+	004 NotImplemented "Instruction BFM not yet implemented."
+	005 Move W8, W8
+	006 ShiftRight W8, 10
+	007 And W8, W8, 0x7FFFFFFF
+	008 NotImplemented "Instruction STRH not yet implemented."
+	009 NotImplemented "Instruction STRH not yet implemented."
+	010 Return 
+
+Method: System.Boolean IsAsciiCodePoint(System.UInt32 value)
+
+Disassembly:
+	0x050D7C14 ADD X26, X8, 0x10
+	0x050D7C18 ADD X8, X8, 0x26
+	0x050D7C1C AND W10, W25, 0x7F
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean IsBmpCodePoint(System.UInt32 value)
+
+Disassembly:
+	0x050D7C20 CSEL X8, X9, X8, EQ
+	0x050D7C24 CMP W24, 0xA
+	0x050D7C28 STRH W10, [X8]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 Return X0
+
+Method: System.Boolean IsInRangeInclusive(System.UInt32 value, System.UInt32 lowerBound, System.UInt32 upperBound)
+
+Disassembly:
+	0x050D7C2C B.HI 0x50D7C38
+	0x050D7C30 MOV X0, X31
+	0x050D7C34 BL 0x50AD648
+	0x050D7C38 ADD X8, X26, 0x14
+	0x050D7C3C ADD X9, X23, 0x14
+
+ISIL:
+	001 Subtract W8, W0, W1
+	002 Subtract W9, W2, W1
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 Return X0
+
+Method: System.Boolean IsSurrogateCodePoint(System.UInt32 value)
+
+Disassembly:
+	0x050D7C40 CMP X22, 0x0
+	0x050D7C44 UBFM W10, W25, 0x8, 0x1F
+	0x050D7C48 CSEL X8, X9, X8, EQ
+	0x050D7C4C STRH W10, [X8]
+
+ISIL:
+	001 Move W8, W0
+	002 ShiftRight W8, 11
+	003 And W8, W8, 0x7FFFFFFF
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 Return X0
+
+Method: System.Boolean IsValidUnicodeScalar(System.UInt32 value)
+
+Disassembly:
+	0x050D7C50 LDP X22, X23, [X20]
+	0x050D7C54 LDRB W8, [X21 + 0x2AB]
+	0x050D7C58 LDR W20, [X20 + 0x10]
+	0x050D7C5C CBNZ W8, 0x50D7C74
+	0x050D7C60 ADRP X0, 0xF50000
+	0x050D7C64 LDR X0, [X0 + 0x898]
+	0x050D7C68 BL 0x259CE10
+	0x050D7C6C MOVZ W8, 0x1
+
+ISIL:
+	001 Subtract W8, W0, 0x110000
+	002 Move W9, 0xD800
+	003 Move W10, 0xFFEF0000
+	004 Xor W8, W8, W9
+	005 Or W9, W10, 2047
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 NotImplemented "Instruction CSET not yet implemented."
+	008 Return X0
+

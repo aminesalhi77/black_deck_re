@@ -1,0 +1,299 @@
+Type: UnityEngine.TextCore.Glyph
+
+Method: System.UInt32 get_index()
+
+Disassembly:
+	0x05A3E158 B.LT 0x5A3E244
+	0x05A3E15C ADRP X26, 0x617000
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_index(System.UInt32 value)
+
+Disassembly:
+	0x05A3E160 ADRP X27, 0x617000
+	0x05A3E164 ADRP X28, 0x617000
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: UnityEngine.TextCore.GlyphMetrics get_metrics()
+
+Disassembly:
+	0x05A3E168 ADRP X29, 0x617000
+	0x05A3E16C LDR X26, [X26 + 0x330]
+	0x05A3E170 LDR X27, [X27 + 0x2F8]
+	0x05A3E174 LDR X28, [X28 + 0x2E8]
+	0x05A3E178 LDR X29, [X29 + 0x310]
+
+ISIL:
+	001 Move W9, [X0+36]
+	002 NotImplemented "Instruction LDUR not yet implemented."
+	003 Move [X8+16], W9
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void set_metrics(UnityEngine.TextCore.GlyphMetrics value)
+
+Disassembly:
+	0x05A3E17C MOV W22, W31
+	0x05A3E180 LDR X2, [X26]
+	0x05A3E184 MOV W1, W22
+	0x05A3E188 BL 0x3A1055C
+	0x05A3E18C CBZ X0, 0x5A3E240
+
+ISIL:
+	001 Move W8, [X1+16]
+	002 Move V0, [X1]
+	003 Move [X0+36], W8
+	004 Move [X0+20], V0
+	005 Return 
+
+Method: UnityEngine.TextCore.GlyphRect get_glyphRect()
+
+Disassembly:
+	0x05A3E190 MOV X1, X31
+	0x05A3E194 MOV X24, X0
+	0x05A3E198 BL 0x5A3A158
+
+ISIL:
+	001 Move X8, [X0+40]
+	002 Move X1, [X0+48]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_glyphRect(UnityEngine.TextCore.GlyphRect value)
+
+Disassembly:
+	0x05A3E19C LDR X8, [X20]
+	0x05A3E1A0 CBZ X8, 0x5A3E240
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Move [X0+48], X2
+	003 Return 
+
+Method: System.Single get_scale()
+
+Disassembly:
+	0x05A3E1A4 LDR X2, [X27]
+	0x05A3E1A8 MOV W23, W0
+
+ISIL:
+	001 Move S0, [X0+56]
+	002 Return V0
+
+Method: System.Void set_scale(System.Single value)
+
+Disassembly:
+	0x05A3E1AC MOV X0, X8
+	0x05A3E1B0 MOV W1, W23
+
+ISIL:
+	001 Move [X0+56], S0
+	002 Return 
+
+Method: System.Int32 get_atlasIndex()
+
+Disassembly:
+	0x05A3E1B4 BL 0x46D5710
+	0x05A3E1B8 TBNZ X0, 0x0, 0x5A3E22C
+
+ISIL:
+	001 Move W0, [X0+60]
+	002 Return X0
+
+Method: System.Void set_atlasIndex(System.Int32 value)
+
+Disassembly:
+	0x05A3E1BC LDR X0, [X20]
+	0x05A3E1C0 CBZ X0, 0x5A3E240
+
+ISIL:
+	001 Move [X0+60], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05A3E1C4 LDR X3, [X28]
+	0x05A3E1C8 MOV W1, W23
+	0x05A3E1CC MOV X2, X24
+	0x05A3E1D0 BL 0x46D551C
+	0x05A3E1D4 LDR X0, [X21]
+	0x05A3E1D8 CBZ X0, 0x5A3E240
+	0x05A3E1DC LDR W10, [X0 + 0x1C]
+	0x05A3E1E0 LDR X8, [X0 + 0x10]
+	0x05A3E1E4 LDR X9, [X29]
+	0x05A3E1E8 ADD W10, W10, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Object..ctor, X0
+	006 NotImplemented "Instruction MOVI not yet implemented."
+	007 Move W8, 0x3F800000
+	008 Move [X19+16], V0
+	009 Move [X19+24], V0
+	010 Move [X19+48], X31
+	011 Move [X19+56], X8
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return 
+
+Method: System.Void .ctor(UnityEngine.TextCore.LowLevel.GlyphMarshallingStruct glyphStruct)
+
+Disassembly:
+	0x05A3E1EC STR W10, [X0 + 0x1C]
+	0x05A3E1F0 CBZ X8, 0x5A3E240
+	0x05A3E1F4 LDRSW X10, [X0 + 0x18]
+	0x05A3E1F8 LDR W11, [X8 + 0x18]
+	0x05A3E1FC CMP W10, W11
+	0x05A3E200 B.CS 0x5A3E218
+	0x05A3E204 ADD W9, W10, 0x1
+	0x05A3E208 ADD X8, X8, X10, 0x2, LSL
+	0x05A3E20C STR W9, [X0 + 0x18]
+	0x05A3E210 STR W23, [X8 + 0x20]
+	0x05A3E214 B 0x5A3E22C
+	0x05A3E218 LDR X8, [X9 + 0x20]
+	0x05A3E21C MOV W1, W23
+	0x05A3E220 LDR X8, [X8 + 0xC0]
+	0x05A3E224 LDR X2, [X8 + 0x70]
+	0x05A3E228 BL 0x3A9B300
+	0x05A3E22C ADD W22, W22, 0x1
+	0x05A3E230 CMP W25, W22
+	0x05A3E234 B.EQ 0x5A3E244
+	0x05A3E238 LDR X0, [X19 + 0x118]
+	0x05A3E23C CBNZ X0, 0x5A3E180
+	0x05A3E240 BL 0x259D0A4
+	0x05A3E244 LDP X20, X19, [X31 + 0x50]
+	0x05A3E248 LDP X22, X21, [X31 + 0x40]
+	0x05A3E24C LDP X24, X23, [X31 + 0x30]
+	0x05A3E250 LDP X26, X25, [X31 + 0x20]
+	0x05A3E254 LDP X28, X27, [X31 + 0x10]
+	0x05A3E258 LDP X29, X30, [X31], #0x60
+	0x05A3E25C RET
+	0x05A3E260 STR X30, [X31 - 0x60]!
+	0x05A3E264 STP X28, X27, [X31 + 0x10]
+	0x05A3E268 STP X26, X25, [X31 + 0x20]
+	0x05A3E26C STP X24, X23, [X31 + 0x30]
+	0x05A3E270 STP X22, X21, [X31 + 0x40]
+	0x05A3E274 STP X20, X19, [X31 + 0x50]
+
+ISIL:
+	001 Subtract X31, X31, 160
+	002 Move [X31+128], X30
+	003 Move [X31+144], X20
+	004 Move [X31+152], X19
+	005 Move X19, X1
+	006 Move X1, X31
+	007 Move X20, X0
+	008 Call Object..ctor, X0
+	009 Move W8, [X19]
+	010 Move X30, [X31+128]
+	011 Move [X20+16], W8
+	012 Move V1, [X19]
+	013 Move V0, [X19+16]
+	014 Move V2, [X19+2]
+	015 Move W8, [X19+48]
+	016 Move [X31+64], V1
+	017 Move [X31+72], V0
+	018 Move W9, [X31+84]
+	019 NotImplemented "Instruction LDUR not yet implemented."
+	020 Move [X31+112], W8
+	021 Move [X31+6], V2
+	022 Move [X20+36], W9
+	023 Move [X20+20], V0
+	024 Move V1, [X19+16]
+	025 Move V0, [X19+32]
+	026 Move V2, [X19]
+	027 Move W8, [X19+48]
+	028 Move [X31+16], V1
+	029 Move [X31+24], V0
+	030 NotImplemented "Instruction LDUR not yet implemented."
+	031 Move [X31+48], W8
+	032 Move [X31], V2
+	033 Move [X20+40], V0
+	034 Move S0, [X19+40]
+	035 Move [X20+56], S0
+	036 Move W8, [X19+44]
+	037 Move [X20+60], W8
+	038 Move X20, [X31+144]
+	039 Move X19, [X31+152]
+	040 Add X31, X31, 160
+	041 Return 
+
+Method: System.Void .ctor(System.UInt32 index, UnityEngine.TextCore.GlyphMetrics metrics, UnityEngine.TextCore.GlyphRect glyphRect, System.Single scale, System.Int32 atlasIndex)
+
+Disassembly:
+	0x05A3E278 ADRP X20, 0x9F9000
+	0x05A3E27C LDRB W8, [X20 + 0x5D1]
+	0x05A3E280 MOV X19, X0
+	0x05A3E284 TBNZ X8, 0x0, 0x5A3E2F0
+	0x05A3E288 ADRP X0, 0x61B000
+	0x05A3E28C LDR X0, [X0 + 0xA88]
+	0x05A3E290 BL 0x259CE10
+	0x05A3E294 ADRP X0, 0x61B000
+	0x05A3E298 LDR X0, [X0 + 0xA90]
+	0x05A3E29C BL 0x259CE10
+	0x05A3E2A0 ADRP X0, 0x61B000
+	0x05A3E2A4 LDR X0, [X0 + 0xA28]
+	0x05A3E2A8 BL 0x259CE10
+	0x05A3E2AC ADRP X0, 0x61B000
+	0x05A3E2B0 LDR X0, [X0 + 0xA98]
+	0x05A3E2B4 BL 0x259CE10
+	0x05A3E2B8 ADRP X0, 0x617000
+	0x05A3E2BC LDR X0, [X0 + 0x2E0]
+	0x05A3E2C0 BL 0x259CE10
+	0x05A3E2C4 ADRP X0, 0x61B000
+	0x05A3E2C8 LDR X0, [X0 + 0xAA0]
+	0x05A3E2CC BL 0x259CE10
+	0x05A3E2D0 ADRP X0, 0x61B000
+	0x05A3E2D4 LDR X0, [X0 + 0xAA8]
+	0x05A3E2D8 BL 0x259CE10
+	0x05A3E2DC ADRP X0, 0x61B000
+	0x05A3E2E0 LDR X0, [X0 + 0xAB0]
+	0x05A3E2E4 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-64], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W23, W1
+	010 Move X1, X31
+	011 Move W19, W5
+	012 Move V8, V0
+	013 Move X20, X4
+	014 Move X21, X3
+	015 Move X22, X2
+	016 Move X24, X0
+	017 Call Object..ctor, X0
+	018 Move [X24+16], W23
+	019 Move V0, [X22]
+	020 Move W8, [X22+16]
+	021 Move [X24+40], X21
+	022 Move [X24+48], X20
+	023 Move [X24+56], S8
+	024 Move [X24+20], V0
+	025 Move [X24+36], W8
+	026 Move [X24+60], W19
+	027 Move X20, [X31+48]
+	028 Move X19, [X31+56]
+	029 Move X22, [X31+32]
+	030 Move X21, [X31+40]
+	031 Move X24, [X31+16]
+	032 Move X23, [X31+24]
+	033 Move X30, [X31+8]
+	034 Move V8, [X31+64]
+	035 Return 
+

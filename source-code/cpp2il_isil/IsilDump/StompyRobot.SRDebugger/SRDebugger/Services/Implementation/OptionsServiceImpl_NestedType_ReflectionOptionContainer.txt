@@ -1,0 +1,324 @@
+Type: SRDebugger.Services.Implementation.OptionsServiceImpl+ReflectionOptionContainer
+
+Method: System.Void add_OptionAdded(System.Action`1<SRDebugger.OptionDefinition> value)
+
+Disassembly:
+	0x052292C8 ADRP X0, 0xE06000
+
+ISIL:
+	001 Return 
+
+Method: System.Void remove_OptionAdded(System.Action`1<SRDebugger.OptionDefinition> value)
+
+Disassembly:
+	0x052292CC LDR X0, [X0 + 0x878]
+
+ISIL:
+	001 Return 
+
+Method: System.Void add_OptionRemoved(System.Action`1<SRDebugger.OptionDefinition> value)
+
+Disassembly:
+	0x052292D0 BL 0x259CE10
+
+ISIL:
+	001 Return 
+
+Method: System.Void remove_OptionRemoved(System.Action`1<SRDebugger.OptionDefinition> value)
+
+Disassembly:
+	0x052292D4 MOVZ W8, 0x1
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean get_IsDynamic()
+
+Disassembly:
+	0x052292D8 STRB W8, [X23 + 0xF42]
+	0x052292DC STRB W31, [X19 + 0x64]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Collections.Generic.List`1<SRDebugger.OptionDefinition> get_Options()
+
+Disassembly:
+	0x052292E0 LDR X3, [X22]
+	0x052292E4 ADD X0, X31, 0x8
+	0x052292E8 MOV X1, X21
+	0x052292EC MOV X2, X20
+	0x052292F0 STP X31, X31, [X31 + 0x8]
+	0x052292F4 STR W31, [X31 + 0x18]
+	0x052292F8 BL 0x3BE3834
+	0x052292FC LDR W8, [X31 + 0x18]
+	0x05229300 LDUR V0, [X31 + 0x8]
+	0x05229304 LDP X22, X21, [X31 + 0x30]
+	0x05229308 LDP X30, X23, [X31 + 0x20]
+	0x0522930C STR W8, [X19 + 0x60]
+	0x05229310 STR V0, [X19 + 0x5]
+	0x05229314 LDP X20, X19, [X31 + 0x40]
+	0x05229318 ADD X31, X31, 0x50
+	0x0522931C RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move X19, X0
+	006 Add X20, X20, 16
+	007 Move X0, [X20]
+	008 Compare X0, 0
+	009 JumpIfNotEqual {17}
+	010 Move X0, [X19+24]
+	011 Call SRDebuggerUtil.ScanForOptions, X0
+	012 Move X1, X0
+	013 Move [X19+16], X0
+	014 Move X0, X20
+	015 Call 0x25A0DBC
+	016 Move X0, [X19+16]
+	017 Move X20, [X31+16]
+	018 Move X19, [X31+24]
+	019 Move X30, [X31+32]
+	020 Return X0
+
+Method: System.Collections.Generic.IEnumerable`1<SRDebugger.OptionDefinition> GetOptions()
+
+Disassembly:
+	0x0522989C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Call ReflectionOptionContainer.get_Options, X0
+	002 Return X0
+
+Method: System.Void .ctor(System.Object target)
+
+Disassembly:
+	0x0522892C BL 0x259CE10
+	0x05228930 MOVZ W8, 0x1
+	0x05228934 STRB W8, [X21 + 0xF39]
+	0x05228938 LDR X20, [X20 + 0x28]
+	0x0522893C CBZ X20, 0x52289B0
+	0x05228940 ADRP X10, 0xE07000
+	0x05228944 LDR X8, [X20]
+	0x05228948 LDR X10, [X10 + 0x5F8]
+	0x0522894C LDRH W9, [X8 + 0x12E]
+	0x05228950 LDR X1, [X10]
+	0x05228954 CBZ X9, 0x5228978
+	0x05228958 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+24], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.Boolean Equals(SRDebugger.Services.Implementation.OptionsServiceImpl+ReflectionOptionContainer other)
+
+Disassembly:
+	0x052298A0 CMP X11, X1
+	0x052298A4 B.EQ 0x52298C4
+	0x052298A8 SUBS X9, X9, 0x1
+	0x052298AC ADD X10, X10, 0x10
+	0x052298B0 B.NE 0x522989C
+	0x052298B4 MOV X0, X19
+	0x052298B8 MOV W2, W31
+	0x052298BC BL 0x25F4600
+	0x052298C0 B 0x52298D0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {11}
+	004 Move X8, [X1+24]
+	005 Move X1, [X0+24]
+	006 Move X2, X31
+	007 Move X0, X8
+	008 Move X30, [X31+16]
+	009 Call Object.Equals, X0, X1
+	010 Return X0
+	011 Call 0x25A10A4
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x052298C4 LDRSW X9, [X10]
+	0x052298C8 ADD X8, X8, X9, 0x4, LSL
+	0x052298CC ADD X0, X8, 0x138
+	0x052298D0 LDP X8, X1, [X0]
+	0x052298D4 MOV X0, X19
+	0x052298D8 BLR X8
+	0x052298DC MOV X22, X0
+	0x052298E0 CBZ X0, 0x52299E4
+	0x052298E4 LDR X0, [X22 + 0x18]
+	0x052298E8 MOV X1, X20
+	0x052298EC MOV X2, X31
+	0x052298F0 BL 0x4C557BC
+	0x052298F4 TBZ X0, 0x0, 0x5229828
+	0x052298F8 LDR X23, [X21 + 0x40]
+	0x052298FC CBZ X23, 0x52299E8
+	0x05229900 LDR X8, [X23]
+	0x05229904 LDR X1, [X27]
+	0x05229908 LDRH W9, [X8 + 0x12E]
+	0x0522990C CBZ X9, 0x5229930
+	0x05229910 LDR X10, [X8 + 0xB0]
+	0x05229914 ADD X10, X10, 0x8
+	0x05229918 LDUR X11, [X10 - 0x8]
+	0x0522991C CMP X11, X1
+	0x05229920 B.EQ 0x5229940
+	0x05229924 SUBS X9, X9, 0x1
+	0x05229928 ADD X10, X10, 0x10
+	0x0522992C B.NE 0x5229918
+	0x05229930 MOVZ W2, 0x6
+	0x05229934 MOV X0, X23
+	0x05229938 BL 0x25F4600
+	0x0522993C B 0x5229950
+	0x05229940 LDR W9, [X10]
+	0x05229944 ADD W9, W9, 0x6
+	0x05229948 ADD X8, X8, W9, 0x4, SXTW
+	0x0522994C ADD X0, X8, 0x138
+	0x05229950 LDP X8, X3, [X0]
+	0x05229954 MOVN W2, 0x0
+	0x05229958 MOV X0, X23
+	0x0522995C MOV X1, X22
+	0x05229960 BLR X8
+	0x05229964 B 0x5229828
+	0x05229968 MOV X20, X31
+	0x0522996C CBZ X19, 0x52299C8
+	0x05229970 LDR X8, [X19]
+	0x05229974 LDR X1, [X24]
+	0x05229978 LDRH W9, [X8 + 0x12E]
+	0x0522997C CBZ X9, 0x52299A0
+	0x05229980 LDR X10, [X8 + 0xB0]
+	0x05229984 ADD X10, X10, 0x8
+	0x05229988 LDUR X11, [X10 - 0x8]
+	0x0522998C CMP X11, X1
+	0x05229990 B.EQ 0x52299B0
+	0x05229994 SUBS X9, X9, 0x1
+	0x05229998 ADD X10, X10, 0x10
+	0x0522999C B.NE 0x5229988
+	0x052299A0 MOV X0, X19
+	0x052299A4 MOV W2, W31
+	0x052299A8 BL 0x25F4600
+	0x052299AC B 0x52299BC
+	0x052299B0 LDRSW X9, [X10]
+	0x052299B4 ADD X8, X8, X9, 0x4, LSL
+	0x052299B8 ADD X0, X8, 0x138
+	0x052299BC LDP X8, X1, [X0]
+	0x052299C0 MOV X0, X19
+	0x052299C4 BLR X8
+	0x052299C8 CBNZ X20, 0x52299F4
+	0x052299CC LDP X20, X19, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x1208F1A]
+	007 Move X19, X1
+	008 Move X20, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {19}
+	013 Move X0, [0xE0A6D0]
+	014 Call 0x25A0E10
+	015 Move X0, [0xD90B28]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X21+3866], W8
+	019 Compare X19, 0
+	020 JumpIfEqual {45}
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X0, X19
+	023 Move X1, X31
+	024 Call "il2cpp_vm_object_is_inst", X0
+	025 Move X21, X0
+	026 Move X0, X20
+	027 Move X1, X31
+	028 Call "il2cpp_vm_object_is_inst", X0
+	029 Move X8, [0xD90B28]
+	030 Move X22, X0
+	031 Move X8, [X8]
+	032 Move W9, [X8+224]
+	033 Compare W9, 0
+	034 JumpIfNotEqual {37}
+	035 Move X0, X8
+	036 Call 0x25A0F84
+	037 Move X0, X21
+	038 Move X1, X22
+	039 Move X2, X31
+	040 Call Type.op_Inequality, X0, X1
+	041 Move TEMP, X0
+	042 And TEMP, TEMP, 1
+	043 Compare TEMP, 1
+	044 Invalid "Jump target not found in method."
+	045 Move W0, W31
+	046 Move W0, 1
+	047 Move X20, [X31+32]
+	048 Move X19, [X31+40]
+	049 Move X22, [X31+16]
+	050 Move X21, [X31+24]
+	051 Move X30, [X31+48]
+	052 Return X0
+	053 Move X9, [0xE0A6D0]
+	054 Move X8, [X19]
+	055 Move X1, [X9]
+	056 Move W10, [X8+304]
+	057 Move W9, [X1+304]
+	058 NotImplemented "Instruction CMP not yet implemented."
+	059 Move X8, [X8+200]
+	060 Add X8, X8, X9
+	061 NotImplemented "Instruction LDUR not yet implemented."
+	062 NotImplemented "Instruction CMP not yet implemented."
+	063 Move X0, X20
+	064 Move X1, X19
+	065 Move X20, [X31+32]
+	066 Move X19, [X31+40]
+	067 Move X22, [X31+16]
+	068 Move X21, [X31+24]
+	069 Move X30, [X31+48]
+	070 Call ReflectionOptionContainer.Equals, X0, X1
+	071 Return X0
+	072 Move X0, X19
+	073 Call 0x25A1440
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x052299D0 LDP X22, X21, [X31 + 0x30]
+	0x052299D4 LDP X24, X23, [X31 + 0x20]
+	0x052299D8 LDP X26, X25, [X31 + 0x10]
+	0x052299DC LDP X30, X27, [X31], #0x50
+	0x052299E0 RET
+	0x052299E4 BL 0x259D0A4
+	0x052299E8 BL 0x259D0A4
+	0x052299EC BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+24]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X2, [X8+344]
+	007 Move X1, [X8+352]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X2
+	010 Call 0x25A10A4
+

@@ -1,0 +1,183 @@
+Type: SayKitInternal.SayGamesServicesTag
+
+Method: System.Void .ctor(System.String name)
+
+Disassembly:
+	0x050564A8 CSET W0, NE
+	0x050564AC LDP X20, X19, [X31 + 0x20]
+	0x050564B0 LDP X22, X21, [X31 + 0x10]
+	0x050564B4 AND W0, W0, 0x1
+	0x050564B8 LDR X30, [X31], #0x30
+	0x050564BC RET
+	0x050564C0 BL 0x259D0A4
+	0x050564C4 STP X30, X23, [X31 - 0x30]!
+	0x050564C8 STP X22, X21, [X31 + 0x10]
+	0x050564CC STP X20, X19, [X31 + 0x20]
+	0x050564D0 ADRP X19, 0x13D6000
+	0x050564D4 ADRP X21, 0xFCD000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x050564D8 LDRB W8, [X19 + 0xD33]
+	0x050564DC LDR X21, [X21 + 0xD20]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Name(System.String value)
+
+Disassembly:
+	0x050564E0 MOV X20, X1
+	0x050564E4 TBNZ X8, 0x0, 0x505652C
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Message()
+
+Disassembly:
+	0x050564E8 ADRP X0, 0xF66000
+	0x050564EC LDR X0, [X0 + 0xE30]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Message(System.String value)
+
+Disassembly:
+	0x050564F0 BL 0x259CE10
+	0x050564F4 ADRP X0, 0xFCD000
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Target()
+
+Disassembly:
+	0x050564F8 LDR X0, [X0 + 0x780]
+	0x050564FC BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_Target(System.String value)
+
+Disassembly:
+	0x05056500 ADRP X0, 0xFA7000
+	0x05056504 LDR X0, [X0 + 0xF80]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: SayKitInternal.SGSGitLabCommit get_Commit()
+
+Disassembly:
+	0x05056508 BL 0x259CE10
+	0x0505650C ADRP X0, 0xFCD000
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_Commit(SayKitInternal.SGSGitLabCommit value)
+
+Disassembly:
+	0x05056510 LDR X0, [X0 + 0xD28]
+	0x05056514 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Object get_Release()
+
+Disassembly:
+	0x05056518 ADRP X0, 0xFCD000
+	0x0505651C LDR X0, [X0 + 0xD20]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_Release(System.Object value)
+
+Disassembly:
+	0x05056520 BL 0x259CE10
+	0x05056524 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_Protected()
+
+Disassembly:
+	0x05056528 STRB W8, [X19 + 0xD33]
+	0x0505652C LDR X0, [X21]
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_Protected(System.Boolean value)
+
+Disassembly:
+	0x05056530 BL 0x259D098
+	0x05056534 MOV X1, X31
+	0x05056538 MOV X19, X0
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+56], W8
+	003 Return 
+
+Method: System.String get_CreatedAt()
+
+Disassembly:
+	0x0505653C BL 0x50638F0
+	0x05056540 CBZ X19, 0x50565FC
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_CreatedAt(System.String value)
+
+Disassembly:
+	0x05056544 ADRP X21, 0xFA7000
+	0x05056548 LDR X21, [X21 + 0xF80]
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

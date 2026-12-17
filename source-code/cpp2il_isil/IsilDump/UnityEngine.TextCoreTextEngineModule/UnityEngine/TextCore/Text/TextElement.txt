@@ -1,0 +1,125 @@
+Type: UnityEngine.TextCore.Text.TextElement
+
+Method: UnityEngine.TextCore.Text.TextElementType get_elementType()
+
+Disassembly:
+	0x05A4F16C CBZ X0, 0x5A4F188
+	0x05A4F170 LDR X8, [X20]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.UInt32 get_unicode()
+
+Disassembly:
+	0x05A42D7C BL 0x259CF84
+	0x05A42D80 MOV W0, W24
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_unicode(System.UInt32 value)
+
+Disassembly:
+	0x05A4075C LDR W8, [X0 + 0xE0]
+	0x05A40760 CBNZ W8, 0x5A40768
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: UnityEngine.TextCore.Text.TextAsset get_textAsset()
+
+Disassembly:
+	0x05A4A954 CBNZ W9, 0x5A4A960
+	0x05A4A958 MOV X0, X8
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_textAsset(UnityEngine.TextCore.Text.TextAsset value)
+
+Disassembly:
+	0x05A40764 BL 0x259CF84
+	0x05A40768 MOVZ W0, 0x1
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: UnityEngine.TextCore.Glyph get_glyph()
+
+Disassembly:
+	0x05A4F174 LDR X1, [X8 + 0x40]
+	0x05A4F178 BL 0x259CF88
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_glyph(UnityEngine.TextCore.Glyph value)
+
+Disassembly:
+	0x05A4076C MOV X1, X31
+	0x05A40770 MOVZ W24, 0x1
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.UInt32 get_glyphIndex()
+
+Disassembly:
+	0x05A41F98 STR X24, [X8 + 0x20]!
+	0x05A41F9C MOV X0, X8
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_glyphIndex(System.UInt32 value)
+
+Disassembly:
+	0x05A40774 BL 0x5A3AC30
+	0x05A40778 B 0x5A3FFB8
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.Single get_scale()
+
+Disassembly:
+	0x05A4F17C CBZ X0, 0x5A4F7E8
+	0x05A4F180 LDR X1, [X26]
+
+ISIL:
+	001 Move S0, [X0+44]
+	002 Return V0
+
+Method: System.Void set_scale(System.Single value)
+
+Disassembly:
+	0x05A406D8 STR W23, [X8 + 0x20]
+	0x05A406DC B 0x5A406F4
+
+ISIL:
+	001 Move [X0+44], S0
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05A406D0 ADD X8, X8, X10, 0x2, LSL
+	0x05A406D4 STR W9, [X0 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,84 @@
+Type: UnityEngine.Localization.Metadata.MetadataAttribute
+
+Method: System.String get_MenuItem()
+
+Disassembly:
+	0x0585D6D0 MOV X19, X5
+	0x0585D6D4 MOV X20, X4
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_MenuItem(System.String value)
+
+Disassembly:
+	0x0585D6D8 MOV X21, X3
+	0x0585D6DC MOV X23, X2
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_AllowMultiple()
+
+Disassembly:
+	0x0585D6E0 MOV X24, X1
+	0x0585D6E4 MOV X22, X0
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_AllowMultiple(System.Boolean value)
+
+Disassembly:
+	0x0585D6E8 TBNZ X8, 0x0, 0x585D70C
+	0x0585D6EC ADRP X0, 0x7F2000
+	0x0585D6F0 LDR X0, [X0 + 0x4E0]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: UnityEngine.Localization.Metadata.MetadataType get_AllowedTypes()
+
+Disassembly:
+	0x0585D6F4 BL 0x259CE10
+	0x0585D6F8 ADRP X0, 0x7F2000
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_AllowedTypes(UnityEngine.Localization.Metadata.MetadataType value)
+
+Disassembly:
+	0x0585D6FC LDR X0, [X0 + 0x4E8]
+	0x0585D700 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0585D704 MOVZ W8, 0x1
+	0x0585D708 STRB W8, [X25 + 0x7B4]
+	0x0585D70C STR X31, [X31 + 0x8]
+	0x0585D710 LDR X0, [X22 + 0x28]
+	0x0585D714 CBZ X0, 0x585D7B8
+	0x0585D718 ADRP X25, 0x7F2000
+
+ISIL:
+	001 Move W8, 1
+	002 Move W9, 63
+	003 Move X1, X31
+	004 Move [X0+24], W8
+	005 Move [X0+28], W9
+	006 Call Attribute..ctor, X0
+	007 Return 
+

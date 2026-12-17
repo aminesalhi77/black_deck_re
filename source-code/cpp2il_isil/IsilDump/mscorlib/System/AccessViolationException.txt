@@ -1,0 +1,69 @@
+Type: System.AccessViolationException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04D5D07C LDR X21, [X8]
+	0x04D5D080 SUBS W8, W20, W22
+	0x04D5D084 ADD W20, W9, 0x1
+	0x04D5D088 B.CC 0x4D5D094
+	0x04D5D08C CMP W8, W20
+	0x04D5D090 B.CS 0x4D5D09C
+	0x04D5D094 MOV X0, X31
+	0x04D5D098 BL 0x4E32BE8
+	0x04D5D09C LDR X0, [X21 + 0x20]
+	0x04D5D0A0 LDRB W8, [X0 + 0x135]
+	0x04D5D0A4 TBNZ X8, 0x0, 0x4D5D0AC
+	0x04D5D0A8 BL 0x25F44FC
+	0x04D5D0AC ADD X0, X19, W22, 0x1, SXTW
+	0x04D5D0B0 MOV W1, W20
+	0x04D5D0B4 LDP X20, X19, [X31 + 0x40]
+	0x04D5D0B8 LDP X22, X21, [X31 + 0x30]
+	0x04D5D0BC LDP X24, X23, [X31 + 0x20]
+	0x04D5D0C0 LDP X26, X25, [X31 + 0x10]
+	0x04D5D0C4 LDR X30, [X31], #0x50
+	0x04D5D0C8 RET
+	0x04D5D0CC BL 0x259D0AC
+	0x04D5D0D0 STP X30, X21, [X31 - 0x20]!
+	0x04D5D0D4 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x16D1F76]
+	006 Move X21, [0x12B74F8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x12B74F8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3958], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X2, X31
+	019 Call SystemException..ctor, X0, X1
+	020 Move W8, 0x4003
+	021 NotImplemented "Instruction MOVK not yet implemented."
+	022 Move [X19+96], W8
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x04D5D0D8 ADRP X21, 0x16CD000
+	0x04D5D0DC ADRP X20, 0x1258000
+
+ISIL:
+	001 Move X4, X31
+	002 Call SystemException..ctor, X0, X1, X2
+	003 Return 
+

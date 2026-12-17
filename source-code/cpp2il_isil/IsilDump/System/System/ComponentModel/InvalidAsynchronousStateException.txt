@@ -1,0 +1,48 @@
+Type: System.ComponentModel.InvalidAsynchronousStateException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x056C3EA0 LDP X22, X21, [X31 + 0x50]
+	0x056C3EA4 LDP X24, X23, [X31 + 0x40]
+	0x056C3EA8 LDP X26, X25, [X31 + 0x30]
+
+ISIL:
+	001 Move X1, X31
+	002 Move X2, X31
+	003 Call ArgumentException..ctor, X0, X1
+	004 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x056C3EAC LDP X28, X27, [X31 + 0x20]
+	0x056C3EB0 LDP X29, X30, [X31 + 0x10]
+
+ISIL:
+	001 Move X2, X31
+	002 Call ArgumentException..ctor, X0, X1
+	003 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception innerException)
+
+Disassembly:
+	0x056C3EB4 ADD X31, X31, 0x70
+	0x056C3EB8 RET
+
+ISIL:
+	001 Move X3, X31
+	002 Call ArgumentException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x056C3EBC BL 0x259D0A4
+	0x056C3EC0 STP X30, X21, [X31 - 0x20]!
+
+ISIL:
+	001 Move X4, X31
+	002 Call ArgumentException..ctor, X0, X1, X2
+	003 Return 
+

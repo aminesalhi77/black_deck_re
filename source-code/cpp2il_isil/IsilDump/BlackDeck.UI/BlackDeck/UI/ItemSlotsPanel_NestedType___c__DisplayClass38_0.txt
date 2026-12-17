@@ -1,0 +1,221 @@
+Type: BlackDeck.UI.ItemSlotsPanel+<>c__DisplayClass38_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033047F0 MOV W4, W31
+	0x033047F4 MOV W5, W31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <UpdateSlots>b__0(BlackDeck.IConfigEquipmentLockSlot l)
+
+Disassembly:
+	0x03305E14 LDP X30, X19, [X31 + 0x10]
+	0x03305E18 MOV V2.16B, V8.16B
+	0x03305E1C LDR X2, [X8 + 0x5D8]
+	0x03305E20 LDR X1, [X8 + 0x5E0]
+	0x03305E24 LDR V8, [X31], #0x20
+	0x03305E28 BR X2
+	0x03305E2C BL 0x259D0A4
+	0x03305E30 STP X30, X21, [X31 - 0x20]!
+	0x03305E34 STP X20, X19, [X31 + 0x10]
+	0x03305E38 ADRP X21, 0x311F000
+	0x03305E3C LDRB W8, [X21 + 0x42C]
+	0x03305E40 MOV X20, X1
+	0x03305E44 MOV X19, X0
+	0x03305E48 TBNZ X8, 0x0, 0x3305E60
+	0x03305E4C ADRP X0, 0x2CB4000
+	0x03305E50 LDR X0, [X0 + 0x6F8]
+	0x03305E54 BL 0x259CE10
+	0x03305E58 MOVZ W8, 0x1
+	0x03305E5C STRB W8, [X21 + 0x42C]
+	0x03305E60 LDR X21, [X19 + 0x258]
+	0x03305E64 CBZ X21, 0x3305F08
+	0x03305E68 ADRP X10, 0x2CB4000
+	0x03305E6C LDR X8, [X21]
+	0x03305E70 LDR X10, [X10 + 0x6F8]
+	0x03305E74 LDRH W9, [X8 + 0x12E]
+	0x03305E78 LDR X1, [X10]
+	0x03305E7C CBZ X9, 0x3305EA0
+	0x03305E80 LDR X10, [X8 + 0xB0]
+	0x03305E84 ADD X10, X10, 0x8
+	0x03305E88 LDUR X11, [X10 - 0x8]
+	0x03305E8C CMP X11, X1
+	0x03305E90 B.EQ 0x3305EB0
+	0x03305E94 SUBS X9, X9, 0x1
+	0x03305E98 ADD X10, X10, 0x10
+	0x03305E9C B.NE 0x3305E88
+	0x03305EA0 MOVZ W2, 0x3
+	0x03305EA4 MOV X0, X21
+	0x03305EA8 BL 0x25F4600
+	0x03305EAC B 0x3305EC0
+	0x03305EB0 LDR W9, [X10]
+	0x03305EB4 ADD W9, W9, 0x3
+	0x03305EB8 ADD X8, X8, W9, 0x4, SXTW
+	0x03305EBC ADD X0, X8, 0x138
+	0x03305EC0 LDP X8, X1, [X0]
+	0x03305EC4 MOV X0, X21
+	0x03305EC8 BLR X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x312340F]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2CD8998]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1039], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {51}
+	018 Move X8, [X20]
+	019 Move X10, [0x2CD8998]
+	020 NotImplemented "Instruction LDRH not yet implemented."
+	021 Move X1, [X10]
+	022 Compare X9, 0
+	023 JumpIfEqual {30}
+	024 Move X10, [X8+176]
+	025 Add X10, X10, 8
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Subtract X9, X9, 1
+	029 Add X10, X10, 16
+	030 Move X0, X20
+	031 Move W2, W31
+	032 Call 0x25F8600
+	033 NotImplemented "Instruction LDRSW not yet implemented."
+	034 Add X8, X8, X9
+	035 Add X0, X8, 312
+	036 Move X8, [X0]
+	037 Move X1, [X0+8]
+	038 Move X0, X20
+	039 NotImplemented "Instruction BLR not yet implemented."
+	040 Move X8, [X19+16]
+	041 Compare X8, 0
+	042 JumpIfEqual {51}
+	043 Move W8, [X8+16]
+	044 Move X20, [X31+16]
+	045 Move X19, [X31+24]
+	046 NotImplemented "Instruction CMP not yet implemented."
+	047 NotImplemented "Instruction CSET not yet implemented."
+	048 Move X30, [X31+32]
+	049 Move X21, [X31+40]
+	050 Return X0
+	051 Call 0x25A10A4
+
+Method: System.Boolean <UpdateSlots>b__1(BlackDeck.IDataModelEquipment e)
+
+Disassembly:
+	0x03305ECC MOV X1, X20
+	0x03305ED0 MOV X2, X31
+	0x03305ED4 BL 0x4C557BC
+	0x03305ED8 TBZ X0, 0x0, 0x3305EFC
+	0x03305EDC LDR X8, [X19]
+	0x03305EE0 MOV X0, X19
+	0x03305EE4 LDP X20, X19, [X31 + 0x10]
+	0x03305EE8 MOVZ W1, 0x1
+	0x03305EEC LDR X3, [X8 + 0x458]
+	0x03305EF0 LDR X2, [X8 + 0x460]
+	0x03305EF4 LDP X30, X21, [X31], #0x20
+	0x03305EF8 BR X3
+	0x03305EFC LDP X20, X19, [X31 + 0x10]
+	0x03305F00 LDP X30, X21, [X31], #0x20
+	0x03305F04 RET
+	0x03305F08 BL 0x259D0A4
+	0x03305F0C SUB X31, X31, 0x100
+	0x03305F10 STP X29, X30, [X31 + 0xA0]
+	0x03305F14 STP X28, X27, [X31 + 0xB0]
+	0x03305F18 STP X26, X25, [X31 + 0xC0]
+	0x03305F1C STP X24, X23, [X31 + 0xD0]
+	0x03305F20 STP X22, X21, [X31 + 0xE0]
+	0x03305F24 STP X20, X19, [X31 + 0xF0]
+	0x03305F28 ADRP X20, 0x311F000
+	0x03305F2C ADRP X21, 0x2CB1000
+	0x03305F30 LDRB W8, [X20 + 0x42D]
+	0x03305F34 LDR X21, [X21 + 0xB60]
+	0x03305F38 MOV X19, X0
+	0x03305F3C TBNZ X8, 0x0, 0x330602C
+	0x03305F40 ADRP X0, 0x2CEF000
+	0x03305F44 LDR X0, [X0 + 0xD38]
+	0x03305F48 BL 0x259CE10
+	0x03305F4C ADRP X0, 0x2CEF000
+	0x03305F50 LDR X0, [X0 + 0xF18]
+	0x03305F54 BL 0x259CE10
+	0x03305F58 ADRP X0, 0x2CEF000
+	0x03305F5C LDR X0, [X0 + 0xF20]
+	0x03305F60 BL 0x259CE10
+	0x03305F64 ADRP X0, 0x2CEF000
+	0x03305F68 LDR X0, [X0 + 0xF28]
+	0x03305F6C BL 0x259CE10
+	0x03305F70 ADRP X0, 0x2CEF000
+	0x03305F74 LDR X0, [X0 + 0xF30]
+	0x03305F78 BL 0x259CE10
+	0x03305F7C ADRP X0, 0x2CD7000
+	0x03305F80 LDR X0, [X0 + 0x1D8]
+	0x03305F84 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3123410]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2CB8748]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1040], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {52}
+	018 Move X8, [X20]
+	019 Move X10, [0x2CB8748]
+	020 NotImplemented "Instruction LDRH not yet implemented."
+	021 Move X1, [X10]
+	022 Compare X9, 0
+	023 JumpIfEqual {30}
+	024 Move X10, [X8+176]
+	025 Add X10, X10, 8
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Subtract X9, X9, 1
+	029 Add X10, X10, 16
+	030 Move W2, 1
+	031 Move X0, X20
+	032 Call 0x25F8600
+	033 Move W9, [X10]
+	034 Add W9, W9, 1
+	035 Add X8, X8, W9
+	036 Add X0, X8, 312
+	037 Move X8, [X0]
+	038 Move X1, [X0+8]
+	039 Move X0, X20
+	040 NotImplemented "Instruction BLR not yet implemented."
+	041 Move X8, [X19+16]
+	042 Compare X8, 0
+	043 JumpIfEqual {52}
+	044 Move W8, [X8+16]
+	045 Move X20, [X31+16]
+	046 Move X19, [X31+24]
+	047 NotImplemented "Instruction CMP not yet implemented."
+	048 NotImplemented "Instruction CSET not yet implemented."
+	049 Move X30, [X31+32]
+	050 Move X21, [X31+40]
+	051 Return X0
+	052 Call 0x25A10A4
+

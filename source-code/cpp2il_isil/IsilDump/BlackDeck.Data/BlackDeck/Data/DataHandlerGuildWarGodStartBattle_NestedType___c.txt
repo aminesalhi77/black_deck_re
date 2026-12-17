@@ -1,0 +1,87 @@
+Type: BlackDeck.Data.DataHandlerGuildWarGodStartBattle+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x02A96000 B.CS 0x2A96020
+	0x02A96004 ADD W9, W10, 0x1
+	0x02A96008 ADD X0, X8, X10, 0x3, LSL
+	0x02A9600C STR W9, [X29 + 0x18]
+	0x02A96010 STR X21, [X0 + 0x20]!
+	0x02A96014 MOV X1, X21
+	0x02A96018 BL 0x259CDBC
+	0x02A9601C B 0x2A96038
+	0x02A96020 LDR X8, [X9 + 0x20]
+	0x02A96024 MOV X0, X29
+	0x02A96028 MOV X1, X21
+	0x02A9602C LDR X8, [X8 + 0xC0]
+	0x02A96030 LDR X2, [X8 + 0x70]
+	0x02A96034 BL 0x3A1082C
+	0x02A96038 LDR X8, [X27]
+	0x02A9603C ADRP X29, 0x3523000
+	0x02A96040 LDR X1, [X23]
+	0x02A96044 LDRH W9, [X8 + 0x12E]
+	0x02A96048 LDR X29, [X29 + 0x5B8]
+	0x02A9604C CBZ X9, 0x2A96070
+	0x02A96050 LDR X10, [X8 + 0xB0]
+	0x02A96054 ADD X10, X10, 0x8
+	0x02A96058 LDUR X11, [X10 - 0x8]
+	0x02A9605C CMP X11, X1
+	0x02A96060 B.EQ 0x2A96080
+	0x02A96064 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x398EF26]
+	005 Move X20, [0x353C028]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x353C028]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+3878], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A96068 ADD X10, X10, 0x10
+	0x02A9606C B.NE 0x2A96058
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: CodeStage.AntiCheat.ObscuredTypes.ObscuredString <HandleRequest>b__0_1(System.String c)
+
+Disassembly:
+	0x02A96070 MOVZ W2, 0x8
+	0x02A96074 MOV X0, X27
+	0x02A96078 BL 0x25F4600
+
+ISIL:
+	001 Move X0, X1
+	002 Move X1, X31
+	003 Call ObscuredString.op_Implicit, X0
+	004 Return X0
+

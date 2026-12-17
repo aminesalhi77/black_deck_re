@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.AbilityStatBuffObject
+
+Method: BlackDeck.ConfigEnums+AbilityType get_AbilityType()
+
+Disassembly:
+	0x0286CA98 LDR W8, [X31 + 0x30]
+	0x0286CA9C STR V0, [X31]
+
+ISIL:
+	001 Move W0, 24
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+AbilityStatsType get_StatsType()
+
+Disassembly:
+	0x0286CAA0 STR W8, [X31 + 0x10]
+	0x0286CAA4 CBZ X20, 0x286CB64
+
+ISIL:
+	001 Move W0, [X0+232]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0286CAA8 LDR V0, [X31]
+	0x0286CAAC LDR W8, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call AbilityBaseObject..ctor, X0
+	003 Return 
+

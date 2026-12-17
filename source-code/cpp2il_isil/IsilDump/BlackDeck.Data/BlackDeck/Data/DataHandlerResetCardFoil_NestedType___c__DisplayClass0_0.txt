@@ -1,0 +1,42 @@
+Type: BlackDeck.Data.DataHandlerResetCardFoil+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A75D58 LDR X1, [X21]
+	0x02A75D5C MOV X0, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__0(BlackDeck.Data.DataModelCard card)
+
+Disassembly:
+	0x02A75DA8 ADRP X0, 0x3558000
+	0x02A75DAC LDR X0, [X0 + 0x3B0]
+	0x02A75DB0 BL 0x259CE10
+	0x02A75DB4 ADRP X0, 0x3540000
+	0x02A75DB8 LDR X0, [X0 + 0x8E0]
+	0x02A75DBC BL 0x259CE10
+	0x02A75DC0 ADRP X0, 0x3545000
+	0x02A75DC4 LDR X0, [X0 + 0x1B0]
+	0x02A75DC8 BL 0x259CE10
+	0x02A75DCC ADRP X0, 0x3545000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move X8, [X0+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {13}
+	007 Move X0, [X1+16]
+	008 Move X1, [X8+72]
+	009 Move X2, X31
+	010 Move X30, [X31+16]
+	011 Call String.op_Equality, X0, X1
+	012 Return X0
+	013 Call 0x25A10A4
+

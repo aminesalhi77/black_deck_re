@@ -1,0 +1,284 @@
+Type: System.DateTimeResult
+
+Method: System.Void Init(System.ReadOnlySpan`1<System.Char> originalDateTimeString)
+
+Disassembly:
+	0x04E0DA2C STP V0, V0, [X29 - 0x40]
+	0x04E0DA30 STP V0, V0, [X29 - 0x60]
+	0x04E0DA34 STP V0, V0, [X29 - 0x80]
+	0x04E0DA38 STUR V0, [X29 - 0x90]
+	0x04E0DA3C STP V0, V0, [X29 - 0xC0]
+	0x04E0DA40 LDR W8, [X0 + 0xE0]
+	0x04E0DA44 CBZ W19, 0x4E0DAD0
+	0x04E0DA48 CBNZ W8, 0x4E0DA50
+	0x04E0DA4C BL 0x259CF84
+
+ISIL:
+	001 NotImplemented "Instruction MOVI not yet implemented."
+	002 Move TEMP, 0
+	003 Not TEMP
+	004 Move W8, TEMP
+	005 Move X9, 0xBFF00000
+	006 Move [X0+96], X1
+	007 Move [X0+104], X2
+	008 Move [X0], D0
+	009 Move [X0+8], W8
+	010 Move [X0+24], X9
+	011 Move [X0+32], W8
+	012 Return 
+
+Method: System.Void SetDate(System.Int32 year, System.Int32 month, System.Int32 day)
+
+Disassembly:
+	0x04E0DA50 SUB X2, X29, 0x94
+	0x04E0DA54 MOV X0, X20
+	0x04E0DA58 MOV X1, X19
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+4], W2
+	003 Move [X0+8], W3
+	004 Return 
+
+Method: System.Void SetBadFormatSpecifierFailure()
+
+Disassembly:
+	0x04E0DA5C BL 0x4E14768
+	0x04E0DA60 MOV W23, W0
+	0x04E0DA64 MOV X0, X22
+	0x04E0DA68 MOV X1, X31
+	0x04E0DA6C BL 0x4DB9344
+	0x04E0DA70 LDUR W22, [X29 - 0x94]
+	0x04E0DA74 MOVZ W8, 0xFFDF
+	0x04E0DA78 AND W10, W23, W8, 0x0
+	0x04E0DA7C CMP W10, 0x47
+	0x04E0DA80 CSET W8, EQ
+	0x04E0DA84 CMP W22, 0x1
+	0x04E0DA88 CSET W9, LT
+	0x04E0DA8C CMP W10, 0x44
+	0x04E0DA90 B.EQ 0x4E0DAE4
+	0x04E0DA94 AND W8, W8, W9, 0x0
+	0x04E0DA98 CBNZ W8, 0x4E0DAE4
+	0x04E0DA9C AND W8, W23, 0xFFFFFFDF
+	0x04E0DAA0 AND W8, W8, 0xFFFF
+	0x04E0DAA4 CMP W8, 0x58
+	0x04E0DAA8 B.NE 0x4E0DB30
+	0x04E0DAAC LDR X0, [X26]
+	0x04E0DAB0 LDR W8, [X0 + 0xE0]
+	0x04E0DAB4 CBNZ W8, 0x4E0DABC
+	0x04E0DAB8 BL 0x259CF84
+	0x04E0DABC SUB W1, W23, 0x21
+	0x04E0DAC0 MOV W0, W21
+	0x04E0DAC4 MOV W2, W22
+	0x04E0DAC8 BL 0x4E17BAC
+	0x04E0DACC B 0x4E0DB00
+	0x04E0DAD0 CBNZ W8, 0x4E0DAD8
+	0x04E0DAD4 BL 0x259CF84
+	0x04E0DAD8 MOVN W1, 0x0
+	0x04E0DADC MOV W0, W21
+	0x04E0DAE0 B 0x4E0DAFC
+	0x04E0DAE4 LDR X0, [X26]
+	0x04E0DAE8 LDR W8, [X0 + 0xE0]
+	0x04E0DAEC CBNZ W8, 0x4E0DAF4
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x16225EE]
+	008 Move X21, [0x1208828]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x1208828]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X20+1518], W8
+	018 Move X0, [X21]
+	019 Call ReadOnlySpan`1<Char>.get_Empty
+	020 Move W8, [0x16225EF]
+	021 Move X22, [0x1208DC8]
+	022 Move X21, X0
+	023 Move X20, X1
+	024 Move TEMP, X8
+	025 And TEMP, TEMP, 1
+	026 Compare TEMP, 1
+	027 JumpIfEqual {32}
+	028 Move X0, [0x1208DC8]
+	029 Call 0x25A0E10
+	030 Move W8, 1
+	031 Move [X23+1519], W8
+	032 Move W8, 5
+	033 Move [X19+64], W8
+	034 Move X8, [X22]
+	035 Move [X19+112], X21
+	036 Move [X19+120], X20
+	037 Move X22, [X31+16]
+	038 Move X21, [X31+24]
+	039 Move [X19+72], X8
+	040 Move X20, [X31+32]
+	041 Move X19, [X31+40]
+	042 Move X30, [X31+48]
+	043 Move X23, [X31+56]
+	044 Return 
+
+Method: System.Void SetBadFormatSpecifierFailure(System.ReadOnlySpan`1<System.Char> failedFormatSpecifier)
+
+Disassembly:
+	0x04E0DAF0 BL 0x259CF84
+	0x04E0DAF4 MOV W0, W21
+	0x04E0DAF8 MOV W1, W22
+	0x04E0DAFC BL 0x4E17870
+	0x04E0DB00 LDR X8, [X25 + 0x28]
+	0x04E0DB04 LDUR X9, [X29 - 0x8]
+	0x04E0DB08 CMP X8, X9
+	0x04E0DB0C B.NE 0x4E0DBFC
+	0x04E0DB10 ADD X31, X29, 0x0
+	0x04E0DB14 LDP X20, X19, [X31 + 0x50]
+	0x04E0DB18 LDP X22, X21, [X31 + 0x40]
+	0x04E0DB1C LDP X24, X23, [X31 + 0x30]
+	0x04E0DB20 LDP X26, X25, [X31 + 0x20]
+	0x04E0DB24 LDP X28, X27, [X31 + 0x10]
+	0x04E0DB28 LDP X29, X30, [X31], #0x60
+	0x04E0DB2C RET
+	0x04E0DB30 MOV X24, X0
+	0x04E0DB34 LDR X0, [X26]
+	0x04E0DB38 MOVI V0.2D, 0x0
+	0x04E0DB3C STUR V0, [X27 + 0x6A]
+	0x04E0DB40 STP V0, V0, [X29 - 0x40]
+	0x04E0DB44 STP V0, V0, [X29 - 0x60]
+	0x04E0DB48 STP V0, V0, [X29 - 0x80]
+	0x04E0DB4C STUR V0, [X29 - 0x90]
+	0x04E0DB50 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move W8, [0x16225EF]
+	008 Move X22, [0x1208DC8]
+	009 Move X19, X2
+	010 Move X21, X1
+	011 Move X20, X0
+	012 Move TEMP, X8
+	013 And TEMP, TEMP, 1
+	014 Compare TEMP, 1
+	015 JumpIfEqual {20}
+	016 Move X0, [0x1208DC8]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X23+1519], W8
+	020 Move W8, 5
+	021 Move [X20+64], W8
+	022 Move X8, [X22]
+	023 Move [X20+112], X21
+	024 Move [X20+120], X19
+	025 Move X22, [X31+16]
+	026 Move X21, [X31+24]
+	027 Move [X20+72], X8
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X30, [X31+48]
+	031 Move X23, [X31+56]
+	032 Return 
+
+Method: System.Void SetBadDateTimeFailure()
+
+Disassembly:
+	0x04E0DB54 CBNZ W8, 0x4E0DB5C
+	0x04E0DB58 BL 0x259CF84
+	0x04E0DB5C SUB X1, X29, 0x90
+	0x04E0DB60 MOV W0, W21
+	0x04E0DB64 MOV X2, X31
+	0x04E0DB68 BL 0x4E201E8
+	0x04E0DB6C ADD X8, X31, 0x0
+	0x04E0DB70 SUB X1, X8, 0x40
+	0x04E0DB74 ADD X31, X1, 0x0
+	0x04E0DB78 MOVI V0.2D, 0x0
+	0x04E0DB7C SUB X0, X29, 0xC0
+	0x04E0DB80 MOVZ W2, 0x20
+	0x04E0DB84 MOV X3, X31
+	0x04E0DB88 STP V0, V0, [X8 - 0x20]
+	0x04E0DB8C STP V0, V0, [X8 - 0x40]
+	0x04E0DB90 BL 0x4C80864
+	0x04E0DB94 LDR X0, [X26]
+	0x04E0DB98 ANDS W31, W23, 0xFFFF
+	0x04E0DB9C LDR W8, [X0 + 0xE0]
+	0x04E0DBA0 B.EQ 0x4E0DBCC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x16225F0]
+	006 Move X20, [0x120B5F8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x120B5F8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1520], W8
+	016 Move W8, 4
+	017 Move [X19+64], W8
+	018 Move X8, [X20]
+	019 Move [X19+72], X8
+	020 Move [X19+80], X31
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Move X21, [X31+40]
+	025 Return 
+
+Method: System.Void SetFailure(System.ParseFailureKind failure, System.String failureMessageID)
+
+Disassembly:
+	0x04E0DBA4 CBNZ W8, 0x4E0DBAC
+	0x04E0DBA8 BL 0x259CF84
+	0x04E0DBAC SUB X0, X29, 0xC0
+
+ISIL:
+	001 Move [X0+64], W1
+	002 Move [X0+72], X2
+	003 Move [X0+80], X31
+	004 Return 
+
+Method: System.Void SetFailure(System.ParseFailureKind failure, System.String failureMessageID, System.Object failureMessageFormatArgument)
+
+Disassembly:
+	0x04E0DBB0 SUB X1, X29, 0x90
+	0x04E0DBB4 MOV W2, W23
+	0x04E0DBB8 MOV W3, W22
+
+ISIL:
+	001 Move [X0+64], W1
+	002 Move [X0+72], X2
+	003 Move [X0+80], X3
+	004 Return 
+
+Method: System.Void SetFailure(System.ParseFailureKind failure, System.String failureMessageID, System.Object failureMessageFormatArgument, System.String failureArgumentName)
+
+Disassembly:
+	0x04E0DBBC MOV X4, X24
+	0x04E0DBC0 MOV W5, W31
+	0x04E0DBC4 BL 0x4E14AE8
+	0x04E0DBC8 B 0x4E0DBEC
+
+ISIL:
+	001 Move [X0+64], W1
+	002 Move [X0+72], X2
+	003 Move [X0+80], X3
+	004 Move [X0+88], X4
+	005 Return 
+

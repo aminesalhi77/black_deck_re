@@ -1,0 +1,108 @@
+Type: UnityEngine.Rendering.DebugUI+ColorField
+
+Method: UnityEngine.Color ValidateValue(UnityEngine.Color value)
+
+Disassembly:
+	0x058992A0 LDR X8, [X23]
+	0x058992A4 MOV X1, X21
+	0x058992A8 LDR X0, [X8 + 0xB8]
+	0x058992AC STR X21, [X0 + 0x10]!
+	0x058992B0 BL 0x259CDBC
+	0x058992B4 LDR X0, [X25]
+	0x058992B8 BL 0x259D098
+	0x058992BC LDR X4, [X24]
+	0x058992C0 MOV X1, X21
+	0x058992C4 MOV X2, X31
+	0x058992C8 MOV W3, W31
+	0x058992CC MOV X22, X0
+	0x058992D0 BL 0x3C421EC
+	0x058992D4 MOV X0, X19
+	0x058992D8 STR X22, [X0 + 0x60]!
+	0x058992DC MOV X1, X22
+	0x058992E0 BL 0x259CDBC
+	0x058992E4 LDR X0, [X23]
+	0x058992E8 LDR W8, [X0 + 0xE0]
+	0x058992EC CBNZ W8, 0x58992F8
+
+ISIL:
+	001 Move W8, [X0+96]
+	002 Move V4, V3
+	003 Compare W8, 0
+	004 JumpIfEqual {7}
+	005 Move V3, V4
+	006 Return X0
+	007 Move S5, 1
+	008 NotImplemented "Instruction FCMP not yet implemented."
+	009 Move S3, W31
+	010 NotImplemented "Instruction FMIN not yet implemented."
+	011 NotImplemented "Instruction FMIN not yet implemented."
+	012 NotImplemented "Instruction FCSEL not yet implemented."
+	013 NotImplemented "Instruction FCMP not yet implemented."
+	014 NotImplemented "Instruction FMIN not yet implemented."
+	015 NotImplemented "Instruction FCSEL not yet implemented."
+	016 NotImplemented "Instruction FCMP not yet implemented."
+	017 NotImplemented "Instruction FCSEL not yet implemented."
+	018 NotImplemented "Instruction FCMP not yet implemented."
+	019 NotImplemented "Instruction FMIN not yet implemented."
+	020 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x058992F0 BL 0x259CF84
+	0x058992F4 LDR X0, [X23]
+	0x058992F8 LDR X8, [X0 + 0xB8]
+	0x058992FC ADRP X29, 0x7B8000
+	0x05899300 ADRP X28, 0x7B8000
+	0x05899304 ADRP X27, 0x7B8000
+	0x05899308 ADRP X26, 0x7B8000
+	0x0589930C ADRP X25, 0x7B8000
+	0x05899310 ADRP X24, 0x7B8000
+	0x05899314 LDR X29, [X29 + 0x860]
+	0x05899318 LDR X28, [X28 + 0x838]
+	0x0589931C LDR X21, [X8 + 0x18]
+	0x05899320 LDR X27, [X27 + 0x828]
+	0x05899324 LDR X26, [X26 + 0x818]
+	0x05899328 LDR X25, [X25 + 0x830]
+	0x0589932C LDR X24, [X24 + 0x820]
+	0x05899330 CBNZ X21, 0x589938C
+	0x05899334 LDR W8, [X0 + 0xE0]
+	0x05899338 CBNZ W8, 0x5899344
+	0x0589933C BL 0x259CF84
+	0x05899340 LDR X0, [X23]
+	0x05899344 ADRP X9, 0x7B8000
+	0x05899348 LDR X8, [X0 + 0xB8]
+	0x0589934C LDR X9, [X9 + 0x890]
+	0x05899350 LDR X22, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xB9CA16]
+	006 Move X20, [0x7BC5C0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 Invalid "Jump target not found in method."
+	012 Move X0, [0x7BC5C0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2582], W8
+	016 Move D0, [76338152]
+	017 Move W8, 257
+	018 Move W9, 3
+	019 NotImplemented "Instruction STURH not yet implemented."
+	020 Move [X19+100], D0
+	021 Move [X19+108], W9
+	022 Move X1, [X20]
+	023 Move X0, X19
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call Field`1<Color>..ctor, X0
+	029 Return 
+

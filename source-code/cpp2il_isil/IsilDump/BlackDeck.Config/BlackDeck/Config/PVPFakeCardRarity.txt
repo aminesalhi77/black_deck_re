@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.PVPFakeCardRarity
+
+Method: BlackDeck.ConfigEnums+RarityType get_Rarity()
+
+Disassembly:
+	0x028A1D1C LDR X1, [X10 + 0xB8]
+	0x028A1D20 STR W9, [X24]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Weight()
+
+Disassembly:
+	0x028A1D24 LDR X9, [X25]
+	0x028A1D28 CBZ X9, 0x28A2688
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028A1D2C LDRSW X10, [X22]
+	0x028A1D30 LDR W11, [X9 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

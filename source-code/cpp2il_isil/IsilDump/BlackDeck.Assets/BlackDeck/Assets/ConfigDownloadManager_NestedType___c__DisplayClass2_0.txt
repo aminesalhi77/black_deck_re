@@ -1,0 +1,75 @@
+Type: BlackDeck.Assets.ConfigDownloadManager+<>c__DisplayClass2_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x027936E8 LDR X10, [X10 + 0x88]
+	0x027936EC LDR X1, [X10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetTags>b__0(BlackDeck.Assets.ConfigDownloadGroup g)
+
+Disassembly:
+	0x02794380 MOV X0, X19
+	0x02794384 MOV X1, X20
+	0x02794388 LDP X20, X19, [X31 + 0x30]
+	0x0279438C LDP X22, X21, [X31 + 0x20]
+	0x02794390 LDP X24, X23, [X31 + 0x10]
+	0x02794394 LDR X30, [X31], #0x40
+	0x02794398 BR X3
+	0x0279439C BL 0x259D0A4
+	0x027943A0 SUB X31, X31, 0x30
+	0x027943A4 STP X30, X21, [X31 + 0x10]
+	0x027943A8 STP X20, X19, [X31 + 0x20]
+	0x027943AC ADRP X21, 0x3C8B000
+	0x027943B0 LDRB W8, [X21 + 0xF40]
+	0x027943B4 MOV X19, X1
+	0x027943B8 MOV X20, X0
+	0x027943BC TBNZ X8, 0x0, 0x27943D4
+	0x027943C0 ADRP X0, 0x3828000
+	0x027943C4 LDR X0, [X0 + 0x948]
+	0x027943C8 BL 0x259CE10
+	0x027943CC MOVZ W8, 0x1
+	0x027943D0 STRB W8, [X21 + 0xF40]
+	0x027943D4 STR X31, [X31 + 0x8]
+	0x027943D8 LDR X0, [X20 + 0x18]
+	0x027943DC CBZ X0, 0x279441C
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {32}
+	006 Move W8, [X1+24]
+	007 Move X20, X1
+	008 Compare W8, 0
+	009 JumpIfEqual {11}
+	010 Move W0, W31
+	011 Move X19, X0
+	012 Move X0, [X20+40]
+	013 Move X1, X31
+	014 Call String.IsNullOrEmpty, X0
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfNotEqual {24}
+	019 Move W0, 1
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X30, [X31+32]
+	023 Return X0
+	024 Move X0, [X20+40]
+	025 Move X1, [X19+16]
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X2, X31
+	029 Move X30, [X31+32]
+	030 Call String.op_Equality, X0, X1
+	031 Return X0
+	032 Call 0x25A10A4
+

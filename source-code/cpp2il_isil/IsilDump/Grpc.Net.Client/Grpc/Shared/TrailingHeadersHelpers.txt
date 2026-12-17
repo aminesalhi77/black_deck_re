@@ -1,0 +1,20 @@
+Type: Grpc.Shared.TrailingHeadersHelpers
+
+Method: System.Net.Http.Headers.HttpHeaders TrailingHeaders(System.Net.Http.HttpResponseMessage responseMessage)
+
+Disassembly:
+	0x04BDBDCC STR X8, [X19 + 0x28]
+	0x04BDBDD0 LDR X2, [X20]
+	0x04BDBDD4 STP X31, X31, [X31 + 0x10]
+	0x04BDBDD8 BL 0x3BE6248
+	0x04BDBDDC LDR V0, [X31 + 0x1]
+
+ISIL:
+	001 Compare X0, 0
+	002 JumpIfEqual {6}
+	003 Move X1, X31
+	004 Call HttpResponseMessage.get_TrailingHeaders, X0
+	005 Return X0
+	006 Move [X31-16], X30
+	007 Call 0x25A10A4
+

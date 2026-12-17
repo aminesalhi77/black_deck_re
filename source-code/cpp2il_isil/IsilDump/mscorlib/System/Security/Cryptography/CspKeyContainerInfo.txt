@@ -1,0 +1,259 @@
+Type: System.Security.Cryptography.CspKeyContainerInfo
+
+Method: System.Void .ctor(System.Security.Cryptography.CspParameters parameters)
+
+Disassembly:
+	0x04CAE744 ADD X9, X29, X9
+	0x04CAE748 ADD X25, X9, X25
+	0x04CAE74C ADD X9, X11, X12
+	0x04CAE750 ADD X8, X9, X8
+	0x04CAE754 ADD X29, X8, X10
+	0x04CAE758 MOV X0, X25
+	0x04CAE75C ADD X23, X29, X28
+	0x04CAE760 BL 0x4CAECF4
+	0x04CAE764 MOV X28, X0
+	0x04CAE768 MOV X0, X23
+	0x04CAE76C BL 0x4CAEC88
+	0x04CAE770 ADRP X8, 0x135D000
+	0x04CAE774 LDR X8, [X8 + 0x3B0]
+	0x04CAE778 LDR X8, [X8]
+	0x04CAE77C LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Call 0x25A0DBC
+	012 Move W8, 1
+	013 Move [X20+8], W8
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Return 
+
+Method: System.Boolean get_Accessible()
+
+Disassembly:
+	0x04CB9F48 UBFM W3, W12, 0x2, 0xF
+	0x04CB9F4C SUB W17, W1, W17
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Security.AccessControl.CryptoKeySecurity get_CryptoKeySecurity()
+
+Disassembly:
+	0x04CB9F50 SUB X4, X4, 0x1
+	0x04CB9F54 BFM W3, W12, 0x12, 0x11
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Boolean get_Exportable()
+
+Disassembly:
+	0x04CB9F58 SUB W12, W17, W5
+	0x04CB9F5C CMP X4, X9
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Boolean get_HardwareDevice()
+
+Disassembly:
+	0x04CB9F60 SUB W13, W12, W13
+	0x04CB9F64 STRH W13, [X0 + 0x5C]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.String get_KeyContainerName()
+
+Disassembly:
+	0x04CB9F68 STRH W3, [X0 + 0x5A]
+	0x04CB9F6C B.CS 0x4CBA38C
+	0x04CB9F70 LDURH W12, [X15 - 0x4]
+	0x04CB9F74 AND W5, W14, W11, 0x0
+	0x04CB9F78 BIC W6, W13, W11, 0x0
+	0x04CB9F7C UBFM W17, W11, 0x1, 0xF
+	0x04CB9F80 SUB W3, W3, W5
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+32]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Security.Cryptography.KeyNumber get_KeyNumber()
+
+Disassembly:
+	0x04CB9F84 SUB X1, X4, 0x1
+	0x04CB9F88 BFM W17, W11, 0x11, 0x10
+	0x04CB9F8C SUB W11, W3, W6
+	0x04CB9F90 CMP X1, X9
+	0x04CB9F94 SUB W12, W11, W12
+	0x04CB9F98 STRH W12, [X0 + 0x5A]
+	0x04CB9F9C STRH W17, [X0 + 0x58]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move W0, [X8+40]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Boolean get_MachineKeyStore()
+
+Disassembly:
+	0x04CB9FA0 B.CS 0x4CBA394
+	0x04CB9FA4 LDURH W11, [X15 - 0x6]
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Boolean get_Protected()
+
+Disassembly:
+	0x04CB9FA8 AND W16, W13, W14, 0x0
+	0x04CB9FAC BIC W3, W12, W14, 0x0
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.String get_ProviderName()
+
+Disassembly:
+	0x04CB9FB0 SUB W16, W17, W16
+	0x04CB9FB4 ADD X4, X1, 0x3
+	0x04CB9FB8 SUB W16, W16, W3
+	0x04CB9FBC SUB X15, X15, 0x8
+	0x04CB9FC0 CMP X4, 0x2F
+	0x04CB9FC4 SUB W11, W16, W11
+	0x04CB9FC8 SUB X16, X1, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+24]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Int32 get_ProviderType()
+
+Disassembly:
+	0x04CB9FCC STRH W11, [X0 + 0x58]
+	0x04CB9FD0 B.HI 0x4CB9EEC
+	0x04CB9FD4 AND W15, W13, 0x3F
+	0x04CB9FD8 MOVZ W16, 0x2B
+	0x04CB9FDC CMP W15, W9
+	0x04CB9FE0 STR W16, [X8]
+	0x04CB9FE4 B.CS 0x4CBA404
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move W0, [X8+16]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Boolean get_RandomlyGenerated()
+
+Disassembly:
+	0x04CB9FE8 ADD X15, X10, W15, 0x1, UXTW
+	0x04CB9FEC LDRH W16, [X15 + 0x20]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_Removable()
+
+Disassembly:
+	0x04CB9FF0 AND W15, W12, 0x3F
+	0x04CB9FF4 CMP W15, W9
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.String get_UniqueKeyContainerName()
+
+Disassembly:
+	0x04CB9FF8 SUB W14, W14, W16
+	0x04CB9FFC STRH W14, [X0 + 0x5E]
+	0x04CBA000 B.CS 0x4CBA404
+	0x04CBA004 ADD X15, X10, W15, 0x1, UXTW
+	0x04CBA008 LDRH W15, [X15 + 0x20]
+	0x04CBA00C AND W16, W11, 0x3F
+	0x04CBA010 CMP W16, W9
+	0x04CBA014 SUB W15, W13, W15
+	0x04CBA018 STRH W15, [X0 + 0x5C]
+	0x04CBA01C B.CS 0x4CBA404
+	0x04CBA020 ADD X13, X10, W16, 0x1, UXTW
+	0x04CBA024 LDRH W16, [X13 + 0x20]
+	0x04CBA028 AND W13, W14, 0x3F
+	0x04CBA02C CMP W13, W9
+	0x04CBA030 SUB W12, W12, W16
+	0x04CBA034 STRH W12, [X0 + 0x5A]
+	0x04CBA038 B.CS 0x4CBA404
+	0x04CBA03C ADD X13, X10, W13, 0x1, UXTW
+	0x04CBA040 LDRH W16, [X13 + 0x20]
+	0x04CBA044 ADD X13, X10, 0x76
+	0x04CBA048 SUB W16, W11, W16
+	0x04CBA04C MOVZ W11, 0x2B
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x1774A11]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x1302C40]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+2577], W8
+	014 Move X8, [X19+16]
+	015 Compare X8, 0
+	016 JumpIfEqual {27}
+	017 Move X9, [0x1302C40]
+	018 Move X0, [X8+24]
+	019 Move X2, [X8+32]
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X3, X31
+	023 Move X1, [X9]
+	024 Move X30, [X31+32]
+	025 Call String.Concat, X0, X1, X2
+	026 Return X0
+	027 Call 0x25A10A4
+

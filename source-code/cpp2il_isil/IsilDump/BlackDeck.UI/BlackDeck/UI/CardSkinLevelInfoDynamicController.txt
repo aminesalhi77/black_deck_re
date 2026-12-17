@@ -1,0 +1,80 @@
+Type: BlackDeck.UI.CardSkinLevelInfoDynamicController
+
+Method: System.Boolean get_IsOpen()
+
+Disassembly:
+	0x03318EC8 ADRP X21, 0x3107000
+	0x03318ECC LDRB W8, [X21 + 0xB62]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_IsCurrentLevel()
+
+Disassembly:
+	0x03318ED0 CBNZ W8, 0x3318EE8
+	0x03318ED4 ADRP X0, 0x2C9E000
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: BlackDeck.IConfigCardSkinStatLevel get_StatLevelConfig()
+
+Disassembly:
+	0x03318ED8 LDR X0, [X0 + 0xB60]
+	0x03318EDC BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.Boolean isOpen, System.Boolean isCurrentLevel, BlackDeck.IConfigCardSkinStatLevel statLevelConfig)
+
+Disassembly:
+	0x03318EE0 MOVZ W8, 0x1
+	0x03318EE4 STRB W8, [X21 + 0xB62]
+	0x03318EE8 LDR X0, [X20]
+	0x03318EEC LDR W8, [X0 + 0xE0]
+	0x03318EF0 CBNZ W8, 0x3318EFC
+	0x03318EF4 BL 0x259CF84
+	0x03318EF8 LDR X0, [X20]
+	0x03318EFC LDR X8, [X0 + 0xB8]
+	0x03318F00 LDR X20, [X8 + 0x30]
+	0x03318F04 CBZ X20, 0x3318FA4
+	0x03318F08 ADRP X9, 0x2CA1000
+	0x03318F0C LDR X9, [X9 + 0x480]
+	0x03318F10 LDR X8, [X20]
+	0x03318F14 LDR X21, [X9]
+	0x03318F18 LDRH W9, [X8 + 0x12E]
+	0x03318F1C LDR X1, [X21 + 0x20]
+	0x03318F20 LDRH W2, [X21 + 0x50]
+	0x03318F24 CBZ X9, 0x3318F48
+	0x03318F28 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 And W21, W1, 1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X0
+	010 And W22, W2, 1
+	011 Call Object..ctor, X0
+	012 Move [X20+24], X19
+	013 Move X0, X20
+	014 Move X1, X19
+	015 NotImplemented "Instruction STURB not yet implemented."
+	016 Call 0x25A0DBC
+	017 NotImplemented "Instruction STURB not yet implemented."
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Return 
+

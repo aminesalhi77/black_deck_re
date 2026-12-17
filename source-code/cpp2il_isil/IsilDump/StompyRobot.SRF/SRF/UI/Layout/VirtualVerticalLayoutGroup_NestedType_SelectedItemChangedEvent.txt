@@ -1,0 +1,49 @@
+Type: SRF.UI.Layout.VirtualVerticalLayoutGroup+SelectedItemChangedEvent
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05244BC0 LDR X0, [X0 + 0x48]
+	0x05244BC4 CBZ X0, 0x5244BDC
+	0x05244BC8 LDR X8, [X0]
+	0x05244BCC LDR X2, [X8 + 0x238]
+	0x05244BD0 LDR X1, [X8 + 0x240]
+	0x05244BD4 LDR X30, [X31], #0x10
+	0x05244BD8 BR X2
+	0x05244BDC BL 0x259D0A4
+	0x05244BE0 STR X30, [X31 - 0x10]!
+	0x05244BE4 LDR X0, [X0 + 0x48]
+	0x05244BE8 CBZ X0, 0x5244C00
+	0x05244BEC LDR X8, [X0]
+	0x05244BF0 LDR X3, [X8 + 0x248]
+	0x05244BF4 LDR X2, [X8 + 0x250]
+	0x05244BF8 LDR X30, [X31], #0x10
+	0x05244BFC BR X3
+	0x05244C00 BL 0x259D0A4
+	0x05244C04 STR X30, [X31 - 0x10]!
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x11EE02E]
+	006 Move X21, [0xDF0330]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xDF0330]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+46], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call UnityEvent`1<Object>..ctor, X0
+	023 Return 
+

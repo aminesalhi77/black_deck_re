@@ -1,0 +1,254 @@
+Type: SRF.UI.SRRetinaScaler
+
+Method: System.Void Start()
+
+Disassembly:
+	0x05240F4C LDR W8, [X0 + 0xE0]
+
+ISIL:
+No ISIL was generated
+Method: System.Void ApplyScaling()
+
+Disassembly:
+	0x05240F50 CBNZ W8, 0x5240F5C
+	0x05240F54 BL 0x259CF84
+	0x05240F58 LDR X0, [X20]
+	0x05240F5C LDR X8, [X0 + 0xB8]
+	0x05240F60 LDRB W8, [X8 + 0x10]
+	0x05240F64 CBNZ W8, 0x5241030
+	0x05240F68 ADRP X8, 0xDF0000
+	0x05240F6C LDR X8, [X8 + 0x350]
+	0x05240F70 LDR X0, [X8]
+	0x05240F74 BL 0x3DAC3E0
+	0x05240F78 TBZ X0, 0x0, 0x5241030
+	0x05240F7C LDR X0, [X20]
+	0x05240F80 LDR W8, [X0 + 0xE0]
+	0x05240F84 CBNZ W8, 0x5240F8C
+	0x05240F88 BL 0x259CF84
+	0x05240F8C MOV X0, X19
+	0x05240F90 BL 0x52412F0
+	0x05240F94 TBZ X0, 0x0, 0x5241030
+	0x05240F98 ADRP X8, 0xDF0000
+	0x05240F9C LDR X8, [X8 + 0x338]
+	0x05240FA0 LDR X0, [X8]
+	0x05240FA4 BL 0x3DAC210
+	0x05240FA8 CBZ X0, 0x5241044
+	0x05240FAC LDR X20, [X0 + 0x30]
+	0x05240FB0 CBZ X20, 0x5241044
+	0x05240FB4 LDR W8, [X20 + 0x18]
+	0x05240FB8 SUBS W21, W8, 0x1
+	0x05240FBC B.MI 0x5241030
+	0x05240FC0 ADRP X23, 0xDF0000
+	0x05240FC4 ADRP X24, 0xD75000
+	0x05240FC8 ADRP X25, 0xDF0000
+	0x05240FCC LDR X23, [X23 + 0x348]
+	0x05240FD0 LDR X24, [X24 + 0xB28]
+	0x05240FD4 LDR X25, [X25 + 0x358]
+	0x05240FD8 LDR X2, [X23]
+	0x05240FDC MOV X0, X20
+	0x05240FE0 MOV W1, W21
+	0x05240FE4 BL 0x3DADB2C
+	0x05240FE8 CBZ X0, 0x5241044
+	0x05240FEC LDR X8, [X24]
+	0x05240FF0 LDR X22, [X0 + 0x18]
+	0x05240FF4 LDR W9, [X8 + 0xE0]
+	0x05240FF8 CBNZ W9, 0x5241004
+	0x05240FFC MOV X0, X8
+	0x05241000 BL 0x259CF84
+	0x05241004 MOV X0, X22
+	0x05241008 MOV X1, X19
+	0x0524100C MOV X2, X31
+	0x05241010 BL 0x4E2A040
+	0x05241014 TBZ X0, 0x0, 0x5241028
+	0x05241018 LDR X2, [X25]
+	0x0524101C MOV X0, X20
+	0x05241020 MOV W1, W21
+	0x05241024 BL 0x3DADA48
+	0x05241028 SUBS W21, W21, 0x1
+	0x0524102C B.PL 0x5240FD8
+	0x05241030 LDP X20, X19, [X31 + 0x30]
+	0x05241034 LDP X22, X21, [X31 + 0x20]
+	0x05241038 LDP X24, X23, [X31 + 0x10]
+	0x0524103C LDP X30, X25, [X31], #0x40
+	0x05241040 RET
+	0x05241044 BL 0x259D0A4
+	0x05241048 SUB X31, X31, 0x80
+	0x0524104C STR X30, [X31 + 0x40]
+	0x05241050 STP X24, X23, [X31 + 0x50]
+	0x05241054 STP X22, X21, [X31 + 0x60]
+	0x05241058 STP X20, X19, [X31 + 0x70]
+	0x0524105C ADRP X21, 0x11ED000
+	0x05241060 LDRB W8, [X21 + 0x37]
+	0x05241064 MOV X19, X1
+	0x05241068 MOV X20, X0
+	0x0524106C TBNZ X8, 0x0, 0x52410C0
+	0x05241070 ADRP X0, 0xDEF000
+	0x05241074 LDR X0, [X0 + 0x360]
+	0x05241078 BL 0x259CE10
+	0x0524107C ADRP X0, 0xDEF000
+	0x05241080 LDR X0, [X0 + 0x368]
+	0x05241084 BL 0x259CE10
+	0x05241088 ADRP X0, 0xDEF000
+	0x0524108C LDR X0, [X0 + 0x370]
+	0x05241090 BL 0x259CE10
+	0x05241094 ADRP X0, 0xDEF000
+	0x05241098 LDR X0, [X0 + 0x378]
+	0x0524109C BL 0x259CE10
+	0x052410A0 ADRP X0, 0xD75000
+	0x052410A4 LDR X0, [X0 + 0xB88]
+	0x052410A8 BL 0x259CE10
+	0x052410AC ADRP X0, 0xD74000
+	0x052410B0 LDR X0, [X0 + 0xB28]
+	0x052410B4 BL 0x259CE10
+	0x052410B8 MOVZ W8, 0x1
+	0x052410BC STRB W8, [X21 + 0x37]
+	0x052410C0 MOV X0, X20
+	0x052410C4 STP X31, X31, [X31 + 0x20]
+	0x052410C8 STR X31, [X31 + 0x30]
+	0x052410CC BL 0x52417C0
+	0x052410D0 LDR X0, [X20 + 0x38]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], D8
+	003 Move [X31+24], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x11F2007]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0xD7CA18]
+	013 Call 0x25A0E10
+	014 Move X0, [0xDB0A30]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X20+7], W8
+	018 Move X0, X31
+	019 Call Screen.get_dpi
+	020 NotImplemented "Instruction FCMP not yet implemented."
+	021 Move [X19+56], S0
+	022 Move X8, [0xD7CA18]
+	023 Move X0, X19
+	024 Move V8, V0
+	025 Move X1, [X8]
+	026 Call 0x364B674, X0
+	027 Compare X0, 0
+	028 JumpIfEqual {94}
+	029 Move [X0+32], W31
+	030 Move S0, [69679264]
+	031 Move S1, [X19+52]
+	032 Move W8, 0x42F00000
+	033 Move S2, W8
+	034 NotImplemented "Instruction FCMP not yet implemented."
+	035 NotImplemented "Instruction FCSEL not yet implemented."
+	036 NotImplemented "Instruction SCVTF not yet implemented."
+	037 NotImplemented "Instruction FDIV not yet implemented."
+	038 Add S8, S0, S0
+	039 Move X20, X0
+	040 NotImplemented "Instruction FCVT not yet implemented."
+	041 Add X0, X31, 8
+	042 Call 0x5C74340
+	043 NotImplemented "Instruction FCMP not yet implemented."
+	044 Move D1, -0.5
+	045 NotImplemented "Instruction FCMP not yet implemented."
+	046 Move D0, [X31+8]
+	047 Move S1, -1
+	048 Move D1, 0.5
+	049 NotImplemented "Instruction FCMP not yet implemented."
+	050 Move D0, [X31+8]
+	051 Move S1, 1
+	052 NotImplemented "Instruction FCVTZS not yet implemented."
+	053 NotImplemented "Instruction INVALID not yet implemented."
+	054 Add S1, S0, S1
+	055 And X31, X8, 1
+	056 NotImplemented "Instruction FCSEL not yet implemented."
+	057 Move S0, -0.5
+	058 Add S0, S8, S0
+	059 NotImplemented "Instruction FRINTP not yet implemented."
+	060 Move S0, 0.5
+	061 Add S0, S8, S0
+	062 NotImplemented "Instruction FRINTM not yet implemented."
+	063 Move S1, 0.5
+	064 Multiply S0, S0, S1
+	065 Move S1, 1
+	066 NotImplemented "Instruction FMAX not yet implemented."
+	067 Move X0, X20
+	068 Move X1, X31
+	069 Call CanvasScaler.set_scaleFactor, X0, V0
+	070 Move W8, [X19+48]
+	071 Compare W8, 0
+	072 JumpIfEqual {88}
+	073 Move X8, [0xDAFA30]
+	074 Move X0, X19
+	075 Move X1, [X8]
+	076 Call 0x364B674, X0
+	077 Compare X0, 0
+	078 JumpIfEqual {94}
+	079 Move X20, [X31+32]
+	080 Move X19, [X31+40]
+	081 Move X30, [X31+24]
+	082 Move D8, [X31+16]
+	083 Move W1, W31
+	084 Move X2, X31
+	085 Add X31, X31, 48
+	086 Call Canvas.set_pixelPerfect, X0, X1
+	087 Return 
+	088 Move X20, [X31+32]
+	089 Move X19, [X31+40]
+	090 Move X30, [X31+24]
+	091 Move D8, [X31+16]
+	092 Add X31, X31, 48
+	093 Return 
+	094 Call 0x25A10A4
+
+Method: System.Void Update()
+
+Disassembly:
+	0x052410D4 CBZ X0, 0x5241250
+	0x052410D8 ADRP X8, 0xDEF000
+	0x052410DC LDR X8, [X8 + 0x378]
+	0x052410E0 ADRP X24, 0xDEF000
+	0x052410E4 ADRP X23, 0xD74000
+	0x052410E8 ADRP X21, 0xDEF000
+	0x052410EC LDR X1, [X8]
+	0x052410F0 LDR X24, [X24 + 0x368]
+	0x052410F4 LDR X23, [X23 + 0xB28]
+	0x052410F8 LDR X21, [X21 + 0x360]
+	0x052410FC ADD X8, X31, 0x8
+	0x05241100 BL 0x3A11228
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, X31
+	005 Call Screen.get_dpi
+	006 Move S1, [X19+56]
+	007 NotImplemented "Instruction FCMP not yet implemented."
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+	011 Move X0, X19
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Call SRRetinaScaler.ApplyScaling, X0
+	015 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05241104 LDUR V0, [X31 + 0x8]
+	0x05241108 LDR X8, [X31 + 0x18]
+	0x0524110C STR V0, [X31 + 0x2]
+	0x05241110 STR X8, [X31 + 0x30]
+
+ISIL:
+	001 Move W8, 120
+	002 Move X1, X31
+	003 Move [X0+52], W8
+	004 Call MonoBehaviour..ctor, X0
+	005 Return 
+

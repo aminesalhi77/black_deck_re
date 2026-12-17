@@ -1,0 +1,52 @@
+Type: System.NUInt
+
+Method: System.Void .ctor(System.UInt32 value)
+
+Disassembly:
+	0x050B5F54 ADRP X0, 0xF71000
+	0x050B5F58 LDR X0, [X0 + 0xD58]
+	0x050B5F5C BL 0x259CE10
+
+ISIL:
+	001 Move W8, W1
+	002 Move [X0], X8
+	003 Return 
+
+Method: System.Void .ctor(System.UInt64 value)
+
+Disassembly:
+	0x050B5F60 MOVZ W8, 0x1
+	0x050B5F64 STRB W8, [X23 + 0x14C]
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.NUInt op_Explicit(System.Int32 value)
+
+Disassembly:
+	0x050B5F68 LDR W23, [X21]
+	0x050B5F6C ADD X8, X31, 0x30
+
+ISIL:
+	001 Move W0, W0
+	002 Return X0
+
+Method: System.Void* op_Explicit(System.NUInt value)
+
+Disassembly:
+	0x050B5F70 MOV X0, X21
+
+ISIL:
+	001 Return X0
+
+Method: System.NUInt op_Multiply(System.NUInt left, System.NUInt right)
+
+Disassembly:
+	0x050B5F74 BL 0x50ADF94
+	0x050B5F78 LDR X8, [X31 + 0x40]
+
+ISIL:
+	001 Multiply X0, X1, X0
+	002 Return X0
+

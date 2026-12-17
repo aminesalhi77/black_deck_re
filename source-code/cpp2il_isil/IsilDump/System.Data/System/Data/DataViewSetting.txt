@@ -1,0 +1,155 @@
+Type: System.Data.DataViewSetting
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x053361F4 BL 0x4D66034
+	0x053361F8 ADRP X8, 0xC81000
+	0x053361FC LDR X8, [X8 + 0x200]
+	0x05336200 SDIV X9, X19, X0
+	0x05336204 STR X9, [X31 + 0x230]
+	0x05336208 LDR X8, [X8]
+	0x0533620C ADD X1, X31, 0x230
+	0x05336210 MOV X0, X8
+	0x05336214 BL 0x259CF8C
+	0x05336218 B 0x53380BC
+	0x0533621C MOV X0, X23
+	0x05336220 BL 0x533A70C
+	0x05336224 ADRP X8, 0xC7F000
+	0x05336228 LDR X8, [X8 + 0x8B0]
+	0x0533622C MOV X19, X0
+	0x05336230 LDR X0, [X8]
+	0x05336234 LDR W8, [X0 + 0xE0]
+	0x05336238 CBNZ W8, 0x5336240
+	0x0533623C BL 0x259CF84
+	0x05336240 MOV X0, X22
+	0x05336244 MOV X1, X19
+	0x05336248 MOV X2, X31
+	0x0533624C BL 0x4D66518
+	0x05336250 MOV X19, X0
+	0x05336254 MOV X0, X23
+	0x05336258 BL 0x533A70C
+	0x0533625C MOV X1, X0
+	0x05336260 MOV X0, X26
+	0x05336264 MOV X2, X31
+	0x05336268 BL 0x4D66518
+	0x0533626C CBZ X0, 0x5336278
+	0x00000000 INVALID
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x10FCA2E]
+	006 Move X20, [0xC83A30]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xC83A30]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2606], W8
+	016 Move X8, [X20]
+	017 Move X0, X19
+	018 Move X8, [X8+184]
+	019 Move X1, [X8]
+	020 Move [X0+32], X1
+	021 Call 0x25A0DBC
+	022 Move X8, [X20]
+	023 Move X0, X19
+	024 Move X8, [X8+184]
+	025 Move X1, [X8]
+	026 Move [X0+40], X1
+	027 Call 0x25A0DBC
+	028 Move W8, 22
+	029 Move [X19+48], W8
+	030 Move X0, X19
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X1, X31
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Call Object..ctor, X0
+	037 Return 
+
+Method: System.Boolean get_ApplyDefaultSort()
+
+Disassembly:
+	0x05336274 CBNZ X8, 0x53383DC
+	0x05336278 ADRP X8, 0xC8C000
+
+ISIL:
+	001 Move W0, [X0+52]
+	002 Return X0
+
+Method: System.Void SetDataViewManager(System.Data.DataViewManager dataViewManager)
+
+Disassembly:
+	0x0533627C LDR X8, [X8 + 0xDB0]
+	0x05336280 MUL X9, X0, X19
+	0x05336284 STR X9, [X31 + 0x230]
+	0x05336288 LDR X8, [X8]
+	0x0533628C ADD X1, X31, 0x230
+	0x05336290 MOV X0, X8
+
+ISIL:
+	001 Add X0, X0, 16
+	002 Move X8, [X0]
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Move [X0], X1
+	005 Call 0x25A0DBC
+	006 Return 
+	007 Return 
+
+Method: System.Void SetDataTable(System.Data.DataTable table)
+
+Disassembly:
+	0x05336294 BL 0x259CF8C
+	0x05336298 B 0x53380BC
+	0x0533629C MOV X0, X23
+	0x053362A0 BL 0x533A70C
+	0x053362A4 ADRP X8, 0xC7F000
+	0x053362A8 LDR X8, [X8 + 0x8B0]
+
+ISIL:
+	001 Add X0, X0, 24
+	002 Move X8, [X0]
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Move [X0], X1
+	005 Call 0x25A0DBC
+	006 Return 
+	007 Return 
+
+Method: System.String get_RowFilter()
+
+Disassembly:
+	0x053362AC MOV X19, X0
+	0x053362B0 LDR X0, [X8]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Data.DataViewRowState get_RowStateFilter()
+
+Disassembly:
+	0x053362B4 LDR W8, [X0 + 0xE0]
+	0x053362B8 CBNZ W8, 0x53362C0
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.String get_Sort()
+
+Disassembly:
+	0x053362BC BL 0x259CF84
+	0x053362C0 MOV X0, X22
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+

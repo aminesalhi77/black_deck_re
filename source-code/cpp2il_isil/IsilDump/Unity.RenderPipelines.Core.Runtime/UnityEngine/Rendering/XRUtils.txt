@@ -1,0 +1,94 @@
+Type: UnityEngine.Rendering.XRUtils
+
+Method: System.Void DrawOcclusionMesh(UnityEngine.Rendering.CommandBuffer cmd, UnityEngine.Camera camera, System.Boolean stereoEnabled = True)
+
+Disassembly:
+	0x058D878C BL 0x259CE10
+	0x058D8790 ADRP X0, 0x77B000
+	0x058D8794 LDR X0, [X0 + 0x108]
+	0x058D8798 BL 0x259CE10
+	0x058D879C ADRP X0, 0x726000
+	0x058D87A0 LDR X0, [X0 + 0xCF8]
+	0x058D87A4 BL 0x259CE10
+	0x058D87A8 ADRP X0, 0x77B000
+	0x058D87AC LDR X0, [X0 + 0xE8]
+	0x058D87B0 BL 0x259CE10
+	0x058D87B4 ADRP X0, 0x726000
+	0x058D87B8 LDR X0, [X0 + 0xD00]
+	0x058D87BC BL 0x259CE10
+	0x058D87C0 MOVZ W8, 0x1
+	0x058D87C4 STRB W8, [X23 + 0xCBE]
+	0x058D87C8 MOV X0, X19
+	0x058D87CC STP X31, X31, [X31 + 0x30]
+	0x058D87D0 STR X31, [X31 + 0x40]
+	0x058D87D4 STP X31, X31, [X31 + 0x20]
+	0x058D87D8 BL 0x58DC758
+	0x058D87DC MOVZ W8, 0x1
+	0x058D87E0 STRB W8, [X19 + 0x20]
+	0x058D87E4 LDR X0, [X22]
+	0x058D87E8 BL 0x259D098
+	0x058D87EC LDR X1, [X20]
+	0x058D87F0 MOV X20, X0
+	0x058D87F4 BL 0x3993920
+	0x058D87F8 CBZ X21, 0x58D8AC0
+	0x058D87FC ADRP X8, 0x726000
+	0x058D8800 LDR X8, [X8 + 0x498]
+	0x058D8804 ADRP X27, 0x726000
+	0x058D8808 ADRP X25, 0x726000
+	0x058D880C ADRP X26, 0x779000
+	0x058D8810 ADRP X28, 0x726000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move X0, X31
+	007 Move W21, W2
+	008 Move X20, X1
+	009 Call XRGraphics.get_enabled
+	010 Move TEMP, X0
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfNotEqual {47}
+	014 Compare X20, 0
+	015 JumpIfEqual {52}
+	016 Move X0, X20
+	017 Move X1, X31
+	018 Call Camera.get_stereoEnabled, X0
+	019 Move TEMP, X0
+	020 And TEMP, TEMP, 1
+	021 Compare TEMP, 1
+	022 JumpIfNotEqual {47}
+	023 Move TEMP, X21
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfNotEqual {47}
+	027 Move X0, X20
+	028 Move X1, X31
+	029 Call Camera.get_pixelWidth, X0
+	030 Move W21, W0
+	031 Move X0, X20
+	032 Move X1, X31
+	033 Call Camera.get_pixelHeight, X0
+	034 Compare X19, 0
+	035 JumpIfEqual {52}
+	036 Move W2, W21
+	037 NotImplemented "Instruction BFM not yet implemented."
+	038 Move X0, X19
+	039 Move X20, [X31+16]
+	040 Move X19, [X31+24]
+	041 Move X1, X31
+	042 Move X3, X31
+	043 Move X30, [X31+32]
+	044 Move X21, [X31+40]
+	045 Call CommandBuffer.DrawOcclusionMesh, X0, X1
+	046 Return 
+	047 Move X20, [X31+16]
+	048 Move X19, [X31+24]
+	049 Move X30, [X31+32]
+	050 Move X21, [X31+40]
+	051 Return 
+	052 Call 0x25A10A4
+

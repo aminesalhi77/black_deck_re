@@ -1,0 +1,108 @@
+Type: UnityEngine.Rendering.NoInterpClampedIntParameter
+
+Method: System.Int32 get_value()
+
+Disassembly:
+	0x058DE168 BL 0x588F408
+	0x058DE16C LDR X0, [X21]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_value(System.Int32 value)
+
+Disassembly:
+	0x058DE170 LDR W8, [X0 + 0xE0]
+	0x058DE174 CBNZ W8, 0x58DE17C
+	0x058DE178 BL 0x259CF84
+	0x058DE17C MOV X0, X31
+	0x058DE180 BL 0x5886958
+	0x058DE184 CBZ X0, 0x58DE200
+	0x058DE188 MOVZ W1, 0x6
+
+ISIL:
+	001 Move W9, [X0+24]
+	002 Move W8, [X0+28]
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSEL not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSEL not yet implemented."
+	007 Move [X0+20], W8
+	008 Return 
+
+Method: System.Void .ctor(System.Int32 value, System.Int32 min, System.Int32 max, System.Boolean overrideState = False)
+
+Disassembly:
+	0x058DE18C MOV X2, X31
+	0x058DE190 BL 0x588E51C
+	0x058DE194 FCMP S0, 0x0
+	0x058DE198 B.EQ 0x58DE1A4
+	0x058DE19C MOV X0, X19
+	0x058DE1A0 BL 0x58DFB6C
+	0x058DE1A4 LDR X0, [X21]
+	0x058DE1A8 LDR W8, [X0 + 0xE0]
+	0x058DE1AC CBNZ W8, 0x58DE1B4
+	0x058DE1B0 BL 0x259CF84
+	0x058DE1B4 MOV X0, X31
+	0x058DE1B8 BL 0x5886958
+	0x058DE1BC CBZ X0, 0x58DE200
+	0x058DE1C0 MOVZ W1, 0x5
+	0x058DE1C4 MOV X2, X31
+	0x058DE1C8 BL 0x588E51C
+	0x058DE1CC FCMP S0, 0x0
+	0x058DE1D0 B.EQ 0x58DE1E8
+	0x058DE1D4 MOV X0, X19
+	0x058DE1D8 B.PL 0x58DE1F4
+	0x058DE1DC LDP X20, X19, [X31 + 0x10]
+	0x058DE1E0 LDP X30, X21, [X31], #0x20
+	0x058DE1E4 B 0x58DF8F0
+	0x058DE1E8 LDP X20, X19, [X31 + 0x10]
+	0x058DE1EC LDP X30, X21, [X31], #0x20
+	0x058DE1F0 RET
+	0x058DE1F4 LDP X20, X19, [X31 + 0x10]
+	0x058DE1F8 LDP X30, X21, [X31], #0x20
+	0x058DE1FC B 0x58DF9B4
+	0x058DE200 BL 0x259D0A4
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W8, [0xB57C89]
+	010 Move X25, [0x779220]
+	011 Move W22, W4
+	012 Move W19, W3
+	013 Move W20, W2
+	014 Move W23, W1
+	015 Move X21, X0
+	016 Move TEMP, X8
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfEqual {24}
+	020 Move X0, [0x779220]
+	021 Call 0x25A0E10
+	022 Move W8, 1
+	023 Move [X24+3209], W8
+	024 Move X3, [X25]
+	025 And W2, W22, 1
+	026 Move X0, X21
+	027 Move W1, W23
+	028 Call VolumeParameter`1<Int32>..ctor, X0, X1, X2
+	029 Move [X21+24], W20
+	030 Move [X21+28], W19
+	031 Move X20, [X31+48]
+	032 Move X19, [X31+56]
+	033 Move X22, [X31+32]
+	034 Move X21, [X31+40]
+	035 Move X24, [X31+16]
+	036 Move X23, [X31+24]
+	037 Move X30, [X31+64]
+	038 Move X25, [X31+72]
+	039 Return 
+

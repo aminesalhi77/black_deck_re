@@ -1,0 +1,64 @@
+Type: System.Net.TimerThread+Queue
+
+Method: System.Void .ctor(System.Int32 durationMilliseconds)
+
+Disassembly:
+	0x055E41AC MOV X0, X19
+	0x055E41B0 MOV X2, X31
+	0x055E41B4 BL 0x4E0F280
+	0x055E41B8 LDR X1, [X21]
+	0x055E41BC MOV X2, X0
+	0x055E41C0 MOV X0, X20
+	0x055E41C4 MOV X3, X31
+	0x055E41C8 BL 0x4C6259C
+	0x055E41CC MOV X20, X0
+	0x055E41D0 LDR X1, [X22]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Int32 get_Duration()
+
+Disassembly:
+	0x055E41D4 MOV X0, X20
+	0x055E41D8 MOV X2, X31
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Net.TimerThread+Timer CreateTimer()
+
+Disassembly:
+	0x055E41DC BL 0x4C557BC
+	0x055E41E0 ANDS W31, W0, 0x1
+	0x055E41E4 CSEL X0, X31, X20, NE
+	0x055E41E8 LDP X20, X19, [X31 + 0x40]
+	0x055E41EC LDP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X1, X31
+	003 Move X2, X31
+	004 Move X4, [X8+376]
+	005 Move X3, [X8+384]
+	006 CallNoReturn X4
+
+Method: System.Net.TimerThread+Timer CreateTimer(System.Net.TimerThread+Callback callback, System.Object context)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated

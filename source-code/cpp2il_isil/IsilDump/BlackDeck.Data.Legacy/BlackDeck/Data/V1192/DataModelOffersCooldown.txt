@@ -1,0 +1,72 @@
+Type: BlackDeck.Data.V1192.DataModelOffersCooldown
+
+Method: System.Int64 get_unlocks()
+
+Disassembly:
+	0x028F147C CBNZ W8, 0x28F1494
+	0x028F1480 ADRP X0, 0x36CB000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_unlocks(System.Int64 value)
+
+Disassembly:
+	0x028F1484 LDR X0, [X0 + 0x5F8]
+	0x028F1488 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028F148C MOVZ W8, 0x1
+	0x028F1490 STRB W8, [X20 + 0xF34]
+	0x028F1494 LDR X19, [X19 + 0x8]
+	0x028F1498 CBZ X19, 0x28F1500
+	0x028F149C ADRP X10, 0x36CB000
+	0x028F14A0 LDR X8, [X19]
+	0x028F14A4 LDR X10, [X10 + 0x5F8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Object..ctor, X0
+	006 Move [X19+16], X31
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Return 
+
+Method: System.Void .ctor(System.Int64 rawTicks)
+
+Disassembly:
+	0x028ED690 ADRP X0, 0x36D7000
+	0x028ED694 LDR X0, [X0 + 0xE50]
+	0x028ED698 BL 0x259CE10
+	0x028ED69C ADRP X0, 0x36D7000
+	0x028ED6A0 LDR X0, [X0 + 0xC08]
+	0x028ED6A4 BL 0x259CE10
+	0x028ED6A8 ADRP X0, 0x36D7000
+	0x028ED6AC LDR X0, [X0 + 0xE48]
+	0x028ED6B0 BL 0x259CE10
+	0x028ED6B4 ADRP X0, 0x36D3000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

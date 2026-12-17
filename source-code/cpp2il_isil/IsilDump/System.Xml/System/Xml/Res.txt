@@ -1,0 +1,26 @@
+Type: System.Xml.Res
+
+Method: System.String GetString(System.String name)
+
+Disassembly:
+	0x05548508 STRB W8, [X22 + 0xA29]
+
+ISIL:
+	001 Return X0
+
+Method: System.String GetString(System.String name, System.Object[] args)
+
+Disassembly:
+	0x05546138 STP X30, X21, [X31 - 0x20]!
+	0x0554613C STP X20, X19, [X31 + 0x10]
+	0x05546140 ADRP X21, 0xEE9000
+	0x05546144 ADRP X20, 0xA6F000
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {6}
+	003 Move X2, X31
+	004 Call SR.GetString, X0, X1
+	005 Return X0
+	006 Return X0
+

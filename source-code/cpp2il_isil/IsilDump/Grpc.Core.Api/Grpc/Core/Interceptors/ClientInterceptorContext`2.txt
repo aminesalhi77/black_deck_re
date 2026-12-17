@@ -1,0 +1,99 @@
+Type: Grpc.Core.Interceptors.ClientInterceptorContext`2
+
+Method: System.Void .ctor(Grpc.Core.Method`2<TRequest, TResponse> method, System.String host, Grpc.Core.CallOptions options)
+
+Disassembly:
+	0x043F8918 ADD X0, X8, 0x138
+	0x043F891C LDP X4, X3, [X0]
+	0x043F8920 MOV X0, X21
+	0x043F8924 MOV X1, X20
+	0x043F8928 MOV W2, W19
+	0x043F892C LDP X20, X19, [X31 + 0x20]
+	0x043F8930 LDP X22, X21, [X31 + 0x10]
+	0x043F8934 LDP X30, X23, [X31], #0x30
+	0x043F8938 BR X4
+	0x043F893C BL 0x259D0A4
+	0x043F8940 STP X30, X21, [X31 - 0x20]!
+	0x043F8944 STP X20, X19, [X31 + 0x10]
+	0x043F8948 ADRP X19, 0x2030000
+	0x043F894C LDRB W8, [X19 + 0x7BE]
+	0x043F8950 MOV X20, X1
+	0x043F8954 MOV X21, X0
+	0x043F8958 TBNZ X8, 0x0, 0x43F8970
+	0x043F895C ADRP X0, 0x1BC3000
+	0x043F8960 LDR X0, [X0 + 0x940]
+	0x043F8964 BL 0x259CE10
+	0x043F8968 MOVZ W8, 0x1
+	0x043F896C STRB W8, [X19 + 0x7BE]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X3
+	006 Move X20, X2
+	007 Move X21, X0
+	008 Move [X0], X1
+	009 Call 0x25A0DBC
+	010 Move [X21+8], X20
+	011 Move X0, X21
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move V0, [X19+32]
+	015 Move V1, [X19+48]
+	016 Move V2, [X19]
+	017 Move V3, [X19+16]
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Add X0, X21, 8
+	021 Move [X21+56], V1
+	022 Move [X21+40], V0
+	023 Move [X21+24], V3
+	024 Move [X21+8], V2
+	025 Move X1, X31
+	026 Move X30, [X31+32]
+	027 Move X21, [X31+40]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: Grpc.Core.Method`2<TRequest, TResponse> get_Method()
+
+Disassembly:
+	0x043F8970 LDR X19, [X21 + 0x18]
+	0x043F8974 CBZ X19, 0x43F89D0
+
+ISIL:
+	001 Move X0, [X0]
+	002 Return X0
+
+Method: System.String get_Host()
+
+Disassembly:
+	0x043F8978 LDR X8, [X20 + 0x20]
+	0x043F897C LDR X8, [X8 + 0xC0]
+
+ISIL:
+	001 Move X0, [X0+8]
+	002 Return X0
+
+Method: Grpc.Core.CallOptions get_Options()
+
+Disassembly:
+	0x043F8980 LDR X1, [X8 + 0x8]
+	0x043F8984 LDRB W8, [X1 + 0x135]
+	0x043F8988 TBNZ X8, 0x0, 0x43F8998
+	0x043F898C MOV X0, X1
+	0x043F8990 BL 0x25F44FC
+
+ISIL:
+	001 Move V1, [X0+48]
+	002 Move V0, [X0+64]
+	003 Move V3, [X0+16]
+	004 Move V2, [X0+32]
+	005 Move [X8+32], V1
+	006 Move [X8+40], V0
+	007 Move [X8], V3
+	008 Move [X8+8], V2
+	009 Return X0
+

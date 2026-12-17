@@ -1,0 +1,244 @@
+Type: BlackDeck.UI.GuildWarChampionsPopUpDynamicController
+
+Method: BlackDeck.NetworkGuildWarChampion get_Champion()
+
+Disassembly:
+	0x03014C38 LDR X8, [X25]
+	0x03014C3C ADRP X10, 0x2FD6000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Champion(BlackDeck.NetworkGuildWarChampion value)
+
+Disassembly:
+	0x03014C40 LDR X1, [X28]
+	0x03014C44 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_IsPlanningState()
+
+Disassembly:
+	0x03014C48 LDR X10, [X10 + 0x548]
+	0x03014C4C LDR X26, [X10]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_IsPlanningState(System.Boolean value)
+
+Disassembly:
+	0x03014C50 CBZ X9, 0x3014C74
+	0x03014C54 LDR X10, [X8 + 0xB0]
+	0x03014C58 ADD X10, X10, 0x8
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Boolean get_IsSelectable()
+
+Disassembly:
+	0x03014C5C LDUR X11, [X10 - 0x8]
+	0x03014C60 CMP X11, X1
+
+ISIL:
+	001 Move W0, [X0+25]
+	002 Return X0
+
+Method: System.Void set_IsSelectable(System.Boolean value)
+
+Disassembly:
+	0x03014C64 B.EQ 0x3014C84
+	0x03014C68 SUBS X9, X9, 0x1
+	0x03014C6C ADD X10, X10, 0x10
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+25], W8
+	003 Return 
+
+Method: System.Boolean get_IsSelectDisabled()
+
+Disassembly:
+	0x03014C70 B.NE 0x3014C5C
+	0x03014C74 MOVZ W2, 0x5
+
+ISIL:
+	001 Move W0, [X0+26]
+	002 Return X0
+
+Method: System.Void set_IsSelectDisabled(System.Boolean value)
+
+Disassembly:
+	0x03014C78 MOV X0, X25
+	0x03014C7C BL 0x25F4600
+	0x03014C80 B 0x3014C94
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+26], W8
+	003 Return 
+
+Method: System.Action`1<BlackDeck.NetworkGuildWarChampion> get_OnSelected()
+
+Disassembly:
+	0x03014C84 LDR W9, [X10]
+	0x03014C88 ADD W9, W9, 0x5
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Action`1<BlackDeck.NetworkGuildWarChampion> get_OnDeselected()
+
+Disassembly:
+	0x03014C8C ADD X8, X8, W9, 0x4, SXTW
+	0x03014C90 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.NetworkGuildWarChampion champion, System.Boolean isPlanningState, System.Boolean isSelectable, System.Boolean isSelectDisabled, System.Action`1<BlackDeck.NetworkGuildWarChampion> onSelected, System.Action`1<BlackDeck.NetworkGuildWarChampion> onDeselected)
+
+Disassembly:
+	0x03014C94 LDP X8, X2, [X0]
+	0x03014C98 MOV X0, X25
+	0x03014C9C MOV X1, X26
+	0x03014CA0 BLR X8
+	0x03014CA4 B 0x3014E58
+	0x03014CA8 LDR W9, [X10]
+	0x03014CAC ADD W9, W9, 0x2
+	0x03014CB0 ADD X8, X8, W9, 0x4, SXTW
+	0x03014CB4 ADD X0, X8, 0x138
+	0x03014CB8 LDP X8, X1, [X0]
+	0x03014CBC MOV X0, X23
+	0x03014CC0 BLR X8
+	0x03014CC4 LDR X8, [X23]
+	0x03014CC8 LDR X1, [X29]
+	0x03014CCC MOV W25, W0
+	0x03014CD0 LDRH W9, [X8 + 0x12E]
+	0x03014CD4 CBZ X9, 0x3014CF8
+	0x03014CD8 LDR X10, [X8 + 0xB0]
+	0x03014CDC ADD X10, X10, 0x8
+	0x03014CE0 LDUR X11, [X10 - 0x8]
+	0x03014CE4 CMP X11, X1
+	0x03014CE8 B.EQ 0x3014D08
+	0x03014CEC SUBS X9, X9, 0x1
+	0x03014CF0 ADD X10, X10, 0x10
+	0x03014CF4 B.NE 0x3014CE0
+	0x03014CF8 MOVZ W2, 0x3
+	0x03014CFC MOV X0, X23
+	0x03014D00 BL 0x25F4600
+	0x03014D04 B 0x3014D18
+	0x03014D08 LDR W9, [X10]
+	0x03014D0C ADD W9, W9, 0x3
+	0x03014D10 ADD X8, X8, W9, 0x4, SXTW
+	0x03014D14 ADD X0, X8, 0x138
+	0x03014D18 LDP X8, X1, [X0]
+	0x03014D1C MOV X0, X23
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move X24, X1
+	010 Move X1, X31
+	011 Move X19, X6
+	012 Move X20, X5
+	013 Move W21, W4
+	014 Move W22, W3
+	015 Move W23, W2
+	016 Move X25, X0
+	017 Call Object..ctor, X0
+	018 Move X0, X25
+	019 Move [X0+16], X24
+	020 Move X1, X24
+	021 Call 0x25A0DBC
+	022 And W8, W23, 1
+	023 And W9, W22, 1
+	024 And W10, W21, 1
+	025 Move X0, X25
+	026 Move [X25+24], W8
+	027 Move [X25+25], W9
+	028 Move [X25+26], W10
+	029 Move [X0+32], X20
+	030 Move X1, X20
+	031 Call 0x25A0DBC
+	032 Move [X25+40], X19
+	033 Move X1, X19
+	034 Move X20, [X31+48]
+	035 Move X19, [X31+56]
+	036 Move X22, [X31+32]
+	037 Move X21, [X31+40]
+	038 Move X24, [X31+16]
+	039 Move X23, [X31+24]
+	040 Move X0, X25
+	041 Move X30, [X31+64]
+	042 Move X25, [X31+72]
+	043 Call 0x25A0DBC
+	044 Return 
+
+Method: System.Void UpdateController(BlackDeck.NetworkGuildWarChampion champion, System.Boolean isPlanningState, System.Boolean isSelectable, System.Boolean isSelectDisabled)
+
+Disassembly:
+	0x03014D20 BLR X8
+	0x03014D24 LDR X8, [X23]
+	0x03014D28 LDR X1, [X29]
+	0x03014D2C MOV W26, W0
+	0x03014D30 LDRH W9, [X8 + 0x12E]
+	0x03014D34 CBZ X9, 0x3014D58
+	0x03014D38 LDR X10, [X8 + 0xB0]
+	0x03014D3C ADD X10, X10, 0x8
+	0x03014D40 LDUR X11, [X10 - 0x8]
+	0x03014D44 CMP X11, X1
+	0x03014D48 B.EQ 0x3014D68
+	0x03014D4C SUBS X9, X9, 0x1
+	0x03014D50 ADD X10, X10, 0x10
+	0x03014D54 B.NE 0x3014D40
+	0x03014D58 MOVZ W2, 0x2
+	0x03014D5C MOV X0, X23
+	0x03014D60 BL 0x25F4600
+	0x03014D64 B 0x3014D78
+	0x03014D68 LDR W9, [X10]
+	0x03014D6C ADD W9, W9, 0x2
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X22, X0
+	007 Move [X22+16], X1
+	008 Move X0, X22
+	009 Move W19, W4
+	010 Move W20, W3
+	011 Move W21, W2
+	012 Call 0x25A0DBC
+	013 And W8, W21, 1
+	014 And W9, W20, 1
+	015 And W10, W19, 1
+	016 Move [X22+8], W8
+	017 Move [X22+9], W9
+	018 Move [X22+10], W10
+	019 Move X20, [X31+32]
+	020 Move X19, [X31+40]
+	021 Move X22, [X31+16]
+	022 Move X21, [X31+24]
+	023 Move X30, [X31+48]
+	024 Return 
+

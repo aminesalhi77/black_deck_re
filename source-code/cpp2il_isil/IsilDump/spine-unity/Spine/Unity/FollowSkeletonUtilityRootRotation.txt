@@ -1,0 +1,417 @@
+Type: Spine.Unity.FollowSkeletonUtilityRootRotation
+
+Method: System.Void Start()
+
+Disassembly:
+	0x05206C20 MOV X0, X20
+	0x05206C24 BLR X8
+	0x05206C28 CBZ X0, 0x5206D18
+	0x05206C2C LDR X8, [X0]
+	0x05206C30 LDR X1, [X26]
+	0x05206C34 LDRB W10, [X8 + 0x130]
+	0x05206C38 LDRB W9, [X1 + 0x130]
+	0x05206C3C CMP W10, W9
+	0x05206C40 B.CC 0x5206D24
+	0x05206C44 LDR X8, [X8 + 0xC8]
+	0x05206C48 ADD X8, X8, X9, 0x3, LSL
+	0x05206C4C LDUR X8, [X8 - 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Component.get_transform, X0
+	006 Compare X0, 0
+	007 JumpIfEqual {16}
+	008 Move X1, X31
+	009 Call Transform.get_localEulerAngles, X0
+	010 Move [X19+40], S0
+	011 Move [X19+48], S1
+	012 Move [X19+48], S2
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Return 
+	016 Call 0x25A10A4
+
+Method: System.Void FixedUpdate()
+
+Disassembly:
+	0x05206C50 CMP X8, X1
+	0x05206C54 B.NE 0x5206D24
+	0x05206C58 LDR X8, [X0 + 0x28]
+	0x05206C5C CBZ X8, 0x5206D18
+	0x05206C60 LDR X20, [X8 + 0x38]
+	0x05206C64 CBZ X20, 0x5206C94
+	0x05206C68 LDR X8, [X20]
+	0x05206C6C LDR X1, [X27]
+	0x05206C70 LDRB W10, [X8 + 0x130]
+	0x05206C74 LDRB W9, [X1 + 0x130]
+	0x05206C78 CMP W10, W9
+	0x05206C7C B.CC 0x5206D20
+	0x05206C80 LDR X8, [X8 + 0xC8]
+	0x05206C84 ADD X8, X8, X9, 0x3, LSL
+	0x05206C88 LDUR X8, [X8 - 0x8]
+	0x05206C8C CMP X8, X1
+	0x05206C90 B.NE 0x5206D20
+	0x05206C94 LDR X0, [X28]
+	0x05206C98 LDR W8, [X0 + 0xE0]
+	0x05206C9C CBNZ W8, 0x5206CA4
+	0x05206CA0 BL 0x259CF84
+	0x05206CA4 MOV X0, X19
+	0x05206CA8 MOV X1, X20
+	0x05206CAC MOV X2, X31
+	0x05206CB0 BL 0x59D7DBC
+	0x05206CB4 TBZ X0, 0x0, 0x5206CE0
+	0x05206CB8 LDR X0, [X28]
+	0x05206CBC LDR W8, [X0 + 0xE0]
+	0x05206CC0 CBNZ W8, 0x5206CC8
+	0x05206CC4 BL 0x259CF84
+	0x05206CC8 MOV X0, X19
+	0x05206CCC MOV X1, X31
+	0x05206CD0 MOV X2, X31
+	0x05206CD4 BL 0x59D7DBC
+	0x05206CD8 MOV X19, X20
+	0x05206CDC TBNZ X0, 0x0, 0x5206CF8
+	0x05206CE0 ADD W24, W24, 0x1
+	0x05206CE4 CMP W24, W22
+	0x05206CE8 CSET W29, LT
+	0x05206CEC B.NE 0x5206AC4
+	0x05206CF0 B 0x5206CF8
+	0x05206CF4 MOV W29, W31
+	0x05206CF8 LDP X20, X19, [X31 + 0x50]
+	0x05206CFC LDP X22, X21, [X31 + 0x40]
+	0x05206D00 LDP X24, X23, [X31 + 0x30]
+	0x05206D04 LDP X26, X25, [X31 + 0x20]
+	0x05206D08 LDP X28, X27, [X31 + 0x10]
+	0x05206D0C AND W0, W29, 0x1
+	0x05206D10 LDP X29, X30, [X31], #0x60
+	0x05206D14 RET
+	0x05206D18 BL 0x259D0A4
+	0x05206D1C BL 0x259D0AC
+	0x05206D20 MOV X0, X20
+	0x05206D24 BL 0x259D440
+	0x05206D28 STP D11, D10, [X31 - 0x60]!
+	0x05206D2C STP D9, D8, [X31 + 0x10]
+	0x05206D30 STP X30, X25, [X31 + 0x20]
+	0x05206D34 STP X24, X23, [X31 + 0x30]
+
+ISIL:
+	001 Move [X31-48], D9
+	002 Move [X31-40], D8
+	003 Move [X31+16], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call Component.get_transform, X0
+	009 Move X8, [X19+32]
+	010 Compare X8, 0
+	011 JumpIfEqual {66}
+	012 Move X20, X0
+	013 Move X0, X8
+	014 Move X1, X31
+	015 Call Transform.get_rotation, X0
+	016 Compare X20, 0
+	017 JumpIfEqual {66}
+	018 Move X0, X20
+	019 Move X1, X31
+	020 Call Transform.set_rotation, X0, X1
+	021 Move X0, X19
+	022 Move X1, X31
+	023 Call Component.get_transform, X0
+	024 Compare X0, 0
+	025 JumpIfEqual {66}
+	026 Move X1, X31
+	027 Call Transform.get_localEulerAngles, X0
+	028 Move S9, [X19+44]
+	029 Move X0, X19
+	030 Move X1, X31
+	031 Move V8, V1
+	032 Call Component.get_transform, X0
+	033 Compare X0, 0
+	034 JumpIfEqual {66}
+	035 Move X1, X31
+	036 NotImplemented "Instruction FABD not yet implemented."
+	037 Call Transform.get_localEulerAngles, X0
+	038 Move S1, [X19+40]
+	039 Move W8, 0x42C80000
+	040 Move S2, W8
+	041 NotImplemented "Instruction FCMP not yet implemented."
+	042 NotImplemented "Instruction FABD not yet implemented."
+	043 Move X0, X19
+	044 Call FollowSkeletonUtilityRootRotation.CompensatePositionToYRotation, X0
+	045 Move W8, 0x42C80000
+	046 Move S0, W8
+	047 NotImplemented "Instruction FCMP not yet implemented."
+	048 Move X0, X19
+	049 Call FollowSkeletonUtilityRootRotation.CompensatePositionToXRotation, X0
+	050 Move X0, X19
+	051 Move X1, X31
+	052 Call Component.get_transform, X0
+	053 Compare X0, 0
+	054 JumpIfEqual {66}
+	055 Move X1, X31
+	056 Call Transform.get_localEulerAngles, X0
+	057 Move [X19+40], S0
+	058 Move [X19+48], S1
+	059 Move [X19+48], S2
+	060 Move X20, [X31+32]
+	061 Move X19, [X31+40]
+	062 Move X30, [X31+16]
+	063 Move D9, [X31+48]
+	064 Move D8, [X31+56]
+	065 Return 
+	066 Call 0x25A10A4
+
+Method: System.Void CompensatePositionToYRotation()
+
+Disassembly:
+	0x05206D38 STP X22, X21, [X31 + 0x40]
+	0x05206D3C STP X20, X19, [X31 + 0x50]
+	0x05206D40 ADRP X21, 0x1227000
+	0x05206D44 LDRB W8, [X21 + 0xDD6]
+	0x05206D48 MOV W19, W1
+	0x05206D4C MOV V8.16B, V3.16B
+	0x05206D50 MOV V9.16B, V2.16B
+	0x05206D54 MOV V10.16B, V1.16B
+	0x05206D58 MOV V11.16B, V0.16B
+	0x05206D5C MOV X20, X0
+	0x05206D60 TBNZ X8, 0x0, 0x5206D90
+	0x05206D64 ADRP X0, 0xE28000
+	0x05206D68 LDR X0, [X0 + 0x508]
+	0x05206D6C BL 0x259CE10
+	0x05206D70 ADRP X0, 0xE28000
+	0x05206D74 LDR X0, [X0 + 0x580]
+	0x05206D78 BL 0x259CE10
+	0x05206D7C ADRP X0, 0xE28000
+	0x05206D80 LDR X0, [X0 + 0x530]
+	0x05206D84 BL 0x259CE10
+	0x05206D88 MOVZ W8, 0x1
+	0x05206D8C STRB W8, [X21 + 0xDD6]
+	0x05206D90 LDR X8, [X20 + 0x20]
+	0x05206D94 CBZ X8, 0x5206EE8
+	0x05206D98 MOV X21, X20
+	0x05206D9C LDR W23, [X8 + 0x18]
+	0x05206DA0 LDR X8, [X21 + 0x88]!
+	0x05206DA4 CBNZ X8, 0x5206E08
+	0x05206DA8 ADRP X24, 0xE28000
+	0x05206DAC LDR X24, [X24 + 0x530]
+	0x05206DB0 LDR X0, [X24]
+	0x05206DB4 BL 0x259D098
+	0x05206DB8 ADRP X25, 0xE28000
+	0x05206DBC LDR X25, [X25 + 0x580]
+	0x05206DC0 MOV X22, X0
+	0x05206DC4 LDR X1, [X25]
+	0x05206DC8 BL 0x4908FD8
+	0x05206DCC MOV X0, X21
+	0x05206DD0 MOV X1, X22
+	0x05206DD4 STR X22, [X20 + 0x88]
+	0x05206DD8 BL 0x259CDBC
+	0x05206DDC LDR X0, [X24]
+	0x05206DE0 BL 0x259D098
+	0x05206DE4 LDR X1, [X25]
+	0x05206DE8 MOV X22, X0
+	0x05206DEC BL 0x4908FD8
+	0x05206DF0 MOV X0, X20
+	0x05206DF4 STR X22, [X0 + 0x90]!
+	0x05206DF8 MOV X1, X22
+	0x05206DFC BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-80], D14
+	002 Move [X31+16], D13
+	003 Move [X31+24], D12
+	004 Move [X31+32], D11
+	005 Move [X31+40], D10
+	006 Move [X31+48], D9
+	007 Move [X31+56], D8
+	008 Move [X31+64], X30
+	009 Move [X31+72], X19
+	010 Move X19, X0
+	011 Move X0, [X0+32]
+	012 Compare X0, 0
+	013 JumpIfEqual {64}
+	014 Move X1, X31
+	015 Call Transform.get_position, X0
+	016 Move X0, [X19+32]
+	017 Compare X0, 0
+	018 JumpIfEqual {64}
+	019 Move X1, X31
+	020 Move V8, V0
+	021 Move V9, V2
+	022 Call Transform.get_position, X0
+	023 Move X0, X19
+	024 Move X1, X31
+	025 Move V10, V0
+	026 Move V11, V2
+	027 Call Component.get_transform, X0
+	028 Compare X0, 0
+	029 JumpIfEqual {64}
+	030 Move X1, X31
+	031 Call Transform.get_position, X0
+	032 Move X0, X19
+	033 Move X1, X31
+	034 Move V12, V0
+	035 Move V13, V2
+	036 Call Component.get_transform, X0
+	037 Compare X0, 0
+	038 JumpIfEqual {64}
+	039 Move X1, X31
+	040 Call Transform.get_position, X0
+	041 Move X0, X19
+	042 Move X1, X31
+	043 Move V14, V1
+	044 Call Component.get_transform, X0
+	045 Compare X0, 0
+	046 JumpIfEqual {64}
+	047 Subtract S0, S11, S13
+	048 Subtract S1, S10, S12
+	049 Add S2, S9, S0
+	050 Add S0, S8, S1
+	051 Move X30, [X31+64]
+	052 Move X19, [X31+72]
+	053 Move D9, [X31+48]
+	054 Move D8, [X31+56]
+	055 Move D11, [X31+32]
+	056 Move D10, [X31+40]
+	057 Move D13, [X31+16]
+	058 Move D12, [X31+24]
+	059 Move V1, V14
+	060 Move X1, X31
+	061 Move V14, [X31+80]
+	062 Call Transform.set_position, X0, X1
+	063 Return 
+	064 Call 0x25A10A4
+
+Method: System.Void CompensatePositionToXRotation()
+
+Disassembly:
+	0x05206E00 LDR X8, [X20 + 0x88]
+	0x05206E04 CBZ X8, 0x5206EE8
+	0x05206E08 MOV X0, X8
+	0x05206E0C LDR X9, [X0 + 0x10]!
+	0x05206E10 CBZ X9, 0x5206EE8
+	0x05206E14 LDR W9, [X9 + 0x18]
+	0x05206E18 ADD W22, W23, W19
+	0x05206E1C CMP W22, W9
+	0x05206E20 B.LE 0x5206E54
+	0x05206E24 ADRP X24, 0xE28000
+	0x05206E28 LDR X24, [X24 + 0x508]
+	0x05206E2C MOV W1, W22
+	0x05206E30 LDR X2, [X24]
+	0x05206E34 BL 0x35BA0AC
+	0x05206E38 LDR X8, [X20 + 0x90]
+	0x05206E3C CBZ X8, 0x5206EE8
+	0x05206E40 LDR X2, [X24]
+	0x05206E44 ADD X0, X8, 0x10
+	0x05206E48 MOV W1, W22
+	0x05206E4C BL 0x35BA0AC
+	0x05206E50 LDR X8, [X21]
+	0x05206E54 LDR X9, [X20 + 0x90]
+	0x05206E58 CBZ X9, 0x5206EE8
+	0x05206E5C STR W22, [X9 + 0x18]
+	0x05206E60 CBZ X8, 0x5206EE8
+	0x05206E64 CMP W19, 0x1
+	0x05206E68 STR W22, [X8 + 0x18]
+	0x05206E6C B.LT 0x5206EC8
+	0x05206E70 LDR X8, [X8 + 0x10]
+	0x05206E74 CBZ X8, 0x5206EE8
+	0x05206E78 LDR X9, [X9 + 0x10]
+	0x05206E7C MOV W10, W19
+	0x05206E80 UBFM X11, X23, 0x20, 0x1F
+	0x05206E84 MOVZ X12, 0x1
+	0x05206E88 LDR W13, [X8 + 0x18]
+	0x05206E8C CMP X23, X13
+	0x05206E90 B.CS 0x5206EE4
+	0x05206E94 SBFM X13, X11, 0x20, 0x3F
+	0x05206E98 ADD X14, X8, X13, 0x3, LSL
+	0x05206E9C STP S11, S10, [X14 + 0x20]
+	0x05206EA0 CBZ X9, 0x5206EE8
+	0x05206EA4 LDR W14, [X9 + 0x18]
+	0x05206EA8 CMP X23, X14
+	0x05206EAC B.CS 0x5206EE4
+	0x05206EB0 ADD X13, X9, X13, 0x3, LSL
+	0x05206EB4 ADD X11, X11, X12
+	0x05206EB8 SUBS X10, X10, 0x1
+	0x05206EBC ADD X23, X23, 0x1
+	0x05206EC0 STP S9, S8, [X13 + 0x20]
+	0x05206EC4 B.NE 0x5206E88
+
+ISIL:
+	001 Move [X31-80], D14
+	002 Move [X31+16], D13
+	003 Move [X31+24], D12
+	004 Move [X31+32], D11
+	005 Move [X31+40], D10
+	006 Move [X31+48], D9
+	007 Move [X31+56], D8
+	008 Move [X31+64], X30
+	009 Move [X31+72], X19
+	010 Move X19, X0
+	011 Move X0, [X0+32]
+	012 Compare X0, 0
+	013 JumpIfEqual {64}
+	014 Move X1, X31
+	015 Call Transform.get_position, X0
+	016 Move X0, [X19+32]
+	017 Compare X0, 0
+	018 JumpIfEqual {64}
+	019 Move X1, X31
+	020 Move V8, V1
+	021 Move V9, V2
+	022 Call Transform.get_position, X0
+	023 Move X0, X19
+	024 Move X1, X31
+	025 Move V10, V1
+	026 Move V11, V2
+	027 Call Component.get_transform, X0
+	028 Compare X0, 0
+	029 JumpIfEqual {64}
+	030 Move X1, X31
+	031 Call Transform.get_position, X0
+	032 Move X0, X19
+	033 Move X1, X31
+	034 Move V12, V1
+	035 Move V13, V2
+	036 Call Component.get_transform, X0
+	037 Compare X0, 0
+	038 JumpIfEqual {64}
+	039 Move X1, X31
+	040 Call Transform.get_position, X0
+	041 Move X0, X19
+	042 Move X1, X31
+	043 Move V14, V0
+	044 Call Component.get_transform, X0
+	045 Compare X0, 0
+	046 JumpIfEqual {64}
+	047 Subtract S0, S11, S13
+	048 Subtract S1, S10, S12
+	049 Add S2, S9, S0
+	050 Add S1, S8, S1
+	051 Move X30, [X31+64]
+	052 Move X19, [X31+72]
+	053 Move D9, [X31+48]
+	054 Move D8, [X31+56]
+	055 Move D11, [X31+32]
+	056 Move D10, [X31+40]
+	057 Move D13, [X31+16]
+	058 Move D12, [X31+24]
+	059 Move V0, V14
+	060 Move X1, X31
+	061 Move V14, [X31+80]
+	062 Call Transform.set_position, X0, X1
+	063 Return 
+	064 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05206EC8 LDP X20, X19, [X31 + 0x50]
+	0x05206ECC LDP X22, X21, [X31 + 0x40]
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

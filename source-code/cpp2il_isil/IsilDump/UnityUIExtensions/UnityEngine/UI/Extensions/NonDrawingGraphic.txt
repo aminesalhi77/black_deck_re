@@ -1,0 +1,49 @@
+Type: UnityEngine.UI.Extensions.NonDrawingGraphic
+
+Method: System.Void SetMaterialDirty()
+
+Disassembly:
+	0x05C5EBEC BL 0x36C9364
+
+ISIL:
+	001 Return 
+
+Method: System.Void SetVerticesDirty()
+
+Disassembly:
+	0x05C5EBF0 STR X0, [X19 + 0x20]!
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnPopulateMesh(UnityEngine.UI.VertexHelper vh)
+
+Disassembly:
+	0x05C5EBF4 MOV X1, X0
+	0x05C5EBF8 MOV X0, X19
+	0x05C5EBFC LDP X20, X19, [X31 + 0x10]
+	0x05C5EC00 LDR X30, [X31], #0x20
+	0x05C5EC04 B 0x259CDBC
+	0x05C5EC08 BL 0x259D0A4
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {7}
+	003 Move X0, X1
+	004 Move X1, X31
+	005 Call VertexHelper.Clear, X0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05C5EC0C SUB X31, X31, 0x50
+	0x05C5EC10 STR D10, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call MaskableGraphic..ctor, X0
+	003 Return 
+

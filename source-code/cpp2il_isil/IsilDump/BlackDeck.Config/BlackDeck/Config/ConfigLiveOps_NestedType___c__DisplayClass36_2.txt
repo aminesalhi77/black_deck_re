@@ -1,0 +1,53 @@
+Type: BlackDeck.Config.ConfigLiveOps+<>c__DisplayClass36_2
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0288C87C TBNZ X8, 0x0, 0x288C90C
+	0x0288C880 ADRP X0, 0x3735000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <ProcessSeasonEvents>b__4(BlackDeck.Config.ConfigLiveOpsEvent liveOpsConfig)
+
+Disassembly:
+	0x0288D040 SUB W0, W8, W9
+	0x0288D044 LDR X30, [X31], #0x10
+	0x0288D048 RET
+	0x0288D04C BL 0x259D0A4
+	0x0288D050 STR X30, [X31 - 0x10]!
+	0x0288D054 CBZ X1, 0x288D078
+	0x0288D058 LDR X8, [X0 + 0x10]
+	0x0288D05C CBZ X8, 0x288D078
+	0x0288D060 LDR W9, [X1 + 0x10]
+	0x0288D064 LDR W8, [X8 + 0x10]
+	0x0288D068 CMP W9, W8
+	0x0288D06C CSET W0, EQ
+	0x0288D070 LDR X30, [X31], #0x10
+	0x0288D074 RET
+	0x0288D078 BL 0x259D0A4
+	0x0288D07C MOV X1, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {18}
+	004 Move W8, [X1+52]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move X8, [X0+16]
+	007 Compare X8, 0
+	008 JumpIfEqual {18}
+	009 Move X0, [X1+56]
+	010 Move X1, [X8+56]
+	011 Move X2, X31
+	012 Move X30, [X31+16]
+	013 Call String.op_Equality, X0, X1
+	014 Return X0
+	015 Move W0, W31
+	016 Move X30, [X31+16]
+	017 Return X0
+	018 Call 0x25A10A4
+

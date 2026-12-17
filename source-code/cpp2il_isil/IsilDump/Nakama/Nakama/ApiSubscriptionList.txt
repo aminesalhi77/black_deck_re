@@ -1,0 +1,132 @@
+Type: Nakama.ApiSubscriptionList
+
+Method: System.String get_Cursor()
+
+Disassembly:
+	0x04EA1FAC LDR X8, [X20]
+	0x04EA1FB0 LDR X1, [X8]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Cursor(System.String value)
+
+Disassembly:
+	0x04EA1FB4 BL 0x259D4D0
+	0x04EA1FB8 TBZ X0, 0x0, 0x4EA2004
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_PrevCursor()
+
+Disassembly:
+	0x04EA1FBC LDR X20, [X20]
+	0x04EA1FC0 BL 0x5C702F0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_PrevCursor(System.String value)
+
+Disassembly:
+	0x04EA1FC4 MOVN W8, 0x1
+	0x04EA1FC8 STR W8, [X19], #0x8
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IEnumerable`1<Nakama.IApiValidatedSubscription> get_ValidatedSubscriptions()
+
+Disassembly:
+	0x04EA1FCC ADRP X0, 0x1176000
+	0x04EA1FD0 LDR X0, [X0 + 0xA20]
+	0x04EA1FD4 BL 0x259CE24
+	0x04EA1FD8 LDR W8, [X0 + 0xE0]
+	0x04EA1FDC CBNZ W8, 0x4EA1FE4
+	0x04EA1FE0 BL 0x259CF84
+	0x04EA1FE4 ADRP X0, 0x1176000
+	0x04EA1FE8 LDR X0, [X0 + 0xB48]
+	0x04EA1FEC BL 0x259CE24
+	0x04EA1FF0 MOV X2, X0
+	0x04EA1FF4 MOV X0, X19
+	0x04EA1FF8 MOV X1, X20
+	0x04EA1FFC BL 0x40DB65C
+	0x04EA2000 B 0x4EA1E58
+	0x04EA2004 MOVZ W0, 0x8
+	0x04EA2008 BL 0x5C70300
+	0x04EA200C LDR X8, [X20]
+	0x04EA2010 STR X8, [X0]
+	0x04EA2014 ADRP X1, 0xDD4000
+	0x04EA2018 ADD X1, X1, 0x6E8
+	0x04EA201C MOV X2, X31
+	0x04EA2020 BL 0x5C70310
+	0x04EA2024 MOV X20, X0
+	0x04EA2028 BL 0x5C702F0
+	0x04EA202C MOV X0, X20
+	0x04EA2030 BL 0x2682F48
+	0x04EA2034 BL 0x22DA5F4
+	0x04EA2038 STR X30, [X31 - 0x30]!
+	0x04EA203C STP X22, X21, [X31 + 0x10]
+	0x04EA2040 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x158EC3E]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x117A9A0]
+	011 Call 0x25A0E10
+	012 Move X0, [0x117A9A8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3134], W8
+	016 Move X19, [X19+32]
+	017 Compare X19, 0
+	018 JumpIfNotEqual {27}
+	019 Move X8, [0x11799A8]
+	020 Move X0, [X8]
+	021 Call 0x25A1098
+	022 Move X8, [0x11799A0]
+	023 Move W1, W31
+	024 Move X19, X0
+	025 Move X2, [X8]
+	026 Call List`1<Object>..ctor, X0, X1
+	027 Move X0, X19
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return X0
+
+Method: System.Collections.Generic.List`1<Nakama.ApiValidatedSubscription> get__validatedSubscriptions()
+
+Disassembly:
+	0x04EA2044 ADRP X22, 0x1589000
+	0x04EA2048 ADRP X21, 0x1175000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set__validatedSubscriptions(System.Collections.Generic.List`1<Nakama.ApiValidatedSubscription> value)
+
+Disassembly:
+	0x04EA204C LDRB W8, [X22 + 0xC60]
+	0x04EA2050 LDR X21, [X21 + 0xA20]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

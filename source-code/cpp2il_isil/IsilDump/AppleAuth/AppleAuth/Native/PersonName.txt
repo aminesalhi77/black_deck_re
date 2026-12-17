@@ -1,0 +1,130 @@
+Type: AppleAuth.Native.PersonName
+
+Method: System.String get_NamePrefix()
+
+Disassembly:
+	0x026A9D2C MOV X0, X20
+	0x026A9D30 BLR X8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_GivenName()
+
+Disassembly:
+	0x026A9D34 CBNZ X21, 0x26A9DB8
+	0x026A9D38 LDR X8, [X31 + 0x8]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String get_MiddleName()
+
+Disassembly:
+	0x026A9D3C CMP W8, 0x1
+	0x026A9D40 B.NE 0x26A9DF8
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.String get_FamilyName()
+
+Disassembly:
+	0x026A9D44 LDR X0, [X31 + 0x18]
+	0x026A9D48 BL 0x5C702E0
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.String get_NameSuffix()
+
+Disassembly:
+	0x026A9D4C MOV X20, X0
+	0x026A9D50 ADRP X0, 0x390D000
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.String get_Nickname()
+
+Disassembly:
+	0x026A9D54 LDR X0, [X0 + 0x9E0]
+	0x026A9D58 BL 0x259CE24
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: AppleAuth.Interfaces.IPersonName get_PhoneticRepresentation()
+
+Disassembly:
+	0x026A9D5C LDR X8, [X20]
+	0x026A9D60 LDR X1, [X8]
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Void OnBeforeSerialize()
+
+Disassembly:
+	0x026A9D64 BL 0x259D4D0
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x026A9B48 MOV X0, X20
+	0x026A9B4C MOV W2, W31
+	0x026A9B50 BL 0x25F4600
+	0x026A9B54 B 0x26A9B64
+	0x026A9B58 LDRSW X9, [X10]
+	0x026A9B5C ADD X8, X8, X9, 0x4, LSL
+	0x026A9B60 ADD X0, X8, 0x138
+	0x026A9B64 LDP X8, X1, [X0]
+	0x026A9B68 MOV X0, X20
+	0x026A9B6C BLR X8
+	0x026A9B70 CBZ X0, 0x26A9C48
+	0x026A9B74 LDR X8, [X0 + 0x10]
+	0x026A9B78 CBZ X8, 0x26A9C4C
+	0x026A9B7C LDR X0, [X8 + 0x10]
+	0x026A9B80 CBZ X0, 0x26A9C44
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Add X0, X0, 16
+	005 Call SerializationTools.FixSerializationForString, X0
+	006 Add X0, X19, 24
+	007 Call SerializationTools.FixSerializationForString, X0
+	008 Add X0, X19, 32
+	009 Call SerializationTools.FixSerializationForString, X0
+	010 Add X0, X19, 40
+	011 Call SerializationTools.FixSerializationForString, X0
+	012 Add X0, X19, 48
+	013 Call SerializationTools.FixSerializationForString, X0
+	014 Add X0, X19, 56
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Call SerializationTools.FixSerializationForString, X0
+	018 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026A9B8C BL 0x5641F34
+	0x026A9B90 B 0x26A9ABC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,209 @@
+Type: System.Xml.Schema.XmlSchemaValidationException
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x054AF4B8 LDR X8, [X21]
+	0x054AF4BC MOV X0, X21
+
+ISIL:
+	001 Move X4, X31
+	002 Call XmlSchemaException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void GetObjectData(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x054AF4C0 LDP X9, X1, [X8 + 0x188]
+	0x054AF4C4 BLR X9
+
+ISIL:
+	001 Move X4, X31
+	002 Call XmlSchemaException.GetObjectData, X0, X1, X2
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x054AF4C8 LDUR W8, [X20 - 0x18]
+	0x054AF4CC CMP W8, 0x3
+	0x054AF4D0 B.LS 0x54AF568
+
+ISIL:
+	001 Move X1, X31
+	002 Move X2, X31
+	003 Call XmlSchemaException..ctor, X0, X1
+	004 Return 
+
+Method: System.Void .ctor(System.String res, System.String arg, System.String sourceUri, System.Int32 lineNumber, System.Int32 linePosition)
+
+Disassembly:
+	0x054AF4D4 ADRP X20, 0xB8B000
+	0x054AF4D8 LDR X20, [X20 + 0xA08]
+	0x054AF4DC MOV X1, X0
+	0x054AF4E0 MOV X0, X23
+	0x054AF4E4 STR X1, [X0 + 0x38]!
+	0x054AF4E8 BL 0x259CDBC
+	0x054AF4EC LDR X1, [X20]
+	0x054AF4F0 MOV X0, X19
+	0x054AF4F4 MOV X2, X23
+	0x054AF4F8 MOV X3, X21
+	0x054AF4FC BL 0x54AC710
+	0x054AF500 MOV X0, X31
+	0x054AF504 B 0x54AF550
+	0x054AF508 LDR X1, [X31 + 0x8]
+	0x054AF50C MOV X0, X20
+	0x054AF510 MOV X2, X31
+	0x054AF514 BL 0x547010C
+	0x054AF518 TBNZ X0, 0x0, 0x54AF54C
+	0x054AF51C STRB W31, [X19 + 0x22]
+	0x054AF520 LDR X0, [X20 + 0x10]
+	0x054AF524 CBZ X0, 0x54AF564
+	0x054AF528 LDR X8, [X0]
+	0x054AF52C LDP X9, X1, [X8 + 0x168]
+	0x054AF530 BLR X9
+	0x054AF534 ADRP X8, 0xB8C000
+	0x054AF538 LDR X8, [X8 + 0x660]
+	0x054AF53C MOV X2, X0
+	0x054AF540 MOV X0, X19
+	0x054AF544 LDR X1, [X8]
+	0x054AF548 BL 0x54AEF58
+	0x054AF54C LDR X0, [X31 + 0x8]
+	0x054AF550 LDP X20, X19, [X31 + 0x30]
+	0x054AF554 LDP X22, X21, [X31 + 0x20]
+	0x054AF558 LDP X24, X23, [X31 + 0x10]
+	0x054AF55C LDR X30, [X31], #0x40
+	0x054AF560 RET
+	0x054AF564 BL 0x259D0A4
+	0x054AF568 BL 0x259D0AC
+	0x054AF56C STR X30, [X31 - 0x40]!
+	0x054AF570 STP X24, X23, [X31 + 0x10]
+	0x054AF574 STP X22, X21, [X31 + 0x20]
+	0x054AF578 STP X20, X19, [X31 + 0x30]
+	0x054AF57C ADRP X23, 0xF80000
+	0x054AF580 LDRB W8, [X23 + 0x5D2]
+	0x054AF584 MOV W19, W3
+	0x054AF588 MOV X22, X2
+	0x054AF58C MOV X21, X1
+	0x054AF590 MOV X20, X0
+	0x054AF594 TBNZ X8, 0x0, 0x54AF5B8
+	0x054AF598 ADRP X0, 0xB06000
+	0x054AF59C LDR X0, [X0 + 0xEF8]
+	0x054AF5A0 BL 0x259CE10
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+16], X30
+	003 Move [X31+32], X26
+	004 Move [X31+40], X25
+	005 Move [X31+48], X24
+	006 Move [X31+56], X23
+	007 Move [X31+64], X22
+	008 Move [X31+72], X21
+	009 Move [X31+80], X20
+	010 Move [X31+88], X19
+	011 Move W8, [0xF845B0]
+	012 Move X26, [0xB0AEF8]
+	013 Move W19, W5
+	014 Move W20, W4
+	015 Move X21, X3
+	016 Move X24, X2
+	017 Move X22, X1
+	018 Move X23, X0
+	019 Move TEMP, X8
+	020 And TEMP, TEMP, 1
+	021 Compare TEMP, 1
+	022 JumpIfEqual {27}
+	023 Move X0, [0xB0AEF8]
+	024 Call 0x25A0E10
+	025 Move W8, 1
+	026 Move [X25+1456], W8
+	027 Move X0, [X26]
+	028 Move W1, 1
+	029 Call 0x25A0EF4
+	030 Compare X0, 0
+	031 JumpIfEqual {61}
+	032 Move W8, [X0+24]
+	033 Move X25, X0
+	034 Compare W8, 0
+	035 JumpIfEqual {62}
+	036 Move X0, X25
+	037 Move [X0+32], X24
+	038 Move X1, X24
+	039 Call 0x25A0DBC
+	040 Move X0, X23
+	041 Move X1, X22
+	042 Move X2, X25
+	043 Move X3, X31
+	044 Move X4, X21
+	045 Move W5, W20
+	046 Move W6, W19
+	047 Move X7, X31
+	048 Move [X31], X31
+	049 Call XmlSchemaException..ctor, X0, X1, X2, X3, X4, X5, X6, X7
+	050 Move X20, [X31+80]
+	051 Move X19, [X31+88]
+	052 Move X22, [X31+64]
+	053 Move X21, [X31+72]
+	054 Move X24, [X31+48]
+	055 Move X23, [X31+56]
+	056 Move X26, [X31+32]
+	057 Move X25, [X31+40]
+	058 Move X30, [X31+16]
+	059 Add X31, X31, 96
+	060 Return 
+	061 Call 0x25A10A4
+	062 Call 0x25A10AC
+
+Method: System.Void .ctor(System.String res, System.String[] args, System.String sourceUri, System.Int32 lineNumber, System.Int32 linePosition)
+
+Disassembly:
+	0x054AF5A4 ADRP X0, 0xB06000
+	0x054AF5A8 LDR X0, [X0 + 0xA30]
+	0x054AF5AC BL 0x259CE10
+	0x054AF5B0 MOVZ W8, 0x1
+	0x054AF5B4 STRB W8, [X23 + 0x5D2]
+	0x054AF5B8 CBZ X22, 0x54AF678
+	0x054AF5BC CBZ X21, 0x54AF6E0
+	0x054AF5C0 LDR X8, [X21]
+	0x054AF5C4 MOV X0, X21
+	0x054AF5C8 LDP X9, X1, [X8 + 0x188]
+	0x054AF5CC BLR X9
+	0x054AF5D0 CMP W0, 0x4
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move W6, W5
+	004 Move W5, W4
+	005 Move X4, X3
+	006 Move X3, X31
+	007 Move X7, X31
+	008 Move [X31], X31
+	009 Call XmlSchemaException..ctor, X0, X1, X2, X3, X4, X5, X6, X7
+	010 Move X30, [X31+16]
+	011 Add X31, X31, 32
+	012 Return 
+
+Method: System.Void .ctor(System.String res, System.String[] args, System.Exception innerException, System.String sourceUri, System.Int32 lineNumber, System.Int32 linePosition)
+
+Disassembly:
+	0x054AF5D4 B.HI 0x54AF678
+	0x054AF5D8 MOVZ W8, 0x1
+	0x054AF5DC LSLV W8, W8, W0
+	0x054AF5E0 MOVZ W9, 0x16
+	0x054AF5E4 ANDS W31, W8, W9, 0x0
+	0x054AF5E8 B.EQ 0x54AF678
+	0x054AF5EC LDR X8, [X21]
+	0x054AF5F0 MOV X0, X21
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move X7, X31
+	004 Move [X31], X31
+	005 Call XmlSchemaException..ctor, X0, X1, X2, X3, X4, X5, X6, X7
+	006 Move X30, [X31+16]
+	007 Add X31, X31, 32
+	008 Return 
+

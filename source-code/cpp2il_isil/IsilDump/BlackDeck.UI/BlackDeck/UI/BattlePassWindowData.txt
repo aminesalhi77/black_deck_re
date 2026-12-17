@@ -1,0 +1,35 @@
+Type: BlackDeck.UI.BattlePassWindowData
+
+Method: System.Void .ctor(System.String eventId)
+
+Disassembly:
+	0x032D23AC MOV X1, X22
+	0x032D23B0 BLR X8
+	0x032D23B4 TBZ X0, 0x0, 0x32D2828
+	0x032D23B8 LDR X23, [X19 + 0x270]
+	0x032D23BC CBZ X23, 0x32D2844
+	0x032D23C0 LDR X8, [X23]
+	0x032D23C4 LDR X21, [X19 + 0x238]
+	0x032D23C8 LDR X22, [X19 + 0x258]
+	0x032D23CC LDR X1, [X26]
+	0x032D23D0 LDRH W9, [X8 + 0x12E]
+	0x032D23D4 CBZ X9, 0x32D23F8
+	0x032D23D8 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call WindowData..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

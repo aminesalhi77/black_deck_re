@@ -1,0 +1,35 @@
+Type: SRDebugger.NumberRangeAttribute
+
+Method: System.Void .ctor(System.Double min, System.Double max)
+
+Disassembly:
+	0x05211194 MOV W0, W31
+	0x05211198 LDP X20, X19, [X31 + 0x20]
+	0x0521119C LDR X30, [X31 + 0x10]
+	0x052111A0 LDP D9, D8, [X31], #0x30
+	0x052111A4 RET
+	0x052111A8 BL 0x259D0A4
+	0x052111AC LDR X0, [X0 + 0x18]
+	0x052111B0 RET
+	0x052111B4 STP X30, X19, [X31 - 0x10]!
+	0x052111B8 ADRP X0, 0xDA5000
+	0x052111BC LDR X0, [X0 + 0x400]
+
+ISIL:
+	001 Move [X31-32], D9
+	002 Move [X31-24], D8
+	003 Move [X31+16], X30
+	004 Move [X31+24], X19
+	005 Move X1, X31
+	006 Move V8, V1
+	007 Move V9, V0
+	008 Move X19, X0
+	009 Call Attribute..ctor, X0
+	010 Move [X19+16], D8
+	011 Move [X19+24], D9
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move D9, [X31+32]
+	015 Move D8, [X31+40]
+	016 Return 
+

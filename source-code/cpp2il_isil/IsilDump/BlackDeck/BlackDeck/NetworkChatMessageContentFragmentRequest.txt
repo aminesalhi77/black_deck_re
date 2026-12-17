@@ -1,0 +1,53 @@
+Type: BlackDeck.NetworkChatMessageContentFragmentRequest
+
+Method: System.Int32 get_Current()
+
+Disassembly:
+	0x0337BDE4 BL 0x4C61CE8
+	0x0337BDE8 TBZ X0, 0x0, 0x337BF44
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_Max()
+
+Disassembly:
+	0x0337BDEC LDR X0, [X20 + 0x28]
+	0x0337BDF0 LDR X1, [X19 + 0x28]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.String get_CardId()
+
+Disassembly:
+	0x0337BDF4 MOV X2, X31
+	0x0337BDF8 BL 0x4C61CE8
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Collections.Generic.List`1<BlackDeck.UserFragmentsDonationInfo> get_DonationHistory()
+
+Disassembly:
+	0x0337BDFC TBZ X0, 0x0, 0x337BF44
+	0x0337BE00 LDR X0, [X20 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0337BE04 LDR X1, [X19 + 0x30]
+	0x0337BE08 MOV X2, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

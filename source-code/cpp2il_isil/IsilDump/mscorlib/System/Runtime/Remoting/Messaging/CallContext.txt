@@ -1,0 +1,79 @@
+Type: System.Runtime.Remoting.Messaging.CallContext
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04CEA144 ADRP X21, 0x1740000
+	0x04CEA148 LDRB W8, [X21 + 0xBB5]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Object SetCurrentCallContext(System.Runtime.Remoting.Messaging.LogicalCallContext ctx)
+
+Disassembly:
+	0x04CEA14C MOV X19, X1
+	0x04CEA150 MOV X20, X0
+
+ISIL:
+	001 Move X0, X31
+	002 Return X0
+
+Method: System.Runtime.Remoting.Messaging.LogicalCallContext SetLogicalCallContext(System.Runtime.Remoting.Messaging.LogicalCallContext callCtx)
+
+Disassembly:
+	0x04CEA154 TBNZ X8, 0x0, 0x4CEA16C
+	0x04CEA158 ADRP X0, 0x1322000
+	0x04CEA15C LDR X0, [X0 + 0x938]
+	0x04CEA160 BL 0x259CE10
+	0x04CEA164 MOVZ W8, 0x1
+	0x04CEA168 STRB W8, [X21 + 0xBB5]
+	0x04CEA16C LDR X8, [X20 + 0x28]
+	0x04CEA170 CBZ X8, 0x4CEA1B0
+	0x04CEA174 CBZ X19, 0x4CEA1C0
+	0x04CEA178 LDR X9, [X19]
+	0x04CEA17C LDR W1, [X8 + 0x10]
+	0x04CEA180 MOV X0, X19
+	0x04CEA184 LDR X8, [X9 + 0x2E8]
+	0x04CEA188 LDR X2, [X9 + 0x2F0]
+	0x04CEA18C BLR X8
+	0x04CEA190 CBZ X0, 0x4CEA1B4
+	0x04CEA194 ADRP X8, 0x1322000
+	0x04CEA198 LDR X8, [X8 + 0x938]
+	0x04CEA19C LDR X1, [X8]
+	0x04CEA1A0 LDR X8, [X0]
+	0x04CEA1A4 CMP X8, X1
+	0x04CEA1A8 B.EQ 0x4CEA1B4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X0
+	006 Move X0, X31
+	007 Call Thread.get_CurrentThread
+	008 Compare X0, 0
+	009 JumpIfEqual {28}
+	010 Move X1, X31
+	011 Call Thread.GetMutableExecutionContext, X0
+	012 Compare X0, 0
+	013 JumpIfEqual {28}
+	014 Move X1, X31
+	015 Move X20, X0
+	016 Call ExecutionContext.get_LogicalCallContext, X0
+	017 Move [X20+32], X19
+	018 Move X21, X0
+	019 Move X0, X20
+	020 Move X1, X19
+	021 Call 0x25A0DBC
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X0, X21
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return X0
+	028 Call 0x25A10A4
+

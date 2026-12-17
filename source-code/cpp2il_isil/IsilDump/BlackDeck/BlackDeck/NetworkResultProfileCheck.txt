@@ -1,0 +1,33 @@
+Type: BlackDeck.NetworkResultProfileCheck
+
+Method: System.Boolean get_isBetaAvailable()
+
+Disassembly:
+	0x0337BAE0 MOV X0, X19
+	0x0337BAE4 MOV X2, X31
+
+ISIL:
+	001 Move W0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_isBetaAvailable(System.Boolean value)
+
+Disassembly:
+	0x0337BAE8 BL 0x4C61A08
+	0x0337BAEC TBZ X0, 0x0, 0x337BAF8
+	0x0337BAF0 MOV W0, W31
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+96], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0337BAF4 B 0x337BB4C
+
+ISIL:
+	001 Call NetworkBackendResult..ctor, X0
+	002 Return 
+

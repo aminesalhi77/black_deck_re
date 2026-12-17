@@ -1,0 +1,57 @@
+Type: DG.Tweening.ShortcutExtensions+<>c__DisplayClass51_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x033CE7F8 LDR X0, [X0 + 0x2E0]
+	0x033CE7FC BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: UnityEngine.Vector3 <DOPunchScale>b__0()
+
+Disassembly:
+	0x033D37FC B 0x33D38B8
+	0x033D3800 FMOV D1, 0.5
+	0x033D3804 FCMP D0, D1
+	0x033D3808 B.NE 0x33D38D8
+	0x033D380C LDR D0, [X31 + 0x48]
+	0x033D3810 FMOV D1, 1
+	0x033D3814 FCVTZS X8, D0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.get_localScale, X0
+	008 Return X0
+	009 Call 0x25A10A4
+
+Method: System.Void <DOPunchScale>b__1(UnityEngine.Vector3 x)
+
+Disassembly:
+	0x033D3818 FADD D1, D0, D1
+	0x033D381C ANDS X31, X8, 0x1
+	0x033D3820 FCSEL D10, D0, D1, EQ
+	0x033D3824 B 0x33D38E0
+	0x033D3828 FADD D0, D11, D1
+	0x033D382C FRINTP D0, D0
+	0x033D3830 B 0x33D3860
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+16]
+	003 Compare X0, 0
+	004 JumpIfEqual {9}
+	005 Move X1, X31
+	006 Move X30, [X31+16]
+	007 Call Transform.set_localScale, X0, X1
+	008 Return 
+	009 Call 0x25A10A4
+

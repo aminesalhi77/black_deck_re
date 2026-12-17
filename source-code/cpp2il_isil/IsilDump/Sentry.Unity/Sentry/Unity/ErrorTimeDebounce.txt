@@ -1,0 +1,30 @@
+Type: Sentry.Unity.ErrorTimeDebounce
+
+Method: System.Void .ctor(System.TimeSpan debounceOffset)
+
+Disassembly:
+	0x05149C84 MOVZ W13, 0x8
+	0x05149C88 ADD X0, X31, 0x0
+	0x05149C8C STP X8, X9, [X31]
+	0x05149C90 STP X10, X11, [X31 + 0x10]
+	0x05149C94 STR W13, [X31 + 0x28]
+	0x05149C98 STR D0, [X31 + 0x20]
+	0x05149C9C STRB W31, [X31 + 0x2C]
+	0x05149CA0 BL 0x259D4FC
+	0x05149CA4 MOV X8, X0
+	0x05149CA8 STR X0, [X20 + 0x798]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

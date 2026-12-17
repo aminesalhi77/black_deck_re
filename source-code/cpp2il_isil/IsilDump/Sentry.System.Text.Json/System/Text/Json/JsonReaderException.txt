@@ -1,0 +1,109 @@
+Type: System.Text.Json.JsonReaderException
+
+Method: System.Void .ctor(System.String message, System.Int64 lineNumber, System.Int64 bytePositionInLine)
+
+Disassembly:
+	0x050E2E24 CMP W21, 0x1
+	0x050E2E28 SUB W20, W8, 0x30
+	0x050E2E2C B.HI 0x50E2E38
+	0x050E2E30 MOV X0, X31
+	0x050E2E34 BL 0x50AD648
+	0x050E2E38 LDRB W8, [X22 + 0x1]
+	0x050E2E3C CMP W20, 0x9
+	0x050E2E40 MOVZ W9, 0xA
+	0x050E2E44 CSET W10, HI
+	0x050E2E48 SUB W8, W8, 0x30
+	0x050E2E4C CMP W8, 0x9
+	0x050E2E50 MADD W8, W20, W9, W8
+	0x050E2E54 CSET W9, HI
+	0x050E2E58 ORR W9, W10, W9, 0x0
+	0x050E2E5C CMP W9, 0x0
+	0x050E2E60 CSEL W8, W31, W8, NE
+	0x050E2E64 EOR W0, W9, 0x1
+	0x050E2E68 STR W8, [X19 + 0x20]
+	0x050E2E6C LDP X20, X19, [X31 + 0x50]
+	0x050E2E70 LDP X22, X21, [X31 + 0x40]
+	0x050E2E74 LDP X24, X23, [X31 + 0x30]
+	0x050E2E78 LDP X30, X25, [X31 + 0x20]
+	0x050E2E7C ADD X31, X31, 0x60
+	0x050E2E80 RET
+	0x050E2E84 STP X30, X21, [X31 - 0x20]!
+	0x050E2E88 STP X20, X19, [X31 + 0x10]
+	0x050E2E8C ADRP X21, 0x134B000
+	0x050E2E90 LDRB W8, [X21 + 0x353]
+	0x050E2E94 MOV X19, X1
+	0x050E2E98 MOV X20, X0
+	0x050E2E9C TBNZ X8, 0x0, 0x50E2EB4
+	0x050E2EA0 ADRP X0, 0xF1C000
+	0x050E2EA4 LDR X0, [X0 + 0x390]
+	0x050E2EA8 BL 0x259CE10
+	0x050E2EAC MOVZ W8, 0x1
+	0x050E2EB0 STRB W8, [X21 + 0x353]
+	0x050E2EB4 LDR W8, [X20 + 0x10]
+	0x050E2EB8 CBNZ W8, 0x50E2EC4
+	0x050E2EBC MOV X0, X31
+	0x050E2EC0 BL 0x50AD648
+	0x050E2EC4 LDR X8, [X20]
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+32], X30
+	003 Move [X31+48], X24
+	004 Move [X31+56], X23
+	005 Move [X31+64], X22
+	006 Move [X31+72], X21
+	007 Move [X31+80], X20
+	008 Move [X31+88], X19
+	009 Move W8, [0x134F3B2]
+	010 Move X23, [0xEDBDB0]
+	011 Move X21, X3
+	012 Move X22, X2
+	013 Move X19, X1
+	014 Move X20, X0
+	015 Move TEMP, X8
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfEqual {23}
+	019 Move X0, [0xEDBDB0]
+	020 Call 0x25A0E10
+	021 Move W8, 1
+	022 Move [X24+946], W8
+	023 Move X2, [X23]
+	024 Add X0, X31, 16
+	025 Move X1, X22
+	026 Move [X31+16], X31
+	027 Move [X31+24], X31
+	028 Call Nullable`1<Int64>..ctor, X0, X1
+	029 Move X2, [X23]
+	030 Add X0, X31, 0
+	031 Move X1, X21
+	032 Move [X31], X31
+	033 Move [X31+8], X31
+	034 Call Nullable`1<Int64>..ctor, X0, X1
+	035 Move X3, [X31+16]
+	036 Move X4, [X31+24]
+	037 Move X5, [X31]
+	038 Move X6, [X31+8]
+	039 Move X0, X20
+	040 Move X1, X19
+	041 Move X2, X31
+	042 Call JsonException..ctor, X0, X1, X2, X3, X4
+	043 Move X20, [X31+80]
+	044 Move X19, [X31+88]
+	045 Move X22, [X31+64]
+	046 Move X21, [X31+72]
+	047 Move X24, [X31+48]
+	048 Move X23, [X31+56]
+	049 Move X30, [X31+32]
+	050 Add X31, X31, 96
+	051 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x050F29D4 STR V0, [X31 + 0x8]
+
+ISIL:
+	001 Call JsonException..ctor, X0, X1, X2
+	002 Return 
+

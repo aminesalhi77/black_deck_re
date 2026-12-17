@@ -1,0 +1,108 @@
+Type: System.Net.EmptyWebProxy
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x055E5A58 LDP X29, X30, [X31 + 0x10]
+	0x055E5A5C ADD X31, X31, 0x70
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Uri GetProxy(System.Uri uri)
+
+Disassembly:
+	0x055E5A60 RET
+	0x055E5A64 BL 0x259D0A4
+
+ISIL:
+	001 Move X0, X1
+	002 Return X0
+
+Method: System.Boolean IsBypassed(System.Uri uri)
+
+Disassembly:
+	0x055E5A68 MOVZ W0, 0x8
+	0x055E5A6C BL 0x5C70300
+
+ISIL:
+	001 Move W0, 1
+	002 Return X0
+
+Method: System.Net.ICredentials get_Credentials()
+
+Disassembly:
+	0x055E5A70 LDR X8, [X24]
+	0x055E5A74 STR X8, [X0]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Credentials(System.Net.ICredentials value)
+
+Disassembly:
+	0x055E5A78 ADRP X1, 0x691000
+	0x055E5A7C ADD X1, X1, 0x6E8
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Net.ProxyChain System.Net.IAutoWebProxy.GetProxies(System.Uri destination)
+
+Disassembly:
+	0x055E5A80 MOV X2, X31
+	0x055E5A84 BL 0x5C70310
+	0x055E5A88 B 0x55E5A8C
+	0x055E5A8C MOV X24, X0
+	0x055E5A90 BL 0x5C702F0
+	0x055E5A94 MOV X0, X24
+	0x055E5A98 BL 0x2682F48
+	0x055E5A9C BL 0x22DA5F4
+	0x055E5AA0 STR X30, [X31 - 0x30]!
+	0x055E5AA4 STP X22, X21, [X31 + 0x10]
+	0x055E5AA8 STP X20, X19, [X31 + 0x20]
+	0x055E5AAC ADRP X21, 0xE4A000
+	0x055E5AB0 ADRP X22, 0xA5B000
+	0x055E5AB4 LDRB W8, [X21 + 0xF36]
+	0x055E5AB8 LDR X22, [X22 + 0x298]
+	0x055E5ABC MOV X19, X2
+	0x055E5AC0 MOV X20, X1
+	0x055E5AC4 TBNZ X8, 0x0, 0x55E5ADC
+	0x055E5AC8 ADRP X0, 0xA5B000
+	0x055E5ACC LDR X0, [X0 + 0x298]
+	0x055E5AD0 BL 0x259CE10
+	0x055E5AD4 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, typeof(T)
+	006 Move X21, [0xA5F270]
+	007 Move X19, X1
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xA5F270]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+3861], W8
+	016 Move X0, [X21]
+	017 Call 0x25A1098
+	018 Move X1, X19
+	019 Move X20, X0
+	020 Call ProxyChain..ctor, X0, X1
+	021 Move X0, X20
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Return X0
+

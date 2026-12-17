@@ -1,0 +1,30 @@
+Type: System.Runtime.CompilerServices.NullableContextAttribute
+
+Method: System.Void .ctor(System.Byte param_0)
+
+Disassembly:
+	0x051E58A0 CBZ X24, 0x51E5A00
+	0x051E58A4 LDR W8, [X24 + 0x18]
+	0x051E58A8 CBZ W8, 0x51E59FC
+	0x051E58AC CMP W8, 0x1
+	0x051E58B0 STP S2, S3, [X24 + 0x20]
+	0x051E58B4 B.EQ 0x51E59FC
+	0x051E58B8 CMP W8, 0x2
+	0x051E58BC STP S2, S0, [X24 + 0x28]
+	0x051E58C0 B.LS 0x51E59FC
+	0x051E58C4 CMP W8, 0x3
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+

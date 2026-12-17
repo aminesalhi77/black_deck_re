@@ -1,0 +1,87 @@
+Type: Sentry.Unity.UnityIl2CppEventExceptionProcessor+<>c__DisplayClass4_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0513AAE8 ADRP X21, 0x12F3000
+	0x0513AAEC STR X9, [X19 + 0x28]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <Process>b__1(Sentry.Unity.UnityIl2CppEventExceptionProcessor+DebugImageInfo info)
+
+Disassembly:
+	0x0513BC84 MOV X21, X0
+	0x0513BC88 TBNZ X8, 0x0, 0x513BCA0
+	0x0513BC8C ADRP X0, 0xEBD000
+	0x0513BC90 LDR X0, [X0 + 0xFE8]
+	0x0513BC94 BL 0x259CE10
+	0x0513BC98 MOVZ W8, 0x1
+	0x0513BC9C STRB W8, [X23 + 0x66F]
+	0x0513BCA0 LDR X0, [X22]
+	0x0513BCA4 ADD X1, X31, 0x18
+	0x0513BCA8 STP X31, X31, [X31 + 0x8]
+	0x0513BCAC BL 0x259CF8C
+	0x0513BCB0 STR X0, [X31 + 0x8]
+	0x0513BCB4 ADD X1, X31, 0x8
+	0x0513BCB8 MOV X0, X21
+	0x0513BCBC MOV X2, X20
+	0x0513BCC0 MOV X3, X19
+	0x0513BCC4 BL 0x259CDCC
+	0x0513BCC8 LDP X20, X19, [X31 + 0x40]
+	0x0513BCCC LDP X22, X21, [X31 + 0x30]
+	0x0513BCD0 LDP X30, X23, [X31 + 0x20]
+	0x0513BCD4 ADD X31, X31, 0x50
+	0x0513BCD8 RET
+	0x0513BCDC MOV X0, X1
+	0x0513BCE0 MOV X1, X31
+	0x0513BCE4 B 0x259CDD0
+	0x0513BCE8 STR X30, [X31 - 0x20]!
+	0x0513BCEC STP X20, X19, [X31 + 0x10]
+	0x0513BCF0 ADRP X19, 0x12F2000
+	0x0513BCF4 ADRP X20, 0xEEE000
+	0x0513BCF8 LDRB W8, [X19 + 0x670]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x12F6648]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xEF23F8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1608], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {38}
+	018 Move X8, [X20+16]
+	019 Compare X8, 0
+	020 JumpIfEqual {38}
+	021 Move X9, [0xEF23F8]
+	022 Move X20, [X8+56]
+	023 Move X0, [X9]
+	024 Move W9, [X0+224]
+	025 Compare W9, 0
+	026 JumpIfNotEqual {28}
+	027 Call 0x25A0F84
+	028 Move X0, X20
+	029 Call UnityIl2CppEventExceptionProcessor.NormalizeUuid, X0
+	030 Move X1, [X19+16]
+	031 Move X20, [X31+16]
+	032 Move X19, [X31+24]
+	033 Move X2, X31
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Call String.Equals, X0, X1
+	037 Return X0
+	038 Call 0x25A10A4
+

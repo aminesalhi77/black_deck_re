@@ -1,0 +1,128 @@
+Type: Nakama.ApiCreateGroupRequest
+
+Method: System.String get_AvatarUrl()
+
+Disassembly:
+	0x04EA0D14 MOV X23, X0
+	0x04EA0D18 TBNZ X8, 0x0, 0x4EA0D3C
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_AvatarUrl(System.String value)
+
+Disassembly:
+	0x04EA0D1C ADRP X0, 0x1177000
+	0x04EA0D20 LDR X0, [X0 + 0xAE0]
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Description()
+
+Disassembly:
+	0x04EA0D24 BL 0x259CE10
+	0x04EA0D28 ADRP X0, 0x111E000
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Description(System.String value)
+
+Disassembly:
+	0x04EA0D2C LDR X0, [X0 + 0xEA8]
+	0x04EA0D30 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_LangTag()
+
+Disassembly:
+	0x04EA0D34 MOVZ W8, 0x1
+	0x04EA0D38 STRB W8, [X25 + 0xC5A]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_LangTag(System.String value)
+
+Disassembly:
+	0x04EA0D3C LDR X0, [X24]
+	0x04EA0D40 MOVI V0.2D, 0x0
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_MaxCount()
+
+Disassembly:
+	0x04EA0D44 STP V0, V0, [X31 + 0x50]
+	0x04EA0D48 STP V0, V0, [X31 + 0x30]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_MaxCount(System.Int32 value)
+
+Disassembly:
+	0x04EA0D4C STR V0, [X31 + 0x2]
+	0x04EA0D50 ADRP X25, 0x1177000
+
+ISIL:
+	001 Move [X0+40], W1
+	002 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x04EA0D54 LDR W8, [X0 + 0xE0]
+	0x04EA0D58 LDR X25, [X25 + 0xAE0]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_Name(System.String value)
+
+Disassembly:
+	0x04EA0D5C CBNZ W8, 0x4EA0D64
+	0x04EA0D60 BL 0x259CF84
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_Open()
+
+Disassembly:
+	0x04EA0D64 ADD X8, X31, 0x8
+	0x04EA0D68 MOV X0, X31
+
+ISIL:
+	001 Move W0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_Open(System.Boolean value)
+
+Disassembly:
+	0x04EA0D6C BL 0x4D1BF64
+	0x04EA0D70 LDUR V0, [X31 + 0x8]
+	0x04EA0D74 LDR X8, [X31 + 0x18]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+56], W8
+	003 Return 
+

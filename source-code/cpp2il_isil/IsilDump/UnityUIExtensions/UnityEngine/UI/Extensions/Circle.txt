@@ -1,0 +1,326 @@
+Type: UnityEngine.UI.Extensions.Circle
+
+Method: System.Single get_X()
+
+Disassembly:
+	0x05C5DAB8 MOV V2.16B, V10.16B
+	0x05C5DABC MOV X1, X31
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Return V0
+
+Method: System.Void set_X(System.Single value)
+
+Disassembly:
+	0x05C5DAC0 BL 0x5BD10AC
+	0x05C5DAC4 FADD S0, S12, S0
+
+ISIL:
+	001 Move [X0+16], S0
+	002 Return 
+
+Method: System.Single get_Y()
+
+Disassembly:
+	0x05C5DAC8 FADD S1, S11, S1
+	0x05C5DACC ADD X2, X31, 0x8
+
+ISIL:
+	001 Move S0, [X0+20]
+	002 Return V0
+
+Method: System.Void set_Y(System.Single value)
+
+Disassembly:
+	0x05C5DAD0 MOV X0, X19
+	0x05C5DAD4 MOV X1, X31
+
+ISIL:
+	001 Move [X0+20], S0
+	002 Return 
+
+Method: System.Int32 get_Steps()
+
+Disassembly:
+	0x05C5DAD8 MOV X3, X31
+	0x05C5DADC BL 0x5BD0FB0
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Steps(System.Int32 value)
+
+Disassembly:
+	0x05C5DAE0 CBZ X19, 0x5C5DB88
+	0x05C5DAE4 MOV X0, X19
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Void .ctor(System.Single radius)
+
+Disassembly:
+	0x05C5DAE8 MOV X1, X31
+	0x05C5DAEC BL 0x59E270C
+	0x05C5DAF0 MOV X0, X19
+	0x05C5DAF4 MOV X1, X31
+	0x05C5DAF8 MOV V8.16B, V2.16B
+	0x05C5DAFC BL 0x59E2C18
+	0x05C5DB00 MOV X0, X19
+	0x05C5DB04 MOV X1, X31
+	0x05C5DB08 MOV V9.16B, V0.16B
+	0x05C5DB0C BL 0x59E270C
+	0x05C5DB10 MOV X0, X19
+	0x05C5DB14 MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X1, X31
+	005 Move V8, V0
+	006 Move X19, X0
+	007 Call Object..ctor, X0
+	008 Move W8, 1
+	009 Move [X19+16], S8
+	010 Move [X19+24], S8
+	011 Move [X19+24], W8
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move V8, [X31+32]
+	015 Return 
+
+Method: System.Void .ctor(System.Single radius, System.Int32 steps)
+
+Disassembly:
+	0x05C5DB18 MOV V10.16B, V0.16B
+	0x05C5DB1C BL 0x59E270C
+	0x05C5DB20 MOV X0, X19
+	0x05C5DB24 MOV X1, X31
+	0x05C5DB28 MOV V11.16B, V3.16B
+	0x05C5DB2C BL 0x59E2C18
+	0x05C5DB30 MOV X0, X19
+	0x05C5DB34 MOV X1, X31
+	0x05C5DB38 MOV V12.16B, V1.16B
+	0x05C5DB3C BL 0x59E270C
+	0x05C5DB40 FMUL S0, S8, S9
+	0x05C5DB44 FMUL S2, S11, S12
+	0x05C5DB48 MOV X0, X19
+	0x05C5DB4C MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W19, W1
+	006 Move X1, X31
+	007 Move V8, V0
+	008 Move X20, X0
+	009 Call Object..ctor, X0
+	010 Move [X20+16], S8
+	011 Move [X20+24], S8
+	012 Move [X20+24], W19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+8]
+	016 Move V8, [X31+32]
+	017 Return 
+
+Method: System.Void .ctor(System.Single xAxis, System.Single yAxis)
+
+Disassembly:
+	0x05C5DB50 FADD S8, S0, S10
+	0x05C5DB54 FADD S9, S2, S1
+	0x05C5DB58 BL 0x59E29E0
+	0x05C5DB5C LDP S2, S3, [X31 + 0x8]
+	0x05C5DB60 LDP X20, X19, [X31 + 0x40]
+	0x05C5DB64 LDP X30, X21, [X31 + 0x30]
+	0x05C5DB68 LDP D11, D10, [X31 + 0x10]
+	0x05C5DB6C FADD S0, S0, S2
+	0x05C5DB70 FADD S1, S1, S3
+	0x05C5DB74 FSUB S0, S0, S8
+	0x05C5DB78 FSUB S1, S1, S9
+	0x05C5DB7C LDP D9, D8, [X31 + 0x20]
+	0x05C5DB80 LDR V12, [X31], #0x50
+
+ISIL:
+	001 Move [X31-32], D9
+	002 Move [X31-24], D8
+	003 Move [X31+16], X30
+	004 Move [X31+24], X19
+	005 Move X1, X31
+	006 Move V8, V1
+	007 Move V9, V0
+	008 Move X19, X0
+	009 Call Object..ctor, X0
+	010 Move W8, 10
+	011 Move [X19+16], S9
+	012 Move [X19+24], S8
+	013 Move [X19+24], W8
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move D9, [X31+32]
+	017 Move D8, [X31+40]
+	018 Return 
+
+Method: System.Void .ctor(System.Single xAxis, System.Single yAxis, System.Int32 steps)
+
+Disassembly:
+	0x05C5DB84 RET
+	0x05C5DB88 BL 0x259D0A4
+	0x05C5DB8C STP X30, X25, [X31 - 0x40]!
+	0x05C5DB90 STP X24, X23, [X31 + 0x10]
+	0x05C5DB94 STP X22, X21, [X31 + 0x20]
+	0x05C5DB98 STP X20, X19, [X31 + 0x30]
+	0x05C5DB9C ADRP X20, 0x7DC000
+	0x05C5DBA0 LDRB W8, [X20 + 0x215]
+	0x05C5DBA4 MOV X19, X0
+	0x05C5DBA8 TBNZ X8, 0x0, 0x5C5DBE4
+	0x05C5DBAC ADRP X0, 0x365000
+	0x05C5DBB0 LDR X0, [X0 + 0x388]
+	0x05C5DBB4 BL 0x259CE10
+	0x05C5DBB8 ADRP X0, 0x38F000
+	0x05C5DBBC LDR X0, [X0 + 0xA30]
+
+ISIL:
+	001 Move [X31-48], D9
+	002 Move [X31-40], D8
+	003 Move [X31+16], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W19, W1
+	007 Move X1, X31
+	008 Move V8, V1
+	009 Move V9, V0
+	010 Move X20, X0
+	011 Call Object..ctor, X0
+	012 Move [X20+16], S9
+	013 Move [X20+24], S8
+	014 Move [X20+24], W19
+	015 Move X20, [X31+32]
+	016 Move X19, [X31+40]
+	017 Move X30, [X31+16]
+	018 Move D9, [X31+48]
+	019 Move D8, [X31+56]
+	020 Return 
+
+Method: UnityEngine.Vector2 Evaluate(System.Single t)
+
+Disassembly:
+	0x05C5DBC0 BL 0x259CE10
+	0x05C5DBC4 ADRP X0, 0x359000
+	0x05C5DBC8 LDR X0, [X0 + 0xD58]
+	0x05C5DBCC BL 0x259CE10
+	0x05C5DBD0 ADRP X0, 0x358000
+	0x05C5DBD4 LDR X0, [X0 + 0x970]
+	0x05C5DBD8 BL 0x259CE10
+	0x05C5DBDC MOVZ W8, 0x1
+	0x05C5DBE0 STRB W8, [X20 + 0x215]
+	0x05C5DBE4 CBZ X19, 0x5C5DCC4
+	0x05C5DBE8 ADRP X8, 0x38F000
+	0x05C5DBEC LDR X8, [X8 + 0xA30]
+	0x05C5DBF0 ADRP X22, 0x358000
+	0x05C5DBF4 ADRP X23, 0x365000
+	0x05C5DBF8 ADRP X24, 0x359000
+	0x05C5DBFC LDR X1, [X8]
+	0x05C5DC00 LDR X22, [X22 + 0x970]
+	0x05C5DC04 LDR X23, [X23 + 0x388]
+	0x05C5DC08 LDR X24, [X24 + 0xD58]
+	0x05C5DC0C MOV X0, X19
+	0x05C5DC10 BL 0x3647674
+	0x05C5DC14 MOV X20, X0
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move S1, [X0+24]
+	005 Move S2, [80283984]
+	006 Move W8, 0x43B40000
+	007 NotImplemented "Instruction SCVTF not yet implemented."
+	008 Move S3, W8
+	009 NotImplemented "Instruction FDIV not yet implemented."
+	010 Multiply S1, S1, S2
+	011 Move X19, X0
+	012 Multiply S0, S1, S0
+	013 Add X0, X31, 12
+	014 Add X1, X31, 8
+	015 Call 0x5C743D0
+	016 Move S1, [X31+8]
+	017 Move S0, [X31+12]
+	018 Move S2, [X19+16]
+	019 Move S3, [X19+20]
+	020 Move X30, [X31+16]
+	021 Move X19, [X31+24]
+	022 Multiply S0, S2, S0
+	023 Multiply S1, S3, S1
+	024 Add X31, X31, 32
+	025 Return X0
+
+Method: System.Void Evaluate(System.Single t, out UnityEngine.Vector2 eval)
+
+Disassembly:
+	0x05C5DC18 MOV W25, W31
+	0x05C5DC1C MOV X21, X19
+	0x05C5DC20 LDR X0, [X22]
+	0x05C5DC24 LDR W8, [X0 + 0xE0]
+	0x05C5DC28 CBNZ W8, 0x5C5DC30
+	0x05C5DC2C BL 0x259CF84
+	0x05C5DC30 MOV X0, X20
+	0x05C5DC34 MOV X1, X31
+	0x05C5DC38 MOV X2, X31
+	0x05C5DC3C BL 0x59D9670
+	0x05C5DC40 CMP W25, 0x32
+	0x05C5DC44 B.GT 0x5C5DC4C
+	0x05C5DC48 TBZ X0, 0x0, 0x5C5DCAC
+	0x05C5DC4C LDR X1, [X23]
+	0x05C5DC50 MOV X0, X19
+	0x05C5DC54 BL 0x3647D30
+	0x05C5DC58 LDR X8, [X22]
+	0x05C5DC5C MOV X20, X0
+	0x05C5DC60 LDR W9, [X8 + 0xE0]
+	0x05C5DC64 CBNZ W9, 0x5C5DC70
+	0x05C5DC68 MOV X0, X8
+	0x05C5DC6C BL 0x259CF84
+	0x05C5DC70 MOV X0, X20
+	0x05C5DC74 MOV X1, X31
+	0x05C5DC78 MOV X2, X31
+	0x05C5DC7C BL 0x59D9670
+	0x05C5DC80 TBZ X0, 0x0, 0x5C5DC20
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move S1, [X0+24]
+	007 Move S2, [80283984]
+	008 Move W8, 0x43B40000
+	009 NotImplemented "Instruction SCVTF not yet implemented."
+	010 Move S3, W8
+	011 NotImplemented "Instruction FDIV not yet implemented."
+	012 Multiply S1, S1, S2
+	013 Move X19, X1
+	014 Move X20, X0
+	015 Multiply S0, S1, S0
+	016 Add X0, X31, 12
+	017 Add X1, X31, 8
+	018 Add X21, X31, 8
+	019 Call 0x5C743D0
+	020 Move S0, [X31+12]
+	021 Move D1, [X20+16]
+	022 NotImplemented "Instruction UNIMPLEMENTED not yet implemented."
+	023 Move X30, [X31+16]
+	024 Move X21, [X31+24]
+	025 NotImplemented "Instruction INVALID not yet implemented."
+	026 Move [X19], D0
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Add X31, X31, 48
+	030 Return 
+

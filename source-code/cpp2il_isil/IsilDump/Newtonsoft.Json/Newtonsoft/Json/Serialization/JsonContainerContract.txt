@@ -1,0 +1,318 @@
+Type: Newtonsoft.Json.Serialization.JsonContainerContract
+
+Method: Newtonsoft.Json.Serialization.JsonContract get_ItemContract()
+
+Disassembly:
+	0x04F19970 STP X22, X21, [X31 + 0x10]
+	0x04F19974 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Return X0
+
+Method: System.Void set_ItemContract(Newtonsoft.Json.Serialization.JsonContract value)
+
+Disassembly:
+	0x04F19978 ADRP X21, 0x1512000
+	0x04F1997C ADRP X23, 0x109C000
+	0x04F19980 LDRB W8, [X21 + 0xFF7]
+	0x04F19984 LDR X23, [X23 + 0xB28]
+	0x04F19988 MOV X20, X1
+	0x04F1998C MOV X19, X0
+	0x04F19990 TBNZ X8, 0x0, 0x4F199A8
+	0x04F19994 ADRP X0, 0x109C000
+	0x04F19998 LDR X0, [X0 + 0xB28]
+	0x04F1999C BL 0x259CE10
+	0x04F199A0 MOVZ W8, 0x1
+	0x04F199A4 STRB W8, [X21 + 0xFF7]
+	0x04F199A8 MOV X21, X19
+	0x04F199AC LDR X22, [X21 + 0x40]!
+	0x04F199B0 LDR X0, [X23]
+	0x04F199B4 LDR W8, [X0 + 0xE0]
+	0x04F199B8 CBNZ W8, 0x4F199C0
+	0x04F199BC BL 0x259CF84
+	0x04F199C0 MOV X0, X22
+	0x04F199C4 MOV X1, X20
+	0x04F199C8 MOV X2, X31
+	0x04F199CC BL 0x4E2AE18
+	0x04F199D0 TBZ X0, 0x0, 0x4F199E8
+	0x04F199D4 MOV X0, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move [X20+144], X1
+	006 Move X19, X0
+	007 Move X0, X20
+	008 Call 0x25A0DBC
+	009 Move X8, [X20]
+	010 Compare X8, 0
+	011 JumpIfEqual {23}
+	012 Move X0, [X8+96]
+	013 Move X1, X31
+	014 Call TypeExtensions.IsSealed, X0
+	015 Move X1, X31
+	016 Move TEMP, X0
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfNotEqual {21}
+	020 Move X1, [X20]
+	021 Move [X19+152], X1
+	022 Move X0, X19
+	023 Move [X19+152], X31
+	024 Move X0, X19
+	025 Move X1, X31
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X30, [X31+32]
+	029 Call 0x25A0DBC
+	030 Return 
+
+Method: Newtonsoft.Json.Serialization.JsonContract get_FinalItemContract()
+
+Disassembly:
+	0x04F199D8 MOV X1, X20
+	0x04F199DC STR X20, [X19 + 0x40]
+
+ISIL:
+	001 Move X0, [X0+152]
+	002 Return X0
+
+Method: Newtonsoft.Json.JsonConverter get_ItemConverter()
+
+Disassembly:
+	0x04F199E0 BL 0x259CDBC
+	0x04F199E4 STRB W31, [X19 + 0x28]
+
+ISIL:
+	001 Move X0, [X0+160]
+	002 Return X0
+
+Method: System.Void set_ItemConverter(Newtonsoft.Json.JsonConverter value)
+
+Disassembly:
+	0x04F199E8 LDP X20, X19, [X31 + 0x20]
+	0x04F199EC LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+160], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Nullable`1<System.Boolean> get_ItemIsReference()
+
+Disassembly:
+	0x04F199F0 LDP X30, X23, [X31], #0x30
+	0x04F199F4 RET
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Void set_ItemIsReference(System.Nullable`1<System.Boolean> value)
+
+Disassembly:
+	0x04F199F8 LDR X0, [X0 + 0x78]
+	0x04F199FC RET
+
+ISIL:
+	001 NotImplemented "Instruction STRH not yet implemented."
+	002 Return 
+
+Method: System.Nullable`1<Newtonsoft.Json.ReferenceLoopHandling> get_ItemReferenceLoopHandling()
+
+Disassembly:
+	0x04F19A00 STR X1, [X0 + 0x78]!
+	0x04F19A04 B 0x259CDBC
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Return X0
+
+Method: System.Void set_ItemReferenceLoopHandling(System.Nullable`1<Newtonsoft.Json.ReferenceLoopHandling> value)
+
+Disassembly:
+	0x04F19A08 LDRB W0, [X0 + 0x80]
+	0x04F19A0C RET
+
+ISIL:
+	001 Move [X0+172], X1
+	002 Return 
+
+Method: System.Nullable`1<Newtonsoft.Json.TypeNameHandling> get_ItemTypeNameHandling()
+
+Disassembly:
+	0x04F19A10 AND W8, W1, 0x1
+	0x04F19A14 STRB W8, [X0 + 0x80]
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Return X0
+
+Method: System.Void set_ItemTypeNameHandling(System.Nullable`1<Newtonsoft.Json.TypeNameHandling> value)
+
+Disassembly:
+	0x04F19A18 RET
+	0x04F19A1C LDRB W0, [X0 + 0x81]
+
+ISIL:
+	001 Move [X0+180], X1
+	002 Return 
+
+Method: System.Void .ctor(System.Type underlyingType)
+
+Disassembly:
+	0x04F18FF0 BLR X8
+	0x04F18FF4 TBZ X0, 0x0, 0x4F190DC
+	0x04F18FF8 LDR X8, [X20]
+	0x04F18FFC LDR X1, [X25]
+	0x04F19000 LDRH W9, [X8 + 0x12E]
+	0x04F19004 CBZ X9, 0x4F19028
+	0x04F19008 LDR X10, [X8 + 0xB0]
+	0x04F1900C ADD X10, X10, 0x8
+	0x04F19010 LDUR X11, [X10 - 0x8]
+	0x04F19014 CMP X11, X1
+	0x04F19018 B.EQ 0x4F19038
+	0x04F1901C SUBS X9, X9, 0x1
+	0x04F19020 ADD X10, X10, 0x10
+	0x04F19024 B.NE 0x4F19010
+	0x04F19028 MOV X0, X20
+	0x04F1902C MOV W2, W31
+	0x04F19030 BL 0x25F4600
+	0x04F19034 B 0x4F19044
+	0x04F19038 LDRSW X9, [X10]
+	0x04F1903C ADD X8, X8, X9, 0x4, LSL
+	0x04F19040 ADD X0, X8, 0x138
+	0x04F19044 LDP X8, X1, [X0]
+	0x04F19048 MOV X0, X20
+	0x04F1904C BLR X8
+	0x04F19050 MOV X22, X0
+	0x04F19054 CBZ X0, 0x4F1916C
+	0x04F19058 LDRB W8, [X26 + 0xFF9]
+	0x04F1905C TBNZ X8, 0x0, 0x4F1906C
+	0x04F19060 MOV X0, X21
+	0x04F19064 BL 0x259CE10
+	0x04F19068 STRB W28, [X26 + 0xFF9]
+	0x04F1906C LDR W8, [X22 + 0x14]
+	0x04F19070 CBNZ W8, 0x4F190B8
+	0x04F19074 LDR X8, [X22 + 0x90]
+	0x04F19078 ANDS W31, W8, 0xFF
+	0x04F1907C B.EQ 0x4F190A0
+	0x04F19080 LDR X2, [X27]
+	0x04F19084 UBFM X8, X8, 0x20, 0x3F
+	0x04F19088 AND W1, W8, 0x2
+	0x04F1908C STR X31, [X31 + 0x8]
+	0x04F19090 ADD X0, X31, 0x8
+	0x04F19094 BL 0x3BE5E78
+	0x04F19098 LDR X8, [X31 + 0x8]
+	0x04F1909C B 0x4F190A4
+	0x04F190A0 MOV X8, X31
+	0x04F190A4 UBFM X9, X8, 0x20, 0x3F
+	0x04F190A8 CMP X9, 0x2
+	0x04F190AC B.NE 0x4F18F9C
+	0x04F190B0 ANDS W31, W8, 0xFF
+	0x04F190B4 B.EQ 0x4F18F9C
+	0x04F190B8 LDR X2, [X23]
+	0x04F190BC STRH W31, [X31 + 0x8]
+	0x04F190C0 ADD X0, X31, 0x8
+	0x04F190C4 MOVZ W1, 0x1
+	0x04F190C8 BL 0x3BE0740
+	0x04F190CC LDRH W8, [X31 + 0x8]
+	0x04F190D0 MOV X21, X31
+	0x04F190D4 STURH W8, [X19 + 0xF9]
+	0x04F190D8 B 0x4F190E0
+	0x04F190DC MOV X21, X31
+	0x04F190E0 CBZ X20, 0x4F19144
+	0x04F190E4 ADRP X10, 0x109D000
+	0x04F190E8 LDR X8, [X20]
+	0x04F190EC LDR X10, [X10 + 0x88]
+	0x04F190F0 LDRH W9, [X8 + 0x12E]
+	0x04F190F4 LDR X1, [X10]
+	0x04F190F8 CBZ X9, 0x4F1911C
+	0x04F190FC LDR X10, [X8 + 0xB0]
+	0x04F19100 ADD X10, X10, 0x8
+	0x04F19104 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x1517FCD]
+	007 Call 0x5C73A68
+	008 Return 
+	009 Move X20, X1
+	010 Move X19, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 Invalid "Jump target not found in method."
+	015 Move X0, [0x11052F8]
+	016 Call 0x25A0E10
+	017 Move X0, [0x10E8520]
+	018 Call 0x25A0E10
+	019 Move X0, [0x10A0B28]
+	020 Call 0x25A0E10
+	021 Move W8, 1
+	022 Move [X21+4045], W8
+	023 Move X21, [0x11052F8]
+	024 Move X0, X19
+	025 Move X1, X20
+	026 Call JsonContract..ctor, X0, X1
+	027 Move X0, [X22]
+	028 Move W8, [X0+224]
+	029 Compare W8, 0
+	030 JumpIfNotEqual {32}
+	031 Call 0x25A0F84
+	032 Move X1, [X21]
+	033 Move X0, X20
+	034 Call 0x36E36E0, X0
+	035 Compare X0, 0
+	036 JumpIfEqual {74}
+	037 Move X8, [0x10A0B28]
+	038 Move X20, X0
+	039 Move X21, [X20+16]
+	040 Move X0, [X8]
+	041 Move W8, [X0+224]
+	042 Compare W8, 0
+	043 JumpIfNotEqual {45}
+	044 Call 0x25A0F84
+	045 Move X0, X21
+	046 Move X1, X31
+	047 Move X2, X31
+	048 Call Type.op_Inequality, X0, X1
+	049 Move TEMP, X0
+	050 And TEMP, TEMP, 1
+	051 Compare TEMP, 1
+	052 JumpIfNotEqual {68}
+	053 Move X0, [X22]
+	054 Move X22, [X20+16]
+	055 Move X21, [X20+24]
+	056 Move W8, [X0+224]
+	057 Compare W8, 0
+	058 JumpIfNotEqual {60}
+	059 Call 0x25A0F84
+	060 Move X0, X22
+	061 Move X1, X21
+	062 Move X2, X31
+	063 Call JsonTypeReflector.CreateJsonConverterInstance, X0, X1
+	064 Move X1, X0
+	065 Move X0, X19
+	066 Move [X0+160], X1
+	067 Call 0x25A0DBC
+	068 NotImplemented "Instruction LDRH not yet implemented."
+	069 NotImplemented "Instruction STRH not yet implemented."
+	070 NotImplemented "Instruction LDUR not yet implemented."
+	071 Move [X19+172], X8
+	072 NotImplemented "Instruction LDUR not yet implemented."
+	073 Move [X19+180], X8
+	074 Move X20, [X31+32]
+	075 Move X19, [X31+40]
+	076 Move X22, [X31+16]
+	077 Move X21, [X31+24]
+	078 Move X30, [X31+48]
+	079 Return 
+

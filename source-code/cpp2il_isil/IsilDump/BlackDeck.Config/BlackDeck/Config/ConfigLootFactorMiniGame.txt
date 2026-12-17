@@ -1,0 +1,59 @@
+Type: BlackDeck.Config.ConfigLootFactorMiniGame
+
+Method: BlackDeck.LootFactorType get_FactorType()
+
+Disassembly:
+	0x02893B40 LDRB W8, [X21 + 0x44C]
+	0x02893B44 MOV X19, X1
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_FactorValue()
+
+Disassembly:
+	0x02893B48 MOV X20, X0
+	0x02893B4C TBNZ X8, 0x0, 0x2893B64
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.LootFactorType factorType, System.Int32 factorValue)
+
+Disassembly:
+	0x02893B50 ADRP X0, 0x372E000
+	0x02893B54 LDR X0, [X0 + 0xA98]
+	0x02893B58 BL 0x259CE10
+	0x02893B5C MOVZ W8, 0x1
+	0x02893B60 STRB W8, [X21 + 0x44C]
+	0x02893B64 MOV X0, X20
+	0x02893B68 STR X31, [X31 + 0x8]
+	0x02893B6C BL 0x28939CC
+	0x02893B70 CBZ X0, 0x2893BBC
+	0x02893B74 ADRP X8, 0x372E000
+	0x02893B78 LDR X8, [X8 + 0xA98]
+	0x02893B7C ADD X2, X31, 0x8
+	0x02893B80 MOV X1, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move W8, 1
+	007 Move X1, X31
+	008 Move W19, W2
+	009 Move X21, X0
+	010 Move [X0+16], W8
+	011 Call Object..ctor, X0
+	012 Move [X21+16], W20
+	013 Move [X21+20], W19
+	014 Move X20, [X31+16]
+	015 Move X19, [X31+24]
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Return 
+

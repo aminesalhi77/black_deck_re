@@ -1,0 +1,71 @@
+Type: System.Reflection.Metadata.Ecma335.CustomDebugInformationTableReader
+
+Method: System.Void .ctor(System.Int32 numberOfRows, System.Boolean declaredSorted, System.Int32 hasCustomDebugInformationRefSize, System.Int32 guidHeapRefSize, System.Int32 blobHeapRefSize, System.Reflection.Internal.MemoryBlock containingBlock, System.Int32 containingBlockOffset)
+
+Disassembly:
+	0x050D1E74 LDR X10, [X8 + 0xB0]
+	0x050D1E78 ADD X10, X10, 0x8
+	0x050D1E7C LDUR X11, [X10 - 0x8]
+	0x050D1E80 CMP X11, X1
+	0x050D1E84 B.EQ 0x50D1EA4
+	0x050D1E88 SUBS X9, X9, 0x1
+	0x050D1E8C ADD X10, X10, 0x10
+	0x050D1E90 B.NE 0x50D1E7C
+	0x050D1E94 MOV X0, X19
+	0x050D1E98 MOV W2, W31
+	0x050D1E9C BL 0x25F4600
+	0x050D1EA0 B 0x50D1EB0
+	0x050D1EA4 LDRSW X9, [X10]
+	0x050D1EA8 ADD X8, X8, X9, 0x4, LSL
+	0x050D1EAC ADD X0, X8, 0x138
+	0x050D1EB0 LDP X8, X1, [X0]
+	0x050D1EB4 MOV X0, X19
+	0x050D1EB8 BLR X8
+	0x050D1EBC MOV X19, X0
+	0x050D1EC0 CBZ X0, 0x50D232C
+	0x050D1EC4 ADRP X20, 0xEE5000
+	0x050D1EC8 ADRP X21, 0xF56000
+	0x050D1ECC LDR X20, [X20 + 0x9D8]
+	0x050D1ED0 LDR X21, [X21 + 0x778]
+	0x050D1ED4 LDR X8, [X19]
+	0x050D1ED8 LDR X1, [X20]
+	0x050D1EDC LDRH W9, [X8 + 0x12E]
+	0x050D1EE0 CBZ X9, 0x50D1F04
+	0x050D1EE4 LDR X10, [X8 + 0xB0]
+	0x050D1EE8 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X31+16]
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Add W10, W4, W3
+	007 Move [X0+8], W3
+	008 Move [X0+12], W10
+	009 Add W10, W10, W5
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Move [X0+4], W9
+	013 Multiply W9, W10, W1
+	014 Move [X0+5], W11
+	015 NotImplemented "Instruction CSET not yet implemented."
+	016 Move [X0+6], W11
+	017 Add X11, X9, X8
+	018 NotImplemented "Instruction CMP not yet implemented."
+	019 Move [X0], W1
+	020 Move [X0+16], W10
+	021 Add X8, X6, W8
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move [X0+24], X8
+	024 Move [X0+32], X9
+	025 Move TEMP, X2
+	026 And TEMP, TEMP, 1
+	027 Compare TEMP, 1
+	028 JumpIfNotEqual {32}
+	029 Move X30, [X31+16]
+	030 Return 
+	031 Call Throw.OutOfBounds
+	032 Move W0, 55
+	033 Call Throw.TableNotSorted, X0
+

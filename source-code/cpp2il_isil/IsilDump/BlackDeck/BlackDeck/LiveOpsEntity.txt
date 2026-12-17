@@ -1,0 +1,116 @@
+Type: BlackDeck.LiveOpsEntity
+
+Method: System.String BlackDeck.ILiveOpsEntity.get_Id()
+
+Disassembly:
+	0x033775C0 LDR X2, [X8]
+	0x033775C4 BL 0x3A121F4
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.ILiveOpsEntity.get_Score()
+
+Disassembly:
+	0x033775C8 ADRP X8, 0x2C80000
+	0x033775CC LDR X8, [X8 + 0xE28]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.ILiveOpsEntity.get_Rank()
+
+Disassembly:
+	0x033775D0 MOV X0, X20
+	0x033775D4 MOV W1, W31
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.String BlackDeck.ILiveOpsEntity.get_Avatar()
+
+Disassembly:
+	0x033775D8 LDR X2, [X8]
+	0x033775DC BL 0x3A1055C
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.String BlackDeck.ILiveOpsEntity.get_Name()
+
+Disassembly:
+	0x033775E0 CBZ X0, 0x3377614
+	0x033775E4 LDR X20, [X0 + 0x28]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.ILiveOpsEntity.get_Position()
+
+Disassembly:
+	0x033775E8 MOV X1, X31
+	0x033775EC MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.ILiveOpsEntity.get_Subscription()
+
+Disassembly:
+	0x033775F0 BL 0x4C691D0
+	0x033775F4 ANDS W31, W0, 0x1
+
+ISIL:
+	001 Move W0, [X0+52]
+	002 Return X0
+
+Method: System.Int64 BlackDeck.ILiveOpsEntity.get_UpdateTime()
+
+Disassembly:
+	0x033775F8 CSEL X0, X19, X20, NE
+	0x033775FC B 0x3377604
+	0x03377600 MOV X0, X19
+	0x03377604 LDP X20, X19, [X31 + 0x20]
+	0x03377608 LDP X22, X21, [X31 + 0x10]
+	0x0337760C LDP X30, X23, [X31], #0x30
+	0x03377610 RET
+	0x03377614 BL 0x259D0A4
+	0x03377618 STR X30, [X31 - 0x20]!
+	0x0337761C STP X20, X19, [X31 + 0x10]
+	0x03377620 ADRP X19, 0x30AD000
+	0x03377624 ADRP X20, 0x2C80000
+	0x03377628 LDRB W8, [X19 + 0x802]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move X8, [X0+88]
+	004 NotImplemented "Instruction LDUR not yet implemented."
+	005 NotImplemented "Instruction LDUR not yet implemented."
+	006 Add X0, X31, 0
+	007 Move X1, X31
+	008 Move [X31+32], X8
+	009 Move [X31], V1
+	010 Move [X31+8], V0
+	011 Call ObscuredLong.op_Implicit, X0
+	012 Move X30, [X31+48]
+	013 Add X31, X31, 64
+	014 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0337762C LDR X20, [X20 + 0xE40]
+	0x03377630 TBNZ X8, 0x0, 0x3377648
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

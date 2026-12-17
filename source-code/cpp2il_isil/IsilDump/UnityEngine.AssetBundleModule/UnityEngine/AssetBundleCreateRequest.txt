@@ -1,0 +1,50 @@
+Type: UnityEngine.AssetBundleCreateRequest
+
+Method: UnityEngine.AssetBundle get_assetBundle()
+
+Disassembly:
+	0x059906EC STR X1, [X0 + 0x20]!
+	0x059906F0 MOV X20, X1
+	0x059906F4 BL 0x259CDBC
+	0x059906F8 LDRB W22, [X21 + 0x52]
+	0x059906FC MOV X0, X21
+	0x05990700 STR X19, [X19 + 0x40]
+	0x05990704 BL 0x259CF0C
+	0x05990708 TBZ X0, 0x0, 0x5990720
+	0x0599070C CBNZ W22, 0x5990724
+	0x05990710 ADRP X8, 0xFFFFFFFFFCBC4000
+	0x05990714 ADD X8, X8, 0x144
+	0x05990718 STR X8, [X19 + 0x18]
+	0x0599071C B 0x5990734
+	0x05990720 CBZ X20, 0x5990750
+	0x05990724 LDR X8, [X19 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X1, [0xAA6F10]
+	005 Move X19, X0
+	006 Compare X1, 0
+	007 JumpIfNotEqual {12}
+	008 Add X0, X0, 1393
+	009 Call 0x25A0DD4
+	010 Move X1, X0
+	011 Move [X20+3856], X0
+	012 Move X0, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X30, [X31+32]
+	016 CallNoReturn X1
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05990728 LDR X9, [X19 + 0x20]
+	0x0599072C STR X8, [X19 + 0x18]
+
+ISIL:
+	001 Move X1, X31
+	002 Call AsyncOperation..ctor, X0
+	003 Return 
+

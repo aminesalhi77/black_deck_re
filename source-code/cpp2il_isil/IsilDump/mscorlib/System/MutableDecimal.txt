@@ -1,0 +1,26 @@
+Type: System.MutableDecimal
+
+Method: System.Boolean get_IsNegative()
+
+Disassembly:
+	0x04E3644C LDR X0, [X0 + 0x790]
+	0x04E36450 BL 0x259CE24
+	0x04E36454 BL 0x259D098
+
+ISIL:
+	001 Move W8, [X0]
+	002 Move W0, W8
+	003 ShiftRight W0, 31
+	004 And W0, W0, 0x7FFFFFFF
+	005 Return X0
+
+Method: System.Int32 get_Scale()
+
+Disassembly:
+	0x04E36458 MOV X19, X0
+	0x04E3645C ADRP X0, 0x1183000
+
+ISIL:
+	001 Move W0, [X0+2]
+	002 Return X0
+

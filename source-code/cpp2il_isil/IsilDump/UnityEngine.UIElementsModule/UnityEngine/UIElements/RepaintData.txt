@@ -1,0 +1,116 @@
+Type: UnityEngine.UIElements.RepaintData
+
+Method: UnityEngine.Matrix4x4 get_currentOffset()
+
+Disassembly:
+	0x05B7EB20 LDR W9, [X8 + 0xE0]
+	0x05B7EB24 CBNZ W9, 0x5B7EB30
+	0x05B7EB28 MOV X0, X8
+	0x05B7EB2C BL 0x259CF84
+	0x05B7EB30 MOV X0, X31
+
+ISIL:
+	001 Move V1, [X0+48]
+	002 Move V0, [X0+64]
+	003 Move V3, [X0+16]
+	004 Move V2, [X0+32]
+	005 Move [X8+32], V1
+	006 Move [X8+40], V0
+	007 Move [X8], V3
+	008 Move [X8+8], V2
+	009 Return X0
+
+Method: UnityEngine.Rect get_currentWorldClip()
+
+Disassembly:
+	0x05B7EB34 BL 0x5AFE3F4
+	0x05B7EB38 STP S0, S1, [X20 + 0xA4]
+	0x05B7EB3C STP S2, S3, [X20 + 0xAC]
+
+ISIL:
+	001 Move S0, [X0+88]
+	002 Move S1, [X0+92]
+	003 Move S2, [X0+96]
+	004 Move S3, [X0+100]
+	005 Return X0
+
+Method: UnityEngine.Event get_repaintEvent()
+
+Disassembly:
+	0x05B7EB40 LDR X1, [X21]
+	0x05B7EB44 MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_repaintEvent(UnityEngine.Event value)
+
+Disassembly:
+	0x05B7EB48 BL 0x3DFE3E8
+	0x05B7EB4C MOV X20, X0
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05B7EB50 MOV X0, X31
+	0x05B7EB54 BL 0x5AFE300
+	0x05B7EB58 STP S0, S1, [X20 + 0x94]
+	0x05B7EB5C STP S2, S3, [X20 + 0x9C]
+	0x05B7EB60 LDR X1, [X21]
+	0x05B7EB64 MOV X0, X19
+	0x05B7EB68 BL 0x3DFE3E8
+	0x05B7EB6C MOV X20, X0
+	0x05B7EB70 MOV X0, X31
+	0x05B7EB74 BL 0x5AFE028
+	0x05B7EB78 STP S0, S1, [X20 + 0x64]
+	0x05B7EB7C STP S2, S3, [X20 + 0x6C]
+	0x05B7EB80 LDR X1, [X21]
+	0x05B7EB84 MOV X0, X19
+	0x05B7EB88 BL 0x3DFE3E8
+	0x05B7EB8C MOV X19, X0
+	0x05B7EB90 B 0x5B7F380
+	0x05B7EB94 ADRP X21, 0x4E0000
+	0x05B7EB98 LDR X21, [X21 + 0x780]
+	0x05B7EB9C ADD X19, X19, 0x28
+	0x05B7EBA0 MOV X0, X19
+	0x05B7EBA4 LDR X1, [X21]
+	0x05B7EBA8 BL 0x3DFE3E8
+	0x05B7EBAC ADRP X8, 0x4DF000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x8AA927]
+	005 Move X19, X0
+	006 Compare W8, 0
+	007 Invalid "Jump target not found in method."
+	008 Move X0, [0x47E560]
+	009 Call 0x25A0E10
+	010 Move W8, 1
+	011 Move [X20+2343], W8
+	012 Move X8, [0x47E560]
+	013 Move X0, X19
+	014 Move X1, X31
+	015 Move X8, [X8]
+	016 Move X8, [X8+184]
+	017 Move V1, [X8+96]
+	018 Move V0, [X8+112]
+	019 Move V3, [X8+64]
+	020 Move V2, [X8+80]
+	021 Move [X19+48], V1
+	022 Move [X19+56], V0
+	023 Move [X19+16], V3
+	024 Move [X19+24], V2
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X30, [X31+32]
+	028 Call Object..ctor, X0
+	029 Return 
+

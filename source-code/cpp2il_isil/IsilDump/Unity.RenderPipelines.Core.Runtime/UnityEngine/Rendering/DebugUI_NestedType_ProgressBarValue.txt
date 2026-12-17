@@ -1,0 +1,155 @@
+Type: UnityEngine.Rendering.DebugUI+ProgressBarValue
+
+Method: System.String FormatString(System.Object value)
+
+Disassembly:
+	0x05898740 LDR X19, [X19 + 0x7C0]
+	0x05898744 LDR X20, [X20 + 0x728]
+	0x05898748 TBNZ X8, 0x0, 0x5898778
+	0x0589874C ADRP X0, 0x7B7000
+	0x05898750 LDR X0, [X0 + 0xF80]
+	0x05898754 BL 0x259CE10
+	0x05898758 ADRP X0, 0x7B9000
+	0x0589875C LDR X0, [X0 + 0x728]
+	0x05898760 BL 0x259CE10
+	0x05898764 ADRP X0, 0x7B9000
+	0x05898768 LDR X0, [X0 + 0x7C0]
+	0x0589876C BL 0x259CE10
+	0x05898770 MOVZ W8, 0x1
+	0x05898774 STRB W8, [X21 + 0xA4A]
+	0x05898778 LDR X0, [X22]
+	0x0589877C BL 0x259D098
+	0x05898780 LDR X1, [X19]
+	0x05898784 MOV X19, X0
+	0x05898788 BL 0x58969A4
+	0x0589878C LDR X8, [X20]
+	0x05898790 MOV X1, X19
+	0x05898794 LDP X22, X21, [X31 + 0x10]
+	0x05898798 LDR X8, [X8 + 0xB8]
+	0x0589879C STR X19, [X8]
+	0x058987A0 LDR X8, [X20]
+	0x058987A4 LDP X20, X19, [X31 + 0x20]
+	0x058987A8 LDR X0, [X8 + 0xB8]
+	0x058987AC LDR X30, [X31], #0x30
+	0x058987B0 B 0x259CDBC
+	0x058987B4 LDP S0, S1, [X0]
+	0x058987B8 RET
+	0x058987BC STP S0, S1, [X0]
+	0x058987C0 RET
+	0x058987C4 LDRB W0, [X0 + 0x8]
+	0x058987C8 RET
+	0x058987CC AND W8, W1, 0x1
+	0x058987D0 STRB W8, [X0 + 0x8]
+	0x058987D4 RET
+	0x058987D8 LDRB W0, [X0 + 0x9]
+	0x058987DC RET
+	0x058987E0 AND W8, W1, 0x1
+	0x058987E4 STRB W8, [X0 + 0x9]
+	0x058987E8 RET
+	0x058987EC LDRB W0, [X0 + 0xA]
+	0x058987F0 RET
+	0x058987F4 AND W8, W1, 0x1
+	0x058987F8 STRB W8, [X0 + 0xA]
+	0x058987FC RET
+	0x05898800 SUB X31, X31, 0x40
+	0x05898804 STR X30, [X31 + 0x10]
+	0x05898808 STP X22, X21, [X31 + 0x20]
+	0x0589880C STP X20, X19, [X31 + 0x30]
+	0x05898810 ADRP X19, 0xB99000
+	0x05898814 ADRP X21, 0x71E000
+	0x05898818 ADRP X22, 0x720000
+	0x0589881C LDRB W8, [X19 + 0xA4B]
+	0x05898820 LDR X21, [X21 + 0x50]
+
+ISIL:
+	001 Move [X31-64], D9
+	002 Move [X31-56], D8
+	003 Move [X31+16], X30
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, [0xB9DA06]
+	009 Move X20, X1
+	010 Move X19, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {21}
+	015 Move X0, [0x724DB0]
+	016 Call 0x25A0E10
+	017 Move X0, [0x75CDF0]
+	018 Call 0x25A0E10
+	019 Move W8, 1
+	020 Move [X21+2566], W8
+	021 Compare X20, 0
+	022 JumpIfEqual {61}
+	023 Move X21, [0x724DB0]
+	024 Move X8, [X20]
+	025 Move X1, [X21]
+	026 Move X8, [X8+64]
+	027 Move X9, [X1+64]
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 Move S8, [X19+96]
+	030 Move S9, [X19+100]
+	031 Move X22, [0x75CDF0]
+	032 Move X0, X20
+	033 Call 0x25A0F90
+	034 Move S0, [X0]
+	035 Move S1, [X19+96]
+	036 Move S2, [X19+100]
+	037 Move X0, [X21]
+	038 Add X1, X31, 28
+	039 NotImplemented "Instruction FCMP not yet implemented."
+	040 NotImplemented "Instruction FCSEL not yet implemented."
+	041 NotImplemented "Instruction FCMP not yet implemented."
+	042 NotImplemented "Instruction FCSEL not yet implemented."
+	043 Subtract S0, S0, S1
+	044 Subtract S1, S2, S1
+	045 NotImplemented "Instruction FDIV not yet implemented."
+	046 Move [X31+28], S0
+	047 Call 0x25A0F8C
+	048 Move X8, [X22]
+	049 Move X1, X0
+	050 Move X2, X31
+	051 Move X0, X8
+	052 Call String.Format, X0, X1
+	053 Move X20, [X31+48]
+	054 Move X19, [X31+56]
+	055 Move X22, [X31+32]
+	056 Move X21, [X31+40]
+	057 Move X30, [X31+16]
+	058 Move D9, [X31+64]
+	059 Move D8, [X31+72]
+	060 Return X0
+	061 Call 0x25A10A4
+	062 Move X0, X20
+	063 Call 0x25A1440
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x058908C0 MOV X20, X0
+	0x058908C4 B 0x5890974
+	0x058908C8 B 0x58908E4
+
+ISIL:
+	001 Move W8, 0x3F800000
+	002 Move [X0+100], W8
+	003 Call Value..ctor, X0
+	004 Return 
+
+Method: System.Single <FormatString>g__Remap01|2_0(System.Single v, System.Single x0, System.Single y0)
+
+Disassembly:
+	0x05898824 LDR X22, [X22 + 0xDB0]
+	0x05898828 MOV X20, X0
+	0x0589882C TBNZ X8, 0x0, 0x5898868
+	0x05898830 ADRP X0, 0x71D000
+
+ISIL:
+	001 Subtract S0, S0, S1
+	002 Subtract S1, S2, S1
+	003 NotImplemented "Instruction FDIV not yet implemented."
+	004 Return V0
+

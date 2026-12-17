@@ -1,0 +1,52 @@
+Type: BlackDeck.UI.BaseMessagePanel
+
+Method: BlackDeck.IBaseChatMessage get_ChatMessage()
+
+Disassembly:
+	0x02FB0E14 LDR X8, [X0]
+	0x02FB0E18 LDR X9, [X8 + 0x208]
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_ChatMessage(BlackDeck.IBaseChatMessage value)
+
+Disassembly:
+	0x02FB0E1C LDR X1, [X8 + 0x210]
+	0x02FB0E20 BLR X9
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void Setup(BlackDeck.IBaseChatMessage chatMessage)
+
+Disassembly:
+	0x02FB0E24 LDR X0, [X19 + 0x78]
+	0x02FB0E28 CBZ X0, 0x2FB0E3C
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Single GetHeight(BlackDeck.IBaseChatMessage chatMessage)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02FB0E2C MOV W1, W31
+	0x02FB0E30 MOV X2, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call PoolElement..ctor, X0
+	003 Return 
+

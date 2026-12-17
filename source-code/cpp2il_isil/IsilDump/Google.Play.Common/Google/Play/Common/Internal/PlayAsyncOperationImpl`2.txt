@@ -1,0 +1,184 @@
+Type: Google.Play.Common.Internal.PlayAsyncOperationImpl`2
+
+Method: System.Void add_Completed(System.Action`1<Google.Play.Common.PlayAsyncOperation`2<TResult, TError>> value)
+
+Disassembly:
+	0x03C50004 LDR W25, [X22 + 0x10]
+	0x03C50008 LDRB W8, [X0 + 0x135]
+	0x03C5000C TBNZ X8, 0x0, 0x3C50014
+	0x03C50010 BL 0x25F44FC
+	0x03C50014 LDR X0, [X24]
+	0x03C50018 LDR W23, [X21 + 0x9C]
+	0x03C5001C LDR W8, [X0 + 0xE0]
+	0x03C50020 CBNZ W8, 0x3C50028
+	0x03C50024 BL 0x259CF84
+	0x03C50028 MOVZ W1, 0x5
+	0x03C5002C MOV W0, W23
+	0x03C50030 CMP W25, 0x8
+	0x03C50034 B.NE 0x3C50044
+	0x03C50038 MOV X2, X31
+	0x03C5003C BL 0x5B68394
+	0x03C50040 B 0x3C5004C
+	0x03C50044 MOV X2, X31
+	0x03C50048 BL 0x5B68470
+	0x03C5004C LDR X0, [X20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {23}
+	004 Move W9, [X0+16]
+	005 Move X8, X0
+	006 Compare W9, 0
+	007 JumpIfEqual {16}
+	008 Compare X1, 0
+	009 JumpIfEqual {23}
+	010 Move X3, [X1+24]
+	011 Move X0, [X1+64]
+	012 Move X2, [X1+40]
+	013 Move X1, X8
+	014 Move X30, [X31+16]
+	015 CallNoReturn X3
+	016 Move X9, [X2+32]
+	017 Move X0, X8
+	018 Move X9, [X9+192]
+	019 Move X2, [X9+32]
+	020 Move X30, [X31+16]
+	021 Call 0x3C50498, X0, X1
+	022 Return 
+	023 Call 0x25A10A4
+
+Method: System.Void remove_Completed(System.Action`1<Google.Play.Common.PlayAsyncOperation`2<TResult, TError>> value)
+
+Disassembly:
+	0x03C50050 LDRB W8, [X0 + 0x135]
+	0x03C50054 TBNZ X8, 0x0, 0x3C5005C
+	0x03C50058 BL 0x25F44FC
+	0x03C5005C LDR X0, [X24]
+	0x03C50060 LDR W23, [X21 + 0x9C]
+	0x03C50064 LDR W8, [X0 + 0xE0]
+	0x03C50068 CBNZ W8, 0x3C50070
+	0x03C5006C BL 0x259CF84
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {10}
+	004 Move X8, [X2+32]
+	005 Move X8, [X8+192]
+	006 Move X2, [X8+40]
+	007 Move X30, [X31+16]
+	008 Call 0x3C50544, X0, X1
+	009 Return 
+	010 Call 0x25A10A4
+
+Method: System.Void SetResult(TResult result)
+
+Disassembly:
+	0x03C50070 MOV W0, W23
+	0x03C50074 MOV X1, X31
+	0x03C50078 BL 0x5B686EC
+	0x03C5007C LDR X8, [X20]
+	0x03C50080 MOV W23, W0
+	0x03C50084 LDRB W9, [X8 + 0x135]
+	0x03C50088 TBNZ X9, 0x0, 0x3C50098
+	0x03C5008C MOV X0, X8
+	0x03C50090 BL 0x25F44FC
+	0x03C50094 LDR X8, [X20]
+	0x03C50098 STR W23, [X21 + 0xB0]
+	0x03C5009C LDRB W9, [X8 + 0x135]
+	0x03C500A0 LDR D8, [X22]
+	0x03C500A4 TBNZ X9, 0x0, 0x3C500B0
+	0x03C500A8 MOV X0, X8
+	0x03C500AC BL 0x25F44FC
+	0x03C500B0 STUR D8, [X21 + 0xB4]
+	0x03C500B4 STR W31, [X21 + 0xBC]
+	0x03C500B8 LDR X0, [X20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X20, X0
+	005 Move [X20+32], X1
+	006 Move X19, X0
+	007 Move X0, X20
+	008 Call 0x25A0DBC
+	009 NotImplemented "Instruction LDUR not yet implemented."
+	010 Move W9, 1
+	011 NotImplemented "Instruction STURB not yet implemented."
+	012 Compare X8, 0
+	013 JumpIfEqual {22}
+	014 Move X3, [X8+24]
+	015 Move X0, [X8+64]
+	016 Move X2, [X8+40]
+	017 Move X1, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 CallNoReturn X3
+	022 Call 0x25A10A4
+
+Method: System.Void SetError(TError errorCode)
+
+Disassembly:
+	0x03C500BC LDR D8, [X22]
+	0x03C500C0 LDRB W8, [X0 + 0x135]
+	0x03C500C4 TBNZ X8, 0x0, 0x3C500CC
+	0x03C500C8 BL 0x25F44FC
+	0x03C500CC STR D8, [X21 + 0xC0]
+	0x03C500D0 STR W31, [X21 + 0xC8]
+	0x03C500D4 LDR X0, [X20]
+	0x03C500D8 LDR D8, [X22 + 0x20]
+	0x03C500DC LDRB W8, [X0 + 0x135]
+	0x03C500E0 TBNZ X8, 0x0, 0x3C500E8
+	0x03C500E4 BL 0x25F44FC
+	0x03C500E8 STUR D8, [X21 + 0xCC]
+	0x03C500EC STR W31, [X21 + 0xD4]
+	0x03C500F0 LDR X0, [X20]
+	0x03C500F4 LDRB W8, [X0 + 0x135]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X0, 0
+	003 JumpIfEqual {17}
+	004 Move X9, [X0+24]
+	005 Move X8, X0
+	006 Move W10, 1
+	007 Move [X0+20], W1
+	008 Move [X0+16], W10
+	009 Compare X9, 0
+	010 JumpIfEqual {17}
+	011 Move X3, [X9+24]
+	012 Move X0, [X9+64]
+	013 Move X2, [X9+40]
+	014 Move X1, X8
+	015 Move X30, [X31+16]
+	016 CallNoReturn X3
+	017 Call 0x25A10A4
+
+Method: TResult GetResultImpl()
+
+Disassembly:
+	0x03C500F8 TBNZ X8, 0x0, 0x3C50104
+	0x03C500FC BL 0x25F44FC
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03C50100 LDR X0, [X20]
+	0x03C50104 STR W31, [X21 + 0xDC]
+	0x03C50108 LDRB W8, [X0 + 0x135]
+	0x03C5010C LDR S8, [X22 + 0x18]
+
+ISIL:
+	001 Move X8, [X1+32]
+	002 Move X8, [X8+192]
+	003 Move X1, [X8+96]
+	004 Call 0x3C50728, X0
+	005 Return 
+

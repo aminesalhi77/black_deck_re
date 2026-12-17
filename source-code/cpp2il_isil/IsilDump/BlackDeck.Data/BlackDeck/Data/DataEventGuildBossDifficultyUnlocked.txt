@@ -1,0 +1,55 @@
+Type: BlackDeck.Data.DataEventGuildBossDifficultyUnlocked
+
+Method: BlackDeck.ConfigEnums+GuildBossType get_BossType()
+
+Disassembly:
+	0x029E403C ADRP X20, 0x3A3C000
+	0x029E4040 MOV X19, X1
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+GuildBossDifficulty get_BossDifficulty()
+
+Disassembly:
+	0x029E4044 STR X8, [X31 + 0x48]
+	0x029E4048 LDRB W8, [X20 + 0xC0B]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.ConfigEnums+GuildBossType bossType, BlackDeck.ConfigEnums+GuildBossDifficulty bossDifficulty)
+
+Disassembly:
+	0x029E404C TBNZ X8, 0x0, 0x29E40A0
+	0x029E4050 ADRP X0, 0x35E3000
+	0x029E4054 LDR X0, [X0 + 0x8B0]
+	0x029E4058 BL 0x259CE10
+	0x029E405C ADRP X0, 0x35D1000
+	0x029E4060 LDR X0, [X0 + 0x9E8]
+	0x029E4064 BL 0x259CE10
+	0x029E4068 ADRP X0, 0x35E0000
+	0x029E406C LDR X0, [X0 + 0xB70]
+	0x029E4070 BL 0x259CE10
+	0x029E4074 ADRP X0, 0x35E0000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+20], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

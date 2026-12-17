@@ -1,0 +1,38 @@
+Type: System.Reflection.Internal.ImmutableByteArrayInterop
+
+Method: System.Collections.Immutable.ImmutableArray`1<System.Byte> DangerousCreateFromUnderlyingArray(ref System.Byte[] array)
+
+Disassembly:
+	0x050CAFC0 BL 0x50CDA8C
+	0x050CAFC4 LDR X8, [X31 + 0xC0]
+	0x050CAFC8 LDP V0, V1, [X31 + 0xA0]
+	0x050CAFCC ADD X9, X20, 0x7D8
+	0x050CAFD0 MOV X23, X22
+	0x050CAFD4 AND X28, X8, 0x0
+	0x050CAFD8 STR X8, [X9 + 0x20]
+	0x050CAFDC STP V0, V1, [X9]
+	0x050CAFE0 CBZ X25, 0x50CB010
+	0x050CAFE4 ADRP X8, 0xF5D000
+	0x050CAFE8 LDR X8, [X8 + 0x2D8]
+	0x050CAFEC LDR X0, [X8]
+	0x050CAFF0 LDR W8, [X0 + 0xE0]
+	0x050CAFF4 CBNZ W8, 0x50CAFFC
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, [X0]
+	005 Move X1, X31
+	006 Move [X0], X31
+	007 Call 0x25A0DBC
+	008 Add X0, X31, 8
+	009 Move X1, X19
+	010 Move [X31+8], X19
+	011 Call 0x25A0DBC
+	012 Move X0, [X31+8]
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Add X31, X31, 32
+	016 Return X0
+

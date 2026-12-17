@@ -1,0 +1,229 @@
+Type: BlackDeck.UI.StretchScaleController
+
+Method: System.Void OnCreate()
+
+Disassembly:
+	0x0329CB98 BLR X8
+	0x0329CB9C LDR X20, [X19 + 0xE0]
+	0x0329CBA0 CBZ X20, 0x329CC18
+	0x0329CBA4 ADRP X8, 0x2D3F000
+	0x0329CBA8 LDR X8, [X8 + 0xE48]
+	0x0329CBAC ADRP X21, 0x2D57000
+	0x0329CBB0 ADRP X22, 0x2D38000
+	0x0329CBB4 LDR X0, [X8]
+	0x0329CBB8 LDR X21, [X21 + 0xD20]
+	0x0329CBBC LDR X22, [X22 + 0x288]
+	0x0329CBC0 BL 0x259D098
+	0x0329CBC4 LDR X2, [X21]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call BaseElement.OnCreate, X0
+	006 Move X0, [X19+48]
+	007 Compare X0, 0
+	008 JumpIfEqual {16}
+	009 Move X1, X31
+	010 Call RectTransform.get_rect, X0
+	011 Move [X19+60], S2
+	012 Move [X19+68], S3
+	013 Move X30, [X31+16]
+	014 Move X19, [X31+24]
+	015 Return 
+	016 Call 0x25A10A4
+
+Method: System.Void OnEnable()
+
+Disassembly:
+	0x0329CBC8 MOV X1, X19
+
+ISIL:
+No ISIL was generated
+Method: System.Void OnRectTransformDimensionsChange()
+
+Disassembly:
+	0x0329CC94 BL 0x259CE10
+
+ISIL:
+	001 Call StretchScaleController.UpdateScale, X0
+	002 Return 
+
+Method: System.Void UpdateScale()
+
+Disassembly:
+	0x0329CBCC MOV X3, X31
+	0x0329CBD0 MOV X21, X0
+	0x0329CBD4 BL 0x4729D0C
+	0x0329CBD8 LDR X8, [X20]
+	0x0329CBDC LDR X1, [X22]
+	0x0329CBE0 LDRH W9, [X8 + 0x12E]
+	0x0329CBE4 CBZ X9, 0x329CC08
+	0x0329CBE8 LDR X10, [X8 + 0xB0]
+	0x0329CBEC ADD X10, X10, 0x8
+	0x0329CBF0 LDUR X11, [X10 - 0x8]
+	0x0329CBF4 CMP X11, X1
+	0x0329CBF8 B.EQ 0x329CC2C
+	0x0329CBFC SUBS X9, X9, 0x1
+	0x0329CC00 ADD X10, X10, 0x10
+	0x0329CC04 B.NE 0x329CBF0
+	0x0329CC08 MOVZ W2, 0x1
+	0x0329CC0C MOV X0, X20
+	0x0329CC10 BL 0x25F4600
+	0x0329CC14 B 0x329CC3C
+	0x0329CC18 LDP X20, X19, [X31 + 0x30]
+	0x0329CC1C LDP X22, X21, [X31 + 0x20]
+	0x0329CC20 LDP X24, X23, [X31 + 0x10]
+	0x0329CC24 LDP X30, X25, [X31], #0x40
+	0x0329CC28 RET
+	0x0329CC2C LDR W9, [X10]
+	0x0329CC30 ADD W9, W9, 0x1
+	0x0329CC34 ADD X8, X8, W9, 0x4, SXTW
+	0x0329CC38 ADD X0, X8, 0x138
+	0x0329CC3C LDP X3, X2, [X0]
+	0x0329CC40 MOV X0, X20
+	0x0329CC44 MOV X1, X21
+	0x0329CC48 LDP X20, X19, [X31 + 0x30]
+	0x0329CC4C LDP X22, X21, [X31 + 0x20]
+	0x0329CC50 LDP X24, X23, [X31 + 0x10]
+	0x0329CC54 LDP X30, X25, [X31], #0x40
+	0x0329CC58 BR X3
+	0x0329CC5C BL 0x259D0A4
+	0x0329CC60 SUB X31, X31, 0x40
+	0x0329CC64 STP X30, X23, [X31 + 0x10]
+	0x0329CC68 STP X22, X21, [X31 + 0x20]
+	0x0329CC6C STP X20, X19, [X31 + 0x30]
+	0x0329CC70 ADRP X20, 0x3188000
+	0x0329CC74 LDRB W8, [X20 + 0x1CD]
+	0x0329CC78 MOV X19, X1
+	0x0329CC7C TBNZ X8, 0x0, 0x329CCB8
+	0x0329CC80 ADRP X0, 0x2D1A000
+	0x0329CC84 LDR X0, [X0 + 0x88]
+	0x0329CC88 BL 0x259CE10
+	0x0329CC8C ADRP X0, 0x2D57000
+	0x0329CC90 LDR X0, [X0 + 0xD80]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+32]
+	004 Move X19, X0
+	005 Compare W8, 0
+	006 JumpIfNotEqual {12}
+	007 Move X8, [X19]
+	008 Move X0, X19
+	009 Move X9, [X8+488]
+	010 Move X1, [X8+496]
+	011 NotImplemented "Instruction BLR not yet implemented."
+	012 Move X0, X19
+	013 Move X1, X31
+	014 Call BaseElement.get_Rect, X0
+	015 Compare X0, 0
+	016 JumpIfEqual {59}
+	017 Move X1, [X19+80]
+	018 Move X2, X31
+	019 Call RectTransform.GetWorldCorners, X0, X1
+	020 Move X8, [X19+80]
+	021 Compare X8, 0
+	022 JumpIfEqual {59}
+	023 Move W9, [X8+24]
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Move D0, [X8+56]
+	026 Move D1, [X8+32]
+	027 Move X0, X19
+	028 Move X1, X31
+	029 Subtract V0, V0, V1
+	030 Move [X19+68], D0
+	031 Call BaseElement.get_Rect, X0
+	032 Compare X0, 0
+	033 JumpIfEqual {59}
+	034 Move S0, [X19+68]
+	035 Move S1, [X19+72]
+	036 Move S2, W31
+	037 Move X1, X31
+	038 Call Transform.InverseTransformVector, X0, X1
+	039 Move W8, [X19+56]
+	040 Move X0, [X19+48]
+	041 Move W9, 60
+	042 Move W10, 64
+	043 NotImplemented "Instruction CMP not yet implemented."
+	044 Move [X19+68], S0
+	045 Move [X19+76], S1
+	046 NotImplemented "Instruction CSEL not yet implemented."
+	047 NotImplemented "Instruction FCSEL not yet implemented."
+	048 Compare X0, 0
+	049 JumpIfEqual {59}
+	050 Move V1, [X19]
+	051 Move S2, 1
+	052 Move X1, X31
+	053 NotImplemented "Instruction FDIV not yet implemented."
+	054 Move V1, V0
+	055 Move X30, [X31+16]
+	056 Move X19, [X31+24]
+	057 Call Transform.set_localScale, X0, X1
+	058 Return 
+	059 Call 0x25A10A4
+	060 Call 0x25A10AC
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0329CC98 ADRP X0, 0x2D57000
+	0x0329CC9C LDR X0, [X0 + 0xD88]
+	0x0329CCA0 BL 0x259CE10
+	0x0329CCA4 ADRP X0, 0x2D1A000
+	0x0329CCA8 LDR X0, [X0 + 0x9D8]
+	0x0329CCAC BL 0x259CE10
+	0x0329CCB0 MOVZ W8, 0x1
+	0x0329CCB4 STRB W8, [X20 + 0x1CD]
+	0x0329CCB8 CBZ X19, 0x329CECC
+	0x0329CCBC ADRP X10, 0x2D57000
+	0x0329CCC0 LDR X8, [X19]
+	0x0329CCC4 LDR X10, [X10 + 0xD80]
+	0x0329CCC8 LDRH W9, [X8 + 0x12E]
+	0x0329CCCC LDR X1, [X10]
+	0x0329CCD0 CBZ X9, 0x329CCF4
+	0x0329CCD4 LDR X10, [X8 + 0xB0]
+	0x0329CCD8 ADD X10, X10, 0x8
+	0x0329CCDC LDUR X11, [X10 - 0x8]
+	0x0329CCE0 CMP X11, X1
+	0x0329CCE4 B.EQ 0x329CD04
+	0x0329CCE8 SUBS X9, X9, 0x1
+	0x0329CCEC ADD X10, X10, 0x10
+	0x0329CCF0 B.NE 0x329CCDC
+	0x0329CCF4 MOV X0, X19
+	0x0329CCF8 MOV W2, W31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x318C1B8]
+	006 Move X21, [0x2D20A48]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2D20A48]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+440], W8
+	016 Move X0, [X21]
+	017 Move W1, 4
+	018 Call 0x25A0EF4
+	019 Move X1, X0
+	020 Move X0, X19
+	021 Move [X0+80], X1
+	022 Call 0x25A0DBC
+	023 Move X0, X19
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X1, X31
+	027 Move X30, [X31+32]
+	028 Move X21, [X31+40]
+	029 Call BaseElement..ctor, X0
+	030 Return 
+

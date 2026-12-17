@@ -1,0 +1,114 @@
+Type: BlackDeck.Data.DataModelGuildDonation
+
+Method: System.String BlackDeck.IDataModelGuildsDonation.get_UserName()
+
+Disassembly:
+	0x02930D88 LDUR X11, [X10 - 0x8]
+	0x02930D8C CMP X11, X1
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IDataModelGuildsDonation.get_Count()
+
+Disassembly:
+	0x02930D90 B.EQ 0x2931A28
+	0x02930D94 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02930D98 ADD X10, X10, 0x10
+	0x02930D9C B.NE 0x2930D88
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String name, System.Int32 count)
+
+Disassembly:
+	0x02930DA0 MOV X0, X20
+	0x02930DA4 MOV W2, W31
+	0x02930DA8 BL 0x25F4600
+	0x02930DAC B 0x2931A34
+	0x02930DB0 MOVZ W8, 0xE625
+	0x02930DB4 MOVK W8, 0x8FE10000
+	0x02930DB8 CMP W0, W8
+	0x02930DBC B.EQ 0x29317BC
+	0x02930DC0 MOVZ W8, 0x78AA
+	0x02930DC4 MOVK W8, 0x91A80000
+	0x02930DC8 CMP W0, W8
+	0x02930DCC B.NE 0x2932048
+	0x02930DD0 ADRP X8, 0x3695000
+	0x02930DD4 LDR X8, [X8 + 0xC50]
+	0x02930DD8 MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move X0, X21
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+8], W19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Move X21, [X31+40]
+	019 Return 
+
+Method: System.String get_UserNameProto()
+
+Disassembly:
+	0x02930DDC MOV X2, X31
+	0x02930DE0 LDR X1, [X8]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_UserNameProto(System.String value)
+
+Disassembly:
+	0x02930DE4 BL 0x4C557BC
+	0x02930DE8 TBZ X0, 0x0, 0x2932048
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_CountProto()
+
+Disassembly:
+	0x02930DEC ADRP X8, 0x3696000
+	0x02930DF0 LDR X8, [X8 + 0x718]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_CountProto(System.Int32 value)
+
+Disassembly:
+	0x02930DF4 LDR X0, [X8]
+	0x02930DF8 BL 0x259D098
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+

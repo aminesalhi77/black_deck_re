@@ -1,0 +1,47 @@
+Type: BlackDeck.UI.BattleWindow+<>c__DisplayClass29_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x032ACD58 B.NE 0x32ACD44
+	0x032ACD5C MOV X0, X20
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <OnAutoplayButtonClick>b__0()
+
+Disassembly:
+	0x032AD210 LDR X8, [X20]
+	0x032AD214 LDR X22, [X19 + 0x10]
+	0x032AD218 LDR X1, [X23]
+	0x032AD21C LDRH W9, [X8 + 0x12E]
+	0x032AD220 CBZ X9, 0x32AD244
+	0x032AD224 LDR X10, [X8 + 0xB0]
+	0x032AD228 ADD X10, X10, 0x8
+	0x032AD22C LDUR X11, [X10 - 0x8]
+	0x032AD230 CMP X11, X1
+	0x032AD234 B.EQ 0x32AD254
+	0x032AD238 SUBS X9, X9, 0x1
+	0x032AD23C ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {16}
+	005 Move X8, [X8+320]
+	006 Compare X8, 0
+	007 JumpIfEqual {16}
+	008 Move S1, [X0+28]
+	009 Move S2, [X0+32]
+	010 Move S0, [X0+24]
+	011 Move X0, X8
+	012 Move X1, X31
+	013 Move X30, [X31+16]
+	014 Call BattleWindowUtils.OpenAutoplayInfo, X0, X1
+	015 Return 
+	016 Call 0x25A10A4
+

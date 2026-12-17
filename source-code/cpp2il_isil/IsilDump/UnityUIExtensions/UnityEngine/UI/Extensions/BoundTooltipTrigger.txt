@@ -1,0 +1,187 @@
+Type: UnityEngine.UI.Extensions.BoundTooltipTrigger
+
+Method: System.Void OnPointerEnter(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x05C59544 CBZ X20, 0x5C595BC
+	0x05C59548 ADRP X8, 0x40C000
+	0x05C5954C LDR X8, [X8 + 0x4B0]
+	0x05C59550 ADRP X21, 0x38D000
+	0x05C59554 MOV X0, X20
+	0x05C59558 LDR X1, [X8]
+	0x05C5955C LDR X21, [X21 + 0x4B0]
+	0x05C59560 BL 0x3AABF9C
+	0x05C59564 STR X0, [X19 + 0x30]!
+	0x05C59568 MOV X1, X0
+	0x05C5956C MOV X0, X19
+	0x05C59570 BL 0x259CDBC
+	0x05C59574 LDR X2, [X21]
+	0x05C59578 MOV X0, X20
+	0x05C5957C MOV W1, W31
+	0x05C59580 BL 0x3AAA280
+	0x05C59584 STP S0, S1, [X19 - 0x20]
+	0x05C59588 LDR X2, [X21]
+	0x05C5958C MOVZ W1, 0x1
+	0x05C59590 MOV X0, X20
+	0x05C59594 MOVZ W21, 0x1
+	0x05C59598 BL 0x3AAA280
+	0x05C5959C MOVZ X8, 0x3F000000
+	0x05C595A0 MOVK X8, 0x14
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [X0+40]
+	004 Move X19, X0
+	005 Compare W8, 0
+	006 JumpIfEqual {12}
+	007 Compare X1, 0
+	008 JumpIfEqual {28}
+	009 Move S0, [X1+260]
+	010 Move S1, [X1+264]
+	011 Move S2, W31
+	012 Move X0, X19
+	013 Move X1, X31
+	014 Call Component.get_transform, X0
+	015 Compare X0, 0
+	016 JumpIfEqual {28}
+	017 Move X1, X31
+	018 Call Transform.get_position, X0
+	019 Move S3, [X19+44]
+	020 Move S4, [X19+48]
+	021 Move S5, [X19+52]
+	022 Add S0, S0, S3
+	023 Add S1, S1, S4
+	024 Add S2, S2, S5
+	025 Move X0, X19
+	026 Move X30, [X31+16]
+	027 Move X19, [X31+24]
+	028 Call 0x25A10A4
+
+Method: System.Void OnSelect(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x05C595EC MOV X0, X20
+	0x05C595F0 BL 0x259CDBC
+	0x05C595F4 LDR D0, [X19 + 0x10]
+	0x05C595F8 STUR D0, [X20 - 0x20]
+	0x05C595FC LDR D0, [X19 + 0x18]
+	0x05C59600 STUR D0, [X20 - 0x18]
+	0x05C59604 LDR S0, [X19 + 0x20]
+	0x05C59608 STUR S0, [X20 - 0x10]
+	0x05C5960C LDR W8, [X19 + 0x24]
+	0x05C59610 STUR W8, [X20 - 0xC]
+	0x05C59614 LDRB W8, [X19 + 0x28]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Component.get_transform, X0
+	006 Compare X0, 0
+	007 JumpIfEqual {15}
+	008 Move X1, X31
+	009 Call Transform.get_position, X0
+	010 Move X0, X19
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Call BoundTooltipTrigger.StartHover, X0, X1
+	014 Return 
+	015 Call 0x25A10A4
+
+Method: System.Void OnPointerExit(UnityEngine.EventSystems.PointerEventData eventData)
+
+Disassembly:
+	0x05C59618 STURB W8, [X20 - 0x8]
+
+ISIL:
+No ISIL was generated
+Method: System.Void OnDeselect(UnityEngine.EventSystems.BaseEventData eventData)
+
+Disassembly:
+	0x05C59634 STP D11, D10, [X31 + 0x20]
+
+ISIL:
+	001 Call BoundTooltipTrigger.StopHover, X0
+	002 Return 
+
+Method: System.Void StartHover(UnityEngine.Vector3 position)
+
+Disassembly:
+	0x05C595A4 STP S0, S1, [X19 - 0x18]
+	0x05C595A8 STUR X8, [X19 - 0x10]
+	0x05C595AC STURB W21, [X19 - 0x8]
+	0x05C595B0 LDP X20, X19, [X31 + 0x10]
+	0x05C595B4 LDP X30, X21, [X31], #0x20
+	0x05C595B8 RET
+	0x05C595BC BL 0x259D0A4
+	0x05C595C0 STR X30, [X31 - 0x20]!
+	0x05C595C4 STP X20, X19, [X31 + 0x10]
+	0x05C595C8 MOV X19, X1
+	0x05C595CC MOV X1, X31
+	0x05C595D0 MOV X20, X0
+	0x05C595D4 BL 0x4E560C0
+	0x05C595D8 CBZ X19, 0x5C59628
+	0x05C595DC MOV X0, X19
+	0x05C595E0 BL 0x5C5962C
+	0x05C595E4 STR X0, [X20 + 0x30]!
+	0x05C595E8 MOV X1, X0
+
+ISIL:
+	001 Move [X31-48], D10
+	002 Move [X31+16], D9
+	003 Move [X31+24], D8
+	004 Move [X31+32], X30
+	005 Move [X31+40], X19
+	006 Move V8, V2
+	007 Move V9, V1
+	008 Move V10, V0
+	009 Move X19, X0
+	010 Call BoundTooltipItem.get_Instance
+	011 Compare X0, 0
+	012 JumpIfEqual {24}
+	013 Move X1, [X19+32]
+	014 Move V1, V9
+	015 Move V2, V8
+	016 Move X30, [X31+32]
+	017 Move X19, [X31+40]
+	018 Move D9, [X31+16]
+	019 Move D8, [X31+24]
+	020 Move V0, V10
+	021 Move V10, [X31+48]
+	022 Call BoundTooltipItem.ShowTooltip, X0, X1, X2
+	023 Return 
+	024 Call 0x25A10A4
+
+Method: System.Void StopHover()
+
+Disassembly:
+	0x05C5961C LDP X20, X19, [X31 + 0x10]
+	0x05C59620 LDR X30, [X31], #0x20
+	0x05C59624 RET
+	0x05C59628 BL 0x259D0A4
+	0x05C5962C STP D15, D14, [X31 - 0x90]!
+	0x05C59630 STP D13, D12, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call BoundTooltipItem.get_Instance
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X30, [X31+16]
+	006 Call BoundTooltipItem.HideTooltip, X0
+	007 Return 
+	008 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05C59638 STP D9, D8, [X31 + 0x30]
+	0x05C5963C STR X30, [X31 + 0x40]
+
+ISIL:
+	001 Move X1, X31
+	002 Call MonoBehaviour..ctor, X0
+	003 Return 
+

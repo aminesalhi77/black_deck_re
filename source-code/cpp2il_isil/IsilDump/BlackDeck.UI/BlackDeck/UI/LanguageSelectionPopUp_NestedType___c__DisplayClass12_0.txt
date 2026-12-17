@@ -1,0 +1,64 @@
+Type: BlackDeck.UI.LanguageSelectionPopUp+<>c__DisplayClass12_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03191504 BL 0x259D0A4
+	0x03191508 STP X30, X23, [X31 - 0x30]!
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <SetupButton>b__0()
+
+Disassembly:
+	0x03191514 ADRP X23, 0x3292000
+	0x03191518 ADRP X22, 0x2E24000
+	0x0319151C ADRP X20, 0x2E5F000
+	0x03191520 ADRP X21, 0x2E25000
+	0x03191524 LDRB W8, [X23 + 0xBA8]
+	0x03191528 LDR X22, [X22 + 0xF48]
+	0x0319152C LDR X20, [X20 + 0x2C0]
+	0x03191530 LDR X21, [X21 + 0xB60]
+	0x03191534 MOV X19, X0
+	0x03191538 TBNZ X8, 0x0, 0x3191574
+	0x0319153C ADRP X0, 0x2E24000
+	0x03191540 LDR X0, [X0 + 0xF48]
+	0x03191544 BL 0x259CE10
+	0x03191548 ADRP X0, 0x2E25000
+	0x0319154C LDR X0, [X0 + 0xB60]
+	0x03191550 BL 0x259CE10
+	0x03191554 ADRP X0, 0x2E5F000
+	0x03191558 LDR X0, [X0 + 0x2C0]
+	0x0319155C BL 0x259CE10
+	0x03191560 ADRP X0, 0x2E24000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {25}
+	007 Move X8, [X0+328]
+	008 Compare X8, 0
+	009 JumpIfEqual {18}
+	010 Move X1, [X19+24]
+	011 Move X9, [X8+24]
+	012 Move X0, [X8+64]
+	013 Move X2, [X8+40]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move X0, [X19+16]
+	016 Compare X0, 0
+	017 JumpIfEqual {25}
+	018 Move X8, [X0]
+	019 Move W1, 1
+	020 Move X3, [X8+1112]
+	021 Move X2, [X8+1120]
+	022 Move X30, [X31+16]
+	023 Move X19, [X31+24]
+	024 CallNoReturn X3
+	025 Call 0x25A10A4
+

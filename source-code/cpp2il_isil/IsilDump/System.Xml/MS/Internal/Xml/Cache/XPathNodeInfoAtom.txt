@@ -1,0 +1,92 @@
+Type: MS.Internal.Xml.Cache.XPathNodeInfoAtom
+
+Method: MS.Internal.Xml.Cache.XPathNodePageInfo get_PageInfo()
+
+Disassembly:
+	0x054F2570 ADRP X0, 0xB1F000
+	0x054F2574 LDR X0, [X0 + 0xB10]
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.String get_LocalName()
+
+Disassembly:
+	0x054F2578 BL 0x259CE10
+	0x054F257C ADRP X0, 0xB4A000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_NamespaceUri()
+
+Disassembly:
+	0x054F2580 LDR X0, [X0 + 0xCC0]
+	0x054F2584 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String get_Prefix()
+
+Disassembly:
+	0x054F2588 MOVZ W8, 0x1
+	0x054F258C STRB W8, [X21 + 0x7E7]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: MS.Internal.Xml.Cache.XPathNode[] get_SiblingPage()
+
+Disassembly:
+	0x054F2590 LDP W22, W8, [X19 + 0x30]
+	0x054F2594 SUB W8, W8, W22
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: MS.Internal.Xml.Cache.XPathNode[] get_ParentPage()
+
+Disassembly:
+	0x054F2598 CMP W8, 0x6
+	0x054F259C B.GE 0x54F25B0
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Xml.XPath.XPathDocument get_Document()
+
+Disassembly:
+	0x054F25A0 MOV X0, X19
+	0x054F25A4 BL 0x54F633C
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Int32 get_LineNumberBase()
+
+Disassembly:
+	0x054F25A8 CBNZ W0, 0x54F2590
+	0x054F25AC B 0x54F261C
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: System.Int32 get_LinePositionBase()
+
+Disassembly:
+	0x054F25B0 MOV X21, X19
+	0x054F25B4 LDR X23, [X21 + 0x28]!
+
+ISIL:
+	001 Move W0, [X0+68]
+	002 Return X0
+

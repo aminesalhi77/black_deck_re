@@ -1,0 +1,59 @@
+Type: BlackDeck.Features.FeatureBattle+<>c__DisplayClass56_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02C97430 ADD X0, X19, 0x28
+	0x02C97434 STUR V0, [X19 + 0x28]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <BattleVictoryTower>b__0()
+
+Disassembly:
+	0x02C97438 MOV X1, X31
+	0x02C9743C BL 0x259CDBC
+	0x02C97440 ADRP X8, 0x3340000
+	0x02C97444 LDR X8, [X8 + 0xCE8]
+	0x02C97448 ADD X0, X19, 0x8
+	0x02C9744C LDR X3, [X8]
+	0x02C97450 ADD X1, X31, 0x0
+	0x02C97454 MOV X2, X19
+	0x02C97458 BL 0x2CA6764
+	0x02C9745C B 0x2C969AC
+	0x02C97460 LDRSW X9, [X10]
+	0x02C97464 ADD X8, X8, X9, 0x4, LSL
+	0x02C97468 ADD X0, X8, 0x138
+	0x02C9746C LDP X8, X2, [X0]
+	0x02C97470 MOV X0, X21
+	0x02C97474 MOV W1, W22
+	0x02C97478 BLR X8
+	0x02C9747C CBNZ W0, 0x2C96140
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x378E953]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x3344C78]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+2387], W8
+	014 Move X8, [X19+16]
+	015 Compare X8, 0
+	016 JumpIfEqual {22}
+	017 Move W0, [X8+320]
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Return X0
+	022 Call 0x25A10A4
+

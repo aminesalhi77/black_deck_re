@@ -1,0 +1,520 @@
+Type: UnityEngine.UIElements.StyleTranslate
+
+Method: UnityEngine.UIElements.Translate get_value()
+
+Disassembly:
+	0x05BC338C MOV W19, W1
+	0x05BC3390 CMP W9, W1
+	0x05BC3394 B.LS 0x5BC342C
+	0x05BC3398 SXTW X21, W19
+	0x05BC339C ADD X8, X8, X21, 0x3, LSL
+	0x05BC33A0 MOV X20, X0
+	0x05BC33A4 LDR X0, [X8 + 0x20]
+	0x05BC33A8 CBZ X0, 0x5BC3428
+	0x05BC33AC MOV X1, X31
+	0x05BC33B0 BL 0x5BA8620
+	0x05BC33B4 LDR X8, [X20 + 0x28]
+	0x05BC33B8 CBZ X8, 0x5BC3428
+	0x05BC33BC LDR W9, [X8 + 0x18]
+	0x05BC33C0 CMP W9, W19
+	0x05BC33C4 B.LS 0x5BC342C
+	0x05BC33C8 LDR X9, [X20 + 0x30]
+	0x05BC33CC CBZ X9, 0x5BC3428
+	0x05BC33D0 LDR W10, [X9 + 0x18]
+	0x05BC33D4 CMP W10, W19
+	0x05BC33D8 B.LS 0x5BC342C
+	0x05BC33DC LDR X10, [X20 + 0x40]
+	0x05BC33E0 CBZ X10, 0x5BC3428
+	0x05BC33E4 LDR W11, [X10 + 0x18]
+	0x05BC33E8 CMP W11, W19
+	0x05BC33EC B.LS 0x5BC342C
+	0x05BC33F0 ADD X8, X8, X21, 0x3, LSL
+	0x05BC33F4 ADD X9, X9, X21, 0x2, LSL
+	0x05BC33F8 ADD X10, X10, X21, 0x7, LSL
+	0x05BC33FC LDP V0, V1, [X10 + 0x80]
+	0x05BC3400 LDR X1, [X8 + 0x20]
+	0x05BC3404 LDR W2, [X9 + 0x20]
+	0x05BC3408 ADD X3, X31, 0x0
+	0x05BC340C MOV X4, X31
+	0x05BC3410 STP V0, V1, [X31]
+	0x05BC3414 BL 0x5B875F8
+	0x05BC3418 LDP X20, X19, [X31 + 0x30]
+	0x05BC341C LDP X30, X21, [X31 + 0x20]
+	0x05BC3420 ADD X31, X31, 0x40
+	0x05BC3424 RET
+	0x05BC3428 BL 0x259D0A4
+	0x05BC342C BL 0x259D0AC
+	0x05BC3430 STP X30, X21, [X31 - 0x20]!
+	0x05BC3434 STP X20, X19, [X31 + 0x10]
+	0x05BC3438 ADRP X20, 0x875000
+	0x05BC343C ADRP X21, 0x4A0000
+	0x05BC3440 LDRB W8, [X20 + 0x7F1]
+	0x05BC3444 LDR X21, [X21 + 0x670]
+	0x05BC3448 MOV X19, X0
+	0x05BC344C TBNZ X8, 0x0, 0x5BC3464
+	0x05BC3450 ADRP X0, 0x4A0000
+	0x05BC3454 LDR X0, [X0 + 0x670]
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Move [X31+56], X19
+	004 Move W9, [X0+24]
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Add X10, X10, 449
+	007 NotImplemented "Instruction ADR not yet implemented."
+	008 Move W12, [X10]
+	009 Add X11, X11, X12
+	010 CallNoReturn X11
+	011 Move [X31+16], X31
+	012 Move [X31+24], X31
+	013 Move [X31+32], W31
+	014 NotImplemented "Instruction STRH not yet implemented."
+	015 Move [X31+14], W31
+	016 Move W9, 1
+	017 Move W9, [X0+16]
+	018 Move V0, [X0]
+	019 Move [X31+32], W9
+	020 Move [X31+1], V0
+	021 Move W10, [X0+23]
+	022 NotImplemented "Instruction LDURH not yet implemented."
+	023 Move W9, [X0+20]
+	024 Move [X31+14], W10
+	025 NotImplemented "Instruction STRH not yet implemented."
+	026 Move V0, [X31+1]
+	027 Move W10, [X31+32]
+	028 Move [X8+20], W9
+	029 Move W9, [X31+14]
+	030 NotImplemented "Instruction LDRH not yet implemented."
+	031 Move X30, [X31+48]
+	032 Move X19, [X31+56]
+	033 Move [X8+16], W10
+	034 Move [X8], V0
+	035 Move [X8+23], W9
+	036 NotImplemented "Instruction STURH not yet implemented."
+	037 Add X31, X31, 64
+	038 Return X0
+	039 Move X0, [0x3F7720]
+	040 Call 0x25A0E24
+	041 Call 0x25A1098
+	042 Move X1, X31
+	043 Move X19, X0
+	044 Call NotImplementedException..ctor, X0
+	045 Move X0, [0x4A4450]
+	046 Call 0x25A0E24
+	047 Move X1, X0
+	048 Move X0, X19
+	049 Call 0x25A0F74
+
+Method: UnityEngine.UIElements.StyleKeyword get_keyword()
+
+Disassembly:
+	0x05BC3474 B 0x4005DC0
+	0x05BC3478 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(UnityEngine.UIElements.Translate v)
+
+Disassembly:
+	0x05BC347C STP X22, X21, [X31 + 0x10]
+	0x05BC3480 STP X20, X19, [X31 + 0x20]
+	0x05BC3484 LDR W20, [X0 + 0x48]
+	0x05BC3488 CMP W20, 0x1
+	0x05BC348C B.LT 0x5BC352C
+	0x05BC3490 MOV X19, X0
+	0x05BC3494 MOV W21, W31
+	0x05BC3498 LDR X8, [X19 + 0x28]
+	0x05BC349C CBZ X8, 0x5BC353C
+	0x05BC34A0 LDR W9, [X8 + 0x18]
+	0x05BC34A4 CMP W21, W9
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move X8, [X1+16]
+	003 Move V0, [X1]
+	004 Move [X31+16], X8
+	005 Move [X31], V0
+	006 Move [X0+24], W31
+	007 Move V0, [X31]
+	008 Move [X0+16], X8
+	009 Move [X0], V0
+	010 Add X31, X31, 32
+	011 Return 
+
+Method: System.Void .ctor(UnityEngine.UIElements.StyleKeyword keyword)
+
+Disassembly:
+	0x05BC34C0 BL 0x5BA8620
+	0x05BC34C4 LDR X8, [X19 + 0x28]
+	0x05BC34C8 CBZ X8, 0x5BC353C
+	0x05BC34CC LDR W9, [X8 + 0x18]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Move [X0+8], X31
+	003 Move [X0+16], X31
+	004 Move [X0], X31
+	005 Return 
+
+Method: System.Void .ctor(UnityEngine.UIElements.Translate v, UnityEngine.UIElements.StyleKeyword keyword)
+
+Disassembly:
+	0x05BC34A8 B.CS 0x5BC3540
+	0x05BC34AC SXTW X22, W21
+	0x05BC34B0 ADD X8, X8, X22, 0x3, LSL
+	0x05BC34B4 LDR X0, [X8 + 0x20]
+	0x05BC34B8 CBZ X0, 0x5BC353C
+	0x05BC34BC MOV X1, X31
+
+ISIL:
+	001 Move [X0+24], W2
+	002 Move X8, [X1+16]
+	003 Move V0, [X1]
+	004 Move [X0+16], X8
+	005 Move [X0], V0
+	006 Return 
+
+Method: System.Boolean op_Equality(UnityEngine.UIElements.StyleTranslate lhs, UnityEngine.UIElements.StyleTranslate rhs)
+
+Disassembly:
+	0x05BC34D0 CMP W21, W9
+	0x05BC34D4 B.CS 0x5BC3540
+	0x05BC34D8 LDR X9, [X19 + 0x30]
+	0x05BC34DC CBZ X9, 0x5BC353C
+	0x05BC34E0 LDR W10, [X9 + 0x18]
+	0x05BC34E4 CMP W21, W10
+	0x05BC34E8 B.CS 0x5BC3540
+	0x05BC34EC LDR X10, [X19 + 0x40]
+	0x05BC34F0 CBZ X10, 0x5BC353C
+	0x05BC34F4 LDR W11, [X10 + 0x18]
+	0x05BC34F8 CMP W21, W11
+	0x05BC34FC B.CS 0x5BC3540
+	0x05BC3500 ADD X8, X8, X22, 0x3, LSL
+	0x05BC3504 ADD X9, X9, X22, 0x2, LSL
+	0x05BC3508 ADD X10, X10, X22, 0x6, LSL
+	0x05BC350C LDR X1, [X8 + 0x20]
+	0x05BC3510 LDR W2, [X9 + 0x20]
+	0x05BC3514 LDP X3, X4, [X10 + 0x50]
+	0x05BC3518 MOV X5, X31
+	0x05BC351C BL 0x5B8794C
+	0x05BC3520 ADD W21, W21, 0x1
+	0x05BC3524 CMP W20, W21
+	0x05BC3528 B.NE 0x5BC3498
+	0x05BC352C LDP X20, X19, [X31 + 0x20]
+	0x05BC3530 LDP X22, X21, [X31 + 0x10]
+	0x05BC3534 LDR X30, [X31], #0x30
+	0x05BC3538 RET
+	0x05BC353C BL 0x259D0A4
+	0x05BC3540 BL 0x259D0AC
+	0x05BC3544 STP X30, X21, [X31 - 0x20]!
+	0x05BC3548 STP X20, X19, [X31 + 0x10]
+	0x05BC354C LDR X8, [X0 + 0x28]
+	0x05BC3550 CBZ X8, 0x5BC35E4
+	0x05BC3554 LDR W9, [X8 + 0x18]
+	0x05BC3558 MOV W19, W1
+	0x05BC355C CMP W9, W1
+	0x05BC3560 B.LS 0x5BC35E8
+
+ISIL:
+	001 Move W8, [X0+24]
+	002 Move W9, [X1+24]
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Move S0, [X0]
+	005 Move S1, [X1]
+	006 Move W8, W31
+	007 NotImplemented "Instruction FCMP not yet implemented."
+	008 Move W9, [X0+4]
+	009 Move W10, [X1+4]
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move X9, [X0+8]
+	012 Move X10, [X1+8]
+	013 Move W8, W31
+	014 Move S0, W9
+	015 Move S1, W10
+	016 NotImplemented "Instruction FCMP not yet implemented."
+	017 Move X9, X9
+	018 ShiftRight X9, 32
+	019 And X9, X9, 0x7FFFFFFF
+	020 Move X10, X10
+	021 ShiftRight X10, 32
+	022 And X10, X10, 0x7FFFFFFF
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move S0, [X1+16]
+	025 Move S1, [X0+16]
+	026 NotImplemented "Instruction FCMP not yet implemented."
+	027 Move W8, [X0+20]
+	028 Move W9, [X1+20]
+	029 Xor W8, W9, W8
+	030 And W31, W8, 1
+	031 NotImplemented "Instruction CSET not yet implemented."
+	032 Move W8, W31
+	033 Move W0, W8
+	034 Return X0
+
+Method: UnityEngine.UIElements.StyleTranslate op_Implicit(UnityEngine.UIElements.StyleKeyword keyword)
+
+Disassembly:
+	0x05BC3564 SXTW X21, W19
+	0x05BC3568 ADD X8, X8, X21, 0x3, LSL
+	0x05BC356C MOV X20, X0
+	0x05BC3570 LDR X0, [X8 + 0x20]
+
+ISIL:
+	001 Move [X8], X31
+	002 Move [X8+8], X31
+	003 Move [X8+16], X31
+	004 Move [X8+24], W0
+	005 Return X0
+
+Method: UnityEngine.UIElements.StyleTranslate op_Implicit(UnityEngine.UIElements.Translate v)
+
+Disassembly:
+	0x05BC3574 CBZ X0, 0x5BC35E4
+	0x05BC3578 MOV X1, X31
+	0x05BC357C BL 0x5BA8620
+	0x05BC3580 LDR X8, [X20 + 0x28]
+	0x05BC3584 CBZ X8, 0x5BC35E4
+	0x05BC3588 LDR W9, [X8 + 0x18]
+
+ISIL:
+	001 Move X9, [X0+16]
+	002 Move V0, [X0]
+	003 Move [X8+24], W31
+	004 Move [X8+16], X9
+	005 Move [X8], V0
+	006 Return X0
+
+Method: System.Boolean Equals(UnityEngine.UIElements.StyleTranslate other)
+
+Disassembly:
+	0x05BC358C CMP W9, W19
+	0x05BC3590 B.LS 0x5BC35E8
+	0x05BC3594 LDR X9, [X20 + 0x30]
+	0x05BC3598 CBZ X9, 0x5BC35E4
+	0x05BC359C LDR W10, [X9 + 0x18]
+	0x05BC35A0 CMP W10, W19
+	0x05BC35A4 B.LS 0x5BC35E8
+	0x05BC35A8 LDR X10, [X20 + 0x40]
+	0x05BC35AC CBZ X10, 0x5BC35E4
+	0x05BC35B0 LDR W11, [X10 + 0x18]
+	0x05BC35B4 CMP W11, W19
+	0x05BC35B8 B.LS 0x5BC35E8
+	0x05BC35BC ADD X8, X8, X21, 0x3, LSL
+	0x05BC35C0 ADD X9, X9, X21, 0x2, LSL
+	0x05BC35C4 ADD X10, X10, X21, 0x6, LSL
+	0x05BC35C8 LDR X1, [X8 + 0x20]
+	0x05BC35CC LDR W2, [X9 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+64], X30
+	003 NotImplemented "Instruction LDUR not yet implemented."
+	004 Move V1, [X1]
+	005 Add X1, X31, 0
+	006 Move [X31+44], V0
+	007 Move [X31+2], V1
+	008 NotImplemented "Instruction LDUR not yet implemented."
+	009 Move V1, [X0]
+	010 Add X0, X31, 32
+	011 Move [X31+12], V0
+	012 Move [X31], V1
+	013 Call StyleTranslate.op_Equality, X0, X1
+	014 Move X30, [X31+64]
+	015 And W0, W0, 1
+	016 Add X31, X31, 80
+	017 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x05BC35D0 LDP X3, X4, [X10 + 0x50]
+	0x05BC35D4 LDP X20, X19, [X31 + 0x10]
+	0x05BC35D8 MOV X5, X31
+	0x05BC35DC LDP X30, X21, [X31], #0x20
+	0x05BC35E0 B 0x5B8794C
+	0x05BC35E4 BL 0x259D0A4
+	0x05BC35E8 BL 0x259D0AC
+	0x05BC35EC STP X30, X21, [X31 - 0x20]!
+	0x05BC35F0 STP X20, X19, [X31 + 0x10]
+	0x05BC35F4 ADRP X20, 0x875000
+	0x05BC35F8 ADRP X21, 0x4A0000
+	0x05BC35FC LDRB W8, [X20 + 0x7F2]
+	0x05BC3600 LDR X21, [X21 + 0x678]
+	0x05BC3604 MOV X19, X0
+	0x05BC3608 TBNZ X8, 0x0, 0x5BC3620
+	0x05BC360C ADRP X0, 0x4A0000
+	0x05BC3610 LDR X0, [X0 + 0x678]
+	0x05BC3614 BL 0x259CE10
+	0x05BC3618 MOVZ W8, 0x1
+	0x05BC361C STRB W8, [X20 + 0x7F2]
+	0x05BC3620 LDR X1, [X21]
+	0x05BC3624 MOV X0, X19
+	0x05BC3628 LDP X20, X19, [X31 + 0x10]
+	0x05BC362C LDP X30, X21, [X31], #0x20
+	0x05BC3630 B 0x40062B0
+	0x05BC3634 STR X30, [X31 - 0x30]!
+	0x05BC3638 STP X22, X21, [X31 + 0x10]
+	0x05BC363C STP X20, X19, [X31 + 0x20]
+	0x05BC3640 LDR W20, [X0 + 0x48]
+	0x05BC3644 CMP W20, 0x1
+	0x05BC3648 B.LT 0x5BC36E8
+	0x05BC364C MOV X19, X0
+	0x05BC3650 MOV W21, W31
+	0x05BC3654 LDR X8, [X19 + 0x28]
+	0x05BC3658 CBZ X8, 0x5BC36F8
+	0x05BC365C LDR W9, [X8 + 0x18]
+	0x05BC3660 CMP W21, W9
+	0x05BC3664 B.CS 0x5BC36FC
+	0x05BC3668 SXTW X22, W21
+	0x05BC366C ADD X8, X8, X22, 0x3, LSL
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+64], X30
+	003 Move [X31+72], X21
+	004 Move [X31+80], X20
+	005 Move [X31+88], X19
+	006 Move W8, [0x8797C3]
+	007 Move X20, X1
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {17}
+	013 Move X0, [0x4A4458]
+	014 Call 0x25A0E10
+	015 Move W8, 1
+	016 Move [X21+1987], W8
+	017 Compare X20, 0
+	018 JumpIfEqual {23}
+	019 Move X8, [0x4A4458]
+	020 Move X9, [X20]
+	021 Move X8, [X8]
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move W0, W31
+	024 Move X0, X20
+	025 Call 0x25A0F90
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 Move V1, [X0]
+	028 Add X0, X31, 32
+	029 Add X1, X31, 0
+	030 Move [X31+44], V0
+	031 Move [X31+2], V1
+	032 NotImplemented "Instruction LDUR not yet implemented."
+	033 Move V1, [X19]
+	034 Move [X31+12], V0
+	035 Move [X31], V1
+	036 Call StyleTranslate.op_Equality, X0, X1
+	037 Move X20, [X31+80]
+	038 Move X19, [X31+88]
+	039 Move X30, [X31+64]
+	040 Move X21, [X31+72]
+	041 And W0, W0, 1
+	042 Add X31, X31, 96
+	043 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x05BC3670 LDR X0, [X8 + 0x20]
+	0x05BC3674 CBZ X0, 0x5BC36F8
+	0x05BC3678 MOV X1, X31
+	0x05BC367C BL 0x5BA8620
+	0x05BC3680 LDR X8, [X19 + 0x28]
+	0x05BC3684 CBZ X8, 0x5BC36F8
+	0x05BC3688 LDR W9, [X8 + 0x18]
+	0x05BC368C CMP W21, W9
+	0x05BC3690 B.CS 0x5BC36FC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call Translate.GetHashCode, X0
+	005 Move W8, [X19+24]
+	006 Move W9, 397
+	007 Multiply W9, W0, W9
+	008 Xor W0, W9, W8
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return X0
+
+Method: System.String ToString()
+
+Disassembly:
+	0x05BC3694 LDR X9, [X19 + 0x30]
+	0x05BC3698 CBZ X9, 0x5BC36F8
+	0x05BC369C LDR W10, [X9 + 0x18]
+	0x05BC36A0 CMP W21, W10
+	0x05BC36A4 B.CS 0x5BC36FC
+	0x05BC36A8 LDR X10, [X19 + 0x40]
+	0x05BC36AC CBZ X10, 0x5BC36F8
+	0x05BC36B0 LDR W11, [X10 + 0x18]
+	0x05BC36B4 CMP W21, W11
+	0x05BC36B8 B.CS 0x5BC36FC
+	0x05BC36BC ADD X8, X8, X22, 0x3, LSL
+	0x05BC36C0 ADD X9, X9, X22, 0x2, LSL
+	0x05BC36C4 ADD X10, X10, X22, 0x5, LSL
+	0x05BC36C8 LDR X1, [X8 + 0x20]
+	0x05BC36CC LDR W2, [X9 + 0x20]
+	0x05BC36D0 LDR X3, [X10 + 0x38]
+	0x05BC36D4 MOV X4, X31
+	0x05BC36D8 BL 0x5B87798
+	0x05BC36DC ADD W21, W21, 0x1
+	0x05BC36E0 CMP W20, W21
+	0x05BC36E4 B.NE 0x5BC3654
+	0x05BC36E8 LDP X20, X19, [X31 + 0x20]
+	0x05BC36EC LDP X22, X21, [X31 + 0x10]
+	0x05BC36F0 LDR X30, [X31], #0x30
+	0x05BC36F4 RET
+	0x05BC36F8 BL 0x259D0A4
+	0x05BC36FC BL 0x259D0AC
+	0x05BC3700 STP X30, X21, [X31 - 0x20]!
+	0x05BC3704 STP X20, X19, [X31 + 0x10]
+	0x05BC3708 LDR X8, [X0 + 0x28]
+	0x05BC370C CBZ X8, 0x5BC37A0
+	0x05BC3710 LDR W9, [X8 + 0x18]
+	0x05BC3714 MOV W19, W1
+	0x05BC3718 CMP W9, W1
+
+ISIL:
+	001 Subtract X31, X31, 80
+	002 Move [X31+32], X30
+	003 Move [X31+48], X22
+	004 Move [X31+56], X21
+	005 Move [X31+64], X20
+	006 Move [X31+72], X19
+	007 Move W8, [0x8797C4]
+	008 Move X21, [0x4A4458]
+	009 Move X20, [0x4A4460]
+	010 Move X19, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {21}
+	015 Move X0, [0x4A4458]
+	016 Call 0x25A0E10
+	017 Move X0, [0x4A4460]
+	018 Call 0x25A0E10
+	019 Move W8, 1
+	020 Move [X22+1988], W8
+	021 NotImplemented "Instruction LDUR not yet implemented."
+	022 Move V1, [X19]
+	023 Move X0, [X21]
+	024 Add X1, X31, 0
+	025 Move [X31+12], V0
+	026 Move [X31], V1
+	027 Call 0x25A0F8C
+	028 Move X1, [X20]
+	029 Call StyleValueExtensions.DebugString, X0
+	030 Move X20, [X31+64]
+	031 Move X19, [X31+72]
+	032 Move X22, [X31+48]
+	033 Move X21, [X31+56]
+	034 Move X30, [X31+32]
+	035 Add X31, X31, 80
+	036 Return X0
+

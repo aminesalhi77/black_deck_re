@@ -1,0 +1,214 @@
+Type: BlackDeck.UI.ShopPanel
+
+Method: System.Void SetActiveTopBar(System.Boolean state)
+
+Disassembly:
+	0x031A0F60 LDR X11, [X11 + 0xC90]
+	0x031A0F64 MOVZ W8, 0x42C80000
+	0x031A0F68 MOVZ W9, 0x7F800000
+	0x031A0F6C FMOV S1, W8
+	0x031A0F70 LDR X3, [X10]
+	0x031A0F74 LDR X4, [X11]
+	0x031A0F78 FMUL S0, S0, S1
+	0x031A0F7C FMOV S1, W9
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+96]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 And W1, W1, 1
+	006 Move X2, X31
+	007 Move X30, [X31+16]
+	008 Call GameObject.SetActive, X0, X1
+	009 Return 
+	010 Call 0x25A10A4
+
+Method: UnityEngine.Transform get_GetShopPacksParent()
+
+Disassembly:
+	0x031A0F80 FCVTZS W8, S0
+	0x031A0F84 FCMP S0, S1
+
+ISIL:
+	001 Move X0, [X0+88]
+	002 Return X0
+
+Method: System.Void SetLabel(System.String text)
+
+Disassembly:
+	0x031A0F88 MOVZ W9, 0x80000000
+	0x031A0F8C CSEL W2, W9, W8, EQ
+	0x031A0F90 ADD X5, X31, 0x38
+	0x031A0F94 MOV X0, X20
+	0x031A0F98 MOV W1, W21
+	0x031A0F9C BL 0x319F050
+	0x031A0FA0 TBZ X0, 0x0, 0x31A0FC8
+	0x031A0FA4 LDR X8, [X31 + 0x48]
+	0x031A0FA8 LDUR V0, [X31 + 0x38]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+80]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X8, [X0]
+	006 Move X3, [X8+1368]
+	007 Move X2, [X8+1376]
+	008 Move X30, [X31+16]
+	009 CallNoReturn X3
+	010 Call 0x25A10A4
+
+Method: System.Void SetContentCount(System.Int32 length)
+
+Disassembly:
+	0x031A0FAC ADD X0, X19, 0x20
+	0x031A0FB0 MOV X1, X31
+	0x031A0FB4 STR X8, [X19 + 0x28]
+	0x031A0FB8 STUR V0, [X19 + 0x18]
+	0x031A0FBC BL 0x259CDBC
+	0x031A0FC0 MOVZ W8, 0xB
+	0x031A0FC4 B 0x31A1AC4
+	0x031A0FC8 LDR X21, [X19 + 0x40]
+	0x031A0FCC CBZ X21, 0x31A1AF0
+	0x031A0FD0 ADRP X23, 0x2E23000
+	0x031A0FD4 LDR X8, [X21]
+	0x031A0FD8 LDR X23, [X23 + 0x48]
+	0x031A0FDC LDRH W9, [X8 + 0x12E]
+	0x031A0FE0 LDR X1, [X23]
+	0x031A0FE4 CBZ X9, 0x31A1008
+	0x031A0FE8 LDR X10, [X8 + 0xB0]
+	0x031A0FEC ADD X10, X10, 0x8
+	0x031A0FF0 LDUR X11, [X10 - 0x8]
+	0x031A0FF4 CMP X11, X1
+	0x031A0FF8 B.EQ 0x31A1018
+	0x031A0FFC SUBS X9, X9, 0x1
+	0x031A1000 ADD X10, X10, 0x10
+	0x031A1004 B.NE 0x31A0FF0
+	0x031A1008 MOVZ W2, 0xA
+	0x031A100C MOV X0, X21
+	0x031A1010 BL 0x25F4600
+	0x031A1014 B 0x31A1028
+	0x031A1018 LDR W9, [X10]
+	0x031A101C ADD W9, W9, 0xA
+	0x031A1020 ADD X8, X8, W9, 0x4, SXTW
+	0x031A1024 ADD X0, X8, 0x138
+	0x031A1028 LDP X8, X1, [X0]
+	0x031A102C MOV X0, X21
+	0x031A1030 BLR X8
+	0x031A1034 LDR X22, [X19 + 0x50]
+	0x031A1038 CBZ X22, 0x31A1AF0
+	0x031A103C LDR X8, [X22]
+	0x031A1040 LDR X1, [X23]
+	0x031A1044 MOV W21, W0
+	0x031A1048 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+104]
+	006 Compare X0, 0
+	007 JumpIfEqual {46}
+	008 Move W8, [X0+124]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSEL not yet implemented."
+	011 Move [X19+112], W8
+	012 Move D0, [X0+104]
+	013 Move X1, X31
+	014 Move [X19+116], D0
+	015 Move W8, [X0+124]
+	016 Move S0, [X0+104]
+	017 Move S1, [X0+108]
+	018 Move S2, [X0+112]
+	019 NotImplemented "Instruction SCVTF not yet implemented."
+	020 Subtract W8, W8, 1
+	021 Multiply S0, S0, S3
+	022 NotImplemented "Instruction SCVTF not yet implemented."
+	023 Multiply S3, S2, S3
+	024 Add S0, S0, S3
+	025 NotImplemented "Instruction SCVTF not yet implemented."
+	026 Subtract W8, W20, 1
+	027 NotImplemented "Instruction FDIV not yet implemented."
+	028 NotImplemented "Instruction SCVTF not yet implemented."
+	029 Multiply S2, S2, S3
+	030 Subtract S0, S0, S2
+	031 Call GridLayoutGroup.set_cellSize, X0, X1
+	032 Move X0, [X19+104]
+	033 Compare X0, 0
+	034 JumpIfEqual {46}
+	035 Move W1, W20
+	036 Move X20, [X31+16]
+	037 Move X19, [X31+24]
+	038 Move X2, X31
+	039 Move X30, [X31+32]
+	040 Call GridLayoutGroup.set_constraintCount, X0, X1
+	041 Return 
+	042 Move X20, [X31+16]
+	043 Move X19, [X31+24]
+	044 Move X30, [X31+32]
+	045 Return 
+	046 Call 0x25A10A4
+
+Method: System.Void OnReturnToPool()
+
+Disassembly:
+	0x031A104C CBZ X9, 0x31A1070
+	0x031A1050 LDR X10, [X8 + 0xB0]
+	0x031A1054 ADD X10, X10, 0x8
+	0x031A1058 LDUR X11, [X10 - 0x8]
+	0x031A105C CMP X11, X1
+	0x031A1060 B.EQ 0x31A1080
+	0x031A1064 SUBS X9, X9, 0x1
+	0x031A1068 ADD X10, X10, 0x10
+	0x031A106C B.NE 0x31A1058
+	0x031A1070 MOVZ W2, 0xA
+	0x031A1074 MOV X0, X22
+	0x031A1078 BL 0x25F4600
+	0x031A107C B 0x31A1090
+	0x031A1080 LDR W9, [X10]
+	0x031A1084 ADD W9, W9, 0xA
+	0x031A1088 ADD X8, X8, W9, 0x4, SXTW
+	0x031A108C ADD X0, X8, 0x138
+	0x031A1090 LDP X8, X1, [X0]
+	0x031A1094 MOV X0, X22
+	0x031A1098 BLR X8
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call PoolElement.OnReturnToPool, X0
+	006 Move W1, [X19+112]
+	007 NotImplemented "Instruction CMP not yet implemented."
+	008 Move X0, [X19+104]
+	009 Compare X0, 0
+	010 JumpIfEqual {24}
+	011 Move X2, X31
+	012 Call GridLayoutGroup.set_constraintCount, X0, X1
+	013 Move X0, [X19+104]
+	014 Compare X0, 0
+	015 JumpIfEqual {24}
+	016 Move S0, [X19+116]
+	017 Move S1, [X19+120]
+	018 Move X1, X31
+	019 Call GridLayoutGroup.set_cellSize, X0, X1
+	020 Move [X19+112], W31
+	021 Move X30, [X31+16]
+	022 Move X19, [X31+24]
+	023 Return 
+	024 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x031A109C CBZ X20, 0x31A1AF0
+	0x031A10A0 ADRP X8, 0x2E4F000
+
+ISIL:
+	001 Move X1, X31
+	002 Call PoolElement..ctor, X0
+	003 Return 
+

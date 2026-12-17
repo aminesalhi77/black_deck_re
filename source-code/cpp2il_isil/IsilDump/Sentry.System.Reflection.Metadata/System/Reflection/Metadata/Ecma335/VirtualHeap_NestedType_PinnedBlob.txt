@@ -1,0 +1,40 @@
+Type: System.Reflection.Metadata.Ecma335.VirtualHeap+PinnedBlob
+
+Method: System.Void .ctor(System.Runtime.InteropServices.GCHandle handle, System.Int32 length)
+
+Disassembly:
+	0x050D3520 MOV X1, X31
+	0x050D3524 BL 0x4E3AD00
+	0x050D3528 LDR X0, [X21]
+
+ISIL:
+	001 Move [X0], X1
+	002 Move [X0+8], W2
+	003 Return 
+
+Method: System.Reflection.Internal.MemoryBlock GetMemoryBlock()
+
+Disassembly:
+	0x050D33C8 LDR X0, [X0 + 0x348]
+	0x050D33CC BL 0x259CE24
+	0x050D33D0 BL 0x259D098
+	0x050D33D4 MOV X19, X0
+	0x050D33D8 ADRP X0, 0xEE6000
+	0x050D33DC LDR X0, [X0 + 0xB8]
+	0x050D33E0 BL 0x259CE24
+	0x050D33E4 MOV X1, X0
+	0x050D33E8 MOV X0, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call GCHandle.AddrOfPinnedObject, X0
+	006 Move X1, X31
+	007 Call IntPtr.op_Explicit, X0
+	008 Move W1, [X19+8]
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return X0
+

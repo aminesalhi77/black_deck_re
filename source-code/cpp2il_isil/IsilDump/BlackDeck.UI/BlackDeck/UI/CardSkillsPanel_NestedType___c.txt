@@ -1,0 +1,165 @@
+Type: BlackDeck.UI.CardSkillsPanel+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x032F67B4 B.NE 0x32F67A0
+	0x032F67B8 MOVZ W2, 0x5
+	0x032F67BC MOV X0, X21
+	0x032F67C0 BL 0x25F4600
+	0x032F67C4 B 0x32F6878
+	0x032F67C8 LDR W9, [X10]
+	0x032F67CC ADD W9, W9, 0x5
+	0x032F67D0 ADD X8, X8, W9, 0x4, SXTW
+	0x032F67D4 ADD X0, X8, 0x138
+	0x032F67D8 LDP X8, X1, [X0]
+	0x032F67DC MOV X0, X22
+	0x032F67E0 BLR X8
+	0x032F67E4 CMP W0, 0x1
+	0x032F67E8 B.NE 0x32F6974
+	0x032F67EC LDR X0, [X24]
+	0x032F67F0 LDR W8, [X0 + 0xE0]
+	0x032F67F4 CBNZ W8, 0x32F6800
+	0x032F67F8 BL 0x259CF84
+	0x032F67FC LDR X0, [X24]
+	0x032F6800 ADRP X9, 0x2CC0000
+	0x032F6804 LDR X8, [X0 + 0xB8]
+	0x032F6808 LDR X9, [X9 + 0x50]
+	0x032F680C MOVZ W1, 0x1
+	0x032F6810 LDR X21, [X8 + 0x20]
+	0x032F6814 LDR X0, [X9]
+	0x032F6818 BL 0x259CEF4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x31323C3]
+	005 Move X20, [0x2D030E0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x2D030E0]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+963], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x032F681C LDR X23, [X19 + 0x160]
+	0x032F6820 CBZ X23, 0x32F6C88
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <SortSlots>b__18_0(BlackDeck.UI.SkillSlot s)
+
+Disassembly:
+	0x032F6824 LDR X8, [X23]
+	0x032F6828 LDR X1, [X26]
+	0x032F682C MOV X22, X0
+	0x032F6830 LDRH W9, [X8 + 0x12E]
+	0x032F6834 CBZ X9, 0x32F6858
+	0x032F6838 LDR X10, [X8 + 0xB0]
+	0x032F683C ADD X10, X10, 0x8
+	0x032F6840 LDUR X11, [X10 - 0x8]
+	0x032F6844 CMP X11, X1
+	0x032F6848 B.EQ 0x32F688C
+	0x032F684C SUBS X9, X9, 0x1
+	0x032F6850 ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move W8, [X1+250]
+	005 Compare W8, 0
+	006 JumpIfEqual {10}
+	007 Move W8, [X1+224]
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 NotImplemented "Instruction CSET not yet implemented."
+	010 Move W0, W31
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Boolean <SortSlots>b__18_1(BlackDeck.UI.SkillSlot s)
+
+Disassembly:
+	0x032F6854 B.NE 0x32F6840
+	0x032F6858 MOVZ W2, 0x1
+	0x032F685C MOV X0, X23
+	0x032F6860 BL 0x25F4600
+	0x032F6864 B 0x32F689C
+	0x032F6868 LDR W9, [X10]
+	0x032F686C ADD W9, W9, 0x5
+	0x032F6870 ADD X8, X8, W9, 0x4, SXTW
+	0x032F6874 ADD X0, X8, 0x138
+	0x032F6878 LDP X8, X2, [X0]
+	0x032F687C MOV X0, X21
+	0x032F6880 MOV X1, X22
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move W8, [X1+250]
+	005 Compare W8, 0
+	006 JumpIfEqual {10}
+	007 Move W8, [X1+224]
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 NotImplemented "Instruction CSET not yet implemented."
+	010 Move W0, W31
+	011 Move X30, [X31+16]
+	012 Return X0
+	013 Call 0x25A10A4
+
+Method: System.Int32 <SortSlots>b__18_2(BlackDeck.UI.SkillSlot s)
+
+Disassembly:
+	0x032F6884 BLR X8
+	0x032F6888 B 0x32F6B40
+	0x032F688C LDR W9, [X10]
+	0x032F6890 ADD W9, W9, 0x1
+	0x032F6894 ADD X8, X8, W9, 0x4, SXTW
+	0x032F6898 ADD X0, X8, 0x138
+	0x032F689C LDP X8, X1, [X0]
+	0x032F68A0 MOV X0, X23
+	0x032F68A4 BLR X8
+	0x032F68A8 ADRP X8, 0x2CC0000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {13}
+	004 Move X0, X1
+	005 Move X1, X31
+	006 Call BaseElement.get_Rect, X0
+	007 Compare X0, 0
+	008 JumpIfEqual {13}
+	009 Move X1, X31
+	010 Move X30, [X31+16]
+	011 Call Transform.GetSiblingIndex, X0
+	012 Return X0
+	013 Call 0x25A10A4
+

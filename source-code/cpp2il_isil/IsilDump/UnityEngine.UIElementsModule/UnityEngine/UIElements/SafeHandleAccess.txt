@@ -1,0 +1,80 @@
+Type: UnityEngine.UIElements.SafeHandleAccess
+
+Method: System.Void .ctor(System.IntPtr ptr)
+
+Disassembly:
+	0x05B9D10C ADD W9, W9, 0x1
+	0x05B9D110 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move [X0], X1
+	002 Return 
+
+Method: System.Boolean IsNull()
+
+Disassembly:
+	0x05B9D114 ADD X0, X8, 0x138
+	0x05B9D118 LDP X8, X1, [X0]
+	0x05B9D11C MOV X0, X20
+	0x05B9D120 BLR X8
+
+ISIL:
+	001 Move X0, [X0]
+	002 Move X1, X31
+	003 Move X2, X31
+	004 Call IntPtr.op_Equality, X0, X1
+	005 Return X0
+
+Method: System.IntPtr op_Implicit(UnityEngine.UIElements.SafeHandleAccess a)
+
+Disassembly:
+	0x05B9D124 FMOV S0, 1
+	0x05B9D128 FCMP S3, S0
+	0x05B9D12C FMOV S0, 0.5
+	0x05B9D130 B.GE 0x5B9D138
+	0x05B9D134 MOV V0.16B, V8.16B
+	0x05B9D138 STR S9, [X19 + 0x110]
+	0x05B9D13C STR S11, [X19 + 0x114]
+	0x05B9D140 STR S12, [X19 + 0x118]
+	0x05B9D144 STR S0, [X19 + 0x11C]
+	0x05B9D148 LDP X20, X19, [X31 + 0x40]
+	0x05B9D14C LDP X30, X21, [X31 + 0x30]
+	0x05B9D150 LDP D9, D8, [X31 + 0x20]
+	0x05B9D154 LDP D11, D10, [X31 + 0x10]
+	0x05B9D158 LDR V12, [X31], #0x50
+	0x05B9D15C RET
+	0x05B9D160 BL 0x259D0A4
+	0x05B9D164 SUB X31, X31, 0xB0
+	0x05B9D168 STP X30, X25, [X31 + 0x70]
+	0x05B9D16C STP X24, X23, [X31 + 0x80]
+	0x05B9D170 STP X22, X21, [X31 + 0x90]
+	0x05B9D174 STP X20, X19, [X31 + 0xA0]
+	0x05B9D178 LDR V1, [X0]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X2, X31
+	005 Move X19, X0
+	006 Call IntPtr.op_Equality, X0, X1
+	007 Move TEMP, X0
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 Invalid "Jump target not found in method."
+	011 Move X0, X19
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return X0
+	015 Move X0, [0x41CA80]
+	016 Call 0x25A0E24
+	017 Call 0x25A1098
+	018 Move X1, X31
+	019 Move X19, X0
+	020 Call ArgumentNullException..ctor, X0
+	021 Move X0, [0x4C9908]
+	022 Call 0x25A0E24
+	023 Move X1, X0
+	024 Move X0, X19
+	025 Call 0x25A0F74
+

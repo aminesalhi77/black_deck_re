@@ -1,0 +1,419 @@
+Type: System.Security.CodeAccessPermission
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04C8CBE4 MOV X19, X0
+	0x04C8CBE8 BL 0x4E2898C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Security.IPermission Copy()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Void Demand()
+
+Disassembly:
+	0x04C8CBEC ADRP X0, 0x137E000
+	0x04C8CBF0 LDR X0, [X0 + 0xD30]
+	0x04C8CBF4 BL 0x259CE24
+	0x04C8CBF8 MOV X1, X0
+	0x04C8CBFC MOV X0, X19
+	0x04C8CC00 BL 0x259CF74
+	0x04C8CC04 BL 0x259D0A4
+	0x04C8CC08 SUB X31, X31, 0x80
+	0x04C8CC0C STP X29, X30, [X31 + 0x20]
+	0x04C8CC10 STP X28, X27, [X31 + 0x30]
+	0x04C8CC14 STP X26, X25, [X31 + 0x40]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [0x17A2863]
+	004 Move TEMP, X8
+	005 And TEMP, TEMP, 1
+	006 Compare TEMP, 1
+	007 JumpIfEqual {12}
+	008 Move X0, [0x1382B98]
+	009 Call 0x25A0E10
+	010 Move W8, 1
+	011 Move [X19+2147], W8
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return 
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x04C8CCFC B.LE 0x4C8CDB8
+	0x04C8CD00 SUB W8, W25, 0x3C
+	0x04C8CD04 CMP W8, 0x3
+	0x04C8CD08 B.LS 0x4C8CE48
+	0x04C8CD0C CMP W25, 0x2D
+	0x04C8CD10 B.EQ 0x4C8CE6C
+	0x04C8CD14 CMP W25, 0x2F
+	0x04C8CD18 B.NE 0x4C8D00C
+	0x04C8CD1C LDR W8, [X22 + 0x14]
+	0x04C8CD20 CBZ W8, 0x4C8D00C
+	0x04C8CD24 B 0x4C8D33C
+	0x04C8CD28 LDR W8, [X22 + 0x3C]
+	0x04C8CD2C CMP W8, 0x5
+	0x04C8CD30 B.HI 0x4C8CE78
+	0x04C8CD34 ADR X9, 0x10
+	0x04C8CD38 LDRB W10, [X29, X8, LSL]
+	0x04C8CD3C ADD X9, X9, X10, 0x2, LSL
+	0x04C8CD40 BR X9
+	0x04C8CD44 LDP W8, W10, [X22 + 0x30]
+	0x04C8CD48 SXTW X8, W8
+	0x04C8CD4C ADD W9, W8, 0x1
+	0x04C8CD50 CMP W9, W10
+	0x04C8CD54 B.GE 0x4C8D374
+	0x04C8CD58 LDR X10, [X22 + 0x18]
+	0x04C8CD5C CBZ X10, 0x4C8D3C0
+	0x04C8CD60 LDR W11, [X10 + 0x18]
+	0x04C8CD64 CMP W9, W11
+	0x04C8CD68 B.CS 0x4C8D3C4
+	0x04C8CD6C CMP W8, W11
+	0x04C8CD70 B.CS 0x4C8D3C4
+	0x04C8CD74 ADD X10, X10, 0x20
+	0x04C8CD78 LDRB W9, [X10, W9, SXTW]
+	0x04C8CD7C LDRB W25, [X10, X8, LSL]
+	0x04C8CD80 ADD W8, W8, 0x2
+	0x04C8CD84 STR W8, [X22 + 0x30]
+	0x04C8CD88 BFM W25, W9, 0x18, 0x7
+	0x04C8CD8C B 0x4C8CCD8
+	0x04C8CD90 CMP W25, 0xC
+	0x04C8CD94 B.LE 0x4C8CDFC
+	0x04C8CD98 CMP W25, 0xD
+	0x04C8CD9C B.EQ 0x4C8CE18
+	0x04C8CDA0 CMP W25, 0x20
+	0x04C8CDA4 B.EQ 0x4C8CE18
+	0x04C8CDA8 CMP W25, 0x22
+	0x04C8CDAC B.NE 0x4C8D00C
+	0x04C8CDB0 TBZ X20, 0x0, 0x4C8D00C
+	0x04C8CDB4 B 0x4C8D2BC
+	0x04C8CDB8 CMP W25, 0x1F
+	0x04C8CDBC MOV W26, W31
+	0x04C8CDC0 B.GT 0x4C8CDE0
+	0x04C8CDC4 CMP W25, 0x9
+	0x04C8CDC8 B.EQ 0x4C8CCC4
+	0x04C8CDCC CMP W25, 0xA
+	0x04C8CDD0 B.EQ 0x4C8CFF0
+	0x04C8CDD4 CMP W25, 0xD
+	0x04C8CDD8 B.EQ 0x4C8CCC4
+	0x04C8CDDC B 0x4C8D00C
+	0x04C8CDE0 CMP W25, 0x20
+	0x04C8CDE4 B.EQ 0x4C8CCC4
+	0x04C8CDE8 CMP W25, 0x21
+	0x04C8CDEC B.NE 0x4C8D004
+	0x04C8CDF0 LDR W8, [X22 + 0x14]
+	0x04C8CDF4 CBZ W8, 0x4C8D00C
+	0x04C8CDF8 B 0x4C8D360
+	0x04C8CDFC CMP W25, 0x9
+	0x04C8CE00 B.EQ 0x4C8CE18
+	0x04C8CE04 CMP W25, 0xA
+	0x04C8CE08 B.NE 0x4C8D00C
+	0x04C8CE0C LDR W8, [X22 + 0x10]
+	0x04C8CE10 ADD W8, W8, 0x1
+	0x04C8CE14 STR W8, [X22 + 0x10]
+	0x04C8CE18 TBNZ X20, 0x0, 0x4C8D00C
+	0x04C8CE1C B 0x4C8D2BC
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x17A2864]
+	007 Move X20, X1
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {19}
+	013 Move X0, [0x1382BA0]
+	014 Call 0x25A0E10
+	015 Move X0, [0x132DB28]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X21+2148], W8
+	019 Compare X20, 0
+	020 JumpIfEqual {79}
+	021 Move X22, [0x132DB28]
+	022 Move X0, X20
+	023 Move X1, X31
+	024 Call "il2cpp_vm_object_is_inst", X0
+	025 Move X21, X0
+	026 Move X0, X19
+	027 Move X1, X31
+	028 Call "il2cpp_vm_object_is_inst", X0
+	029 Move X8, [X22]
+	030 Move X22, X0
+	031 Move W9, [X8+224]
+	032 Compare W9, 0
+	033 JumpIfNotEqual {36}
+	034 Move X0, X8
+	035 Call 0x25A0F84
+	036 Move X0, X21
+	037 Move X1, X22
+	038 Move X2, X31
+	039 Call Type.op_Inequality, X0, X1
+	040 Move TEMP, X0
+	041 And TEMP, TEMP, 1
+	042 Compare TEMP, 1
+	043 JumpIfEqual {79}
+	044 Move X8, [0x1382BA0]
+	045 Move X9, [X20]
+	046 Move X8, [X8]
+	047 Move W11, [X9+304]
+	048 Move W10, [X8+304]
+	049 NotImplemented "Instruction CMP not yet implemented."
+	050 Move X20, X31
+	051 Move X9, [X9+200]
+	052 Add X9, X9, X10
+	053 NotImplemented "Instruction LDUR not yet implemented."
+	054 NotImplemented "Instruction CMP not yet implemented."
+	055 NotImplemented "Instruction CSEL not yet implemented."
+	056 Move X8, [X19]
+	057 Move X0, X19
+	058 Move X1, X20
+	059 Move X9, [X8+488]
+	060 Move X2, [X8+496]
+	061 NotImplemented "Instruction BLR not yet implemented."
+	062 Move TEMP, X0
+	063 And TEMP, TEMP, 1
+	064 Compare TEMP, 1
+	065 JumpIfNotEqual {79}
+	066 Compare X20, 0
+	067 JumpIfEqual {86}
+	068 Move X8, [X20]
+	069 Move X0, X20
+	070 Move X1, X19
+	071 Move X20, [X31+32]
+	072 Move X19, [X31+40]
+	073 Move X3, [X8+488]
+	074 Move X2, [X8+496]
+	075 Move X22, [X31+16]
+	076 Move X21, [X31+24]
+	077 Move X30, [X31+48]
+	078 CallNoReturn X3
+	079 Move X20, [X31+32]
+	080 Move X19, [X31+40]
+	081 Move X22, [X31+16]
+	082 Move X21, [X31+24]
+	083 Move W0, W31
+	084 Move X30, [X31+48]
+	085 Return X0
+	086 Call 0x25A10A4
+
+Method: System.Void FromXml(System.Security.SecurityElement elem)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x04C8CE20 TBZ X20, 0x0, 0x4C8CE3C
+	0x04C8CE24 B 0x4C8D00C
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object.GetHashCode, X0
+	003 Return X0
+
+Method: System.Security.IPermission Intersect(System.Security.IPermission target)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Boolean IsSubsetOf(System.Security.IPermission target)
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.String ToString()
+
+Disassembly:
+	0x04C8CE28 SUB W8, W25, 0x3D
+	0x04C8CE2C CMP W8, 0x1
+	0x04C8CE30 CSET W8, HI
+	0x04C8CE34 ORR W8, W20, W8, 0x0
+	0x04C8CE38 TBNZ X8, 0x0, 0x4C8D00C
+	0x04C8CE3C LDR W8, [X22 + 0x14]
+	0x04C8CE40 CBZ W8, 0x4C8D00C
+	0x04C8CE44 B 0x4C8D2B8
+	0x04C8CE48 ADRP X11, 0xFFFFFFFFFC42B000
+	0x04C8CE4C ADD X11, X11, 0x830
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Move X9, [X8+504]
+	004 Move X1, [X8+512]
+	005 NotImplemented "Instruction BLR not yet implemented."
+	006 Compare X0, 0
+	007 JumpIfEqual {13}
+	008 Move X8, [X0]
+	009 Move X2, [X8+360]
+	010 Move X1, [X8+368]
+	011 Move X30, [X31+16]
+	012 CallNoReturn X2
+	013 Call 0x25A10A4
+
+Method: System.Security.SecurityElement ToXml()
+
+Disassembly:
+	
+
+ISIL:
+No ISIL was generated
+Method: System.Security.IPermission Union(System.Security.IPermission other)
+
+Disassembly:
+	0x04C8CE50 ADR X9, 0x10
+	0x04C8CE54 LDRH W10, [X11, X8, LSL #1]
+	0x04C8CE58 ADD X9, X9, X10, 0x2, LSL
+	0x04C8CE5C BR X9
+	0x04C8CE60 LDR W8, [X22 + 0x14]
+	0x04C8CE64 CBZ W8, 0x4C8D00C
+	0x04C8CE68 B 0x4C8D348
+	0x04C8CE6C LDR W8, [X22 + 0x14]
+	0x04C8CE70 CBZ W8, 0x4C8D00C
+	0x04C8CE74 B 0x4C8D354
+	0x04C8CE78 LDR X25, [X22 + 0x40]
+	0x04C8CE7C CBZ X25, 0x4C8D3C0
+	0x04C8CE80 LDR X8, [X25]
+	0x04C8CE84 LDR X1, [X28]
+	0x04C8CE88 LDRH W9, [X8 + 0x12E]
+	0x04C8CE8C CBZ X9, 0x4C8CEB0
+	0x04C8CE90 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfNotEqual {5}
+	003 Move X0, X31
+	004 Return X0
+	005 Move [X31-16], X30
+	006 Move [X31-8], X19
+	007 Move X0, [0x132E400]
+	008 Call 0x25A0E24
+	009 Call 0x25A1098
+	010 Move X1, X31
+	011 Move X19, X0
+	012 Call NotSupportedException..ctor, X0
+	013 Move X0, [0x1382BA8]
+	014 Call 0x25A0E24
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Call 0x25A0F74
+
+Method: System.Security.Permissions.PermissionState CheckPermissionState(System.Security.Permissions.PermissionState state, System.Boolean allowUnrestricted)
+
+Disassembly:
+	0x04C8CE94 ADD X10, X10, 0x8
+	0x04C8CE98 LDUR X11, [X10 - 0x8]
+	0x04C8CE9C CMP X11, X1
+	0x04C8CEA0 B.EQ 0x4C8D0AC
+	0x04C8CEA4 SUBS X9, X9, 0x1
+	0x04C8CEA8 ADD X10, X10, 0x10
+	0x04C8CEAC B.NE 0x4C8CE98
+	0x04C8CEB0 MOV X0, X25
+	0x04C8CEB4 MOV W2, W31
+	0x04C8CEB8 BL 0x25F4600
+	0x04C8CEBC B 0x4C8D0B8
+	0x04C8CEC0 LDP W8, W10, [X22 + 0x30]
+	0x04C8CEC4 SXTW X8, W8
+	0x04C8CEC8 CMP W8, W10
+	0x04C8CECC B.GE 0x4C8D374
+	0x04C8CED0 LDR X9, [X22 + 0x18]
+	0x04C8CED4 ADD X12, X8, 0x1
+	0x04C8CED8 STR W12, [X22 + 0x30]
+	0x04C8CEDC CBZ X9, 0x4C8D3C0
+	0x04C8CEE0 LDR W11, [X9 + 0x18]
+	0x04C8CEE4 CMP W8, W11
+	0x04C8CEE8 B.CS 0x4C8D3C4
+	0x04C8CEEC ADD X13, X9, X8
+	0x04C8CEF0 LDRB W25, [X13 + 0x20]
+	0x04C8CEF4 TBZ X25, 0x7, 0x4C8CCD8
+	0x04C8CEF8 UBFM W13, W25, 0x4, 0x1F
+	0x04C8CEFC SUB W13, W13, 0x8
+	0x04C8CF00 CMP W13, 0x7
+	0x04C8CF04 B.HI 0x4C8D21C
+	0x04C8CF08 ADRP X16, 0xFFFFFFFFFC42B000
+	0x04C8CF0C ADD X16, X16, 0x820
+	0x04C8CF10 ADR X14, 0x10
+	0x04C8CF14 LDRH W15, [X16, X13, LSL #1]
+	0x04C8CF18 ADD X14, X14, X15, 0x2, LSL
+	0x04C8CF1C BR X14
+	0x04C8CF20 AND W25, W25, 0x1F
+	0x04C8CF24 MOVZ W13, 0x2
+	0x04C8CF28 B 0x4C8D218
+	0x04C8CF2C LDP W8, W9, [X22 + 0x30]
+	0x04C8CF30 SXTW X8, W8
+	0x04C8CF34 CMP W8, W9
+	0x04C8CF38 B.GE 0x4C8D374
+	0x04C8CF3C LDR X9, [X22 + 0x18]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 Return X0
+	003 Move [X31-32], X30
+	004 Move [X31+16], X20
+	005 Move [X31+24], X19
+	006 Move X8, [0x1382BB0]
+	007 Move W20, W0
+	008 Move X0, X8
+	009 Call 0x25A0E24
+	010 Move X1, X31
+	011 Call Locale.GetText, X0
+	012 Move X19, X0
+	013 Move [X31+12], W20
+	014 Move X0, [0x1382BB8]
+	015 Call 0x25A0E24
+	016 Add X1, X31, 12
+	017 Call 0x25A0F8C
+	018 Move X1, X0
+	019 Move X0, X19
+	020 Move X2, X31
+	021 Call String.Format, X0, X1
+	022 Move X19, X0
+	023 Move X0, [0x132E790]
+	024 Call 0x25A0E24
+	025 Call 0x25A1098
+	026 Move X20, X0
+	027 Move X0, [0x1332C28]
+	028 Call 0x25A0E24
+	029 Move X2, X0
+	030 Move X0, X20
+	031 Move X1, X19
+	032 Move X3, X31
+	033 Call ArgumentException..ctor, X0, X1, X2
+	034 Move X0, [0x1382BC0]
+	035 Call 0x25A0E24
+	036 Move X1, X0
+	037 Move X0, X20
+	038 Call 0x25A0F74
+
+Method: System.Void System.Security.IPermission.Demand()
+
+Disassembly:
+	0x04C8CF40 ADD W10, W8, 0x1
+
+ISIL:
+	001 Return 
+

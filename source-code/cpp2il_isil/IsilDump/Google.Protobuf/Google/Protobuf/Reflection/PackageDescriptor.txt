@@ -1,0 +1,91 @@
+Type: Google.Protobuf.Reflection.PackageDescriptor
+
+Method: System.Void .ctor(System.String name, System.String fullName, Google.Protobuf.Reflection.FileDescriptor file)
+
+Disassembly:
+	0x04BD680C LDP X20, X19, [X31 + 0x10]
+	0x04BD6810 LDR X3, [X8 + 0x268]
+	0x04BD6814 LDR X2, [X8 + 0x270]
+	0x04BD6818 LDR X30, [X31], #0x20
+	0x04BD681C BR X3
+	0x04BD6820 BL 0x259D0A4
+	0x04BD6824 LDR X8, [X0 + 0x18]
+	0x04BD6828 CMP X8, 0x0
+	0x04BD682C CSET W0, EQ
+	0x04BD6830 RET
+	0x04BD6834 STR X30, [X31 - 0x30]!
+	0x04BD6838 STP X22, X21, [X31 + 0x10]
+	0x04BD683C STP X20, X19, [X31 + 0x20]
+	0x04BD6840 ADRP X21, 0x1854000
+	0x04BD6844 ADRP X20, 0x13E0000
+	0x04BD6848 LDRB W8, [X21 + 0x1EB]
+	0x04BD684C LDR X20, [X20 + 0x48]
+	0x04BD6850 MOV X19, X0
+	0x04BD6854 TBNZ X8, 0x0, 0x4BD6884
+	0x04BD6858 ADRP X0, 0x13E0000
+	0x04BD685C LDR X0, [X0 + 0x48]
+	0x04BD6860 BL 0x259CE10
+	0x04BD6864 ADRP X0, 0x1430000
+	0x04BD6868 LDR X0, [X0 + 0x9C0]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+32], X19
+	014 Move X1, X19
+	015 Call 0x25A0DBC
+	016 Move X0, X22
+	017 Move [X0+24], X20
+	018 Move X1, X20
+	019 Call 0x25A0DBC
+	020 Move [X22+16], X21
+	021 Move X0, X22
+	022 Move X1, X21
+	023 Move X20, [X31+32]
+	024 Move X19, [X31+40]
+	025 Move X22, [X31+16]
+	026 Move X21, [X31+24]
+	027 Move X30, [X31+48]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x04BD686C BL 0x259CE10
+	0x04BD6870 ADRP X0, 0x1430000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_FullName()
+
+Disassembly:
+	0x04BD6874 LDR X0, [X0 + 0x9C8]
+	0x04BD6878 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: Google.Protobuf.Reflection.FileDescriptor get_File()
+
+Disassembly:
+	0x04BD687C MOVZ W8, 0x1
+	0x04BD6880 STRB W8, [X21 + 0x1EB]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+

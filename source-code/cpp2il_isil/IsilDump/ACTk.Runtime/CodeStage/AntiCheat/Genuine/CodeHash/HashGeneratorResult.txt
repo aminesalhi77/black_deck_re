@@ -1,0 +1,265 @@
+Type: CodeStage.AntiCheat.Genuine.CodeHash.HashGeneratorResult
+
+Method: System.String get_CodeHash()
+
+Disassembly:
+	0x026A170C LDR X0, [X8 + 0x20]
+	0x026A1710 LDRB W8, [X0 + 0x135]
+	0x026A1714 TBNZ X8, 0x0, 0x26A171C
+	0x026A1718 BL 0x25F44FC
+	0x026A171C LDR X8, [X0 + 0xC0]
+	0x026A1720 LDR X0, [X8 + 0x10]
+	0x026A1724 LDRB W8, [X0 + 0x135]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+32]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+32]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.String get_SummaryHash()
+
+Disassembly:
+	0x026A1728 TBNZ X8, 0x0, 0x26A1730
+	0x026A172C BL 0x25F44FC
+	0x026A1730 LDR X8, [X0 + 0xB8]
+	0x026A1734 LDR X0, [X8]
+	0x026A1738 CBZ X0, 0x26A1760
+	0x026A173C LDR X8, [X0]
+	0x026A1740 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+32]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+32]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: CodeStage.AntiCheat.Genuine.CodeHash.FileHash[] get_FileHashes()
+
+Disassembly:
+	0x026A1744 LDR X2, [X8 + 0x208]
+	0x026A1748 LDR X1, [X8 + 0x210]
+	0x026A174C LDR X30, [X31], #0x20
+	0x026A1750 BR X2
+	0x026A1754 LDP X20, X19, [X31 + 0x10]
+	0x026A1758 LDR X30, [X31], #0x20
+	0x026A175C RET
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+32]
+	003 Compare X8, 0
+	004 JumpIfEqual {8}
+	005 Move X0, [X8+24]
+	006 Move X30, [X31+16]
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.String get_ErrorMessage()
+
+Disassembly:
+	0x026A1760 BL 0x259D0A4
+	0x026A1764 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_ErrorMessage(System.String value)
+
+Disassembly:
+	0x026A1768 STP X20, X19, [X31 + 0x10]
+	0x026A176C ADRP X19, 0x3D7E000
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_Success()
+
+Disassembly:
+	0x026A1770 ADRP X20, 0x3915000
+	0x026A1774 LDRB W8, [X19 + 0xA71]
+	0x026A1778 LDR X20, [X20 + 0x228]
+	0x026A177C TBNZ X8, 0x0, 0x26A17A0
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: CodeStage.AntiCheat.Genuine.CodeHash.HashGeneratorResult FromError(System.String errorMessage)
+
+Disassembly:
+	0x026A1780 ADRP X0, 0x3915000
+	0x026A1784 LDR X0, [X0 + 0x228]
+	0x026A1788 BL 0x259CE10
+	0x026A178C ADRP X0, 0x3914000
+	0x026A1790 LDR X0, [X0 + 0x970]
+	0x026A1794 BL 0x259CE10
+	0x026A1798 MOVZ W8, 0x1
+	0x026A179C STRB W8, [X19 + 0xA71]
+	0x026A17A0 LDR X8, [X20]
+	0x026A17A4 LDR X0, [X8 + 0x20]
+	0x026A17A8 LDRB W8, [X0 + 0x135]
+	0x026A17AC TBNZ X8, 0x0, 0x26A17B4
+	0x026A17B0 BL 0x25F44FC
+	0x026A17B4 LDR X8, [X0 + 0xC0]
+	0x026A17B8 ADRP X19, 0x3914000
+	0x026A17BC LDR X0, [X8 + 0x10]
+	0x026A17C0 LDRB W8, [X0 + 0x135]
+	0x026A17C4 LDR X19, [X19 + 0x970]
+	0x026A17C8 TBNZ X8, 0x0, 0x26A17D0
+	0x026A17CC BL 0x25F44FC
+	0x026A17D0 LDR X8, [X19]
+	0x026A17D4 LDR X9, [X0 + 0xB8]
+	0x026A17D8 LDR W10, [X8 + 0xE0]
+	0x026A17DC LDR X19, [X9]
+	0x026A17E0 CBNZ W10, 0x26A17EC
+	0x026A17E4 MOV X0, X8
+	0x026A17E8 BL 0x259CF84
+	0x026A17EC MOV X0, X19
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3D82A30]
+	006 Move X21, [0x3919010]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3919010]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2608], W8
+	016 Move X0, [X21]
+	017 Call 0x25A1098
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call Object..ctor, X0
+	021 Compare X20, 0
+	022 JumpIfEqual {33}
+	023 Move X0, X20
+	024 Move [X0+16], X19
+	025 Move X1, X19
+	026 Call 0x25A0DBC
+	027 Move X0, X20
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Move X21, [X31+40]
+	032 Return X0
+	033 Call 0x25A10A4
+
+Method: CodeStage.AntiCheat.Genuine.CodeHash.HashGeneratorResult FromBuildHashes(CodeStage.AntiCheat.Genuine.CodeHash.BuildHashes buildHashes)
+
+Disassembly:
+	0x026A17F8 BL 0x59D7DBC
+	0x026A17FC TBZ X0, 0x0, 0x26A1848
+	0x026A1800 LDR X8, [X20]
+	0x026A1804 LDR X0, [X8 + 0x20]
+	0x026A1808 LDRB W8, [X0 + 0x135]
+	0x026A180C TBNZ X8, 0x0, 0x26A1814
+	0x026A1810 BL 0x25F44FC
+	0x026A1814 LDR X8, [X0 + 0xC0]
+	0x026A1818 LDR X0, [X8 + 0x10]
+	0x026A181C LDRB W8, [X0 + 0x135]
+	0x026A1820 TBNZ X8, 0x0, 0x26A1828
+	0x026A1824 BL 0x25F44FC
+	0x026A1828 LDR X8, [X0 + 0xB8]
+	0x026A182C LDR X0, [X8]
+	0x026A1830 CBZ X0, 0x26A1854
+	0x026A1834 LDR X8, [X0]
+	0x026A1838 LDP X20, X19, [X31 + 0x10]
+	0x026A183C LDP X2, X1, [X8 + 0x1C8]
+	0x026A1840 LDR X30, [X31], #0x20
+	0x026A1844 BR X2
+	0x026A1848 LDP X20, X19, [X31 + 0x10]
+	0x026A184C LDR X30, [X31], #0x20
+	0x026A1850 RET
+	0x026A1854 BL 0x259D0A4
+	0x026A1858 STP X30, X23, [X31 - 0x30]!
+	0x026A185C STP X22, X21, [X31 + 0x10]
+	0x026A1860 STP X20, X19, [X31 + 0x20]
+	0x026A1864 ADRP X22, 0x3D7E000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3D82A31]
+	006 Move X21, [0x3919010]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3919010]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2609], W8
+	016 Move X0, [X21]
+	017 Call 0x25A1098
+	018 Move X1, X31
+	019 Move X20, X0
+	020 Call Object..ctor, X0
+	021 Compare X20, 0
+	022 JumpIfEqual {33}
+	023 Move X0, X20
+	024 Move [X0+32], X19
+	025 Move X1, X19
+	026 Call 0x25A0DBC
+	027 Move X0, X20
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Move X21, [X31+40]
+	032 Return X0
+	033 Call 0x25A10A4
+
+Method: System.Boolean HasFileHash(System.String hash)
+
+Disassembly:
+	0x026A1868 ADRP X23, 0x3915000
+	0x026A186C LDRB W8, [X22 + 0xA72]
+	0x026A1870 LDR X23, [X23 + 0x248]
+	0x026A1874 MOV W19, W2
+	0x026A1878 MOV X20, X1
+	0x026A187C MOV X21, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+32]
+	003 Compare X0, 0
+	004 JumpIfEqual {8}
+	005 Move X30, [X31+16]
+	006 Call BuildHashes.HasFileHash, X0, X1
+	007 Return X0
+	008 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026A17F0 MOV X1, X31
+	0x026A17F4 MOV X2, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

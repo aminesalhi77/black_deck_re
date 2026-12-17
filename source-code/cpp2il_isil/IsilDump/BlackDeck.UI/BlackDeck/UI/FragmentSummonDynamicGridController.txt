@@ -1,0 +1,109 @@
+Type: BlackDeck.UI.FragmentSummonDynamicGridController
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCard> get_Cards()
+
+Disassembly:
+	0x02F7E9E8 LDR X8, [X22]
+	0x02F7E9EC LDR W9, [X8 + 0xE0]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean get_IsLocked()
+
+Disassembly:
+	0x02F7E9F0 CBNZ W9, 0x2F7EA00
+	0x02F7E9F4 MOV X0, X8
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_GroupIndex()
+
+Disassembly:
+	0x02F7E9F8 BL 0x259CF84
+	0x02F7E9FC LDR X8, [X22]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Single get_CellSize()
+
+Disassembly:
+	0x02F7EA00 LDR X9, [X8 + 0xB8]
+	0x02F7EA04 LDR X20, [X9 + 0x8]
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Return V0
+
+Method: System.Void .ctor(System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCard> cards, System.Int32 groupIndex, System.Boolean isLocked, System.Single height)
+
+Disassembly:
+	0x02F7EA08 CBNZ X20, 0x2F7EA68
+	0x02F7EA0C LDR W9, [X8 + 0xE0]
+	0x02F7EA10 CBNZ W9, 0x2F7EA20
+	0x02F7EA14 MOV X0, X8
+	0x02F7EA18 BL 0x259CF84
+	0x02F7EA1C LDR X8, [X22]
+	0x02F7EA20 ADRP X9, 0x306A000
+	0x02F7EA24 LDR X8, [X8 + 0xB8]
+	0x02F7EA28 LDR X9, [X9 + 0x130]
+	0x02F7EA2C LDR X21, [X8]
+	0x02F7EA30 LDR X0, [X9]
+	0x02F7EA34 BL 0x259D098
+	0x02F7EA38 ADRP X8, 0x306A000
+	0x02F7EA3C LDR X8, [X8 + 0x148]
+	0x02F7EA40 MOV X1, X21
+	0x02F7EA44 MOV X3, X31
+	0x02F7EA48 MOV X20, X0
+	0x02F7EA4C LDR X2, [X8]
+	0x02F7EA50 BL 0x4464F54
+	0x02F7EA54 LDR X8, [X22]
+	0x02F7EA58 MOV X1, X20
+	0x02F7EA5C LDR X0, [X8 + 0xB8]
+	0x02F7EA60 STR X20, [X0 + 0x8]!
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X20, X1
+	008 Move X1, X31
+	009 Move V8, V0
+	010 Move W19, W2
+	011 Move X21, X0
+	012 And W22, W3, 1
+	013 Call Object..ctor, X0
+	014 Move [X21+16], X20
+	015 Move X0, X21
+	016 Move X1, X20
+	017 Call 0x25A0DBC
+	018 Move [X21+12], W19
+	019 Move [X21+8], W22
+	020 Move [X21+16], S8
+	021 Move X20, [X31+32]
+	022 Move X19, [X31+40]
+	023 Move X22, [X31+16]
+	024 Move X21, [X31+24]
+	025 Move X30, [X31+8]
+	026 Move V8, [X31+48]
+	027 Return 
+
+Method: System.Void UpdateController(System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigCard> cards)
+
+Disassembly:
+	0x02F7EA64 BL 0x259CDBC
+	0x02F7EA68 CBZ X19, 0x2F7EACC
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

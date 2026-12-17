@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.AbilityModifyAltarDamageObject
+
+Method: BlackDeck.ConfigEnums+AbilityType get_AbilityType()
+
+Disassembly:
+	0x0286C7A4 STRB W8, [X19 + 0x2EE]
+	0x0286C7A8 LDR X0, [X20]
+
+ISIL:
+	001 Move W0, 42
+	002 Return X0
+
+Method: System.Boolean get_IsNegativeValue()
+
+Disassembly:
+	0x0286C7AC LDP X20, X19, [X31 + 0x10]
+	0x0286C7B0 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Move W0, [X0+232]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0286C7B4 RET
+	0x0286C7B8 LDR X0, [X0 + 0x28]
+
+ISIL:
+	001 Move X1, X31
+	002 Call AbilityBaseObject..ctor, X0
+	003 Return 
+

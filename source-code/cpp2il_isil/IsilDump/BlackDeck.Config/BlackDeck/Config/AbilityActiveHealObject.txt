@@ -1,0 +1,55 @@
+Type: BlackDeck.Config.AbilityActiveHealObject
+
+Method: BlackDeck.ConfigEnums+AbilityType get_AbilityType()
+
+Disassembly:
+	0x0286B228 LDR X30, [X31], #0x20
+	0x0286B22C B 0x259CDBC
+
+ISIL:
+	001 Move W0, 43
+	002 Return X0
+
+Method: System.Boolean get_IsSkipMaxHealthCheck()
+
+Disassembly:
+	0x0286B230 LDR X0, [X0 + 0x10]
+	0x0286B234 RET
+
+ISIL:
+	001 Move W0, [X0+232]
+	002 Return X0
+
+Method: System.Void OnValidate()
+
+Disassembly:
+	0x0286B238 STR X30, [X31 - 0x20]!
+	0x0286B23C STP X20, X19, [X31 + 0x10]
+	0x0286B240 MOV X19, X1
+	0x0286B244 MOV X1, X31
+	0x0286B248 MOV X20, X0
+	0x0286B24C BL 0x4E560C0
+	0x0286B250 STR X19, [X20 + 0x10]!
+	0x0286B254 MOV X0, X20
+	0x0286B258 MOV X1, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call AbilityBaseObject.OnValidate, X0
+	005 Move W8, 1
+	006 Move [X19+184], W31
+	007 Move [X19+188], W31
+	008 Move [X19+208], W8
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0286B674 CBNZ W9, 0x286B67C
+
+ISIL:
+No ISIL was generated

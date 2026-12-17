@@ -1,0 +1,54 @@
+Type: UnityEngine.AddressableAssets.Utility.DiagnosticInfo
+
+Method: UnityEngine.ResourceManagement.Diagnostics.DiagnosticEvent CreateEvent(System.String category, UnityEngine.ResourceManagement.ResourceManager+DiagnosticEventType eventType, System.Int32 frame, System.Int32 val)
+
+Disassembly:
+	0x0580FD34 TBZ X0, 0x0, 0x580FDC8
+	0x0580FD38 LDR X19, [X23]
+	0x0580FD3C BL 0x5C702F0
+	0x0580FD40 CBZ X19, 0x5810018
+	0x0580FD44 LDR X8, [X19]
+	0x0580FD48 MOV X0, X19
+	0x0580FD4C LDP X9, X1, [X8 + 0x188]
+	0x0580FD50 BLR X9
+	0x0580FD54 MOV X19, X0
+	0x0580FD58 ADRP X0, 0x83D000
+	0x0580FD5C LDR X0, [X0 + 0xC70]
+	0x0580FD60 BL 0x259CE24
+	0x0580FD64 MOV X23, X0
+	0x0580FD68 ADRP X0, 0x7A6000
+	0x0580FD6C LDR X0, [X0 + 0xF08]
+	0x0580FD70 BL 0x259CE24
+	0x0580FD74 MOV X2, X0
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move W6, W4
+	004 Move W5, W3
+	005 Move W4, W2
+	006 Move X2, [X0+16]
+	007 Move W3, [X0+24]
+	008 Move X7, [X0+32]
+	009 NotImplemented "Instruction MOVI not yet implemented."
+	010 Move X0, X8
+	011 Move [X8+16], V0
+	012 Move [X8+24], V0
+	013 Move [X8], V0
+	014 Move [X31], X31
+	015 Call DiagnosticEvent..ctor, X0, X1, X2, X3, X4, X5, X6, X7
+	016 Move X30, [X31+16]
+	017 Add X31, X31, 32
+	018 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0580FD78 MOV X0, X23
+	0x0580FD7C MOV X1, X22
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

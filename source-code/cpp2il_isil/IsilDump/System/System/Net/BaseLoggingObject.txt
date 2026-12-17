@@ -1,0 +1,117 @@
+Type: System.Net.BaseLoggingObject
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x055E07FC STP X22, X21, [X31 + 0x20]
+	0x055E0800 STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void EnterFunc(System.String funcname)
+
+Disassembly:
+	0x055E0804 ADRP X20, 0xE4F000
+
+ISIL:
+	001 Return 
+
+Method: System.Void LeaveFunc(System.String funcname)
+
+Disassembly:
+	0x055E0808 LDRB W8, [X20 + 0xF0B]
+
+ISIL:
+	001 Return 
+
+Method: System.Void DumpArrayToConsole()
+
+Disassembly:
+	0x055E080C MOV X19, X0
+
+ISIL:
+	001 Return 
+
+Method: System.Void PrintLine(System.String msg)
+
+Disassembly:
+	0x055E0810 TBNZ X8, 0x0, 0x55E0828
+
+ISIL:
+	001 Return 
+
+Method: System.Void DumpArray(System.Boolean shouldClose)
+
+Disassembly:
+	0x055E0814 ADRP X0, 0xA5F000
+
+ISIL:
+	001 Return 
+
+Method: System.Void DumpArrayToFile(System.Boolean shouldClose)
+
+Disassembly:
+	0x055E0818 LDR X0, [X0 + 0xFD8]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Flush()
+
+Disassembly:
+	0x055E081C BL 0x259CE10
+
+ISIL:
+	001 Return 
+
+Method: System.Void Flush(System.Boolean close)
+
+Disassembly:
+	0x055E0820 MOVZ W8, 0x1
+
+ISIL:
+	001 Return 
+
+Method: System.Void LoggingMonitorTick()
+
+Disassembly:
+	0x055E0824 STRB W8, [X20 + 0xF0B]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Dump(System.Byte[] buffer)
+
+Disassembly:
+	0x055E0828 LDR W8, [X19 + 0x18]
+
+ISIL:
+	001 Return 
+
+Method: System.Void Dump(System.Byte[] buffer, System.Int32 length)
+
+Disassembly:
+	0x055E082C CBZ W8, 0x55E0838
+
+ISIL:
+	001 Return 
+
+Method: System.Void Dump(System.Byte[] buffer, System.Int32 offset, System.Int32 length)
+
+Disassembly:
+	0x055E0830 MOVZ W8, 0x1
+
+ISIL:
+	001 Return 
+
+Method: System.Void Dump(System.IntPtr pBuffer, System.Int32 offset, System.Int32 length)
+
+Disassembly:
+	0x055E0834 B 0x55E09A4
+
+ISIL:
+	001 Return 
+

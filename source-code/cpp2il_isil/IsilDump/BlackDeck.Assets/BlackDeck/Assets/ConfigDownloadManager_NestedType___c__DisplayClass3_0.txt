@@ -1,0 +1,78 @@
+Type: BlackDeck.Assets.ConfigDownloadManager+<>c__DisplayClass3_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x027938C8 BL 0x4673108
+	0x027938CC CBZ X0, 0x27938E4
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetDynamicTags>b__0(BlackDeck.Assets.ConfigDownloadGroup g)
+
+Disassembly:
+	0x027943E0 ADRP X8, 0x3828000
+	0x027943E4 LDR X8, [X8 + 0x948]
+	0x027943E8 ADD X2, X31, 0x8
+	0x027943EC MOV X1, X19
+	0x027943F0 LDR X3, [X8]
+	0x027943F4 BL 0x4674CBC
+	0x027943F8 TBZ X0, 0x0, 0x279440C
+	0x027943FC LDR X8, [X31 + 0x8]
+	0x02794400 CBZ X8, 0x279441C
+	0x02794404 MOVZ W9, 0x1
+	0x02794408 STRB W9, [X8 + 0x1D]
+	0x0279440C LDP X20, X19, [X31 + 0x20]
+	0x02794410 LDP X30, X21, [X31 + 0x10]
+	0x02794414 ADD X31, X31, 0x30
+	0x02794418 RET
+	0x0279441C BL 0x259D0A4
+	0x02794420 LDR X0, [X0 + 0x28]
+	0x02794424 RET
+	0x02794428 SUB X31, X31, 0xB0
+	0x0279442C STP X30, X27, [X31 + 0x60]
+	0x02794430 STP X26, X25, [X31 + 0x70]
+	0x02794434 STP X24, X23, [X31 + 0x80]
+	0x02794438 STP X22, X21, [X31 + 0x90]
+	0x0279443C STP X20, X19, [X31 + 0xA0]
+	0x02794440 ADRP X22, 0x3C8B000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {34}
+	006 Move W8, [X1+24]
+	007 Move X19, X1
+	008 Compare W8, 0
+	009 JumpIfEqual {11}
+	010 Move W0, W31
+	011 Move X20, X0
+	012 Move X0, [X19+40]
+	013 Move X1, X31
+	014 Call String.IsNullOrEmpty, X0
+	015 Move TEMP, X0
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfEqual {27}
+	019 Move X0, [X19+40]
+	020 Move X1, [X20+16]
+	021 Move X2, X31
+	022 Call String.op_Equality, X0, X1
+	023 Move TEMP, X0
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfNotEqual {10}
+	027 Move W8, [X19+48]
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 NotImplemented "Instruction CSET not yet implemented."
+	030 Move X20, [X31+16]
+	031 Move X19, [X31+24]
+	032 Move X30, [X31+32]
+	033 Return X0
+	034 Call 0x25A10A4
+

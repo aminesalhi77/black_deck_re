@@ -1,0 +1,142 @@
+Type: System.Text.Json.Serialization.Converters.ByteConverter
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05127348 CMP W8, 0x1
+	0x0512734C B.LT 0x51274EC
+	0x05127350 LDR W9, [X31 + 0x4]
+	0x05127354 MOV X23, X31
+	0x05127358 ADD X19, X21, 0x20
+	0x0512735C AND W24, W9, 0x1
+	0x05127360 CMP W23, W8
+	0x05127364 B.CS 0x512752C
+	0x05127368 LDR X25, [X19, X23, LSL #3]
+	0x0512736C CBZ X25, 0x5127524
+	0x05127370 LDR X0, [X29]
+	0x05127374 LDP X27, X28, [X25 + 0x10]
+	0x05127378 BL 0x259D098
+	0x0512737C MOV X1, X27
+	0x05127380 MOV X2, X28
+	0x05127384 MOV X26, X0
+	0x05127388 BL 0x5127614
+	0x0512738C CBZ X22, 0x5127524
+	0x05127390 ADRP X8, 0xF01000
+	0x05127394 LDR X8, [X8 + 0xD08]
+	0x05127398 ADD X2, X31, 0x38
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x130A5B9]
+	006 Move X21, [0xF05AB0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0xF05AB0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1465], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Call JsonConverter`1<Byte>..ctor, X0
+	019 Move W8, 1
+	020 Move [X19+20], W8
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Move X21, [X31+40]
+	025 Return 
+
+Method: System.Void Write(System.Text.Json.Utf8JsonWriter writer, System.Byte value, System.Text.Json.JsonSerializerOptions options)
+
+Disassembly:
+	0x0512E570 ADD X10, X10, 0x10
+	0x0512E574 B.NE 0x512E560
+	0x0512E578 MOV X0, X19
+	0x0512E57C MOV W2, W31
+	0x0512E580 BL 0x25F4600
+	0x0512E584 B 0x512E594
+	0x0512E588 LDRSW X9, [X10]
+	0x0512E58C ADD X8, X8, X9, 0x4, LSL
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 And W8, W2, 255
+	004 Move X0, X1
+	005 Move W1, W8
+	006 Move X2, X31
+	007 Call Utf8JsonWriter.WriteNumberValue, X0, X1
+	008 Return 
+	009 Move [X31-16], X30
+	010 Call 0x25A10A4
+
+Method: System.Void WriteAsPropertyNameCore(System.Text.Json.Utf8JsonWriter writer, System.Byte value, System.Text.Json.JsonSerializerOptions options, System.Boolean isWritingExtensionDataProperty)
+
+Disassembly:
+	0x0512E590 ADD X0, X8, 0x138
+	0x0512E594 LDP X8, X1, [X0]
+	0x0512E598 MOV X0, X19
+	0x0512E59C BLR X8
+	0x0512E5A0 CBNZ X20, 0x512E5B8
+	0x0512E5A4 LDP X20, X19, [X31 + 0x20]
+	0x0512E5A8 LDP X22, X21, [X31 + 0x10]
+	0x0512E5AC LDP X30, X23, [X31], #0x30
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {9}
+	003 And W8, W2, 255
+	004 Move X0, X1
+	005 Move W1, W8
+	006 Move X2, X31
+	007 Call Utf8JsonWriter.WritePropertyName, X0, X1
+	008 Return 
+	009 Move [X31-16], X30
+	010 Call 0x25A10A4
+
+Method: System.Void WriteNumberWithCustomHandling(System.Text.Json.Utf8JsonWriter writer, System.Byte value, System.Text.Json.Serialization.JsonNumberHandling handling)
+
+Disassembly:
+	0x0512E5B0 RET
+	0x0512E5B4 BL 0x259D0A4
+	0x0512E5B8 MOV X0, X20
+	0x0512E5BC BL 0x259D09C
+	0x0512E5C0 BL 0x259D0A4
+	0x0512E5C4 BL 0x259D0AC
+	0x0512E5C8 BL 0x259D0AC
+	0x0512E5CC BL 0x259D0A4
+	0x0512E5D0 BL 0x259D0C8
+	0x0512E5D4 MOV X1, X31
+	0x0512E5D8 BL 0x259CF74
+	0x0512E5DC BL 0x259D0C8
+	0x0512E5E0 MOV X1, X31
+	0x0512E5E4 BL 0x259CF74
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {19}
+	003 Move TEMP, X3
+	004 And TEMP, TEMP, 2
+	005 Compare TEMP, 2
+	006 JumpIfEqual {13}
+	007 And W8, W2, 255
+	008 Move X0, X1
+	009 Move W1, W8
+	010 Move X2, X31
+	011 Call Utf8JsonWriter.WriteNumberValue, X0, X1
+	012 Return 
+	013 And X8, X2, 255
+	014 Move X0, X1
+	015 Move X1, X8
+	016 Move X2, X31
+	017 Call Utf8JsonWriter.WriteNumberValueAsString, X0, X1
+	018 Return 
+	019 Move [X31-16], X30
+	020 Call 0x25A10A4
+

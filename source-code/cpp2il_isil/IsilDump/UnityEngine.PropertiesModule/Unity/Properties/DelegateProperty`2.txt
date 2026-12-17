@@ -1,0 +1,119 @@
+Type: Unity.Properties.DelegateProperty`2
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x045099BC LDUR X11, [X10 - 0x8]
+	0x045099C0 CMP X11, X1
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(System.String name, Unity.Properties.PropertyGetter`2<TContainer, TValue> getter, Unity.Properties.PropertySetter`2<TContainer, TValue> setter = null)
+
+Disassembly:
+	0x045099C4 B.EQ 0x45099E4
+	0x045099C8 SUBS X9, X9, 0x1
+	0x045099CC ADD X10, X10, 0x10
+	0x045099D0 B.NE 0x45099BC
+	0x045099D4 MOV X0, X21
+	0x045099D8 MOV W2, W31
+	0x045099DC BL 0x25F4600
+	0x045099E0 B 0x45099F0
+	0x045099E4 LDRSW X9, [X10]
+	0x045099E8 ADD X8, X8, X9, 0x4, LSL
+	0x045099EC ADD X0, X8, 0x138
+	0x045099F0 LDP X9, X1, [X0]
+	0x045099F4 ADD X8, X31, 0x18
+	0x045099F8 MOV X0, X21
+	0x045099FC BLR X9
+	0x04509A00 LDR X0, [X19 + 0x20]
+	0x04509A04 LDP X22, X21, [X31 + 0x18]
+	0x04509A08 ADD X8, X0, 0x135
+	0x04509A0C LDRH W8, [X8]
+	0x04509A10 TBNZ X8, 0x0, 0x4509A24
+	0x04509A14 BL 0x25F44FC
+	0x04509A18 LDR X0, [X19 + 0x20]
+	0x04509A1C ADD X8, X0, 0x135
+	0x04509A20 LDRH W8, [X8]
+	0x04509A24 STP X22, X21, [X31 + 0x8]
+	0x04509A28 TBNZ X8, 0x0, 0x4509A30
+	0x04509A2C BL 0x25F44FC
+	0x04509A30 LDR X8, [X0 + 0xC0]
+	0x04509A34 ADD X1, X31, 0x8
+	0x04509A38 LDR X0, [X8 + 0x48]
+	0x04509A3C BL 0x259CF8C
+	0x04509A40 LDR X21, [X20 + 0x8]
+	0x04509A44 CBZ X21, 0x4509B40
+	0x04509A48 MOV X20, X0
+	0x04509A4C LDR X0, [X19 + 0x20]
+	0x04509A50 LDRB W8, [X0 + 0x135]
+	0x04509A54 TBNZ X8, 0x0, 0x4509A5C
+	0x04509A58 BL 0x25F44FC
+	0x04509A5C LDR X8, [X0 + 0xC0]
+	0x04509A60 LDR X1, [X8 + 0x20]
+	0x04509A64 LDRB W8, [X1 + 0x135]
+	0x04509A68 TBNZ X8, 0x0, 0x4509A78
+	0x04509A6C MOV X0, X1
+	0x04509A70 BL 0x25F44FC
+	0x04509A74 MOV X1, X0
+	0x04509A78 LDR X8, [X21]
+	0x04509A7C LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X8, [X4+32]
+	008 Move X23, X1
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X8, [X8+192]
+	012 Move X21, X2
+	013 Move X22, X0
+	014 Move X1, [X8+8]
+	015 Move X8, [X1]
+	016 NotImplemented "Instruction BLR not yet implemented."
+	017 Move X0, X22
+	018 Move [X0+40], X23
+	019 Move X1, X23
+	020 Call 0x25A0DBC
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 NotImplemented "Instruction CSEL not yet implemented."
+	023 Compare X21, 0
+	024 Invalid "Jump target not found in method."
+	025 Compare X0, 0
+	026 JumpIfEqual {54}
+	027 Move [X0+24], X21
+	028 Move X1, X21
+	029 Call 0x25A0DBC
+	030 Move [X22+32], X20
+	031 Move X0, X22
+	032 Move X1, X20
+	033 Move X20, [X31+32]
+	034 Move X19, [X31+40]
+	035 Move X22, [X31+16]
+	036 Move X21, [X31+24]
+	037 Move X30, [X31+48]
+	038 Move X23, [X31+56]
+	039 Call 0x25A0DBC
+	040 Return 
+	041 Move X0, [0x1AB1790]
+	042 Call 0x25A0E24
+	043 Call 0x25A1098
+	044 Move X20, X0
+	045 Move X0, [0x1AFB730]
+	046 Call 0x25A0E24
+	047 Move X1, X0
+	048 Move X0, X20
+	049 Move X2, X31
+	050 Call ArgumentException..ctor, X0, X1
+	051 Move X0, X20
+	052 Move X1, X19
+	053 Call 0x25A0F74
+	054 Call 0x25A10A4
+

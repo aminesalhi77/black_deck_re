@@ -1,0 +1,77 @@
+Type: BlackDeck.Config.ItemGenerationWeightConfig+<>c__DisplayClass16_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028A02D8 BL 0x259CDBC
+	0x028A02DC LDR X0, [X20]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <GetRandomValue>b__0(BlackDeck.Config.Weight weight)
+
+Disassembly:
+	0x028A0388 BL 0x259D098
+	0x028A038C MOVZ W1, 0x1
+	0x028A0390 MOVZ W2, 0x1D
+	0x028A0394 MOVZ W3, 0x6
+	0x028A0398 MOV X4, X31
+	0x028A039C MOV X19, X0
+	0x028A03A0 BL 0x4E3133C
+	0x028A03A4 LDR X8, [X21]
+	0x028A03A8 MOV X1, X19
+	0x028A03AC LDR X8, [X8 + 0xB8]
+	0x028A03B0 ADD X0, X8, 0x1A0
+	0x028A03B4 STR X19, [X8 + 0x1A0]
+	0x028A03B8 BL 0x259CDBC
+	0x028A03BC LDR X0, [X20]
+	0x028A03C0 BL 0x259D098
+	0x028A03C4 MOVZ W1, 0x1
+	0x028A03C8 MOVZ W2, 0x1D
+	0x028A03CC MOVZ W3, 0x7
+	0x028A03D0 MOV X4, X31
+	0x028A03D4 MOV X19, X0
+	0x028A03D8 BL 0x4E3133C
+	0x028A03DC LDR X8, [X21]
+	0x028A03E0 MOV X1, X19
+	0x028A03E4 LDR X8, [X8 + 0xB8]
+	0x028A03E8 ADD X0, X8, 0x1A8
+	0x028A03EC STR X19, [X8 + 0x1A8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3B8449B]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x371AD30]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1179], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {32}
+	018 Move X0, [X20+16]
+	019 Compare X0, 0
+	020 JumpIfEqual {32}
+	021 Move X8, [0x371AD30]
+	022 Move X1, [X19+16]
+	023 Move X2, [X8]
+	024 Call List`1<Object>.Contains, X0, X1
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 NotImplemented "Instruction ORN not yet implemented."
+	028 And W0, W8, 1
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 Return X0
+	032 Call 0x25A10A4
+

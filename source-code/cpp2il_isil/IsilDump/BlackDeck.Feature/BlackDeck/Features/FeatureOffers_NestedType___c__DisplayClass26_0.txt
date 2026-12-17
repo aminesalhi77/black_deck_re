@@ -1,0 +1,75 @@
+Type: BlackDeck.Features.FeatureOffers+<>c__DisplayClass26_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02BE1888 ADD W9, W9, 0x12
+	0x02BE188C ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <ShowOffers>b__0(BlackDeck.ShowOffersRequest r)
+
+Disassembly:
+	0x02BEC638 LDP X8, X1, [X0]
+	0x02BEC63C MOV X0, X20
+	0x02BEC640 BLR X8
+	0x02BEC644 CBZ X0, 0x2BEC79C
+	0x02BEC648 ADRP X10, 0x33DA000
+	0x02BEC64C LDR X8, [X0]
+	0x02BEC650 LDR X10, [X10 + 0xAA8]
+	0x02BEC654 MOV X20, X0
+	0x02BEC658 LDRH W9, [X8 + 0x12E]
+	0x02BEC65C LDR X1, [X10]
+	0x02BEC660 CBZ X9, 0x2BEC684
+	0x02BEC664 LDR X10, [X8 + 0xB0]
+	0x02BEC668 ADD X10, X10, 0x8
+	0x02BEC66C LDUR X11, [X10 - 0x8]
+	0x02BEC670 CMP X11, X1
+	0x02BEC674 B.EQ 0x2BEC694
+	0x02BEC678 SUBS X9, X9, 0x1
+	0x02BEC67C ADD X10, X10, 0x10
+	0x02BEC680 B.NE 0x2BEC66C
+	0x02BEC684 MOVZ W2, 0x1
+	0x02BEC688 MOV X0, X20
+	0x02BEC68C BL 0x25F4600
+	0x02BEC690 B 0x2BEC6A4
+	0x02BEC694 LDR W9, [X10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3839583]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x33E6A50]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+1411], W8
+	016 Compare X19, 0
+	017 JumpIfEqual {32}
+	018 Move X0, [X20+16]
+	019 Compare X0, 0
+	020 JumpIfEqual {32}
+	021 Move W8, [X20+24]
+	022 Move X3, [X19+48]
+	023 Move W2, [X19+76]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 NotImplemented "Instruction CSET not yet implemented."
+	028 Move X30, [X31+32]
+	029 Move X21, [X31+40]
+	030 Call FeatureOffers.OnShowOfferRequest, X0, X1, X2, X3
+	031 Return 
+	032 Call 0x25A10A4
+

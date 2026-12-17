@@ -1,0 +1,83 @@
+Type: BlackDeck.UI.TraitUpgradeLevel
+
+Method: System.Void Setup(System.Boolean isEmpty, System.Boolean isReady)
+
+Disassembly:
+	0x02F664DC LDR X9, [X9 + 0xB60]
+	0x02F664E0 LDR X8, [X21]
+	0x02F664E4 LDR X22, [X19 + 0x140]
+	0x02F664E8 LDR X23, [X9]
+	0x02F664EC LDRH W9, [X8 + 0x12E]
+	0x02F664F0 LDR X1, [X23 + 0x20]
+	0x02F664F4 LDRH W2, [X23 + 0x50]
+	0x02F664F8 CBZ X9, 0x2F6651C
+	0x02F664FC LDR X10, [X8 + 0xB0]
+	0x02F66500 ADD X10, X10, 0x8
+	0x02F66504 LDUR X11, [X10 - 0x8]
+	0x02F66508 CMP X11, X1
+	0x02F6650C B.EQ 0x2F66528
+	0x02F66510 SUBS X9, X9, 0x1
+	0x02F66514 ADD X10, X10, 0x10
+	0x02F66518 B.NE 0x2F66504
+	0x02F6651C MOV X0, X21
+	0x02F66520 BL 0x25F4600
+	0x02F66524 B 0x2F66538
+	0x02F66528 LDR W9, [X10]
+	0x02F6652C ADD W9, W9, W2
+	0x02F66530 ADD X8, X8, W9, 0x4, SXTW
+	0x02F66534 ADD X0, X8, 0x138
+	0x02F66538 LDR X0, [X0 + 0x8]
+	0x02F6653C MOV X1, X23
+	0x02F66540 BL 0x259CF80
+	0x02F66544 LDR X8, [X0 + 0x8]
+	0x02F66548 MOV X3, X0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X19, X0
+	007 Move X0, [X0+48]
+	008 Compare X0, 0
+	009 JumpIfEqual {36}
+	010 Or W22, W1, W2
+	011 Move W20, W2
+	012 Move W21, W1
+	013 And W1, W22, 1
+	014 Move X2, X31
+	015 Call GameObject.SetActive, X0, X1
+	016 Move X0, [X19+56]
+	017 Compare X0, 0
+	018 JumpIfEqual {36}
+	019 NotImplemented "Instruction BIC not yet implemented."
+	020 And W1, W8, 1
+	021 Move X2, X31
+	022 Call GameObject.SetActive, X0, X1
+	023 Move X0, [X19+64]
+	024 Compare X0, 0
+	025 JumpIfEqual {36}
+	026 NotImplemented "Instruction ORN not yet implemented."
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X22, [X31+16]
+	030 Move X21, [X31+24]
+	031 And W1, W8, 1
+	032 Move X2, X31
+	033 Move X30, [X31+48]
+	034 Call GameObject.SetActive, X0, X1
+	035 Return 
+	036 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02F66584 ADRP X29, 0x3081000
+	0x02F66588 ADRP X25, 0x3081000
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseElement..ctor, X0
+	003 Return 
+

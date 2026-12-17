@@ -1,0 +1,329 @@
+Type: UnityEngine.ResourceManagement.Exceptions.UnknownResourceProviderException
+
+Method: UnityEngine.ResourceManagement.ResourceLocations.IResourceLocation get_Location()
+
+Disassembly:
+	0x058F31B4 CMP W8, 0x0
+	0x058F31B8 B.LE 0x58F31D8
+
+ISIL:
+	001 Move X0, [X0+144]
+	002 Return X0
+
+Method: System.Void set_Location(UnityEngine.ResourceManagement.ResourceLocations.IResourceLocation value)
+
+Disassembly:
+	0x058F31BC MOVZ W19, 0x1
+	0x058F31C0 B 0x58F31C8
+
+ISIL:
+	001 Move [X0+144], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor(UnityEngine.ResourceManagement.ResourceLocations.IResourceLocation location)
+
+Disassembly:
+	0x058EEDDC BL 0x259D0A4
+	0x058EEDE0 STP X30, X21, [X31 - 0x20]!
+	0x058EEDE4 STP X20, X19, [X31 + 0x10]
+	0x058EEDE8 ADRP X20, 0xB43000
+	0x058EEDEC ADRP X21, 0x75E000
+	0x058EEDF0 LDRB W8, [X20 + 0xD91]
+	0x058EEDF4 LDR X21, [X21 + 0xC18]
+	0x058EEDF8 MOV X19, X0
+	0x058EEDFC TBNZ X8, 0x0, 0x58EEE20
+	0x058EEE00 ADRP X0, 0x75E000
+	0x058EEE04 LDR X0, [X0 + 0xCA0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X20, X0
+	006 Call ResourceManagerException..ctor, X0
+	007 Move [X20+144], X19
+	008 Move X0, X20
+	009 Move X1, X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Call 0x25A0DBC
+	014 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x058F31C4 MOV W19, W31
+
+ISIL:
+	001 Call ResourceManagerException..ctor, X0
+	002 Return 
+
+Method: System.Void .ctor(System.String message)
+
+Disassembly:
+	0x058F31C8 MOV W0, W19
+
+ISIL:
+	001 Call ResourceManagerException..ctor, X0, X1
+	002 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception innerException)
+
+Disassembly:
+	0x058F31CC LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Call ResourceManagerException..ctor, X0, X1, X2
+	002 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo message, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x058F31D0 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Call ResourceManagerException..ctor, X0, X1, X2
+	002 Return 
+
+Method: System.String get_Message()
+
+Disassembly:
+	0x058F31D4 RET
+	0x058F31D8 LDR X0, [X20]
+	0x058F31DC BL 0x446B91C
+	0x058F31E0 CBZ X0, 0x58F3248
+	0x058F31E4 MOV X21, X31
+	0x058F31E8 LDR X8, [X0 + 0x20]
+	0x058F31EC CBZ X8, 0x58F3248
+	0x058F31F0 LDR W8, [X8 + 0x18]
+	0x058F31F4 CMP W21, W8
+	0x058F31F8 CSET W19, LT
+	0x058F31FC B.GE 0x58F31C8
+	0x058F3200 LDR X0, [X20]
+	0x058F3204 BL 0x446B91C
+	0x058F3208 CBZ X0, 0x58F3248
+	0x058F320C LDR X8, [X0 + 0x20]
+	0x058F3210 CBZ X8, 0x58F3248
+	0x058F3214 LDR W9, [X8 + 0x18]
+	0x058F3218 CMP W21, W9
+	0x058F321C B.CS 0x58F324C
+	0x058F3220 ADD X8, X8, X21, 0x3, LSL
+	0x058F3224 LDR X8, [X8 + 0x20]
+	0x058F3228 CBZ X8, 0x58F3248
+	0x058F322C LDR W8, [X8 + 0x18]
+	0x058F3230 CMP W8, 0x0
+	0x058F3234 B.GT 0x58F31C8
+	0x058F3238 LDR X0, [X20]
+	0x058F323C BL 0x446B91C
+	0x058F3240 ADD X21, X21, 0x1
+	0x058F3244 CBNZ X0, 0x58F31E8
+	0x058F3248 BL 0x259D0A4
+	0x058F324C BL 0x259D0AC
+	0x058F3250 SUB X31, X31, 0x50
+	0x058F3254 STP D11, D10, [X31 + 0x10]
+	0x058F3258 STP D9, D8, [X31 + 0x20]
+	0x058F325C STP X30, X21, [X31 + 0x30]
+	0x058F3260 STP X20, X19, [X31 + 0x40]
+	0x058F3264 ADRP X19, 0xB3E000
+	0x058F3268 LDRB W8, [X19 + 0xDBB]
+	0x058F326C MOV V8.16B, V1.16B
+	0x058F3270 MOV V9.16B, V0.16B
+	0x058F3274 TBNZ X8, 0x0, 0x58F32A4
+	0x058F3278 ADRP X0, 0x760000
+	0x058F327C LDR X0, [X0 + 0xFF8]
+	0x058F3280 BL 0x259CE10
+	0x058F3284 ADRP X0, 0x6C3000
+	0x058F3288 LDR X0, [X0 + 0x988]
+	0x058F328C BL 0x259CE10
+	0x058F3290 ADRP X0, 0x6C7000
+	0x058F3294 LDR X0, [X0 + 0x1E8]
+	0x058F3298 BL 0x259CE10
+	0x058F329C MOVZ W8, 0x1
+	0x058F32A0 STRB W8, [X19 + 0xDBB]
+	0x058F32A4 STR X31, [X31 + 0x8]
+	0x058F32A8 BL 0x58F3134
+	0x058F32AC TBZ X0, 0x0, 0x58F3384
+	0x058F32B0 ADRP X8, 0x6C3000
+	0x058F32B4 LDR X8, [X8 + 0x988]
+	0x058F32B8 LDR X0, [X8]
+	0x058F32BC BL 0x259D098
+	0x058F32C0 MOV X1, X31
+	0x058F32C4 MOV X19, X0
+	0x058F32C8 BL 0x5695C28
+	0x058F32CC CBZ X19, 0x58F3380
+	0x058F32D0 MOV X0, X19
+	0x058F32D4 MOV X1, X31
+	0x058F32D8 BL 0x5695C30
+	0x058F32DC MOV X0, X31
+	0x058F32E0 BL 0x59E1110
+	0x058F32E4 ADRP X20, 0x760000
+	0x058F32E8 LDR X20, [X20 + 0xFF8]
+	0x058F32EC MOV V10.16B, V0.16B
+	0x058F32F0 LDR X0, [X20]
+	0x058F32F4 BL 0x446B91C
+	0x058F32F8 CBZ X0, 0x58F3380
+	0x058F32FC ADRP X21, 0x6C7000
+	0x058F3300 LDR X21, [X21 + 0x1E8]
+	0x058F3304 FCVT S11, S9
+	0x058F3308 MOV V0.16B, V10.16B
+	0x058F330C BL 0x58F33B0
+	0x058F3310 FCMP S8, 0x0
+	0x058F3314 B.GE 0x58F3328
+	0x058F3318 MOV X0, X31
+	0x058F331C BL 0x59E1110
+	0x058F3320 MOV V10.16B, V0.16B
+	0x058F3324 B 0x58F332C
+	0x058F3328 FADD S10, S10, S8
+	0x058F332C BL 0x58F3134
+	0x058F3330 TBZ X0, 0x0, 0x58F338C
+	0x058F3334 FCMP S9, 0x0
+	0x058F3338 B.LS 0x58F3374
+	0x058F333C MOV X0, X19
+	0x058F3340 MOV X1, X31
+	0x058F3344 BL 0x5695C98
+	0x058F3348 LDR X8, [X21]
+	0x058F334C STR X0, [X31 + 0x8]
+	0x058F3350 LDR W9, [X8 + 0xE0]
+	0x058F3354 CBNZ W9, 0x58F3360
+	0x058F3358 MOV X0, X8
+	0x058F335C BL 0x259CF84
+	0x058F3360 ADD X0, X31, 0x8
+	0x058F3364 MOV X1, X31
+	0x058F3368 BL 0x4E28E08
+	0x058F336C FCMP D0, D11
+	0x058F3370 B.PL 0x58F338C
+	0x058F3374 LDR X0, [X20]
+	0x058F3378 BL 0x446B91C
+	0x058F337C CBNZ X0, 0x58F3308
+	0x058F3380 BL 0x259D0A4
+	0x058F3384 MOVZ W8, 0x1
+	0x058F3388 B 0x58F3394
+	0x058F338C BL 0x58F3134
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xB42D9A]
+	006 Move X21, [0x6C6EF8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {22}
+	012 Move X0, [0x6E28C0]
+	013 Call 0x25A0E10
+	014 Move X0, [0x6C6EF8]
+	015 Call 0x25A0E10
+	016 Move X0, [0x764DE0]
+	017 Call 0x25A0E10
+	018 Move X0, [0x764DE8]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X20+3482], W8
+	022 Move X0, [X21]
+	023 Move W1, 5
+	024 Call 0x25A0EF4
+	025 Move X20, X0
+	026 Move X0, X19
+	027 Move X1, X31
+	028 Call Exception.get_Message, X0
+	029 Compare X20, 0
+	030 JumpIfEqual {109}
+	031 Move W8, [X20+24]
+	032 Compare W8, 0
+	033 JumpIfEqual {108}
+	034 Move X21, X20
+	035 Move [X21+32], X0
+	036 Move X1, X0
+	037 Move X0, X21
+	038 Call 0x25A0DBC
+	039 NotImplemented "Instruction LDUR not yet implemented."
+	040 NotImplemented "Instruction CMP not yet implemented."
+	041 Move X8, [0x764DE0]
+	042 Move X0, X20
+	043 Move X1, [X8]
+	044 Move [X0+40], X1
+	045 Call 0x25A0DBC
+	046 Move X21, [X19+144]
+	047 Compare X21, 0
+	048 JumpIfEqual {109}
+	049 Move X8, [X21]
+	050 Move X10, [0x6E28C0]
+	051 NotImplemented "Instruction LDRH not yet implemented."
+	052 Move X1, [X10]
+	053 Compare X9, 0
+	054 JumpIfEqual {61}
+	055 Move X10, [X8+176]
+	056 Add X10, X10, 8
+	057 NotImplemented "Instruction LDUR not yet implemented."
+	058 NotImplemented "Instruction CMP not yet implemented."
+	059 Subtract X9, X9, 1
+	060 Add X10, X10, 16
+	061 Move W2, 1
+	062 Move X0, X21
+	063 Call 0x25F8600
+	064 Move W9, [X10]
+	065 Add W9, W9, 1
+	066 Add X8, X8, W9
+	067 Add X0, X8, 312
+	068 Move X8, [X0]
+	069 Move X1, [X0+8]
+	070 Move X0, X21
+	071 NotImplemented "Instruction BLR not yet implemented."
+	072 Move W8, [X20+24]
+	073 NotImplemented "Instruction CMP not yet implemented."
+	074 Move X21, X20
+	075 Move [X21+48], X0
+	076 Move X1, X0
+	077 Move X0, X21
+	078 Call 0x25A0DBC
+	079 NotImplemented "Instruction LDUR not yet implemented."
+	080 NotImplemented "Instruction CMP not yet implemented."
+	081 Move X8, [0x764DE8]
+	082 Move X0, X20
+	083 Move X1, [X8]
+	084 Move [X0+56], X1
+	085 Call 0x25A0DBC
+	086 Move X0, [X19+144]
+	087 Compare X0, 0
+	088 JumpIfEqual {94}
+	089 Move X8, [X0]
+	090 Move X9, [X8+360]
+	091 Move X1, [X8+368]
+	092 NotImplemented "Instruction BLR not yet implemented."
+	093 Move X1, X0
+	094 Move X1, X31
+	095 Move W8, [X20+24]
+	096 NotImplemented "Instruction CMP not yet implemented."
+	097 Move X0, X20
+	098 Move [X0+64], X1
+	099 Call 0x25A0DBC
+	100 Move X0, X20
+	101 Move X20, [X31+16]
+	102 Move X19, [X31+24]
+	103 Move X1, X31
+	104 Move X30, [X31+32]
+	105 Move X21, [X31+40]
+	106 Call String.Concat, X0
+	107 Return X0
+	108 Call 0x25A10AC
+	109 Call 0x25A10A4
+
+Method: System.String ToString()
+
+Disassembly:
+	0x058F3390 EOR W8, W0, 0x1
+	0x058F3394 LDP X20, X19, [X31 + 0x40]
+	0x058F3398 LDP X30, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move X8, [X0]
+	002 Move X2, [X8+392]
+	003 Move X1, [X8+400]
+	004 CallNoReturn X2
+

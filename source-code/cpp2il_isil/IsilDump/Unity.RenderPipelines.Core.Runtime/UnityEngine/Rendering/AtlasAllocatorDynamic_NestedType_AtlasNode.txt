@@ -1,0 +1,872 @@
+Type: UnityEngine.Rendering.AtlasAllocatorDynamic+AtlasNode
+
+Method: System.Void .ctor(System.Int16 self, System.Int16 parent)
+
+Disassembly:
+	0x058C6DA0 LDR X2, [X23]
+	0x058C6DA4 MOV X1, X0
+	0x058C6DA8 MOV X3, X31
+	0x058C6DAC MOV X0, X8
+	0x058C6DB0 BL 0x4C6259C
+	0x058C6DB4 LDR X8, [X20]
+	0x058C6DB8 LDR X21, [X19 + 0x8]
+	0x058C6DBC MOV X20, X0
+	0x058C6DC0 LDR W9, [X8 + 0xE0]
+	0x058C6DC4 CBNZ W9, 0x58C6DD0
+	0x058C6DC8 MOV X0, X8
+	0x058C6DCC BL 0x259CF84
+	0x058C6DD0 MOVZ W1, 0x2
+	0x058C6DD4 MOV X0, X21
+	0x058C6DD8 MOV X2, X31
+	0x058C6DDC BL 0x4D682C8
+	0x058C6DE0 MOV X1, X0
+	0x058C6DE4 MOV X0, X20
+	0x058C6DE8 MOV X2, X31
+	0x058C6DEC BL 0x4C5960C
+	0x058C6DF0 CBZ X0, 0x58C6EF8
+	0x058C6DF4 ADRP X20, 0x6F1000
+	0x058C6DF8 ADRP X21, 0x78C000
+	0x058C6DFC ADRP X24, 0x78C000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 NotImplemented "Instruction MOVI not yet implemented."
+	005 NotImplemented "Instruction STRH not yet implemented."
+	006 NotImplemented "Instruction STRH not yet implemented."
+	007 Move [X0+4], D0
+	008 Move W8, [0xB5E611]
+	009 Move X19, X0
+	010 Compare W8, 0
+	011 Invalid "Jump target not found in method."
+	012 Move X0, [0x7001F0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1553], W8
+	016 Move X8, [0x7001F0]
+	017 Move X8, [X8]
+	018 Move X8, [X8+184]
+	019 Move V0, [X8]
+	020 Move [X19+1], V0
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Return 
+
+Method: System.Boolean IsOccupied()
+
+Disassembly:
+	0x058C6D80 MOVZ W8, 0x1
+	0x058C6D84 STRB W8, [X21 + 0xBBF]
+	0x058C6D88 MOVZ W8, 0x40
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 And W0, W8, 1
+	003 Return X0
+
+Method: System.Void SetIsOccupied()
+
+Disassembly:
+	0x058C6E3C MOV X0, X20
+	0x058C6E40 MOV X3, X31
+	0x058C6E44 BL 0x56793B0
+	0x058C6E48 MOV X20, X0
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Or W8, W8, 1
+	003 NotImplemented "Instruction STRH not yet implemented."
+	004 Return 
+
+Method: System.Void ClearIsOccupied()
+
+Disassembly:
+	0x058C6E4C MOVZ W8, 0x40
+	0x058C6E50 ADD X0, X31, 0xC
+	0x058C6E54 MOV X1, X31
+	0x058C6E58 STR W8, [X31 + 0xC]
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 And W8, W8, 0xFFFE
+	003 NotImplemented "Instruction STRH not yet implemented."
+	004 Return 
+
+Method: System.Boolean IsLeafNode()
+
+Disassembly:
+	0x058C6E5C BL 0x4E2ED6C
+	0x058C6E60 LDR X8, [X22]
+	0x058C6E64 LDR X2, [X23]
+	0x058C6E68 MOV X1, X0
+
+ISIL:
+	001 NotImplemented "Instruction LDRSH not yet implemented."
+	002 Add W31, W8, 1
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Int16 Allocate(UnityEngine.Rendering.AtlasAllocatorDynamic+AtlasNodePool pool, System.Int32 width, System.Int32 height)
+
+Disassembly:
+	0x058C6238 RET
+	0x058C623C MOVZ W0, 0x20
+	0x058C6240 RET
+	0x058C6244 LDR W8, [X0]
+	0x058C6248 CMP W8, 0x0
+	0x058C624C CSET W0, EQ
+	0x058C6250 RET
+	0x058C6254 LDR W8, [X0]
+	0x058C6258 ADDS W31, W8, 0x1
+	0x058C625C CSET W0, EQ
+	0x058C6260 RET
+	0x058C6264 STP X30, X21, [X31 - 0x20]!
+	0x058C6268 STP X20, X19, [X31 + 0x10]
+	0x058C626C ADRP X21, 0xB6B000
+	0x058C6270 ADRP X20, 0x6EF000
+	0x058C6274 LDRB W8, [X21 + 0xBB2]
+	0x058C6278 LDR X20, [X20 + 0x8B0]
+	0x058C627C MOV X19, X0
+	0x058C6280 TBNZ X8, 0x0, 0x58C6298
+	0x058C6284 ADRP X0, 0x6EF000
+	0x058C6288 LDR X0, [X0 + 0x8B0]
+	0x058C628C BL 0x259CE10
+	0x058C6290 MOVZ W8, 0x1
+	0x058C6294 STRB W8, [X21 + 0xBB2]
+	0x058C6298 LDR X0, [X20]
+	0x058C629C LDR W19, [X19]
+	0x058C62A0 LDR W8, [X0 + 0xE0]
+	0x058C62A4 CBNZ W8, 0x58C62AC
+	0x058C62A8 BL 0x259CF84
+	0x058C62AC MOV X0, X19
+	0x058C62B0 LDP X20, X19, [X31 + 0x10]
+	0x058C62B4 MOVZ W1, 0x2
+	0x058C62B8 MOV X2, X31
+	0x058C62BC LDP X30, X21, [X31], #0x20
+	0x058C62C0 B 0x4D682C8
+	0x058C62C4 SUB X31, X31, 0x40
+	0x058C62C8 STP X30, X23, [X31 + 0x10]
+	0x058C62CC STP X22, X21, [X31 + 0x20]
+	0x058C62D0 STP X20, X19, [X31 + 0x30]
+	0x058C62D4 ADRP X23, 0xB6B000
+	0x058C62D8 ADRP X21, 0x78C000
+	0x058C62DC ADRP X22, 0x6F2000
+	0x058C62E0 ADRP X20, 0x6EF000
+	0x058C62E4 LDRB W8, [X23 + 0xBB3]
+	0x058C62E8 LDR X21, [X21 + 0xC10]
+	0x058C62EC LDR X22, [X22 + 0xC58]
+	0x058C62F0 LDR X20, [X20 + 0x8B0]
+	0x058C62F4 MOV X19, X0
+	0x058C62F8 TBNZ X8, 0x0, 0x58C634C
+	0x058C62FC ADRP X0, 0x6EF000
+	0x058C6300 LDR X0, [X0 + 0x8B0]
+	0x058C6304 BL 0x259CE10
+	0x058C6308 ADRP X0, 0x6F1000
+	0x058C630C LDR X0, [X0 + 0x8A0]
+	0x058C6310 BL 0x259CE10
+	0x058C6314 ADRP X0, 0x6F2000
+	0x058C6318 LDR X0, [X0 + 0xC58]
+	0x058C631C BL 0x259CE10
+	0x058C6320 ADRP X0, 0x78C000
+	0x058C6324 LDR X0, [X0 + 0xC30]
+	0x058C6328 BL 0x259CE10
+	0x058C632C ADRP X0, 0x78C000
+	0x058C6330 LDR X0, [X0 + 0xC38]
+	0x058C6334 BL 0x259CE10
+	0x058C6338 ADRP X0, 0x78C000
+	0x058C633C LDR X0, [X0 + 0xC10]
+	0x058C6340 BL 0x259CE10
+	0x058C6344 MOVZ W8, 0x1
+	0x058C6348 STRB W8, [X23 + 0xBB3]
+	0x058C634C MOVZ W8, 0x20
+	0x058C6350 ADD X0, X31, 0xC
+	0x058C6354 MOV X1, X31
+	0x058C6358 STR W8, [X31 + 0xC]
+	0x058C635C BL 0x4E2ED6C
+	0x058C6360 LDR X8, [X21]
+	0x058C6364 LDR X2, [X22]
+	0x058C6368 MOV X1, X0
+	0x058C636C MOV X3, X31
+	0x058C6370 MOV X0, X8
+	0x058C6374 BL 0x4C6259C
+	0x058C6378 LDR X8, [X20]
+	0x058C637C LDR W20, [X19]
+	0x058C6380 MOV X19, X0
+	0x058C6384 LDR W9, [X8 + 0xE0]
+	0x058C6388 CBNZ W9, 0x58C6394
+	0x058C638C MOV X0, X8
+	0x058C6390 BL 0x259CF84
+	0x058C6394 MOVZ W1, 0x2
+	0x058C6398 MOV X0, X20
+	0x058C639C MOV X2, X31
+	0x058C63A0 BL 0x4D682C8
+	0x058C63A4 MOV X1, X0
+	0x058C63A8 MOV X0, X19
+	0x058C63AC MOV X2, X31
+	0x058C63B0 BL 0x4C5960C
+	0x058C63B4 CBZ X0, 0x58C6430
+	0x058C63B8 ADRP X19, 0x6F1000
+	0x058C63BC ADRP X20, 0x78C000
+	0x058C63C0 ADRP X21, 0x78C000
+	0x058C63C4 LDR X19, [X19 + 0x8A0]
+	0x058C63C8 LDR X20, [X20 + 0xC38]
+	0x058C63CC LDR X21, [X21 + 0xC30]
+	0x058C63D0 MOVZ W1, 0x20
+	0x058C63D4 MOVZ W2, 0x30
+	0x058C63D8 MOV X3, X31
+	0x058C63DC BL 0x4C64A80
+	0x058C63E0 LDR X8, [X19]
+	0x058C63E4 MOV X19, X0
+	0x058C63E8 LDR W9, [X8 + 0xE0]
+	0x058C63EC CBNZ W9, 0x58C63F8
+	0x058C63F0 MOV X0, X8
+	0x058C63F4 BL 0x259CF84
+	0x058C63F8 LDR X1, [X20]
+	0x058C63FC LDR X2, [X21]
+	0x058C6400 MOV X0, X19
+	0x058C6404 MOV X3, X31
+	0x058C6408 BL 0x56793B0
+	0x058C640C CBZ X0, 0x58C6430
+	0x058C6410 MOVZ W1, 0x2E
+	0x058C6414 MOV X2, X31
+	0x058C6418 BL 0x4C66FEC
+	0x058C641C LDP X20, X19, [X31 + 0x30]
+	0x058C6420 LDP X22, X21, [X31 + 0x20]
+	0x058C6424 LDP X30, X23, [X31 + 0x10]
+	0x058C6428 ADD X31, X31, 0x40
+	0x058C642C RET
+	0x058C6430 BL 0x259D0A4
+	0x058C6434 LDR W8, [X0]
+	0x058C6438 LSRV W8, W8, W1
+	0x058C643C AND W0, W8, 0x1
+	0x058C6440 RET
+	0x058C6444 LSRV W8, W1, W0
+	0x058C6448 AND W0, W8, 0x1
+	0x058C644C RET
+	0x058C6450 LDR W8, [X0]
+	0x058C6454 MOVZ W9, 0x1
+	0x058C6458 LSLV W9, W9, W1
+	0x058C645C ANDS W31, W2, 0x1
+	0x058C6460 ORR W10, W8, W9, 0x0
+	0x058C6464 BIC W8, W8, W9, 0x0
+	0x058C6468 CSEL W8, W10, W8, NE
+	0x058C646C STR W8, [X0]
+	0x058C6470 RET
+	0x058C6474 LDR W8, [X1]
+	0x058C6478 MOVZ W9, 0x1
+	0x058C647C LSLV W9, W9, W0
+	0x058C6480 ANDS W31, W2, 0x1
+	0x058C6484 ORR W10, W8, W9, 0x0
+	0x058C6488 BIC W8, W8, W9, 0x0
+	0x058C648C CSEL W8, W10, W8, NE
+	0x058C6490 STR W8, [X1]
+	0x058C6494 RET
+	0x058C6498 STR W1, [X0]
+	0x058C649C RET
+	0x058C64A0 STP X30, X23, [X31 - 0x30]!
+	0x058C64A4 STP X22, X21, [X31 + 0x10]
+	0x058C64A8 STP X20, X19, [X31 + 0x20]
+	0x058C64AC ADRP X21, 0xB6B000
+	0x058C64B0 LDRB W8, [X21 + 0xBB4]
+	0x058C64B4 MOV X19, X1
+	0x058C64B8 MOV X20, X0
+	0x058C64BC TBNZ X8, 0x0, 0x58C64E0
+	0x058C64C0 ADRP X0, 0x78C000
+	0x058C64C4 LDR X0, [X0 + 0xC18]
+	0x058C64C8 BL 0x259CE10
+	0x058C64CC ADRP X0, 0x78C000
+	0x058C64D0 LDR X0, [X0 + 0xC20]
+	0x058C64D4 BL 0x259CE10
+	0x058C64D8 MOVZ W8, 0x1
+	0x058C64DC STRB W8, [X21 + 0xBB4]
+	0x058C64E0 STR W31, [X20]
+	0x058C64E4 CBZ X19, 0x58C6540
+	0x058C64E8 ADRP X8, 0x78C000
+	0x058C64EC LDR X8, [X8 + 0xC18]
+	0x058C64F0 MOV X0, X19
+	0x058C64F4 LDR X1, [X8]
+	0x058C64F8 BL 0x367EF7C
+	0x058C64FC SUBS W21, W0, 0x1
+	0x058C6500 B.MI 0x58C6540
+	0x058C6504 ADRP X22, 0x78C000
+	0x058C6508 LDR X22, [X22 + 0xC20]
+	0x058C650C MOVZ W23, 0x1
+	0x058C6510 LDR X2, [X22]
+	0x058C6514 MOV X0, X19
+	0x058C6518 MOV W1, W21
+	0x058C651C BL 0x36830D4
+	0x058C6520 CMP W0, 0x1F
+	0x058C6524 B.HI 0x58C6538
+	0x058C6528 LDR W8, [X20]
+	0x058C652C LSLV W9, W23, W0
+	0x058C6530 ORR W8, W8, W9, 0x0
+	0x058C6534 STR W8, [X20]
+	0x058C6538 SUBS W21, W21, 0x1
+	0x058C653C B.PL 0x58C6510
+	0x058C6540 LDP X20, X19, [X31 + 0x20]
+	0x058C6544 LDP X22, X21, [X31 + 0x10]
+	0x058C6548 LDP X30, X23, [X31], #0x30
+	0x058C654C RET
+	0x058C6550 SUB X31, X31, 0x30
+	0x058C6554 STP X30, X21, [X31 + 0x10]
+	0x058C6558 STP X20, X19, [X31 + 0x20]
+	0x058C655C ADRP X21, 0xB6B000
+	0x058C6560 LDRB W8, [X21 + 0xBB5]
+	0x058C6564 MOV X19, X1
+	0x058C6568 MOV X20, X0
+	0x058C656C TBNZ X8, 0x0, 0x58C6584
+	0x058C6570 ADRP X0, 0x78C000
+	0x058C6574 LDR X0, [X0 + 0xC48]
+	0x058C6578 BL 0x259CE10
+	0x058C657C MOVZ W8, 0x1
+	0x058C6580 STRB W8, [X21 + 0xBB5]
+	0x058C6584 CBZ X19, 0x58C65DC
+	0x058C6588 ADRP X21, 0x78C000
+	0x058C658C LDR X21, [X21 + 0xC48]
+	0x058C6590 LDR X8, [X19]
+	0x058C6594 LDR X1, [X21]
+	0x058C6598 LDR X8, [X8 + 0x40]
+	0x058C659C LDR X9, [X1 + 0x40]
+	0x058C65A0 CMP X8, X9
+	0x058C65A4 B.NE 0x58C65E0
+	0x058C65A8 LDR W20, [X20]
+	0x058C65AC MOV X0, X19
+	0x058C65B0 BL 0x259CF90
+	0x058C65B4 LDR W8, [X0]
+	0x058C65B8 LDR X0, [X21]
+	0x058C65BC ADD X1, X31, 0x8
+	0x058C65C0 AND W8, W8, W20, 0x0
+	0x058C65C4 STR W8, [X31 + 0x8]
+	0x058C65C8 BL 0x259CF8C
+	0x058C65CC LDP X20, X19, [X31 + 0x20]
+	0x058C65D0 LDP X30, X21, [X31 + 0x10]
+	0x058C65D4 ADD X31, X31, 0x30
+	0x058C65D8 RET
+	0x058C65DC BL 0x259D0A4
+	0x058C65E0 MOV X0, X19
+	0x058C65E4 BL 0x259D440
+	0x058C65E8 AND W0, W0, W1, 0x0
+	0x058C65EC RET
+	0x058C65F0 SUB X31, X31, 0x30
+	0x058C65F4 STP X30, X21, [X31 + 0x10]
+	0x058C65F8 STP X20, X19, [X31 + 0x20]
+	0x058C65FC ADRP X21, 0xB6B000
+	0x058C6600 LDRB W8, [X21 + 0xBB6]
+	0x058C6604 MOV X19, X1
+
+ISIL:
+	001 Move [X31-80], D9
+	002 Move [X31-72], D8
+	003 Move [X31+16], X30
+	004 Move [X31+32], X24
+	005 Move [X31+40], X23
+	006 Move [X31+48], X22
+	007 Move [X31+56], X21
+	008 Move [X31+64], X20
+	009 Move [X31+72], X19
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 NotImplemented "Instruction CSEL not yet implemented."
+	012 Move X22, X0
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 Move W0, 0xFFFF
+	015 Move X23, X22
+	016 NotImplemented "Instruction LDRH not yet implemented."
+	017 Move W20, W3
+	018 Move W21, W2
+	019 Move X19, X1
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 Move W24, 0xFFFF
+	022 Compare X19, 0
+	023 JumpIfEqual {235}
+	024 Move X9, [X19+16]
+	025 Compare X9, 0
+	026 JumpIfEqual {235}
+	027 Move W10, [X9+24]
+	028 NotImplemented "Instruction CMP not yet implemented."
+	029 NotImplemented "Instruction SXTH not yet implemented."
+	030 Add X8, X9, X8
+	031 Add X0, X8, 32
+	032 Move X1, X19
+	033 Move W2, W21
+	034 Move W3, W20
+	035 Call AtlasNode.Allocate, X0, X1, X2, X3
+	036 NotImplemented "Instruction ORN not yet implemented."
+	037 And W31, W8, 0xFFFF
+	038 Move X8, [X19+16]
+	039 Compare X8, 0
+	040 JumpIfEqual {235}
+	041 NotImplemented "Instruction LDRSH not yet implemented."
+	042 Move W10, [X8+24]
+	043 NotImplemented "Instruction CMP not yet implemented."
+	044 Move X9, W9
+	045 Add X23, X8, X9
+	046 NotImplemented "Instruction LDRH not yet implemented."
+	047 NotImplemented "Instruction CMP not yet implemented."
+	048 Subtract X22, X23, 4
+	049 Move W8, [X22+10]
+	050 Move TEMP, X8
+	051 And TEMP, TEMP, 1
+	052 Compare TEMP, 1
+	053 JumpIfEqual {150}
+	054 Move S0, [X22+16]
+	055 NotImplemented "Instruction SCVTF not yet implemented."
+	056 NotImplemented "Instruction FCMP not yet implemented."
+	057 Move S0, [X22+20]
+	058 NotImplemented "Instruction SCVTF not yet implemented."
+	059 NotImplemented "Instruction FCMP not yet implemented."
+	060 Compare X19, 0
+	061 JumpIfEqual {235}
+	062 NotImplemented "Instruction LDRH not yet implemented."
+	063 Move X0, X19
+	064 Call AtlasNodePool.AtlasNodeCreate, X0, X1
+	065 NotImplemented "Instruction STRH not yet implemented."
+	066 NotImplemented "Instruction LDRH not yet implemented."
+	067 Move X0, X19
+	068 Call AtlasNodePool.AtlasNodeCreate, X0, X1
+	069 NotImplemented "Instruction STRH not yet implemented."
+	070 Move X8, [X19+16]
+	071 Compare X8, 0
+	072 JumpIfEqual {235}
+	073 NotImplemented "Instruction LDRSH not yet implemented."
+	074 Move W9, [X8+24]
+	075 NotImplemented "Instruction CMP not yet implemented."
+	076 Move S3, [X22+16]
+	077 Move S2, [X22+20]
+	078 Move X10, W10
+	079 Add X10, X8, X10
+	080 Add X10, X10, 48
+	081 Subtract S1, S3, S9
+	082 Subtract S0, S2, S8
+	083 NotImplemented "Instruction FCMP not yet implemented."
+	084 Move [X10], S3
+	085 NotImplemented "Instruction LDRSH not yet implemented."
+	086 NotImplemented "Instruction CMP not yet implemented."
+	087 Move X10, W10
+	088 Add X10, X8, X10
+	089 Move [X10+52], S8
+	090 NotImplemented "Instruction LDRSH not yet implemented."
+	091 NotImplemented "Instruction CMP not yet implemented."
+	092 Move S2, [X22+24]
+	093 Move X10, W10
+	094 Add X10, X8, X10
+	095 Move [X10+56], S2
+	096 NotImplemented "Instruction LDRSH not yet implemented."
+	097 NotImplemented "Instruction CMP not yet implemented."
+	098 Move S2, [X22+28]
+	099 Move X10, W10
+	100 Add X10, X8, X10
+	101 Move [X10+60], S2
+	102 NotImplemented "Instruction LDRSH not yet implemented."
+	103 NotImplemented "Instruction CMP not yet implemented."
+	104 Move S2, [X22+16]
+	105 Move X10, W10
+	106 Add X10, X8, X10
+	107 Move [X10+48], S2
+	108 NotImplemented "Instruction LDRSH not yet implemented."
+	109 NotImplemented "Instruction CMP not yet implemented."
+	110 Move X10, W10
+	111 Add X10, X8, X10
+	112 Move [X10+52], S0
+	113 NotImplemented "Instruction LDRSH not yet implemented."
+	114 NotImplemented "Instruction CMP not yet implemented."
+	115 Move S0, [X22+24]
+	116 Move X10, W10
+	117 Add X10, X8, X10
+	118 Move [X10+56], S0
+	119 NotImplemented "Instruction LDRSH not yet implemented."
+	120 NotImplemented "Instruction CMP not yet implemented."
+	121 Move S0, [X22+28]
+	122 Move X10, W10
+	123 Add X10, X8, X10
+	124 Add S0, S0, S8
+	125 Move [X10+60], S0
+	126 NotImplemented "Instruction LDRSH not yet implemented."
+	127 NotImplemented "Instruction CMP not yet implemented."
+	128 Move S0, 1
+	129 NotImplemented "Instruction FCMP not yet implemented."
+	130 Move X9, W10
+	131 Add X8, X8, X9
+	132 Add X0, X8, 32
+	133 Move X1, X19
+	134 Move W2, W21
+	135 Move W3, W20
+	136 Call AtlasNode.Allocate, X0, X1, X2, X3
+	137 Move W8, W0
+	138 NotImplemented "Instruction SXTH not yet implemented."
+	139 Move TEMP, X8
+	140 And TEMP, TEMP, 0x8000
+	141 Compare TEMP, 0x8000
+	142 JumpIfEqual {151}
+	143 Move X8, [X19+16]
+	144 Compare X8, 0
+	145 JumpIfEqual {235}
+	146 Move W9, [X8+24]
+	147 NotImplemented "Instruction CMP not yet implemented."
+	148 Move W9, W0
+	149 And X9, X9, 0xFFFF
+	150 Move W0, 0xFFFF
+	151 Move X20, [X31+64]
+	152 Move X19, [X31+72]
+	153 Move X22, [X31+48]
+	154 Move X21, [X31+56]
+	155 Move X24, [X31+32]
+	156 Move X23, [X31+40]
+	157 Move X30, [X31+16]
+	158 Move D9, [X31+80]
+	159 Move D8, [X31+88]
+	160 Return X0
+	161 Move [X10], S9
+	162 NotImplemented "Instruction LDRSH not yet implemented."
+	163 NotImplemented "Instruction CMP not yet implemented."
+	164 Move X10, W10
+	165 Add X10, X8, X10
+	166 Move [X10+52], S2
+	167 NotImplemented "Instruction LDRSH not yet implemented."
+	168 NotImplemented "Instruction CMP not yet implemented."
+	169 Move S2, [X22+24]
+	170 Move X10, W10
+	171 Add X10, X8, X10
+	172 Move [X10+56], S2
+	173 NotImplemented "Instruction LDRSH not yet implemented."
+	174 NotImplemented "Instruction CMP not yet implemented."
+	175 Move S2, [X22+28]
+	176 Move X10, W10
+	177 Add X10, X8, X10
+	178 Move [X10+60], S2
+	179 NotImplemented "Instruction LDRSH not yet implemented."
+	180 NotImplemented "Instruction CMP not yet implemented."
+	181 Move X10, W10
+	182 Add X10, X8, X10
+	183 Move [X10+48], S1
+	184 NotImplemented "Instruction LDRSH not yet implemented."
+	185 NotImplemented "Instruction CMP not yet implemented."
+	186 Move S1, [X22+20]
+	187 Move X10, W10
+	188 Add X10, X8, X10
+	189 Move [X10+52], S1
+	190 NotImplemented "Instruction LDRSH not yet implemented."
+	191 NotImplemented "Instruction CMP not yet implemented."
+	192 Move S1, [X22+24]
+	193 Move X10, W10
+	194 Add X10, X8, X10
+	195 Add S1, S1, S9
+	196 Move [X10+56], S1
+	197 NotImplemented "Instruction LDRSH not yet implemented."
+	198 NotImplemented "Instruction CMP not yet implemented."
+	199 Move S1, [X22+28]
+	200 Move X10, W10
+	201 Add X10, X8, X10
+	202 Move [X10+60], S1
+	203 NotImplemented "Instruction LDRSH not yet implemented."
+	204 NotImplemented "Instruction CMP not yet implemented."
+	205 Move S1, 1
+	206 NotImplemented "Instruction FCMP not yet implemented."
+	207 Move X9, W10
+	208 Add X8, X8, X9
+	209 NotImplemented "Instruction LDRH not yet implemented."
+	210 Or W9, W9, 1
+	211 NotImplemented "Instruction STRH not yet implemented."
+	212 NotImplemented "Instruction LDRH not yet implemented."
+	213 Add X8, X8, X9
+	214 Add X0, X8, 32
+	215 Move X1, X19
+	216 Move W2, W21
+	217 Move W3, W20
+	218 Call AtlasNode.Allocate, X0, X1, X2, X3
+	219 Move W8, W0
+	220 NotImplemented "Instruction SXTH not yet implemented."
+	221 Move TEMP, X8
+	222 And TEMP, TEMP, 0x8000
+	223 Compare TEMP, 0x8000
+	224 JumpIfEqual {151}
+	225 Move X8, [X19+16]
+	226 Compare X8, 0
+	227 JumpIfEqual {235}
+	228 Move W9, [X8+24]
+	229 NotImplemented "Instruction CMP not yet implemented."
+	230 And X9, X0, 0xFFFF
+	231 Add X8, X8, X9
+	232 NotImplemented "Instruction LDRH not yet implemented."
+	233 Or W9, W9, 1
+	234 NotImplemented "Instruction STRH not yet implemented."
+	235 Call 0x25A10A4
+	236 Call 0x25A10AC
+
+Method: System.Void ReleaseChildren(UnityEngine.Rendering.AtlasAllocatorDynamic+AtlasNodePool pool)
+
+Disassembly:
+	0x058C6E6C MOV X3, X31
+	0x058C6E70 MOV X0, X8
+	0x058C6E74 BL 0x4C6259C
+	0x058C6E78 LDR X8, [X19]
+	0x058C6E7C MOV X19, X0
+	0x058C6E80 MOVZ W1, 0x2
+	0x058C6E84 MOV X2, X31
+	0x058C6E88 MOV X0, X8
+	0x058C6E8C BL 0x4D682C8
+	0x058C6E90 MOV X1, X0
+	0x058C6E94 MOV X0, X19
+	0x058C6E98 MOV X2, X31
+	0x058C6E9C BL 0x4C5960C
+	0x058C6EA0 CBZ X0, 0x58C6EF8
+	0x058C6EA4 MOVZ W1, 0x20
+	0x058C6EA8 MOVZ W2, 0x30
+	0x058C6EAC MOV X3, X31
+	0x058C6EB0 BL 0x4C64A80
+	0x058C6EB4 LDR X1, [X21]
+	0x058C6EB8 LDR X2, [X24]
+	0x058C6EBC MOV X3, X31
+	0x058C6EC0 BL 0x56793B0
+	0x058C6EC4 CBZ X0, 0x58C6EF8
+	0x058C6EC8 MOVZ W1, 0x2E
+	0x058C6ECC MOV X2, X31
+	0x058C6ED0 BL 0x4C66FEC
+	0x058C6ED4 MOV X1, X0
+	0x058C6ED8 MOV X0, X20
+	0x058C6EDC MOV X2, X31
+	0x058C6EE0 BL 0x4C556EC
+	0x058C6EE4 LDP X20, X19, [X31 + 0x30]
+	0x058C6EE8 LDP X22, X21, [X31 + 0x20]
+	0x058C6EEC LDP X24, X23, [X31 + 0x10]
+	0x058C6EF0 LDR X30, [X31], #0x40
+	0x058C6EF4 RET
+	0x058C6EF8 BL 0x259D0A4
+	0x058C6EFC CMP W1, 0x3F
+	0x058C6F00 CSET W8, HI
+	0x058C6F04 LDR X8, [X0, W8, UXTW]
+	0x058C6F08 AND W9, W1, 0x3F
+	0x058C6F0C CSEL W9, W9, W1, HI
+	0x058C6F10 LSRV X8, X8, X9
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 NotImplemented "Instruction LDRSH not yet implemented."
+	005 Add W31, W8, 1
+	006 Move X20, X1
+	007 Compare X1, 0
+	008 JumpIfEqual {45}
+	009 Move X9, [X20+16]
+	010 Compare X9, 0
+	011 JumpIfEqual {45}
+	012 Move W10, [X9+24]
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 Move X8, W8
+	015 Add X8, X9, X8
+	016 Move X19, X0
+	017 Add X0, X8, 32
+	018 Move X1, X20
+	019 Call AtlasNode.ReleaseChildren, X0, X1
+	020 Move X8, [X20+16]
+	021 Compare X8, 0
+	022 JumpIfEqual {45}
+	023 NotImplemented "Instruction LDRSH not yet implemented."
+	024 Move W10, [X8+24]
+	025 NotImplemented "Instruction CMP not yet implemented."
+	026 Move X9, W9
+	027 Add X8, X8, X9
+	028 Add X0, X8, 32
+	029 Move X1, X20
+	030 Call AtlasNode.ReleaseChildren, X0, X1
+	031 NotImplemented "Instruction LDRH not yet implemented."
+	032 Move X0, X20
+	033 Call AtlasNodePool.AtlasNodeFree, X0, X1
+	034 NotImplemented "Instruction LDRH not yet implemented."
+	035 Move X0, X20
+	036 Call AtlasNodePool.AtlasNodeFree, X0, X1
+	037 Move TEMP, 0
+	038 Not TEMP
+	039 Move W8, TEMP
+	040 Move [X19+4], W8
+	041 Move X20, [X31+16]
+	042 Move X19, [X31+24]
+	043 Move X30, [X31+32]
+	044 Return 
+	045 Call 0x25A10A4
+	046 Call 0x25A10AC
+
+Method: System.Void ReleaseAndMerge(UnityEngine.Rendering.AtlasAllocatorDynamic+AtlasNodePool pool)
+
+Disassembly:
+	0x058C66D4 ORN W8, W31, W8, 0x0
+	0x058C66D8 STR W8, [X31 + 0x8]
+	0x058C66DC BL 0x259CF8C
+	0x058C66E0 LDP X20, X19, [X31 + 0x20]
+	0x058C66E4 LDP X30, X21, [X31 + 0x10]
+	0x058C66E8 ADD X31, X31, 0x30
+	0x058C66EC RET
+	0x058C66F0 ORN W0, W31, W0, 0x0
+	0x058C66F4 RET
+	0x058C66F8 CMP W0, W1
+	0x058C66FC CSET W0, EQ
+	0x058C6700 RET
+	0x058C6704 CMP W0, W1
+	0x058C6708 CSET W0, NE
+	0x058C670C RET
+	0x058C6710 STP X30, X21, [X31 - 0x20]!
+	0x058C6714 STP X20, X19, [X31 + 0x10]
+	0x058C6718 ADRP X21, 0xB6B000
+	0x058C671C LDRB W8, [X21 + 0xBB8]
+	0x058C6720 MOV X20, X1
+	0x058C6724 MOV X19, X0
+	0x058C6728 TBNZ X8, 0x0, 0x58C6740
+	0x058C672C ADRP X0, 0x78C000
+	0x058C6730 LDR X0, [X0 + 0xC48]
+	0x058C6734 BL 0x259CE10
+	0x058C6738 MOVZ W8, 0x1
+	0x058C673C STRB W8, [X21 + 0xBB8]
+	0x058C6740 CBZ X20, 0x58C675C
+	0x058C6744 ADRP X8, 0x78C000
+	0x058C6748 LDR X8, [X8 + 0xC48]
+	0x058C674C LDR X9, [X20]
+	0x058C6750 LDR X8, [X8]
+	0x058C6754 CMP X9, X8
+	0x058C6758 B.EQ 0x58C6764
+	0x058C675C MOV W0, W31
+	0x058C6760 B 0x58C677C
+	0x058C6764 MOV X0, X20
+	0x058C6768 BL 0x259CF90
+	0x058C676C LDR W8, [X0]
+	0x058C6770 LDR W9, [X19]
+	0x058C6774 CMP W8, W9
+	0x058C6778 CSET W0, EQ
+	0x058C677C LDP X20, X19, [X31 + 0x10]
+	0x058C6780 LDP X30, X21, [X31], #0x20
+	0x058C6784 RET
+	0x058C6788 STR X30, [X31 - 0x10]!
+	0x058C678C MOV X1, X31
+	0x058C6790 BL 0x4E2ED64
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Compare X1, 0
+	006 JumpIfEqual {58}
+	007 NotImplemented "Instruction LDRH not yet implemented."
+	008 Move X19, X1
+	009 Move X9, [X19+16]
+	010 Compare X9, 0
+	011 JumpIfEqual {58}
+	012 Move W10, [X9+24]
+	013 NotImplemented "Instruction SXTH not yet implemented."
+	014 NotImplemented "Instruction CMP not yet implemented."
+	015 NotImplemented "Instruction SXTH not yet implemented."
+	016 Add X8, X9, X21
+	017 Add X0, X8, 32
+	018 Move X1, X19
+	019 Call AtlasNode.ReleaseChildren, X0, X1
+	020 Move X8, [X19+16]
+	021 Compare X8, 0
+	022 JumpIfEqual {58}
+	023 Move W9, [X8+24]
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Add X8, X8, X21
+	026 NotImplemented "Instruction LDRH not yet implemented."
+	027 And W9, W9, 0xFFFE
+	028 NotImplemented "Instruction STRH not yet implemented."
+	029 Move X8, [X19+16]
+	030 Compare X8, 0
+	031 JumpIfEqual {58}
+	032 Move W9, [X8+24]
+	033 NotImplemented "Instruction CMP not yet implemented."
+	034 Add X10, X8, X21
+	035 NotImplemented "Instruction LDRSH not yet implemented."
+	036 Move TEMP, X20
+	037 And TEMP, TEMP, -2147483648
+	038 Compare TEMP, -2147483648
+	039 JumpIfEqual {52}
+	040 And W10, W20, 0xFFFF
+	041 NotImplemented "Instruction CMP not yet implemented."
+	042 And X9, X20, 0xFFFF
+	043 Add X8, X8, X9
+	044 Add X0, X8, 32
+	045 Move X1, X19
+	046 Call AtlasNode.IsMergeNeeded, X0, X1
+	047 Move W8, W20
+	048 Move TEMP, X0
+	049 And TEMP, TEMP, 1
+	050 Compare TEMP, 1
+	051 JumpIfEqual {9}
+	052 Move X20, [X31+16]
+	053 Move X19, [X31+24]
+	054 Move X30, [X31+32]
+	055 Move X21, [X31+40]
+	056 Return 
+	057 Call 0x25A10AC
+	058 Call 0x25A10A4
+
+Method: System.Boolean IsMergeNeeded(UnityEngine.Rendering.AtlasAllocatorDynamic+AtlasNodePool pool)
+
+Disassembly:
+	0x058C6F14 AND W0, W8, 0x1
+	0x058C6F18 RET
+	0x058C6F1C CMP W0, 0x3F
+	0x058C6F20 CSEL X8, X2, X1, HI
+	0x058C6F24 LSRV X8, X8, X0
+	0x058C6F28 AND W0, W8, 0x1
+	0x058C6F2C RET
+	0x058C6F30 CMP W1, 0x3F
+	0x058C6F34 B.LS 0x58C6F3C
+	0x058C6F38 ADD X0, X0, 0x8
+	0x058C6F3C LDR X8, [X0]
+	0x058C6F40 MOVZ W9, 0x1
+	0x058C6F44 LSLV X9, X9, X1
+	0x058C6F48 ANDS W31, W2, 0x1
+	0x058C6F4C ORR X10, X8, X9, 0x0
+	0x058C6F50 BIC X8, X8, X9, 0x0
+	0x058C6F54 CSEL X8, X10, X8, NE
+	0x058C6F58 STR X8, [X0]
+	0x058C6F5C RET
+	0x058C6F60 CMP W0, 0x3F
+	0x058C6F64 B.HI 0x58C6F78
+	0x058C6F68 LDR X8, [X1]
+	0x058C6F6C MOVZ W9, 0x1
+	0x058C6F70 LSLV X9, X9, X0
+	0x058C6F74 B 0x58C6F88
+	0x058C6F78 LDR X8, [X2]
+	0x058C6F7C MOVZ W9, 0x1
+	0x058C6F80 LSLV X9, X9, X0
+	0x058C6F84 MOV X1, X2
+	0x058C6F88 ORR X10, X8, X9, 0x0
+	0x058C6F8C BIC X8, X8, X9, 0x0
+	0x058C6F90 ANDS W31, W3, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {31}
+	004 Move X8, [X1+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {31}
+	007 NotImplemented "Instruction LDRSH not yet implemented."
+	008 Move W9, [X8+24]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Move X10, W10
+	011 Add X10, X8, X10
+	012 NotImplemented "Instruction LDRSH not yet implemented."
+	013 Add W31, W11, 1
+	014 Move W10, [X10+42]
+	015 Move TEMP, X10
+	016 And TEMP, TEMP, 1
+	017 Compare TEMP, 1
+	018 JumpIfEqual {25}
+	019 NotImplemented "Instruction LDRSH not yet implemented."
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 Move X9, W10
+	022 Add X8, X8, X9
+	023 NotImplemented "Instruction LDRSH not yet implemented."
+	024 Add W31, W9, 1
+	025 Move W0, W31
+	026 Move X30, [X31+16]
+	027 Return X0
+	028 Move W8, [X8+42]
+	029 And W31, W8, 1
+	030 NotImplemented "Instruction CSET not yet implemented."
+	031 Call 0x25A10A4
+	032 Call 0x25A10AC
+

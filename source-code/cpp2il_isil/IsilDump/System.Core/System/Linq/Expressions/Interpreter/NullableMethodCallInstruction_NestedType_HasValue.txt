@@ -1,0 +1,52 @@
+Type: System.Linq.Expressions.Interpreter.NullableMethodCallInstruction+HasValue
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x052B7CA0 MOV X0, X20
+	0x052B7CA4 LDR X1, [X8 + 0x8]
+	0x052B7CA8 STR X1, [X0 + 0x10]!
+	0x052B7CAC BL 0x259CDBC
+	0x052B7CB0 MOV X0, X20
+	0x052B7CB4 MOV X1, X31
+	0x052B7CB8 BL 0x4E560C0
+	0x052B7CBC LDR X1, [X24]
+	0x052B7CC0 MOV X0, X21
+	0x052B7CC4 MOV X2, X31
+	0x052B7CC8 BL 0x52BB7A0
+	0x052B7CCC LDR X1, [X22]
+	0x052B7CD0 MOV X0, X19
+	0x052B7CD4 MOV X2, X31
+	0x052B7CD8 BL 0x52BB7A0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {18}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call InterpretedFrame.Pop, X0
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CSET not yet implemented."
+	011 Move X0, X19
+	012 Move X2, X31
+	013 Call InterpretedFrame.Push, X0, X1
+	014 Move W0, 1
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Return X0
+	018 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x052B7B98 ADRP X0, 0xD02000
+	0x052B7B9C LDR X0, [X0 + 0x9A0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Instruction..ctor, X0
+	003 Return 
+

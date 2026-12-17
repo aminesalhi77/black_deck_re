@@ -1,0 +1,62 @@
+Type: BlackDeck.Data.DataEventGuildShopItemPurchased
+
+Method: System.String get_SlotId()
+
+Disassembly:
+	0x029E420C MOV X0, X19
+	0x029E4210 BL 0x259CF74
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_BuyCount()
+
+Disassembly:
+	0x029E4214 BL 0x5C70320
+	0x029E4218 STP X30, X21, [X31 - 0x20]!
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.String slotId, System.Int32 buyCount)
+
+Disassembly:
+	0x029E421C STP X20, X19, [X31 + 0x10]
+	0x029E4220 ADRP X20, 0x3A3C000
+	0x029E4224 ADRP X21, 0x35E6000
+	0x029E4228 LDRB W8, [X20 + 0xC0C]
+	0x029E422C LDR X21, [X21 + 0x408]
+	0x029E4230 MOV X19, X0
+	0x029E4234 TBNZ X8, 0x0, 0x29E424C
+	0x029E4238 ADRP X0, 0x35E6000
+	0x029E423C LDR X0, [X0 + 0x408]
+	0x029E4240 BL 0x259CE10
+	0x029E4244 MOVZ W8, 0x1
+	0x029E4248 STRB W8, [X20 + 0xC0C]
+	0x029E424C LDR X1, [X21]
+	0x029E4250 MOV X0, X19
+	0x029E4254 LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], X20
+	011 Move X0, X21
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+8], W19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X30, [X31+32]
+	018 Move X21, [X31+40]
+	019 Return 
+

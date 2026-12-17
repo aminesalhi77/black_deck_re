@@ -1,0 +1,45 @@
+Type: System.Configuration.SettingsSerializeAsAttribute
+
+Method: System.Void .ctor(System.Configuration.SettingsSerializeAs serializeAs)
+
+Disassembly:
+	0x0566BAD8 BL 0x259CE10
+
+ISIL:
+	001 Return 
+
+Method: System.Configuration.SettingsSerializeAs get_SerializeAs()
+
+Disassembly:
+	0x0566BADC ADRP X0, 0x94A000
+	0x0566BAE0 LDR X0, [X0 + 0xB28]
+	0x0566BAE4 BL 0x259CE10
+	0x0566BAE8 MOVZ W8, 0x1
+	0x0566BAEC STRB W8, [X24 + 0x5B0]
+	0x0566BAF0 LDR X0, [X25]
+	0x0566BAF4 LDR W8, [X0 + 0xE0]
+	0x0566BAF8 CBNZ W8, 0x566BB00
+	0x0566BAFC BL 0x259CF84
+	0x0566BB00 MOV X0, X21
+	0x0566BB04 MOV X1, X31
+	0x0566BB08 MOV X2, X31
+	0x0566BB0C BL 0x4E2A040
+	0x0566BB10 TBNZ X0, 0x0, 0x566BBC4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xDC958D]
+	005 Move X20, [0x9DD3D0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x9DD3D0]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1421], W8
+	014 Move X0, [X20]
+	015 Call 0x25A0F24
+

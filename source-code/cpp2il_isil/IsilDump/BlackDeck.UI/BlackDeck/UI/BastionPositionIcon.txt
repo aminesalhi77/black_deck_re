@@ -1,0 +1,81 @@
+Type: BlackDeck.UI.BastionPositionIcon
+
+Method: System.Void Setup(BlackDeck.ConfigEnums+GuildWarPosition position, System.Boolean isAttack)
+
+Disassembly:
+	0x02FFB244 BLR X8
+	0x02FFB248 MOV X21, X0
+	0x02FFB24C CBZ X0, 0x2FFB450
+	0x02FFB250 ADRP X23, 0x2FBB000
+	0x02FFB254 ADRP X24, 0x2FCC000
+	0x02FFB258 ADRP X25, 0x2FEE000
+	0x02FFB25C LDR X23, [X23 + 0x9D8]
+	0x02FFB260 LDR X24, [X24 + 0x240]
+	0x02FFB264 LDR X25, [X25 + 0xFA8]
+	0x02FFB268 LDR X8, [X21]
+	0x02FFB26C LDR X1, [X23]
+	0x02FFB270 LDRH W9, [X8 + 0x12E]
+	0x02FFB274 CBZ X9, 0x2FFB298
+	0x02FFB278 LDR X10, [X8 + 0xB0]
+	0x02FFB27C ADD X10, X10, 0x8
+	0x02FFB280 LDUR X11, [X10 - 0x8]
+	0x02FFB284 CMP X11, X1
+	0x02FFB288 B.EQ 0x2FFB2A8
+	0x02FFB28C SUBS X9, X9, 0x1
+	0x02FFB290 ADD X10, X10, 0x10
+	0x02FFB294 B.NE 0x2FFB280
+	0x02FFB298 MOV X0, X21
+	0x02FFB29C MOV W2, W31
+	0x02FFB2A0 BL 0x25F4600
+	0x02FFB2A4 B 0x2FFB2B4
+	0x02FFB2A8 LDRSW X9, [X10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X0
+	006 Move X0, [X0+64]
+	007 Compare X0, 0
+	008 JumpIfEqual {28}
+	009 NotImplemented "Instruction ORN not yet implemented."
+	010 Move W21, W2
+	011 Move W19, W1
+	012 And W1, W8, 1
+	013 Move X2, X31
+	014 Call GameObject.SetActive, X0, X1
+	015 Move X0, [X20+72]
+	016 Compare X0, 0
+	017 JumpIfEqual {28}
+	018 And W1, W21, 1
+	019 Move X2, X31
+	020 Call GameObject.SetActive, X0, X1
+	021 Move TEMP, X21
+	022 And TEMP, TEMP, 1
+	023 Compare TEMP, 1
+	024 JumpIfNotEqual {29}
+	025 Move X0, [X20+56]
+	026 Compare X0, 0
+	027 JumpIfNotEqual {32}
+	028 Call 0x25A10A4
+	029 Move X0, [X20+48]
+	030 Compare X0, 0
+	031 JumpIfEqual {28}
+	032 Move W1, W19
+	033 Move X20, [X31+16]
+	034 Move X19, [X31+24]
+	035 Move X30, [X31+32]
+	036 Move X21, [X31+40]
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02FFB418 LDP X20, X19, [X31 + 0x50]
+	0x02FFB41C LDP X22, X21, [X31 + 0x40]
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseElement..ctor, X0
+	003 Return 
+

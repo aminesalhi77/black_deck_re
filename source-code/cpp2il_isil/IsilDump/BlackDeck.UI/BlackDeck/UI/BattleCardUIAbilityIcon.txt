@@ -1,0 +1,187 @@
+Type: BlackDeck.UI.BattleCardUIAbilityIcon
+
+Method: System.Void SetSprite(System.String spriteName)
+
+Disassembly:
+	0x032C1738 LDUR X11, [X10 - 0x8]
+	0x032C173C CMP X11, X1
+	0x032C1740 B.EQ 0x32C1760
+	0x032C1744 SUBS X9, X9, 0x1
+	0x032C1748 ADD X10, X10, 0x10
+	0x032C174C B.NE 0x32C1738
+	0x032C1750 MOV X0, X22
+	0x032C1754 MOV W2, W31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X0, [X0+48]
+	003 Compare X0, 0
+	004 JumpIfEqual {10}
+	005 Move X2, X31
+	006 Move X3, X31
+	007 Move X30, [X31+16]
+	008 Call DownloadImage.Setup, X0, X1, X2
+	009 Return 
+	010 Call 0x25A10A4
+
+Method: System.Void SetBoostEffect(BlackDeck.ConfigEnums+BattleCardEffectBoostType boostType)
+
+Disassembly:
+	0x032C1758 BL 0x25F4600
+	0x032C175C B 0x32C176C
+	0x032C1760 LDRSW X9, [X10]
+	0x032C1764 ADD X8, X8, X9, 0x4, LSL
+	0x032C1768 ADD X0, X8, 0x138
+	0x032C176C LDP X8, X2, [X0]
+	0x032C1770 MOV X0, X22
+	0x032C1774 MOV W1, W21
+	0x032C1778 BLR X8
+	0x032C177C CBZ X0, 0x32C19F8
+	0x032C1780 LDR X8, [X0]
+	0x032C1784 MOV X22, X0
+	0x032C1788 LDR X9, [X8 + 0x208]
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Add X8, X0, 56
+	004 Add X9, X0, 64
+	005 Add X8, X0, 72
+	006 Add X9, X0, 80
+	007 Move X1, [X8]
+	008 Move X2, [X9]
+	009 Return 
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x032C17C8 MOV W2, W31
+	0x032C17CC BL 0x25F4600
+	0x032C17D0 B 0x32C17E0
+	0x032C17D4 LDRSW X9, [X10]
+	0x032C17D8 ADD X8, X8, X9, 0x4, LSL
+	0x032C17DC ADD X0, X8, 0x138
+	0x032C17E0 LDP X8, X1, [X0]
+	0x032C17E4 MOV X0, X19
+	0x032C17E8 BLR X8
+	0x032C17EC MOV W23, W0
+	0x032C17F0 MOV X0, X22
+	0x032C17F4 MOV X1, X31
+	0x032C17F8 BL 0x59D4B40
+	0x032C17FC CBZ X0, 0x32C19F8
+	0x032C1800 MOV X1, X31
+	0x032C1804 SUB W23, W23, 0x1
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call BaseElement.ResetElement, X0
+	006 Move X0, [X19+48]
+	007 Compare X0, 0
+	008 JumpIfEqual {20}
+	009 Move X8, [X0]
+	010 Move X9, [X8+520]
+	011 Move X1, [X8+528]
+	012 NotImplemented "Instruction BLR not yet implemented."
+	013 Move X1, [X19+56]
+	014 Move X2, [X19+64]
+	015 Call BattleCardUIAbilityIcon.DisableBoostEffect, X0, X1, X2
+	016 Move X1, [X19+72]
+	017 Move X2, [X19+80]
+	018 Move X30, [X31+16]
+	019 Move X19, [X31+24]
+	020 Call 0x25A10A4
+
+Method: System.Void EnableBoostEffect(UnityEngine.CanvasGroup canvasGroup, BlackDeck.UI.ParticlePlay effectParticle)
+
+Disassembly:
+	0x032C178C LDR X1, [X8 + 0x210]
+	0x032C1790 BLR X9
+	0x032C1794 LDR X8, [X19]
+	0x032C1798 LDR X1, [X24]
+	0x032C179C LDRH W9, [X8 + 0x12E]
+	0x032C17A0 CBZ X9, 0x32C17C4
+	0x032C17A4 LDR X10, [X8 + 0xB0]
+	0x032C17A8 ADD X10, X10, 0x8
+	0x032C17AC LDUR X11, [X10 - 0x8]
+	0x032C17B0 CMP X11, X1
+	0x032C17B4 B.EQ 0x32C17D4
+	0x032C17B8 SUBS X9, X9, 0x1
+	0x032C17BC ADD X10, X10, 0x10
+	0x032C17C0 B.NE 0x32C17AC
+	0x032C17C4 MOV X0, X19
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {20}
+	005 Move S0, 1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Move X19, X2
+	009 Call CanvasGroup.set_alpha, X0, V0
+	010 Compare X19, 0
+	011 JumpIfEqual {20}
+	012 Move X0, X19
+	013 Move X1, X31
+	014 Move X2, X31
+	015 Move X3, X31
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 Call ParticlePlay.PlayAll, X0, X1, X2
+	019 Return 
+	020 Call 0x25A10A4
+
+Method: System.Void DisableBoostEffect(UnityEngine.CanvasGroup canvasGroup, BlackDeck.UI.ParticlePlay effectParticle)
+
+Disassembly:
+	0x032C1808 BL 0x59D84F8
+	0x032C180C CMP W21, W23
+	0x032C1810 B.LE 0x32C1838
+	0x032C1814 TBZ X0, 0x0, 0x32C19EC
+	0x032C1818 MOV X0, X22
+	0x032C181C MOV X1, X31
+	0x032C1820 BL 0x59D4B40
+	0x032C1824 CBZ X0, 0x32C19F8
+	0x032C1828 MOV W1, W31
+	0x032C182C MOV X2, X31
+	0x032C1830 BL 0x59D84B4
+	0x032C1834 B 0x32C19EC
+	0x032C1838 TBNZ X0, 0x0, 0x32C1858
+	0x032C183C MOV X0, X22
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {19}
+	005 Move S0, W31
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Move X19, X2
+	009 Call CanvasGroup.set_alpha, X0, V0
+	010 Compare X19, 0
+	011 JumpIfEqual {19}
+	012 Move W1, 1
+	013 Move X0, X19
+	014 Move X2, X31
+	015 Move X30, [X31+16]
+	016 Move X19, [X31+24]
+	017 Call ParticlePlay.StopAll, X0, X1
+	018 Return 
+	019 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x032C1840 MOV X1, X31
+	0x032C1844 BL 0x59D4B40
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseElement..ctor, X0
+	003 Return 
+

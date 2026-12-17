@@ -1,0 +1,627 @@
+Type: BlackDeck.UI.TransitionTooltipsWindowData
+
+Method: System.Nullable`1<BlackDeck.ConfigEnums+ResourceType> get_ResourceType()
+
+Disassembly:
+	0x03215734 LDR X30, [X31], #0x30
+	0x03215738 B 0x259CDBC
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_SoftCurrency()
+
+Disassembly:
+	0x0321573C LDP X20, X19, [X31 + 0x20]
+	0x03215740 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_SoftCurrency(System.String value)
+
+Disassembly:
+	0x03215744 LDR X30, [X31], #0x30
+	0x03215748 RET
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Nullable`1<BlackDeck.MissionTrigger> get_MissionTrigger()
+
+Disassembly:
+	0x0321574C STP X30, X23, [X31 - 0x30]!
+	0x03215750 STP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.String get_EquipmentSetId()
+
+Disassembly:
+	0x03215754 STP X20, X19, [X31 + 0x20]
+	0x03215758 ADRP X20, 0x320E000
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_EquipmentSetId(System.String value)
+
+Disassembly:
+	0x0321575C ADRP X22, 0x2DA1000
+	0x03215760 LDRB W8, [X20 + 0xEA6]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Places()
+
+Disassembly:
+	0x03215764 LDR X22, [X22 + 0xB60]
+	0x03215768 MOV X19, X0
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_Places(System.String value)
+
+Disassembly:
+	0x0321576C TBNZ X8, 0x0, 0x32157A8
+	0x03215770 ADRP X0, 0x2DA4000
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: BlackDeck.IConfigCard get_ConfigCard()
+
+Disassembly:
+	0x03215774 LDR X0, [X0 + 0x4E8]
+	0x03215778 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_ConfigCard(BlackDeck.IConfigCard value)
+
+Disassembly:
+	0x0321577C ADRP X0, 0x2DA4000
+	0x03215780 LDR X0, [X0 + 0x530]
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_LabelText()
+
+Disassembly:
+	0x03215784 BL 0x259CE10
+	0x03215788 ADRP X0, 0x2DBD000
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_LabelText(System.String value)
+
+Disassembly:
+	0x0321578C LDR X0, [X0 + 0xFC0]
+	0x03215790 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_InfoText()
+
+Disassembly:
+	0x03215794 ADRP X0, 0x2DA1000
+	0x03215798 LDR X0, [X0 + 0xB60]
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_InfoText(System.String value)
+
+Disassembly:
+	0x0321579C BL 0x259CE10
+	0x032157A0 MOVZ W8, 0x1
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: UnityEngine.Events.UnityAction get_InfoCallback()
+
+Disassembly:
+	0x032157A4 STRB W8, [X20 + 0xEA6]
+	0x032157A8 MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_InfoCallback(UnityEngine.Events.UnityAction value)
+
+Disassembly:
+	0x032157AC MOV X1, X31
+	0x032157B0 BL 0x2F058F0
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_IsHideWhenResourceChange()
+
+Disassembly:
+	0x032157B4 LDR X0, [X22]
+	0x032157B8 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_IsHideWhenResourceChange(System.Boolean value)
+
+Disassembly:
+	0x032157BC CBNZ W8, 0x32157C8
+	0x032157C0 BL 0x259CF84
+	0x032157C4 LDR X0, [X22]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+88], W8
+	003 Return 
+
+Method: System.Boolean get_IsEmptyState()
+
+Disassembly:
+	0x032157C8 LDR X8, [X0 + 0xB8]
+	0x032157CC ADD X0, X19, 0x270
+
+ISIL:
+	001 Move W0, [X0+89]
+	002 Return X0
+
+Method: System.Void set_IsEmptyState(System.Boolean value)
+
+Disassembly:
+	0x032157D0 LDR X1, [X8 + 0x20]
+	0x032157D4 STR X1, [X19 + 0x270]
+	0x032157D8 BL 0x259CDBC
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+89], W8
+	003 Return 
+
+Method: BlackDeck.UI.TopBarItem[] get_TopBarItems()
+
+Disassembly:
+	0x032157DC ADRP X23, 0x320A000
+	0x032157E0 LDRB W8, [X23 + 0xB62]
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_TopBarItems(BlackDeck.UI.TopBarItem[] value)
+
+Disassembly:
+	0x032157E4 CBNZ W8, 0x32157FC
+	0x032157E8 ADRP X0, 0x2DA1000
+
+ISIL:
+	001 Move [X0+96], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_ShopCategory()
+
+Disassembly:
+	0x032157EC LDR X0, [X0 + 0xB60]
+	0x032157F0 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_ShopCategory(System.String value)
+
+Disassembly:
+	0x032157F4 MOVZ W8, 0x1
+	0x032157F8 STRB W8, [X23 + 0xB62]
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String[] get_ShopPacks()
+
+Disassembly:
+	0x032157FC LDR X0, [X22]
+	0x03215800 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move X0, [X0+112]
+	002 Return X0
+
+Method: System.Void set_ShopPacks(System.String[] value)
+
+Disassembly:
+	0x03215804 CBNZ W8, 0x3215810
+	0x03215808 BL 0x259CF84
+
+ISIL:
+	001 Move [X0+112], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_ConvertCategory()
+
+Disassembly:
+	0x0321580C LDR X0, [X22]
+	0x03215810 LDR X8, [X0 + 0xB8]
+
+ISIL:
+	001 Move X0, [X0+120]
+	002 Return X0
+
+Method: System.Void set_ConvertCategory(System.String value)
+
+Disassembly:
+	0x03215814 LDR X20, [X8 + 0x30]
+	0x03215818 CBZ X20, 0x3215A38
+
+ISIL:
+	001 Move [X0+120], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: BlackDeck.IConfigCardSkin get_ConfigCardSkin()
+
+Disassembly:
+	0x0321581C ADRP X9, 0x2DBD000
+	0x03215820 LDR X9, [X9 + 0xFC0]
+
+ISIL:
+	001 Move X0, [X0+128]
+	002 Return X0
+
+Method: System.Nullable`1<BlackDeck.ConfigEnums+ResourceType> get_AdNotEnoughResource()
+
+Disassembly:
+	0x03215824 LDR X8, [X20]
+	0x03215828 LDR X21, [X9]
+
+ISIL:
+	001 Move X0, [X0+136]
+	002 Return X0
+
+Method: System.Void set_AdNotEnoughResource(System.Nullable`1<BlackDeck.ConfigEnums+ResourceType> value)
+
+Disassembly:
+	0x0321582C LDRH W9, [X8 + 0x12E]
+	0x03215830 LDR X1, [X21 + 0x20]
+
+ISIL:
+	001 Move [X0+136], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03215834 LDRH W2, [X21 + 0x50]
+	0x03215838 CBZ X9, 0x321585C
+
+ISIL:
+	001 Move X1, X31
+	002 Call WindowData..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.Nullable`1<BlackDeck.ConfigEnums+ResourceType> resourceType = null)
+
+Disassembly:
+	0x0321583C LDR X10, [X8 + 0xB0]
+	0x03215840 ADD X10, X10, 0x8
+	0x03215844 LDUR X11, [X10 - 0x8]
+	0x03215848 CMP X11, X1
+	0x0321584C B.EQ 0x3215868
+	0x03215850 SUBS X9, X9, 0x1
+	0x03215854 ADD X10, X10, 0x10
+	0x03215858 B.NE 0x3215844
+	0x0321585C MOV X0, X20
+	0x03215860 BL 0x25F4600
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call WindowData..ctor, X0
+	008 Move [X20+16], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void .ctor(System.Nullable`1<BlackDeck.MissionTrigger> missionTrigger = null)
+
+Disassembly:
+	0x03215864 B 0x3215878
+	0x03215868 LDR W9, [X10]
+	0x0321586C ADD W9, W9, W2
+	0x03215870 ADD X8, X8, W9, 0x4, SXTW
+	0x03215874 ADD X0, X8, 0x138
+	0x03215878 LDR X0, [X0 + 0x8]
+	0x0321587C MOV X1, X21
+	0x03215880 BL 0x259CF80
+	0x03215884 LDR X8, [X0 + 0x8]
+	0x03215888 MOV X1, X0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call WindowData..ctor, X0
+	008 Move [X20+32], X19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void .ctor(System.Nullable`1<BlackDeck.MissionTrigger> missionTrigger, System.String infoText)
+
+Disassembly:
+	0x0321588C MOV X0, X20
+	0x03215890 BLR X8
+	0x03215894 MOV X1, X0
+	0x03215898 ADD X0, X19, 0x278
+	0x0321589C STR X1, [X19 + 0x278]
+	0x032158A0 BL 0x259CDBC
+	0x032158A4 LDRB W8, [X23 + 0xB62]
+	0x032158A8 CBNZ W8, 0x32158C0
+	0x032158AC ADRP X0, 0x2DA1000
+	0x032158B0 LDR X0, [X0 + 0xB60]
+	0x032158B4 BL 0x259CE10
+	0x032158B8 MOVZ W8, 0x1
+	0x032158BC STRB W8, [X23 + 0xB62]
+	0x032158C0 LDR X0, [X22]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call WindowData..ctor, X0
+	010 Move [X21+72], X19
+	011 Move [X21-40], X20
+	012 Move X1, X19
+	013 Move X20, [X31+16]
+	014 Move X19, [X31+24]
+	015 Move X0, X21
+	016 Move X30, [X31+32]
+	017 Move X21, [X31+40]
+	018 Call 0x25A0DBC
+	019 Return 
+
+Method: System.Void .ctor(System.String places, System.String infoText)
+
+Disassembly:
+	0x032158C4 LDR W8, [X0 + 0xE0]
+	0x032158C8 CBNZ W8, 0x32158D4
+	0x032158CC BL 0x259CF84
+	0x032158D0 LDR X0, [X22]
+	0x032158D4 LDR X8, [X0 + 0xB8]
+	0x032158D8 LDR X20, [X8 + 0x30]
+	0x032158DC CBZ X20, 0x3215A38
+	0x032158E0 ADRP X9, 0x2DA4000
+	0x032158E4 LDR X9, [X9 + 0x530]
+	0x032158E8 LDR X8, [X20]
+	0x032158EC LDR X21, [X9]
+	0x032158F0 LDRH W9, [X8 + 0x12E]
+	0x032158F4 LDR X1, [X21 + 0x20]
+	0x032158F8 LDRH W2, [X21 + 0x50]
+	0x032158FC CBZ X9, 0x3215920
+	0x03215900 LDR X10, [X8 + 0xB0]
+	0x03215904 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call WindowData..ctor, X0
+	010 Move X0, X21
+	011 Move [X0+48], X20
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+72], X19
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X0, X21
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call 0x25A0DBC
+	022 Return 
+
+Method: System.Void .ctor(System.String places, System.String labelText, System.String infoText, UnityEngine.Events.UnityAction infoCallback)
+
+Disassembly:
+	0x03215908 LDUR X11, [X10 - 0x8]
+	0x0321590C CMP X11, X1
+	0x03215910 B.EQ 0x321592C
+	0x03215914 SUBS X9, X9, 0x1
+	0x03215918 ADD X10, X10, 0x10
+	0x0321591C B.NE 0x3215908
+	0x03215920 MOV X0, X20
+	0x03215924 BL 0x25F4600
+	0x03215928 B 0x321593C
+	0x0321592C LDR W9, [X10]
+	0x03215930 ADD W9, W9, W2
+	0x03215934 ADD X8, X8, W9, 0x4, SXTW
+	0x03215938 ADD X0, X8, 0x138
+	0x0321593C LDR X0, [X0 + 0x8]
+	0x03215940 MOV X1, X21
+	0x03215944 BL 0x259CF80
+	0x03215948 LDR X8, [X0 + 0x8]
+	0x0321594C MOV X1, X0
+	0x03215950 MOV X0, X20
+	0x03215954 BLR X8
+	0x03215958 MOV X1, X0
+	0x0321595C ADD X0, X19, 0x280
+	0x03215960 STR X1, [X19 + 0x280]
+	0x03215964 BL 0x259CDBC
+	0x03215968 LDRB W8, [X23 + 0xB62]
+	0x0321596C CBNZ W8, 0x3215984
+	0x03215970 ADRP X0, 0x2DA1000
+	0x03215974 LDR X0, [X0 + 0xB60]
+	0x03215978 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X22, X1
+	008 Move X1, X31
+	009 Move X19, X4
+	010 Move X20, X3
+	011 Move X21, X2
+	012 Move X23, X0
+	013 Call WindowData..ctor, X0
+	014 Move X0, X23
+	015 Move [X0+48], X22
+	016 Move X1, X22
+	017 Call 0x25A0DBC
+	018 Move X0, X23
+	019 Move [X0+64], X21
+	020 Move X1, X21
+	021 Call 0x25A0DBC
+	022 Move X0, X23
+	023 Move [X0+72], X20
+	024 Move X1, X20
+	025 Call 0x25A0DBC
+	026 Move [X23+80], X19
+	027 Move X1, X19
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X22, [X31+16]
+	031 Move X21, [X31+24]
+	032 Move X0, X23
+	033 Move X30, [X31+48]
+	034 Move X23, [X31+56]
+	035 Call 0x25A0DBC
+	036 Return 
+
+Method: System.Void .ctor(BlackDeck.IConfigCard cardConfig, System.String infoText)
+
+Disassembly:
+	0x0321597C MOVZ W8, 0x1
+	0x03215980 STRB W8, [X23 + 0xB62]
+	0x03215984 LDR X0, [X22]
+	0x03215988 LDR W8, [X0 + 0xE0]
+	0x0321598C CBNZ W8, 0x3215998
+	0x03215990 BL 0x259CF84
+	0x03215994 LDR X0, [X22]
+	0x03215998 LDR X8, [X0 + 0xB8]
+	0x0321599C LDR X20, [X8 + 0x30]
+	0x032159A0 CBZ X20, 0x3215A38
+	0x032159A4 ADRP X9, 0x2DA4000
+	0x032159A8 LDR X9, [X9 + 0x4E8]
+	0x032159AC LDR X8, [X20]
+	0x032159B0 LDR X21, [X9]
+	0x032159B4 LDRH W9, [X8 + 0x12E]
+	0x032159B8 LDR X1, [X21 + 0x20]
+	0x032159BC LDRH W2, [X21 + 0x50]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call WindowData..ctor, X0
+	010 Move X0, X21
+	011 Move [X0+56], X20
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+72], X19
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X0, X21
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call 0x25A0DBC
+	022 Return 
+
+Method: System.Void .ctor(BlackDeck.IConfigCardSkin configCardSkin)
+
+Disassembly:
+	0x032159C0 CBZ X9, 0x32159E4
+	0x032159C4 LDR X10, [X8 + 0xB0]
+	0x032159C8 ADD X10, X10, 0x8
+	0x032159CC LDUR X11, [X10 - 0x8]
+	0x032159D0 CMP X11, X1
+	0x032159D4 B.EQ 0x32159F0
+	0x032159D8 SUBS X9, X9, 0x1
+	0x032159DC ADD X10, X10, 0x10
+	0x032159E0 B.NE 0x32159CC
+	0x032159E4 MOV X0, X20
+	0x032159E8 BL 0x25F4600
+	0x032159EC B 0x3215A00
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call WindowData..ctor, X0
+	008 Move [X20+128], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+

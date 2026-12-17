@@ -1,0 +1,153 @@
+Type: System.Threading.Tasks.TaskCanceledException
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04E8D57C CBZ X0, 0x4E8D624
+	0x04E8D580 LDR X21, [X19 + 0x18]!
+	0x04E8D584 BL 0x259CEA8
+	0x04E8D588 CBNZ X21, 0x4E8D608
+	0x04E8D58C MOV X0, X20
+	0x04E8D590 BL 0x4E898E4
+	0x04E8D594 ADRP X8, 0x116C000
+	0x04E8D598 LDR X8, [X8 + 0x2B0]
+	0x04E8D59C MOV W22, W0
+	0x04E8D5A0 LDR X8, [X8]
+	0x04E8D5A4 MOV X0, X8
+	0x04E8D5A8 BL 0x259D098
+	0x04E8D5AC AND W1, W22, 0x1
+	0x04E8D5B0 MOV X2, X31
+	0x04E8D5B4 MOV X21, X0
+	0x04E8D5B8 BL 0x4E787E0
+	0x04E8D5BC BL 0x259CEA8
+	0x04E8D5C0 MOV X0, X19
+	0x04E8D5C4 MOV X1, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x15A2B61]
+	006 Move X21, [0x118E2B8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x118E2B8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2913], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X2, X31
+	021 Move X30, [X31+32]
+	022 Move X21, [X31+40]
+	023 Call OperationCanceledException..ctor, X0, X1
+	024 Return 
+
+Method: System.Void .ctor(System.String message, System.Exception innerException)
+
+Disassembly:
+	0x04E8D5C8 MOV X2, X31
+	0x04E8D5CC BL 0x259B578
+
+ISIL:
+	001 Move X3, X31
+	002 Call OperationCanceledException..ctor, X0, X1, X2
+	003 Return 
+
+Method: System.Void .ctor(System.Threading.Tasks.Task task)
+
+Disassembly:
+	0x04E8D5D0 CBZ X0, 0x4E8D5E8
+	0x04E8D5D4 CBZ X21, 0x4E8D624
+	0x04E8D5D8 MOV X0, X21
+	0x04E8D5DC MOV X1, X31
+	0x04E8D5E0 BL 0x4E7941C
+	0x04E8D5E4 B 0x4E8D608
+	0x04E8D5E8 TBNZ X22, 0x0, 0x4E8D608
+	0x04E8D5EC MOV X0, X20
+	0x04E8D5F0 BL 0x4E898E4
+	0x04E8D5F4 TBZ X0, 0x0, 0x4E8D608
+	0x04E8D5F8 CBZ X21, 0x4E8D624
+	0x04E8D5FC MOV X0, X21
+	0x04E8D600 MOV X1, X31
+	0x04E8D604 BL 0x4E78B00
+	0x04E8D608 LDR X19, [X19]
+	0x04E8D60C BL 0x259CEA8
+	0x04E8D610 MOV X0, X19
+	0x04E8D614 LDP X20, X19, [X31 + 0x20]
+	0x04E8D618 LDP X22, X21, [X31 + 0x10]
+	0x04E8D61C LDR X30, [X31], #0x30
+	0x04E8D620 RET
+	0x04E8D624 BL 0x259D0A4
+	0x04E8D628 LDR X0, [X0 + 0x20]
+	0x04E8D62C RET
+	0x04E8D630 MOV W0, W31
+	0x04E8D634 RET
+	0x04E8D638 LDR X0, [X0 + 0x28]
+	0x04E8D63C RET
+	0x04E8D640 STR X30, [X31 - 0x20]!
+	0x04E8D644 STP X20, X19, [X31 + 0x10]
+	0x04E8D648 ADRP X20, 0x159E000
+	0x04E8D64C ADRP X19, 0x1129000
+	0x04E8D650 LDRB W8, [X20 + 0xB92]
+	0x04E8D654 LDR X19, [X19 + 0x430]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x15A2B62]
+	007 Move X22, [0x118E2B8]
+	008 Move X19, X1
+	009 Move X20, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x118E2B8]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+2914], W8
+	018 Move X21, [X22]
+	019 Compare X19, 0
+	020 JumpIfEqual {26}
+	021 Move X22, [X19+72]
+	022 Call 0x25A0EA8
+	023 Compare X22, 0
+	024 JumpIfEqual {26}
+	025 Move X2, [X22+40]
+	026 Move X2, X31
+	027 Move X0, X20
+	028 Move X1, X21
+	029 Move X3, X31
+	030 Call OperationCanceledException..ctor, X0, X1, X2
+	031 Move [X20+152], X19
+	032 Move X0, X20
+	033 Move X1, X19
+	034 Move X20, [X31+32]
+	035 Move X19, [X31+40]
+	036 Move X22, [X31+16]
+	037 Move X21, [X31+24]
+	038 Move X30, [X31+48]
+	039 Call 0x25A0DBC
+	040 Return 
+
+Method: System.Void .ctor(System.Runtime.Serialization.SerializationInfo info, System.Runtime.Serialization.StreamingContext context)
+
+Disassembly:
+	0x04E8D67C BL 0x259CF84
+	0x04E8D680 LDR X0, [X19]
+
+ISIL:
+	001 Move X4, X31
+	002 Call OperationCanceledException..ctor, X0, X1, X2
+	003 Return 
+

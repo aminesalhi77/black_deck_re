@@ -1,0 +1,37 @@
+Type: System.Configuration.Provider.ProviderBase
+
+Method: System.Void Initialize(System.String name, System.Collections.Specialized.NameValueCollection config)
+
+Disassembly:
+	0x05247FFC LDR W1, [X1 + 0x20]
+	0x05248000 LDR W2, [X2 + 0x20]
+	0x05248004 LDR W6, [X6 + 0x20]
+	0x05248008 ADD X22, X12, W25, 0x2, UXTW
+	0x0524800C LDR W22, [X22 + 0x20]
+	0x05248010 LDR W25, [X30 + 0x40]
+	0x05248014 EOR W1, W2, W1, 0x0
+	0x05248018 EOR W1, W1, W6, 0x0
+	0x0524801C EOR W1, W1, W22, 0x0
+	0x05248020 EOR W2, W1, W25, 0x0
+	0x05248024 UBFM W1, W2, 0x18, 0x1F
+	0x05248028 CMP W1, W13
+	0x0524802C B.CS 0x5249918
+	0x05248030 ADD X6, X8, W20, 0x2, UXTW
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x11EA04E]
+	005 Move X20, [0xDEC5B8]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xDEC5B8]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+78], W8
+	014 Move X0, [X20]
+	015 Call 0x25A0F24
+

@@ -1,0 +1,136 @@
+Type: UnityEngine.ResourceManagement.ResourceProviders.BinaryDataProvider
+
+Method: System.Boolean get_IgnoreFailures()
+
+Disassembly:
+	0x058FE1BC STR X8, [X19 + 0x10]
+	0x058FE1C0 STR V0, [X19]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_IgnoreFailures(System.Boolean value)
+
+Disassembly:
+	0x058FE1C4 LDP X20, X19, [X31 + 0x150]
+	0x058FE1C8 LDP X22, X21, [X31 + 0x140]
+	0x058FE1CC LDP X24, X23, [X31 + 0x130]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+28], W8
+	003 Return 
+
+Method: System.Object Convert(System.Type type, System.Byte[] data)
+
+Disassembly:
+	0x058FE1D0 LDP X26, X25, [X31 + 0x120]
+	0x058FE1D4 LDP X28, X27, [X31 + 0x110]
+
+ISIL:
+	001 Move X0, X2
+	002 Return X0
+
+Method: System.Void Provide(UnityEngine.ResourceManagement.ResourceProviders.ProvideHandle provideHandle)
+
+Disassembly:
+	0x058FE1D8 LDP X29, X30, [X31 + 0x100]
+	0x058FE1DC ADD X31, X31, 0x160
+	0x058FE1E0 RET
+	0x058FE1E4 BL 0x259D0A4
+	0x058FE1E8 STP X30, X23, [X31 - 0x30]!
+	0x058FE1EC STP X22, X21, [X31 + 0x10]
+	0x058FE1F0 STP X20, X19, [X31 + 0x20]
+	0x058FE1F4 ADRP X22, 0xB33000
+	0x058FE1F8 ADRP X23, 0x756000
+	0x058FE1FC LDRB W8, [X22 + 0xE3C]
+	0x058FE200 LDR X23, [X23 + 0x500]
+	0x058FE204 MOV X19, X2
+	0x058FE208 MOV X21, X1
+	0x058FE20C MOV X20, X0
+	0x058FE210 TBNZ X8, 0x0, 0x58FE228
+	0x058FE214 ADRP X0, 0x756000
+	0x058FE218 LDR X0, [X0 + 0x500]
+	0x058FE21C BL 0x259CE10
+	0x058FE220 MOVZ W8, 0x1
+	0x058FE224 STRB W8, [X22 + 0xE3C]
+	0x058FE228 LDR X1, [X23]
+	0x058FE22C MOV X0, X20
+	0x058FE230 BL 0x3F914B0
+	0x058FE234 MOV X0, X20
+	0x058FE238 STR X21, [X0 + 0xE8]!
+	0x058FE23C MOV X1, X21
+	0x058FE240 BL 0x259CDBC
+	0x058FE244 STR X19, [X20 + 0xF0]!
+	0x058FE248 MOV X0, X20
+	0x058FE24C MOV X1, X19
+	0x058FE250 LDP X20, X19, [X31 + 0x20]
+	0x058FE254 LDP X22, X21, [X31 + 0x10]
+	0x058FE258 LDP X30, X23, [X31], #0x30
+	0x058FE25C B 0x259CDBC
+	0x058FE260 SUB X31, X31, 0x70
+	0x058FE264 STR X30, [X31 + 0x20]
+	0x058FE268 STP X26, X25, [X31 + 0x30]
+	0x058FE26C STP X24, X23, [X31 + 0x40]
+	0x058FE270 STP X22, X21, [X31 + 0x50]
+	0x058FE274 STP X20, X19, [X31 + 0x60]
+
+ISIL:
+	001 Subtract X31, X31, 112
+	002 Move [X31+64], X30
+	003 Move [X31+80], X22
+	004 Move [X31+88], X21
+	005 Move [X31+96], X20
+	006 Move [X31+104], X19
+	007 Move W8, [0xB37E0D]
+	008 Move X22, [0x75A388]
+	009 Move X20, X1
+	010 Move X19, X0
+	011 Move TEMP, X8
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfEqual {19}
+	015 Move X0, [0x75A388]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X21+3597], W8
+	019 Move X0, [X22]
+	020 Call 0x25A1098
+	021 Move X1, X31
+	022 Move X21, X0
+	023 Call Object..ctor, X0
+	024 Move X8, [X20+16]
+	025 Move V0, [X20]
+	026 Move [X31+48], X8
+	027 Move [X31+2], V0
+	028 Compare X21, 0
+	029 JumpIfEqual {45}
+	030 Move V0, [X31+2]
+	031 Move X8, [X31+48]
+	032 Add X1, X31, 0
+	033 Move X0, X21
+	034 Move X2, X19
+	035 Move [X31], V0
+	036 Move [X31+16], X8
+	037 Call InternalOp.Start, X0, X1, X2
+	038 Move X20, [X31+96]
+	039 Move X19, [X31+104]
+	040 Move X22, [X31+80]
+	041 Move X21, [X31+88]
+	042 Move X30, [X31+64]
+	043 Add X31, X31, 112
+	044 Return 
+	045 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x058FE6EC TBNZ X8, 0x0, 0x58FE71C
+	0x058FE6F0 ADRP X0, 0x756000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

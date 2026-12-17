@@ -1,0 +1,187 @@
+Type: UnityEngine.UIElements.IMGUIEventDispatchingStrategy
+
+Method: System.Boolean CanDispatchEvent(UnityEngine.UIElements.EventBase evt)
+
+Disassembly:
+	0x05B6448C LDR X20, [X20 + 0x9F8]
+	0x05B64490 TBNZ X8, 0x0, 0x5B644A8
+	0x05B64494 ADRP X0, 0x4FD000
+	0x05B64498 LDR X0, [X0 + 0x9F8]
+	0x05B6449C BL 0x259CE10
+	0x05B644A0 MOVZ W8, 0x1
+	0x05B644A4 STRB W8, [X19 + 0x405]
+	0x05B644A8 LDR X0, [X20]
+	0x05B644AC BL 0x259D098
+	0x05B644B0 MOV X19, X0
+	0x05B644B4 BL 0x5B643B4
+	0x05B644B8 MOV X0, X19
+	0x05B644BC LDP X20, X19, [X31 + 0x10]
+	0x05B644C0 LDR X30, [X31], #0x20
+	0x05B644C4 RET
+	0x05B644C8 STP X30, X23, [X31 - 0x30]!
+	0x05B644CC STP X22, X21, [X31 + 0x10]
+	0x05B644D0 STP X20, X19, [X31 + 0x20]
+	0x05B644D4 ADRP X20, 0x8D4000
+	0x05B644D8 ADRP X19, 0x4FD000
+	0x05B644DC LDRB W8, [X20 + 0x406]
+	0x05B644E0 LDR X19, [X19 + 0xA00]
+	0x05B644E4 TBNZ X8, 0x0, 0x5B6452C
+	0x05B644E8 ADRP X0, 0x4FD000
+	0x05B644EC LDR X0, [X0 + 0xA08]
+	0x05B644F0 BL 0x259CE10
+	0x05B644F4 ADRP X0, 0x4FD000
+	0x05B644F8 LDR X0, [X0 + 0x568]
+	0x05B644FC BL 0x259CE10
+	0x05B64500 ADRP X0, 0x4FD000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x8D83B6]
+	005 Move X19, X1
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x4FC740]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+950], W8
+	014 Compare X19, 0
+	015 JumpIfEqual {22}
+	016 Move X8, [0x4FC740]
+	017 Move X9, [X19]
+	018 Move X8, [X8]
+	019 Move W11, [X9+304]
+	020 Move W10, [X8+304]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move W0, W31
+	023 Move X9, [X9+200]
+	024 Add X9, X9, X10
+	025 NotImplemented "Instruction LDUR not yet implemented."
+	026 NotImplemented "Instruction CMP not yet implemented."
+	027 NotImplemented "Instruction CSET not yet implemented."
+	028 Move X20, [X31+16]
+	029 Move X19, [X31+24]
+	030 Move X30, [X31+32]
+	031 Return X0
+
+Method: System.Void DispatchEvent(UnityEngine.UIElements.EventBase evt, UnityEngine.UIElements.IPanel panel)
+
+Disassembly:
+	0x05B64504 LDR X0, [X0 + 0xA10]
+	0x05B64508 BL 0x259CE10
+	0x05B6450C ADRP X0, 0x4FD000
+	0x05B64510 LDR X0, [X0 + 0xA18]
+	0x05B64514 BL 0x259CE10
+	0x05B64518 ADRP X0, 0x4FD000
+	0x05B6451C LDR X0, [X0 + 0xA00]
+	0x05B64520 BL 0x259CE10
+	0x05B64524 MOVZ W8, 0x1
+	0x05B64528 STRB W8, [X20 + 0x406]
+	0x05B6452C LDR X0, [X19]
+	0x05B64530 ADRP X22, 0x4FD000
+	0x05B64534 ADRP X23, 0x4FD000
+	0x05B64538 ADRP X21, 0x4FD000
+	0x05B6453C LDR W8, [X0 + 0xE0]
+	0x05B64540 LDR X22, [X22 + 0xA10]
+	0x05B64544 LDR X23, [X23 + 0xA18]
+	0x05B64548 LDR X21, [X21 + 0x568]
+	0x05B6454C CBNZ W8, 0x5B64558
+	0x05B64550 BL 0x259CF84
+	0x05B64554 LDR X0, [X19]
+	0x05B64558 LDR X8, [X0 + 0xB8]
+	0x05B6455C LDR X0, [X22]
+	0x05B64560 ADRP X22, 0x4FD000
+	0x05B64564 LDR X20, [X8]
+	0x05B64568 LDR X22, [X22 + 0xA08]
+	0x05B6456C BL 0x259D098
+	0x05B64570 LDR X2, [X23]
+	0x05B64574 MOV X1, X20
+	0x05B64578 MOV X3, X31
+	0x05B6457C MOV X19, X0
+	0x05B64580 BL 0x495FE14
+	0x05B64584 LDR X0, [X21]
+	0x05B64588 LDR W8, [X0 + 0xE0]
+	0x05B6458C CBNZ W8, 0x5B64594
+	0x05B64590 BL 0x259CF84
+	0x05B64594 LDR X1, [X22]
+	0x05B64598 MOV X0, X19
+	0x05B6459C LDP X20, X19, [X31 + 0x20]
+	0x05B645A0 LDP X22, X21, [X31 + 0x10]
+	0x05B645A4 LDP X30, X23, [X31], #0x30
+	0x05B645A8 B 0x490206C
+	0x05B645AC STP X30, X21, [X31 - 0x20]!
+	0x05B645B0 STP X20, X19, [X31 + 0x10]
+	0x05B645B4 ADRP X20, 0x8D4000
+	0x05B645B8 ADRP X21, 0x4FD000
+	0x05B645BC LDRB W8, [X20 + 0x407]
+	0x05B645C0 LDR X21, [X21 + 0xA20]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x8D83B7]
+	006 Move X20, X2
+	007 Move X19, X1
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x49EB90]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+951], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {42}
+	018 Move X8, [X20]
+	019 Move X10, [0x49EB90]
+	020 NotImplemented "Instruction LDRH not yet implemented."
+	021 Move X1, [X10]
+	022 Compare X9, 0
+	023 JumpIfEqual {30}
+	024 Move X10, [X8+176]
+	025 Add X10, X10, 8
+	026 NotImplemented "Instruction LDUR not yet implemented."
+	027 NotImplemented "Instruction CMP not yet implemented."
+	028 Subtract X9, X9, 1
+	029 Add X10, X10, 16
+	030 Move X0, X20
+	031 Move W2, W31
+	032 Call 0x25F8600
+	033 NotImplemented "Instruction LDRSW not yet implemented."
+	034 Add X8, X8, X9
+	035 Add X0, X8, 312
+	036 Move X8, [X0]
+	037 Move X1, [X0+8]
+	038 Move X0, X20
+	039 NotImplemented "Instruction BLR not yet implemented."
+	040 Move X1, X19
+	041 Call EventDispatchUtilities.PropagateToIMGUIContainer, X0, X1
+	042 Compare X19, 0
+	043 JumpIfEqual {53}
+	044 Move W8, [X19+64]
+	045 And W8, W8, 0xFFFFFF3F
+	046 Or W8, W8, 64
+	047 Move [X19+64], W8
+	048 Move X20, [X31+16]
+	049 Move X19, [X31+24]
+	050 Move X30, [X31+32]
+	051 Move X21, [X31+40]
+	052 Return 
+	053 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05B5ED14 ADRP X0, 0x49E000
+	0x05B5ED18 LDR X0, [X0 + 0xF98]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

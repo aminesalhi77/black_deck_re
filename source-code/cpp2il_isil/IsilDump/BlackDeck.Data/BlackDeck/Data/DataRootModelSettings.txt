@@ -1,0 +1,331 @@
+Type: BlackDeck.Data.DataRootModelSettings
+
+Method: System.Boolean get_DontShowSacrificeCard3StarsProto()
+
+Disassembly:
+	0x02998E40 CMP X11, X1
+	0x02998E44 B.EQ 0x2998E64
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_DontShowSacrificeCard3StarsProto(System.Boolean value)
+
+Disassembly:
+	0x02998E48 SUBS X9, X9, 0x1
+	0x02998E4C ADD X10, X10, 0x10
+	0x02998E50 B.NE 0x2998E3C
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+16], W8
+	003 Return 
+
+Method: System.Boolean get_DontShowSacrificeCardWithEquipmentsProto()
+
+Disassembly:
+	0x02998E54 MOVZ W2, 0x1
+	0x02998E58 MOV X0, X20
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Void set_DontShowSacrificeCardWithEquipmentsProto(System.Boolean value)
+
+Disassembly:
+	0x02998E5C BL 0x25F4600
+	0x02998E60 B 0x2998E74
+	0x02998E64 LDR W9, [X10]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+17], W8
+	003 Return 
+
+Method: System.Boolean get_DontShowPossibleUseCardInFuseProto()
+
+Disassembly:
+	0x02998E68 ADD W9, W9, 0x1
+	0x02998E6C ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move W0, [X0+18]
+	002 Return X0
+
+Method: System.Void set_DontShowPossibleUseCardInFuseProto(System.Boolean value)
+
+Disassembly:
+	0x02998E70 ADD X0, X8, 0x138
+	0x02998E74 LDP X8, X2, [X0]
+	0x02998E78 MOV X0, X20
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+18], W8
+	003 Return 
+
+Method: System.Boolean get_DontShowSacrificeCardWithFoilProto()
+
+Disassembly:
+	0x02998E7C MOV X1, X19
+	0x02998E80 BLR X8
+
+ISIL:
+	001 Move W0, [X0+19]
+	002 Return X0
+
+Method: System.Void set_DontShowSacrificeCardWithFoilProto(System.Boolean value)
+
+Disassembly:
+	0x02998E84 CBZ X0, 0x2998F04
+	0x02998E88 ADRP X10, 0x3621000
+	0x02998E8C LDR X8, [X0]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+19], W8
+	003 Return 
+
+Method: System.Boolean get_IsUsingFastSacrificeRareCardsProto()
+
+Disassembly:
+	0x02998E90 LDR X10, [X10 + 0x7E0]
+	0x02998E94 MOV X19, X0
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_IsUsingFastSacrificeRareCardsProto(System.Boolean value)
+
+Disassembly:
+	0x02998E98 LDRH W9, [X8 + 0x12E]
+	0x02998E9C LDR X1, [X10]
+	0x02998EA0 CBZ X9, 0x2998EC4
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+20], W8
+	003 Return 
+
+Method: System.Boolean get_IsUsingFastSacrificeEpicCardsProto()
+
+Disassembly:
+	0x02998EA4 LDR X10, [X8 + 0xB0]
+	0x02998EA8 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move W0, [X0+21]
+	002 Return X0
+
+Method: System.Void set_IsUsingFastSacrificeEpicCardsProto(System.Boolean value)
+
+Disassembly:
+	0x02998EAC LDUR X11, [X10 - 0x8]
+	0x02998EB0 CMP X11, X1
+	0x02998EB4 B.EQ 0x2998ED4
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+21], W8
+	003 Return 
+
+Method: System.Boolean get_IsPriorityFastSacrificeBrewsProto()
+
+Disassembly:
+	0x02998EB8 SUBS X9, X9, 0x1
+	0x02998EBC ADD X10, X10, 0x10
+
+ISIL:
+	001 Move W0, [X0+22]
+	002 Return X0
+
+Method: System.Void set_IsPriorityFastSacrificeBrewsProto(System.Boolean value)
+
+Disassembly:
+	0x02998EC0 B.NE 0x2998EAC
+	0x02998EC4 MOVZ W2, 0x6
+	0x02998EC8 MOV X0, X19
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+22], W8
+	003 Return 
+
+Method: System.Boolean get_DontShowSacrificeCardTraitProto()
+
+Disassembly:
+	0x02998ECC BL 0x25F4600
+	0x02998ED0 B 0x2998EE4
+
+ISIL:
+	001 Move W0, [X0+23]
+	002 Return X0
+
+Method: System.Void set_DontShowSacrificeCardTraitProto(System.Boolean value)
+
+Disassembly:
+	0x02998ED4 LDR W9, [X10]
+	0x02998ED8 ADD W9, W9, 0x6
+	0x02998EDC ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+23], W8
+	003 Return 
+
+Method: System.Int32 get_EquipmentUpgradeOptionProto()
+
+Disassembly:
+	0x02998EE0 ADD X0, X8, 0x138
+	0x02998EE4 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_EquipmentUpgradeOptionProto(System.Int32 value)
+
+Disassembly:
+	0x02998EE8 MOV X0, X19
+	0x02998EEC BLR X8
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: System.Boolean get_DontShowSacrificeCardSkinsProto()
+
+Disassembly:
+	0x02998EF0 LDP X20, X19, [X31 + 0x10]
+	0x02998EF4 CMP W0, 0x6
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_DontShowSacrificeCardSkinsProto(System.Boolean value)
+
+Disassembly:
+	0x02998EF8 CSET W0, EQ
+	0x02998EFC LDP X30, X21, [X31], #0x20
+	0x02998F00 RET
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Boolean BlackDeck.IDataModelSettings.get_DontShowSacrificeCard3Stars()
+
+Disassembly:
+	0x02998F04 BL 0x259D0A4
+	0x02998F08 STR X30, [X31 - 0x30]!
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelSettings.get_DontShowSacrificeCardWithEquipments()
+
+Disassembly:
+	0x02998F0C STP X22, X21, [X31 + 0x10]
+	0x02998F10 STP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Move W0, [X0+17]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelSettings.get_DontShowPossibleUseCardInFuse()
+
+Disassembly:
+	0x02998F14 ADRP X20, 0x3A88000
+	0x02998F18 ADRP X21, 0x3630000
+
+ISIL:
+	001 Move W0, [X0+18]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelSettings.get_DontShowSacrificeCardWithFoil()
+
+Disassembly:
+	0x02998F1C LDRB W8, [X20 + 0xA41]
+	0x02998F20 LDR X21, [X21 + 0x940]
+
+ISIL:
+	001 Move W0, [X0+19]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelSettings.get_IsUsingFastSacrificeRareCards()
+
+Disassembly:
+	0x02998F24 MOV X22, X1
+	0x02998F28 MOV X19, X0
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelSettings.get_IsUsingFastSacrificeEpicCards()
+
+Disassembly:
+	0x02998F2C TBNZ X8, 0x0, 0x2998FA4
+	0x02998F30 ADRP X0, 0x362E000
+
+ISIL:
+	001 Move W0, [X0+21]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelSettings.get_IsPriorityFastSacrificeBrews()
+
+Disassembly:
+	0x02998F34 LDR X0, [X0 + 0xD80]
+	0x02998F38 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+22]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelSettings.get_DontShowSacrificeCardTrait()
+
+Disassembly:
+	0x02998F3C ADRP X0, 0x362C000
+	0x02998F40 LDR X0, [X0 + 0x308]
+
+ISIL:
+	001 Move W0, [X0+23]
+	002 Return X0
+
+Method: System.Boolean BlackDeck.IDataModelSettings.get_DontShowSacrificeCardSkins()
+
+Disassembly:
+	0x02998F44 BL 0x259CE10
+	0x02998F48 ADRP X0, 0x3621000
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 BlackDeck.IDataModelSettings.get_EquipmentUpgradeOption()
+
+Disassembly:
+	0x02998F4C LDR X0, [X0 + 0x7E0]
+	0x02998F50 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02998F54 ADRP X0, 0x3621000
+	0x02998F58 LDR X0, [X0 + 0x5B8]
+
+ISIL:
+	001 Move X1, X31
+	002 Call DataModelBase..ctor, X0
+	003 Return 
+

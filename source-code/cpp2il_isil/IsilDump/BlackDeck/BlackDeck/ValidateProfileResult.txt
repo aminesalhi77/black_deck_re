@@ -1,0 +1,33 @@
+Type: BlackDeck.ValidateProfileResult
+
+Method: System.Boolean get_IsMissionTrigger()
+
+Disassembly:
+	0x03377024 BL 0x259CE10
+	0x03377028 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_IsMissionTrigger(System.Boolean value)
+
+Disassembly:
+	0x0337702C STRB W8, [X20 + 0x881]
+	0x03377030 LDR X1, [X21]
+	0x03377034 MOV X0, X19
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+24], W8
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03377038 STR X1, [X0 + 0x18]!
+
+ISIL:
+	001 Call BaseResult..ctor, X0
+	002 Return 
+

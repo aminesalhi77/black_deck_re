@@ -1,0 +1,118 @@
+Type: UnityEngine.Rendering.NoInterpFloatRangeParameter
+
+Method: UnityEngine.Vector2 get_value()
+
+Disassembly:
+	0x058DE650 LDR X26, [X26 + 0x460]
+	0x058DE654 LDR X27, [X27 + 0x410]
+
+ISIL:
+	001 Move S0, [X0+20]
+	002 Move S1, [X0+24]
+	003 Return X0
+
+Method: System.Void set_value(UnityEngine.Vector2 value)
+
+Disassembly:
+	0x058DE658 LDR X25, [X25 + 0x3F0]
+	0x058DE65C LDR X8, [X19 + 0x40]
+	0x058DE660 CBZ X8, 0x58DEBC0
+	0x058DE664 LDP W2, W9, [X8 + 0x18]
+	0x058DE668 ADD W9, W9, 0x1
+	0x058DE66C CMP W2, 0x1
+	0x058DE670 STP W31, W9, [X8 + 0x18]
+
+ISIL:
+	001 Move S2, [X0+28]
+	002 Move S3, [X0+32]
+	003 NotImplemented "Instruction FCMP not yet implemented."
+	004 NotImplemented "Instruction FCSEL not yet implemented."
+	005 NotImplemented "Instruction FCMP not yet implemented."
+	006 NotImplemented "Instruction FCSEL not yet implemented."
+	007 Move [X0+20], S0
+	008 Move [X0+28], S1
+	009 Return 
+
+Method: System.Void .ctor(UnityEngine.Vector2 value, System.Single min, System.Single max, System.Boolean overrideState = False)
+
+Disassembly:
+	0x058DE674 B.LT 0x58DE688
+	0x058DE678 LDR X0, [X8 + 0x10]
+	0x058DE67C MOV W1, W31
+	0x058DE680 MOV X3, X31
+	0x058DE684 BL 0x4E35418
+	0x058DE688 ADRP X8, 0x772000
+	0x058DE68C LDR X8, [X8 + 0x100]
+	0x058DE690 LDR X0, [X8]
+	0x058DE694 LDR W8, [X0 + 0xE0]
+	0x058DE698 CBNZ W8, 0x58DE6A0
+	0x058DE69C BL 0x259CF84
+	0x058DE6A0 MOV X0, X31
+	0x058DE6A4 BL 0x5886958
+	0x058DE6A8 CBZ X0, 0x58DEBC0
+	0x058DE6AC MOV X1, X31
+	0x058DE6B0 BL 0x588EF70
+	0x058DE6B4 STR W0, [X19 + 0x20]
+	0x058DE6B8 MOV X0, X31
+	0x058DE6BC BL 0x5886958
+	0x058DE6C0 CBZ X0, 0x58DEBC0
+	0x058DE6C4 MOV X1, X31
+	0x058DE6C8 BL 0x588E7B8
+	0x058DE6CC ADRP X8, 0x714000
+	0x058DE6D0 LDR X8, [X8 + 0x2A8]
+	0x058DE6D4 MOV X20, X0
+	0x058DE6D8 MOV X0, X19
+	0x058DE6DC LDR X1, [X8]
+	0x058DE6E0 BL 0x3647D30
+	0x058DE6E4 CBZ X0, 0x58DEBC0
+	0x058DE6E8 MOV X1, X31
+	0x058DE6EC BL 0x59E270C
+	0x058DE6F0 ADRP X8, 0x6D7000
+	0x058DE6F4 LDR X8, [X8 + 0xC20]
+	0x058DE6F8 MOV V8.16B, V2.16B
+
+ISIL:
+	001 Move [X31-80], D11
+	002 Move [X31-72], D10
+	003 Move [X31+16], D9
+	004 Move [X31+24], D8
+	005 Move [X31+32], X30
+	006 Move [X31+48], X22
+	007 Move [X31+56], X21
+	008 Move [X31+64], X20
+	009 Move [X31+72], X19
+	010 Move W8, [0xB57C90]
+	011 Move X22, [0x779230]
+	012 Move W20, W1
+	013 Move V8, V3
+	014 Move V9, V2
+	015 Move V10, V1
+	016 Move V11, V0
+	017 Move X19, X0
+	018 Move TEMP, X8
+	019 And TEMP, TEMP, 1
+	020 Compare TEMP, 1
+	021 JumpIfEqual {26}
+	022 Move X0, [0x779230]
+	023 Call 0x25A0E10
+	024 Move W8, 1
+	025 Move [X21+3216], W8
+	026 Move X2, [X22]
+	027 And W1, W20, 1
+	028 Move X0, X19
+	029 Move V0, V11
+	030 Move V1, V10
+	031 Call VolumeParameter`1<Vector2>..ctor, X0, X1, X2
+	032 Move [X19+28], S9
+	033 Move [X19+36], S8
+	034 Move X20, [X31+64]
+	035 Move X19, [X31+72]
+	036 Move X22, [X31+48]
+	037 Move X21, [X31+56]
+	038 Move X30, [X31+32]
+	039 Move D9, [X31+16]
+	040 Move D8, [X31+24]
+	041 Move D11, [X31+80]
+	042 Move D10, [X31+88]
+	043 Return 
+

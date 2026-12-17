@@ -1,0 +1,96 @@
+Type: System.ComponentModel.AsyncOperationManager
+
+Method: System.ComponentModel.AsyncOperation CreateOperation(System.Object userSuppliedState)
+
+Disassembly:
+	0x056AF804 MOV X0, X19
+	0x056AF808 LDP X9, X1, [X8 + 0x1C8]
+	0x056AF80C BLR X9
+	0x056AF810 CBZ X0, 0x56AFA50
+	0x056AF814 CBZ X20, 0x56AFA50
+	0x056AF818 ADRP X25, 0x966000
+	0x056AF81C LDR X25, [X25 + 0x7C8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Call AsyncOperationManager.get_SynchronizationContext
+	005 Move X1, X0
+	006 Move X0, X19
+	007 Move X30, [X31+16]
+	008 Move X19, [X31+24]
+	009 Call AsyncOperation.CreateOperation, X0, X1
+	010 Return X0
+
+Method: System.Threading.SynchronizationContext get_SynchronizationContext()
+
+Disassembly:
+	0x056AF820 LDR W8, [X0 + 0x18]
+	0x056AF824 LDR W9, [X20 + 0x18]
+	0x056AF828 LDR X0, [X25]
+	0x056AF82C ADD W1, W9, W8
+	0x056AF830 BL 0x259CEF4
+	0x056AF834 LDR X8, [X19]
+	0x056AF838 MOV X21, X0
+	0x056AF83C MOV X0, X19
+	0x056AF840 LDP X9, X1, [X8 + 0x1C8]
+	0x056AF844 BLR X9
+	0x056AF848 CBZ X0, 0x56AFA50
+	0x056AF84C LDR W22, [X0 + 0x18]
+	0x056AF850 MOV X0, X19
+	0x056AF854 MOV X1, X21
+	0x056AF858 MOV W2, W31
+	0x056AF85C BL 0x56AFAF0
+	0x056AF860 LDR W8, [X20 + 0x18]
+	0x056AF864 CMP W8, 0x1
+	0x056AF868 B.LT 0x56AF9D4
+	0x056AF86C MOV W26, W31
+	0x056AF870 ADD X27, X21, 0x20
+	0x056AF874 CMP W26, W8
+	0x056AF878 B.CS 0x56AFA54
+	0x056AF87C ADD X28, X20, W26, 0x3, SXTW
+	0x056AF880 LDR X8, [X28 + 0x20]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W8, [0xD857D8]
+	004 Move TEMP, X8
+	005 And TEMP, TEMP, 1
+	006 Compare TEMP, 1
+	007 JumpIfEqual {12}
+	008 Move X0, [0x953AC0]
+	009 Call 0x25A0E10
+	010 Move W8, 1
+	011 Move [X19+2008], W8
+	012 Move X0, X31
+	013 Call SynchronizationContext.get_Current
+	014 Compare X0, 0
+	015 JumpIfNotEqual {25}
+	016 Move X8, [0x953AC0]
+	017 Move X0, [X8]
+	018 Call 0x25A1098
+	019 Move X1, X31
+	020 Move X19, X0
+	021 Call SynchronizationContext..ctor, X0
+	022 Move X0, X19
+	023 Move X1, X31
+	024 Call SynchronizationContext.SetSynchronizationContext, X0
+	025 Move X0, X31
+	026 Move X30, [X31+16]
+	027 Move X19, [X31+24]
+	028 Call SynchronizationContext.get_Current
+	029 Return X0
+
+Method: System.Void set_SynchronizationContext(System.Threading.SynchronizationContext value)
+
+Disassembly:
+	0x056AF884 CBZ X8, 0x56AFA58
+	0x056AF888 LDR X8, [X19]
+
+ISIL:
+	001 Move X1, X31
+	002 Call SynchronizationContext.SetSynchronizationContext, X0
+	003 Return 
+

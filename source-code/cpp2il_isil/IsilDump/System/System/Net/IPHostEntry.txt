@@ -1,0 +1,80 @@
+Type: System.Net.IPHostEntry
+
+Method: System.String get_HostName()
+
+Disassembly:
+	0x055C67E0 CBZ X8, 0x55C6814
+	0x055C67E4 LDR W9, [X8 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_HostName(System.String value)
+
+Disassembly:
+	0x055C67E8 CMP W9, 0x2
+	0x055C67EC B.LS 0x55C6810
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String[] get_Aliases()
+
+Disassembly:
+	0x055C67F0 LDR X9, [X19]
+	0x055C67F4 LDR X1, [X8 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_Aliases(System.String[] value)
+
+Disassembly:
+	0x055C67F8 MOV X0, X19
+	0x055C67FC LDP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Net.IPAddress[] get_AddressList()
+
+Disassembly:
+	0x055C6800 LDR X3, [X9 + 0x268]
+	0x055C6804 LDR X2, [X9 + 0x270]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_AddressList(System.Net.IPAddress[] value)
+
+Disassembly:
+	0x055C6808 LDR X30, [X31], #0x20
+	0x055C680C BR X3
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x055C6810 BL 0x259D0AC
+	0x055C6814 BL 0x259D0A4
+	0x055C6818 STR X30, [X31 - 0x20]!
+	0x055C681C STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W8, 1
+	002 Move X1, X31
+	003 Move [X0+40], W8
+	004 Call Object..ctor, X0
+	005 Return 
+

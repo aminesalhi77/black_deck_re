@@ -1,0 +1,119 @@
+Type: BlackDeck.UI.GuildWarLootItem
+
+Method: System.Void SetMvpPanel(System.String text, UnityEngine.Sprite backSprite)
+
+Disassembly:
+	0x0301E500 CMP X11, X1
+	0x0301E504 B.EQ 0x301E520
+	0x0301E508 SUBS X9, X9, 0x1
+	0x0301E50C ADD X10, X10, 0x10
+	0x0301E510 B.NE 0x301E4FC
+	0x0301E514 MOV X0, X20
+	0x0301E518 BL 0x25F4600
+	0x0301E51C B 0x301E530
+	0x0301E520 LDR W9, [X10]
+	0x0301E524 ADD W9, W9, W2
+	0x0301E528 ADD X8, X8, W9, 0x4, SXTW
+	0x0301E52C ADD X0, X8, 0x138
+	0x0301E530 LDR X0, [X0 + 0x8]
+	0x0301E534 MOV X1, X21
+	0x0301E538 BL 0x259CF80
+	0x0301E53C LDR X8, [X0 + 0x8]
+	0x0301E540 MOV X1, X0
+	0x0301E544 MOV X0, X20
+	0x0301E548 BLR X8
+	0x0301E54C MOV X1, X0
+	0x0301E550 MOV X0, X19
+	0x0301E554 STR X1, [X0 + 0x40]!
+	0x0301E558 BL 0x259CDBC
+	0x0301E55C LDRB W8, [X23 + 0xB62]
+	0x0301E560 CBNZ W8, 0x301E578
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X0
+	006 Move X0, [X0+464]
+	007 Compare X0, 0
+	008 JumpIfEqual {32}
+	009 Move X21, X2
+	010 Move X19, X1
+	011 Move W1, 1
+	012 Move X2, X31
+	013 Call GameObject.SetActive, X0, X1
+	014 Move X0, [X20+472]
+	015 Compare X0, 0
+	016 JumpIfEqual {32}
+	017 Move X1, X21
+	018 Move X2, X31
+	019 Call Image.set_sprite, X0, X1
+	020 Move X0, [X20+480]
+	021 Compare X0, 0
+	022 JumpIfEqual {32}
+	023 Move X8, [X0]
+	024 Move X1, X19
+	025 Move X20, [X31+16]
+	026 Move X19, [X31+24]
+	027 Move X3, [X8+1368]
+	028 Move X2, [X8+1376]
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 CallNoReturn X3
+	032 Call 0x25A10A4
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x0301E564 ADRP X0, 0x2F98000
+	0x0301E568 LDR X0, [X0 + 0xB60]
+	0x0301E56C BL 0x259CE10
+	0x0301E570 MOVZ W8, 0x1
+	0x0301E574 STRB W8, [X23 + 0xB62]
+	0x0301E578 LDR X0, [X22]
+	0x0301E57C LDR W8, [X0 + 0xE0]
+	0x0301E580 CBNZ W8, 0x301E58C
+	0x0301E584 BL 0x259CF84
+	0x0301E588 LDR X0, [X22]
+	0x0301E58C LDR X8, [X0 + 0xB8]
+	0x0301E590 LDR X20, [X8 + 0x30]
+	0x0301E594 CBZ X20, 0x301E884
+	0x0301E598 ADRP X9, 0x2F9B000
+	0x0301E59C LDR X9, [X9 + 0x4D8]
+	0x0301E5A0 LDR X8, [X20]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call LootItem.ResetElement, X0
+	006 Move X0, [X19+472]
+	007 Compare X0, 0
+	008 JumpIfEqual {21}
+	009 Move X1, X31
+	010 Move X2, X31
+	011 Call Image.set_sprite, X0, X1
+	012 Move X0, [X19+464]
+	013 Compare X0, 0
+	014 JumpIfEqual {21}
+	015 Move W1, W31
+	016 Move X2, X31
+	017 Move X30, [X31+16]
+	018 Move X19, [X31+24]
+	019 Call GameObject.SetActive, X0, X1
+	020 Return 
+	021 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0301E5A4 LDR X21, [X9]
+	0x0301E5A8 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move X1, X31
+	002 Call LootItem..ctor, X0
+	003 Return 
+

@@ -1,0 +1,80 @@
+Type: PlayFab.Public.PlayFabLogger
+
+Method: System.Void BeginUploadLog()
+
+Disassembly:
+	0x04FBE570 MOV X4, X19
+
+ISIL:
+	001 Return 
+
+Method: System.Void UploadLog(System.String message)
+
+Disassembly:
+	0x04FBE574 BL 0x4FBE5A0
+
+ISIL:
+	001 Return 
+
+Method: System.Void EndUploadLog()
+
+Disassembly:
+	0x04FBE578 CBZ X22, 0x4FBE59C
+
+ISIL:
+	001 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04FBE57C MOV X1, X0
+	0x04FBE580 MOV X0, X22
+	0x04FBE584 LDP X20, X19, [X31 + 0x30]
+	0x04FBE588 LDP X22, X21, [X31 + 0x20]
+	0x04FBE58C LDP X24, X23, [X31 + 0x10]
+	0x04FBE590 MOV X2, X31
+	0x04FBE594 LDR X30, [X31], #0x40
+	0x04FBE598 B 0x59D9D24
+	0x04FBE59C BL 0x259D0A4
+	0x04FBE5A0 STP X30, X25, [X31 - 0x40]!
+	0x04FBE5A4 STP X24, X23, [X31 + 0x10]
+	0x04FBE5A8 STP X22, X21, [X31 + 0x20]
+	0x04FBE5AC STP X20, X19, [X31 + 0x30]
+	0x04FBE5B0 ADRP X24, 0x146E000
+	0x04FBE5B4 ADRP X25, 0x1061000
+	0x04FBE5B8 LDRB W8, [X24 + 0x60E]
+	0x04FBE5BC LDR X25, [X25 + 0x170]
+	0x04FBE5C0 MOV X19, X4
+	0x04FBE5C4 MOV X20, X3
+	0x04FBE5C8 MOV X21, X2
+	0x04FBE5CC MOV X22, X1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x14725E6]
+	006 Move X21, [0x1064FD0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x1064FD0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1510], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+224]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0x25A0F84
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Call PlayFabLoggerBase..ctor, X0
+	027 Return 
+

@@ -1,0 +1,18 @@
+Type: System.Reflection.Metadata.Ecma335.HeapHandleType
+
+Method: System.Boolean IsValidHeapOffset(System.UInt32 offset)
+
+Disassembly:
+	0x050D3B1C LDR X19, [X19 + 0xCD8]
+	0x050D3B20 TBNZ X8, 0x0, 0x50D3B50
+	0x050D3B24 ADRP X0, 0xF33000
+	0x050D3B28 LDR X0, [X0 + 0xCD8]
+
+ISIL:
+	001 Move W8, W0
+	002 ShiftRight W8, 29
+	003 And W8, W8, 0x7FFFFFFF
+	004 NotImplemented "Instruction CMP not yet implemented."
+	005 NotImplemented "Instruction CSET not yet implemented."
+	006 Return X0
+

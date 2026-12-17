@@ -1,0 +1,167 @@
+Type: BlackDeck.Data.V1192.DataModelOffersStarterState
+
+Method: System.Int32 get_starter()
+
+Disassembly:
+	0x028F14A8 LDRH W9, [X8 + 0x12E]
+	0x028F14AC LDR X1, [X10]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_starter(System.Int32 value)
+
+Disassembly:
+	0x028F14B0 CBZ X9, 0x28F14D4
+	0x028F14B4 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_starter_alt()
+
+Disassembly:
+	0x028F14B8 ADD X10, X10, 0x8
+	0x028F14BC LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_starter_alt(System.Int32 value)
+
+Disassembly:
+	0x028F14C0 CMP X11, X1
+	0x028F14C4 B.EQ 0x28F14E4
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Int32 get_add_small()
+
+Disassembly:
+	0x028F14C8 SUBS X9, X9, 0x1
+	0x028F14CC ADD X10, X10, 0x10
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_add_small(System.Int32 value)
+
+Disassembly:
+	0x028F14D0 B.NE 0x28F14BC
+	0x028F14D4 MOVZ W2, 0x2
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Int32 get_add_big()
+
+Disassembly:
+	0x028F14D8 MOV X0, X19
+	0x028F14DC BL 0x25F4600
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_add_big(System.Int32 value)
+
+Disassembly:
+	0x028F14E0 B 0x28F14F4
+	0x028F14E4 LDR W9, [X10]
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: System.Int32 get_mainCycle()
+
+Disassembly:
+	0x028F14E8 ADD W9, W9, 0x2
+	0x028F14EC ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_mainCycle(System.Int32 value)
+
+Disassembly:
+	0x028F14F0 ADD X0, X8, 0x138
+	0x028F14F4 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move [X0+32], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028F14F8 MOV X0, X19
+	0x028F14FC BLR X8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.Int32 starter, System.Int32 starter_alt, System.Int32 add_small, System.Int32 add_big, System.Int32 mainCycle)
+
+Disassembly:
+	0x028F1500 LDP X20, X19, [X31 + 0xE0]
+	0x028F1504 LDP X22, X21, [X31 + 0xD0]
+	0x028F1508 LDP X24, X23, [X31 + 0xC0]
+	0x028F150C LDP X30, X25, [X31 + 0xB0]
+	0x028F1510 ADD X31, X31, 0xF0
+	0x028F1514 RET
+	0x028F1518 BL 0x259D0A4
+	0x028F151C BL 0x259D0A4
+	0x028F1520 BL 0x259D0A4
+	0x028F1524 MOV X0, X20
+	0x028F1528 BL 0x259D09C
+	0x028F152C BL 0x259D0A4
+	0x028F1530 BL 0x259D0A4
+	0x028F1534 BL 0x259D0A4
+	0x028F1538 B 0x28F1558
+	0x028F153C B 0x28F1558
+	0x028F1540 B 0x28F1558
+	0x028F1544 B 0x28F1558
+	0x028F1548 B 0x28F1558
+	0x028F154C B 0x28F1558
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W23, W1
+	009 Move X1, X31
+	010 Move W19, W5
+	011 Move W20, W4
+	012 Move W21, W3
+	013 Move W22, W2
+	014 Move X24, X0
+	015 Call Object..ctor, X0
+	016 Move [X24+16], W23
+	017 Move [X24+20], W22
+	018 Move [X24+24], W21
+	019 Move [X24+28], W20
+	020 Move [X24+32], W19
+	021 Move X20, [X31+48]
+	022 Move X19, [X31+56]
+	023 Move X22, [X31+32]
+	024 Move X21, [X31+40]
+	025 Move X24, [X31+16]
+	026 Move X23, [X31+24]
+	027 Move X30, [X31+64]
+	028 Return 
+

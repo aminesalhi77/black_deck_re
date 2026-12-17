@@ -1,0 +1,49 @@
+Type: UnityEngine.Localization.SmartFormat.PersistentVariables.SByteVariable
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0583976C LDR W9, [X10]
+	0x05839770 ADD W9, W9, 0x3
+	0x05839774 ADD X8, X8, W9, 0x4, SXTW
+	0x05839778 ADD X0, X8, 0x138
+	0x0583977C LDP X8, X1, [X0]
+	0x05839780 MOV X0, X19
+	0x05839784 BLR X8
+	0x05839788 CMP W0, 0x1
+	0x0583978C B.LT 0x5839874
+	0x05839790 LDR X8, [X19]
+	0x05839794 LDR X1, [X24]
+	0x05839798 LDRH W9, [X8 + 0x12E]
+	0x0583979C CBZ X9, 0x58397C0
+	0x058397A0 LDR X10, [X8 + 0xB0]
+	0x058397A4 ADD X10, X10, 0x8
+	0x058397A8 LDUR X11, [X10 - 0x8]
+	0x058397AC CMP X11, X1
+	0x058397B0 B.EQ 0x58397D0
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xBFC615]
+	006 Move X21, [0x8191E8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x8191E8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+1557], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call Variable`1<SByte>..ctor, X0
+	023 Return 
+

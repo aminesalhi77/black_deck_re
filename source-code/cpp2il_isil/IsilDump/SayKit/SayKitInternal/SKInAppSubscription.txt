@@ -1,0 +1,288 @@
+Type: SayKitInternal.SKInAppSubscription
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05056000 BL 0x259CF84
+	0x05056004 LDR X0, [X22]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.String get_ProductId()
+
+Disassembly:
+	0x05056008 LDR X8, [X0 + 0xB8]
+	0x0505600C LDR X0, [X8]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_ProductId(System.String value)
+
+Disassembly:
+	0x05056010 CBZ X0, 0x5056060
+	0x05056014 MOV X1, X21
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_TransactionId()
+
+Disassembly:
+	0x05056018 MOV W2, W20
+	0x0505601C MOV X3, X31
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_TransactionId(System.String value)
+
+Disassembly:
+	0x05056020 BL 0x5063548
+	0x05056024 AND W8, W0, 0x1
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_IsActive()
+
+Disassembly:
+	0x05056028 STRB W8, [X19 + 0x30]
+	0x0505602C B 0x505604C
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_IsActive(System.Boolean value)
+
+Disassembly:
+	0x05056030 ADRP X8, 0xFCD000
+	0x05056034 LDR X8, [X8 + 0xCF8]
+	0x05056038 LDR X0, [X8]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+32], W8
+	003 Return 
+
+Method: System.String get_AutoRenewProductId()
+
+Disassembly:
+	0x0505603C BL 0x504E91C
+	0x05056040 LDRB W8, [X19 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_AutoRenewProductId(System.String value)
+
+Disassembly:
+	0x05056044 CMP W8, 0x0
+	0x05056048 CSET W0, NE
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Status()
+
+Disassembly:
+	0x0505604C LDP X20, X19, [X31 + 0x20]
+	0x05056050 LDP X22, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_Status(System.String value)
+
+Disassembly:
+	0x05056054 AND W0, W0, 0x1
+	0x05056058 LDP X30, X23, [X31], #0x30
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int64 get_StartDate()
+
+Disassembly:
+	0x0505605C RET
+	0x05056060 BL 0x259D0A4
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_StartDate(System.Int64 value)
+
+Disassembly:
+	0x05056064 STR X30, [X31 - 0x40]!
+	0x05056068 STP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Return 
+
+Method: System.Int64 get_ExpirationDate()
+
+Disassembly:
+	0x0505606C STP X22, X21, [X31 + 0x20]
+	0x05056070 STP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Void set_ExpirationDate(System.Int64 value)
+
+Disassembly:
+	0x05056074 MOV X24, X4
+	0x05056078 MOV X23, X3
+
+ISIL:
+	001 Move [X0+64], X1
+	002 Return 
+
+Method: System.Boolean get_IsTrial()
+
+Disassembly:
+	0x0505607C MOV W19, W2
+	0x05056080 MOV X20, X1
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_IsTrial(System.Boolean value)
+
+Disassembly:
+	0x05056084 MOV X22, X0
+	0x05056088 BL 0x5055F5C
+	0x0505608C MOV W21, W0
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+72], W8
+	003 Return 
+
+Method: System.String get_GracePeriodEndDate()
+
+Disassembly:
+	0x05056090 TBZ X0, 0x0, 0x50560D0
+	0x05056094 STR X24, [X22 + 0x10]!
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.Void set_GracePeriodEndDate(System.String value)
+
+Disassembly:
+	0x05056098 MOV X0, X22
+	0x0505609C MOV X1, X24
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_CancelReason()
+
+Disassembly:
+	0x050560A0 BL 0x259CDBC
+	0x050560A4 CBZ X23, 0x50560B8
+
+ISIL:
+	001 Move X0, [X0+88]
+	002 Return X0
+
+Method: System.Void set_CancelReason(System.String value)
+
+Disassembly:
+	0x050560A8 LDR X8, [X23 + 0x18]
+	0x050560AC LDR X0, [X23 + 0x40]
+
+ISIL:
+	001 Move [X0+88], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Boolean get_WasIntro()
+
+Disassembly:
+	0x050560B0 LDR X1, [X23 + 0x28]
+	0x050560B4 BLR X8
+
+ISIL:
+	001 Move W0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_WasIntro(System.Boolean value)
+
+Disassembly:
+	0x050560B8 BL 0x50456B4
+	0x050560BC CBZ X0, 0x50560E8
+	0x050560C0 LDR X2, [X22]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+96], W8
+	003 Return 
+
+Method: System.Boolean get_WasTrial()
+
+Disassembly:
+	0x050560C4 MOV X1, X20
+	0x050560C8 MOV W3, W19
+
+ISIL:
+	001 Move W0, [X0+97]
+	002 Return X0
+
+Method: System.Void set_WasTrial(System.Boolean value)
+
+Disassembly:
+	0x050560CC BL 0x5045C4C
+	0x050560D0 AND W0, W21, 0x1
+	0x050560D4 LDP X20, X19, [X31 + 0x30]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+97], W8
+	003 Return 
+
+Method: System.String get_SubscriptionGroupIdentifier()
+
+Disassembly:
+	0x050560D8 LDP X22, X21, [X31 + 0x20]
+	0x050560DC LDP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Void set_SubscriptionGroupIdentifier(System.String value)
+
+Disassembly:
+	0x050560E0 LDR X30, [X31], #0x40
+	0x050560E4 RET
+
+ISIL:
+	001 Move [X0+104], X1
+	002 Call 0x25A0DBC
+	003 Return 
+

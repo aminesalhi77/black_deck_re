@@ -1,0 +1,179 @@
+Type: System.Xml.XmlComment
+
+Method: System.Void .ctor(System.String comment, System.Xml.XmlDocument doc)
+
+Disassembly:
+	0x05524788 STR X1, [X19 + 0x118]
+
+ISIL:
+	001 Call XmlCharacterData..ctor, X0, X1, X2
+	002 Return 
+
+Method: System.String get_Name()
+
+Disassembly:
+	0x0552478C BL 0x259CDBC
+	0x05524790 LDR X8, [X21]
+	0x05524794 MOV X0, X21
+	0x05524798 LDP X9, X1, [X8 + 0x188]
+	0x0552479C BLR X9
+	0x055247A0 CBZ X0, 0x55247F0
+	0x055247A4 LDR X8, [X21]
+	0x055247A8 MOV X0, X21
+	0x055247AC LDP X9, X1, [X8 + 0x188]
+	0x055247B0 BLR X9
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Move X9, [X8+552]
+	004 Move X1, [X8+560]
+	005 NotImplemented "Instruction BLR not yet implemented."
+	006 Compare X0, 0
+	007 JumpIfEqual {11}
+	008 Move X0, [X0+168]
+	009 Move X30, [X31+16]
+	010 Return X0
+	011 Call 0x25A10A4
+
+Method: System.String get_LocalName()
+
+Disassembly:
+	0x055247B4 CBZ X0, 0x552485C
+	0x055247B8 LDR W8, [X0 + 0x50]
+	0x055247BC CMP W8, 0x4
+	0x055247C0 B.NE 0x55247F0
+	0x055247C4 LDR X8, [X21]
+	0x055247C8 MOV X0, X21
+	0x055247CC LDP X9, X1, [X8 + 0x188]
+	0x055247D0 BLR X9
+	0x055247D4 CBZ X0, 0x552485C
+	0x055247D8 MOV X1, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0]
+	003 Move X9, [X8+552]
+	004 Move X1, [X8+560]
+	005 NotImplemented "Instruction BLR not yet implemented."
+	006 Compare X0, 0
+	007 JumpIfEqual {11}
+	008 Move X0, [X0+168]
+	009 Move X30, [X31+16]
+	010 Return X0
+	011 Call 0x25A10A4
+
+Method: System.Xml.XmlNodeType get_NodeType()
+
+Disassembly:
+	0x055247DC BL 0x543CC98
+	0x055247E0 MOV X1, X0
+
+ISIL:
+	001 Move W0, 8
+	002 Return X0
+
+Method: System.Xml.XmlNode CloneNode(System.Boolean deep)
+
+Disassembly:
+	0x055247E4 MOV X0, X19
+	0x055247E8 STR X1, [X0 + 0x50]!
+	0x055247EC BL 0x259CDBC
+	0x055247F0 LDR X0, [X20 + 0x18]
+	0x055247F4 CBZ X0, 0x552485C
+	0x055247F8 LDR X8, [X0]
+	0x055247FC LDR X9, [X8 + 0x358]
+	0x05524800 LDR X1, [X8 + 0x360]
+	0x05524804 BLR X9
+	0x05524808 CMP W0, 0x1
+	0x0552480C B.EQ 0x552482C
+	0x05524810 LDR X0, [X20 + 0x18]
+	0x05524814 CBZ X0, 0x552485C
+	0x05524818 LDR X8, [X0]
+	0x0552481C LDR X9, [X8 + 0x328]
+	0x05524820 LDR X1, [X8 + 0x330]
+	0x05524824 BLR X9
+	0x05524828 TBZ X0, 0x0, 0x5524848
+	0x0552482C MOV X0, X20
+	0x05524830 MOV X1, X19
+	0x05524834 LDP X20, X19, [X31 + 0x30]
+	0x05524838 LDP X22, X21, [X31 + 0x20]
+	0x0552483C LDP X24, X23, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X0]
+	005 Move X20, X0
+	006 Move X9, [X8+552]
+	007 Move X1, [X8+560]
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Move X8, [X20]
+	010 Move X19, X0
+	011 Move X0, X20
+	012 Move X9, [X8+1208]
+	013 Move X1, [X8+1216]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Compare X19, 0
+	016 JumpIfEqual {26}
+	017 Move X8, [X19]
+	018 Move X1, X0
+	019 Move X0, X19
+	020 Move X20, [X31+16]
+	021 Move X19, [X31+24]
+	022 Move X3, [X8+1272]
+	023 Move X2, [X8+1280]
+	024 Move X30, [X31+32]
+	025 CallNoReturn X3
+	026 Call 0x25A10A4
+
+Method: System.Void WriteTo(System.Xml.XmlWriter w)
+
+Disassembly:
+	0x05524840 LDR X30, [X31], #0x40
+	0x05524844 B 0x55288FC
+	0x05524848 LDP X20, X19, [X31 + 0x30]
+	0x0552484C LDP X22, X21, [X31 + 0x20]
+	0x05524850 LDP X24, X23, [X31 + 0x10]
+	0x05524854 LDR X30, [X31], #0x40
+	0x05524858 RET
+	0x0552485C BL 0x259D0A4
+	0x05524860 MOV X0, X21
+	0x05524864 BL 0x259D440
+	0x05524868 ADRP X0, 0xB19000
+	0x0552486C LDR X0, [X0 + 0x740]
+	0x05524870 BL 0x259CE24
+	0x05524874 MOV X1, X31
+	0x05524878 BL 0x5544508
+	0x0552487C MOV X19, X0
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X8, [X0]
+	004 Move X19, X1
+	005 Move X9, [X8+1208]
+	006 Move X8, [X8+1216]
+	007 Move X1, X8
+	008 NotImplemented "Instruction BLR not yet implemented."
+	009 Compare X19, 0
+	010 JumpIfEqual {19}
+	011 Move X8, [X19]
+	012 Move X1, X0
+	013 Move X0, X19
+	014 Move X3, [X8+552]
+	015 Move X2, [X8+560]
+	016 Move X30, [X31+16]
+	017 Move X19, [X31+24]
+	018 CallNoReturn X3
+	019 Call 0x25A10A4
+
+Method: System.Void WriteContentTo(System.Xml.XmlWriter w)
+
+Disassembly:
+	0x05524880 ADRP X0, 0xA92000
+
+ISIL:
+	001 Return 
+

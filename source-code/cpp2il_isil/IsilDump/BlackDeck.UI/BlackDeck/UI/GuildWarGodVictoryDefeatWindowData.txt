@@ -1,0 +1,127 @@
+Type: BlackDeck.UI.GuildWarGodVictoryDefeatWindowData
+
+Method: System.String get_WarId()
+
+Disassembly:
+	0x03058C80 MOVZ W10, 0x3
+	0x03058C84 ADD X0, X31, 0x8
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDeckCard> get_EnemyDeckCards()
+
+Disassembly:
+	0x03058C88 LDR X8, [X8]
+	0x03058C8C MOV X1, X31
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Int32 get_AltarTotalDamage()
+
+Disassembly:
+	0x03058C90 STR W10, [X31 + 0x18]
+	0x03058C94 STP X8, X9, [X31 + 0x8]
+
+ISIL:
+	001 Move W0, [X0+112]
+	002 Return X0
+
+Method: System.Int32 get_EnemyAltarStartHp()
+
+Disassembly:
+	0x03058C98 BL 0x4E49300
+	0x03058C9C MOV W1, W31
+
+ISIL:
+	001 Move W0, [X0+116]
+	002 Return X0
+
+Method: System.Int32 get_ReceivedPoints()
+
+Disassembly:
+	0x03058CA0 MOV X2, X31
+	0x03058CA4 BL 0x2EF5138
+
+ISIL:
+	001 Move W0, [X0+120]
+	002 Return X0
+
+Method: System.Void .ctor(System.Boolean isVictory, System.String warId, System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDeckCard> enemyDeckCards, System.Int32 altarTotalDamage, System.Int32 receivedPoints, System.Int32 enemyAltarStartHp)
+
+Disassembly:
+	0x03058CA8 B 0x3058E24
+	0x03058CAC ADRP X22, 0x2F5E000
+	0x03058CB0 LDR X22, [X22 + 0xB60]
+	0x03058CB4 LDR X0, [X22]
+	0x03058CB8 LDR W8, [X0 + 0xE0]
+	0x03058CBC CBNZ W8, 0x3058CC4
+	0x03058CC0 BL 0x259CF84
+	0x03058CC4 ADRP X20, 0x33C7000
+	0x03058CC8 LDRB W8, [X20 + 0xEA4]
+	0x03058CCC CBNZ W8, 0x3058CE4
+	0x03058CD0 ADRP X0, 0x2F5E000
+	0x03058CD4 LDR X0, [X0 + 0xB60]
+	0x03058CD8 BL 0x259CE10
+	0x03058CDC MOVZ W8, 0x1
+	0x03058CE0 STRB W8, [X20 + 0xEA4]
+	0x03058CE4 LDR X0, [X22]
+	0x03058CE8 LDR W8, [X0 + 0xE0]
+	0x03058CEC CBNZ W8, 0x3058CF8
+	0x03058CF0 BL 0x259CF84
+	0x03058CF4 LDR X0, [X22]
+	0x03058CF8 LDR X8, [X0 + 0xB8]
+	0x03058CFC LDR X20, [X8 + 0x18]
+	0x03058D00 CBZ X20, 0x3058EBC
+	0x03058D04 ADRP X10, 0x2F61000
+	0x03058D08 LDR X8, [X20]
+	0x03058D0C LDR X10, [X10 + 0x5B8]
+	0x03058D10 LDRH W9, [X8 + 0x12E]
+	0x03058D14 LDR X1, [X10]
+	0x03058D18 CBZ X9, 0x3058D3C
+	0x03058D1C LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31-56], X25
+	003 Move [X31+16], X24
+	004 Move [X31+24], X23
+	005 Move [X31+32], X22
+	006 Move [X31+40], X21
+	007 Move [X31+48], X20
+	008 Move [X31+56], X19
+	009 Move W24, W1
+	010 Move X1, X31
+	011 Move W19, W6
+	012 Move W20, W5
+	013 Move W21, W4
+	014 Move X22, X3
+	015 Move X23, X2
+	016 Move X25, X0
+	017 Call VictoryDefeatWindowData..ctor, X0
+	018 And W8, W24, 1
+	019 Move X0, X25
+	020 Move [X25+32], W8
+	021 Move [X0+96], X23
+	022 Move X1, X23
+	023 Call 0x25A0DBC
+	024 Move [X25+104], X22
+	025 Move X0, X25
+	026 Move X1, X22
+	027 Call 0x25A0DBC
+	028 Move [X25+12], W19
+	029 Move [X25+16], W20
+	030 Move [X25+8], W21
+	031 Move X20, [X31+48]
+	032 Move X19, [X31+56]
+	033 Move X22, [X31+32]
+	034 Move X21, [X31+40]
+	035 Move X24, [X31+16]
+	036 Move X23, [X31+24]
+	037 Move X30, [X31+64]
+	038 Move X25, [X31+72]
+	039 Return 
+

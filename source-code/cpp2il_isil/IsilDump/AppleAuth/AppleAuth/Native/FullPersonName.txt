@@ -1,0 +1,76 @@
+Type: AppleAuth.Native.FullPersonName
+
+Method: AppleAuth.Interfaces.IPersonName get_PhoneticRepresentation()
+
+Disassembly:
+	0x026A9AEC MOV X0, X20
+	0x026A9AF0 MOV W2, W31
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x026A9AF4 BL 0x25F4600
+	0x026A9AF8 B 0x26A9B08
+	0x026A9AFC LDRSW X9, [X10]
+	0x026A9B00 ADD X8, X8, X9, 0x4, LSL
+	0x026A9B04 ADD X0, X8, 0x138
+	0x026A9B08 LDP X8, X1, [X0]
+	0x026A9B0C MOV X0, X20
+	0x026A9B10 BLR X8
+	0x026A9B14 TBZ X0, 0x0, 0x26A9B94
+	0x026A9B18 LDR X8, [X20]
+	0x026A9B1C LDR X1, [X22]
+	0x026A9B20 LDRH W9, [X8 + 0x12E]
+	0x026A9B24 CBZ X9, 0x26A9B48
+	0x026A9B28 LDR X10, [X8 + 0xB0]
+	0x026A9B2C ADD X10, X10, 0x8
+	0x026A9B30 LDUR X11, [X10 - 0x8]
+	0x026A9B34 CMP X11, X1
+	0x026A9B38 B.EQ 0x26A9B58
+	0x026A9B3C SUBS X9, X9, 0x1
+	0x026A9B40 ADD X10, X10, 0x10
+	0x026A9B44 B.NE 0x26A9B30
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3D7AAA2]
+	006 Move X20, [0x3911540]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3911540]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2722], W8
+	016 Move X0, X19
+	017 Call PersonName.OnAfterDeserialize, X0
+	018 Move W1, [X19+64]
+	019 Move X2, [X20]
+	020 Add X0, X19, 72
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Move X21, [X31+40]
+	025 Call SerializationTools.FixSerializationForObject, X0, X1
+	026 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026A9B84 MOV W1, W31
+	0x026A9B88 MOV X2, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,63 @@
+Type: System.Linq.Expressions.Interpreter.NullableMethodCallInstruction+GetHashCodeClass
+
+Method: System.Int32 Run(System.Linq.Expressions.Interpreter.InterpretedFrame frame)
+
+Disassembly:
+	0x052B7F58 STRB W8, [X21 + 0x5C7]
+	0x052B7F5C LDR X1, [X22]
+	0x052B7F60 MOV X0, X20
+	0x052B7F64 MOV X2, X31
+	0x052B7F68 BL 0x52BB7A0
+	0x052B7F6C CBZ X20, 0x52B7F94
+	0x052B7F70 LDR X8, [X20]
+	0x052B7F74 MOV X0, X20
+	0x052B7F78 MOV X1, X19
+	0x052B7F7C LDP X20, X19, [X31 + 0x20]
+	0x052B7F80 LDP X4, X3, [X8 + 0x1C8]
+	0x052B7F84 LDP X22, X21, [X31 + 0x10]
+	0x052B7F88 MOV X2, X31
+	0x052B7F8C LDR X30, [X31], #0x30
+	0x052B7F90 BR X4
+	0x052B7F94 BL 0x259D0A4
+	0x052B7F98 STP X30, X23, [X31 - 0x30]!
+	0x052B7F9C STP X22, X21, [X31 + 0x10]
+	0x052B7FA0 STP X20, X19, [X31 + 0x20]
+	0x052B7FA4 ADRP X22, 0x1177000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {24}
+	005 Move X19, X1
+	006 Move X0, X1
+	007 Move X1, X31
+	008 Call InterpretedFrame.Pop, X0
+	009 Compare X0, 0
+	010 JumpIfEqual {16}
+	011 Move X8, [X0]
+	012 Move X9, [X8+344]
+	013 Move X1, [X8+352]
+	014 NotImplemented "Instruction BLR not yet implemented."
+	015 Move W1, W0
+	016 Move W1, W31
+	017 Move X0, X19
+	018 Move X2, X31
+	019 Call InterpretedFrame.Push, X0, X1
+	020 Move W0, 1
+	021 Move X30, [X31+16]
+	022 Move X19, [X31+24]
+	023 Return X0
+	024 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x052B7BB0 MOVZ W8, 0x1
+	0x052B7BB4 STRB W8, [X23 + 0x5C1]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Instruction..ctor, X0
+	003 Return 
+

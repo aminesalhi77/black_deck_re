@@ -1,0 +1,269 @@
+Type: UnityEngine.Yoga.YogaValue
+
+Method: UnityEngine.Yoga.YogaUnit get_Unit()
+
+Disassembly:
+	0x05A8BC9C LDR X2, [X8]
+	0x05A8BCA0 LDP X30, X21, [X31], #0x20
+
+ISIL:
+	001 Move W0, [X0+4]
+	002 Return X0
+
+Method: System.Single get_Value()
+
+Disassembly:
+	0x05A8BCA4 B 0x49ACECC
+	0x05A8BCA8 BL 0x259D0A4
+
+ISIL:
+	001 Move S0, [X0]
+	002 Return V0
+
+Method: UnityEngine.Yoga.YogaValue Point(System.Single value)
+
+Disassembly:
+	0x05A8D5D8 SUB X9, X22, X23
+	0x05A8D5DC LDRSW X8, [X8]
+	0x05A8D5E0 CMP X9, X8
+	0x05A8D5E4 B.LE 0x5A8D5F0
+	0x05A8D5E8 MOVZ W8, 0x1
+	0x05A8D5EC B 0x5A8D5F8
+	0x05A8D5F0 LDR W8, [X21 + 0x30]
+	0x05A8D5F4 ADD W8, W8, 0x1
+
+ISIL:
+	001 Move W0, S0
+	002 Move W9, 1
+	003 And W8, W0, 0x7FFFFFFF
+	004 NotImplemented "Instruction MOVK not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 NotImplemented "Instruction BFM not yet implemented."
+	008 Return X0
+
+Method: System.Boolean Equals(UnityEngine.Yoga.YogaValue other)
+
+Disassembly:
+	0x05A8D5F8 STR W8, [X21 + 0x30]
+	0x05A8D5FC LDR X8, [X20 + 0x18]
+	0x05A8D600 STR X8, [X21 + 0x28]
+	0x05A8D604 LDR X8, [X19]
+	0x05A8D608 LDR X1, [X24]
+	0x05A8D60C LDRH W9, [X8 + 0x12E]
+	0x05A8D610 CBZ X9, 0x5A8D634
+	0x05A8D614 LDR X10, [X8 + 0xB0]
+	0x05A8D618 ADD X10, X10, 0x8
+	0x05A8D61C LDUR X11, [X10 - 0x8]
+	0x05A8D620 CMP X11, X1
+	0x05A8D624 B.EQ 0x5A8D644
+	0x05A8D628 SUBS X9, X9, 0x1
+	0x05A8D62C ADD X10, X10, 0x10
+	0x05A8D630 B.NE 0x5A8D61C
+	0x05A8D634 MOVZ W2, 0x5
+	0x05A8D638 MOV X0, X19
+	0x05A8D63C BL 0x25F4600
+	0x05A8D640 B 0x5A8D654
+	0x05A8D644 LDR W9, [X10]
+	0x05A8D648 ADD W9, W9, 0x5
+	0x05A8D64C ADD X8, X8, W9, 0x4, SXTW
+	0x05A8D650 ADD X0, X8, 0x138
+	0x05A8D654 LDP X8, X1, [X0]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move W8, [X0+4]
+	005 Move X9, X1
+	006 ShiftRight X9, 32
+	007 And X9, X9, 0x7FFFFFFF
+	008 NotImplemented "Instruction CMP not yet implemented."
+	009 Move S1, [X0]
+	010 Move X19, X0
+	011 Move S0, W1
+	012 Add X0, X31, 12
+	013 Move X1, X31
+	014 Move [X31+12], S1
+	015 Call Single.Equals, X0, V0
+	016 Move TEMP, X0
+	017 And TEMP, TEMP, 1
+	018 Compare TEMP, 1
+	019 JumpIfNotEqual {22}
+	020 Move W0, 1
+	021 Move W0, W31
+	022 Move W8, [X19+4]
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 NotImplemented "Instruction CSET not yet implemented."
+	025 Move X30, [X31+16]
+	026 Move X19, [X31+24]
+	027 Add X31, X31, 32
+	028 Return X0
+
+Method: System.Boolean Equals(System.Object obj)
+
+Disassembly:
+	0x05A8D658 MOV X0, X19
+	0x05A8D65C BLR X8
+	0x05A8D660 STP S0, S1, [X21 + 0x18]
+	0x05A8D664 STR S2, [X21 + 0x20]
+	0x05A8D668 LDP X20, X19, [X31 + 0x40]
+	0x05A8D66C LDP X22, X21, [X31 + 0x30]
+	0x05A8D670 LDP X24, X23, [X31 + 0x20]
+	0x05A8D674 LDP X26, X25, [X31 + 0x10]
+	0x05A8D678 LDR X30, [X31], #0x50
+	0x05A8D67C RET
+	0x05A8D680 LDR X9, [X9 + 0xC8]
+	0x05A8D684 ADD X9, X9, X10, 0x3, LSL
+	0x05A8D688 LDUR X9, [X9 - 0x8]
+	0x05A8D68C CMP X9, X8
+	0x05A8D690 CSEL X22, X0, X31, EQ
+	0x05A8D694 CBNZ X21, 0x5A8D558
+	0x05A8D698 BL 0x259D0A4
+	0x05A8D69C STR X30, [X31 - 0x20]!
+	0x05A8D6A0 STP X20, X19, [X31 + 0x10]
+	0x05A8D6A4 MOV X20, X0
+	0x05A8D6A8 STR X31, [X20 + 0x10]!
+	0x05A8D6AC MOV X19, X0
+	0x05A8D6B0 MOV X0, X20
+	0x05A8D6B4 MOV X1, X31
+	0x05A8D6B8 BL 0x259CDBC
+	0x05A8D6BC STR W31, [X20 + 0x20]
+	0x05A8D6C0 STR X31, [X20 + 0x18]
+	0x05A8D6C4 ADRP X20, 0x992000
+	0x05A8D6C8 LDRB W8, [X20 + 0xA35]
+	0x05A8D6CC CBNZ W8, 0x5A8D6E4
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x9AEA98]
+	006 Move X20, X1
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x5D1EA8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2712], W8
+	016 Compare X20, 0
+	017 JumpIfEqual {22}
+	018 Move X8, [0x5D1EA8]
+	019 Move X9, [X20]
+	020 Move X8, [X8]
+	021 NotImplemented "Instruction CMP not yet implemented."
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move W0, W31
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Return X0
+	028 Move X0, X20
+	029 Call 0x25A0F90
+	030 Move X1, [X0]
+	031 Move X0, X19
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Move X21, [X31+40]
+	036 Call YogaValue.Equals, X0, X1
+	037 Return X0
+
+Method: System.Int32 GetHashCode()
+
+Disassembly:
+	0x05A8D6D0 ADRP X0, 0x528000
+	0x05A8D6D4 LDR X0, [X0 + 0xA68]
+	0x05A8D6D8 BL 0x259CE10
+	0x05A8D6DC MOVZ W8, 0x1
+	0x05A8D6E0 STRB W8, [X20 + 0xA35]
+	0x05A8D6E4 ADRP X8, 0x528000
+	0x05A8D6E8 LDR X8, [X8 + 0xA68]
+	0x05A8D6EC LDR X8, [X8]
+	0x05A8D6F0 LDR X8, [X8 + 0xB8]
+	0x05A8D6F4 LDR D0, [X8]
+	0x05A8D6F8 LDR S1, [X8 + 0x8]
+	0x05A8D6FC STR D0, [X19 + 0x18]
+	0x05A8D700 STR S1, [X19 + 0x20]
+	0x05A8D704 LDP X20, X19, [X31 + 0x10]
+	0x05A8D708 LDR X30, [X31], #0x20
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move S0, [X0]
+	005 Move X19, X0
+	006 Add X0, X31, 12
+	007 Move X1, X31
+	008 Move [X31+12], S0
+	009 Call Single.GetHashCode, X0
+	010 Move W8, [X19+4]
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move W9, 397
+	014 Multiply W9, W0, W9
+	015 Xor W0, W9, W8
+	016 Add X31, X31, 32
+	017 Return X0
+
+Method: UnityEngine.Yoga.YogaValue Auto()
+
+Disassembly:
+	0x05A8D70C RET
+	0x05A8D710 STP D9, D8, [X31 - 0x50]!
+	0x05A8D714 STR X30, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, 0x7FC00000
+	002 NotImplemented "Instruction MOVK not yet implemented."
+	003 Return X0
+
+Method: UnityEngine.Yoga.YogaValue Percent(System.Single value)
+
+Disassembly:
+	0x05A8D718 STP X24, X23, [X31 + 0x20]
+	0x05A8D71C STP X22, X21, [X31 + 0x30]
+	0x05A8D720 STP X20, X19, [X31 + 0x40]
+	0x05A8D724 ADRP X21, 0x9AA000
+	0x05A8D728 ADRP X23, 0x571000
+	0x05A8D72C LDRB W8, [X21 + 0xAC4]
+	0x05A8D730 LDR X23, [X23 + 0xBC0]
+	0x05A8D734 MOV X19, X1
+
+ISIL:
+	001 Move W0, S0
+	002 Move W9, 1
+	003 And W8, W0, 0x7FFFFFFF
+	004 NotImplemented "Instruction MOVK not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 NotImplemented "Instruction BFM not yet implemented."
+	008 Return X0
+
+Method: UnityEngine.Yoga.YogaValue op_Implicit(System.Single pointValue)
+
+Disassembly:
+	0x05A8D738 MOV X20, X0
+	0x05A8D73C TBNZ X8, 0x0, 0x5A8D79C
+	0x05A8D740 ADRP X0, 0x5CE000
+	0x05A8D744 LDR X0, [X0 + 0x100]
+	0x05A8D748 BL 0x259CE10
+	0x05A8D74C ADRP X0, 0x5CE000
+	0x05A8D750 LDR X0, [X0 + 0x130]
+	0x05A8D754 BL 0x259CE10
+
+ISIL:
+	001 Move W0, S0
+	002 Move W9, 1
+	003 And W8, W0, 0x7FFFFFFF
+	004 NotImplemented "Instruction MOVK not yet implemented."
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 NotImplemented "Instruction BFM not yet implemented."
+	008 Return X0
+

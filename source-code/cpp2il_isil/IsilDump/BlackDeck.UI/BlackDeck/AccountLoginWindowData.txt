@@ -1,0 +1,91 @@
+Type: BlackDeck.AccountLoginWindowData
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IAuthProvider> get_Providers()
+
+Disassembly:
+	0x02F02610 LDR X8, [X21]
+	0x02F02614 MOV X0, X21
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<System.Action> get_OnLogin()
+
+Disassembly:
+	0x02F02618 MOV X1, X20
+	0x02F0261C LDP X20, X19, [X31 + 0x50]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Action get_OnCancel()
+
+Disassembly:
+	0x02F02620 LDR X3, [X8 + 0x558]
+	0x02F02624 LDR X2, [X8 + 0x560]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor(System.Collections.Generic.IReadOnlyList`1<BlackDeck.IAuthProvider> providers, System.Collections.Generic.IReadOnlyList`1<System.Action> onLogin, System.Action onCancel)
+
+Disassembly:
+	0x02F02628 LDP X22, X21, [X31 + 0x40]
+	0x02F0262C LDP X24, X23, [X31 + 0x30]
+	0x02F02630 LDP X26, X25, [X31 + 0x20]
+	0x02F02634 LDP X28, X27, [X31 + 0x10]
+	0x02F02638 LDR X30, [X31], #0x60
+	0x02F0263C BR X3
+	0x02F02640 BL 0x259D0A4
+	0x02F02644 STR X30, [X31 - 0x20]!
+	0x02F02648 STP X20, X19, [X31 + 0x10]
+	0x02F0264C ADRP X20, 0x3520000
+	0x02F02650 LDRB W8, [X20 + 0xC99]
+	0x02F02654 MOV X19, X0
+	0x02F02658 TBNZ X8, 0x0, 0x2F02670
+	0x02F0265C ADRP X0, 0x30E4000
+	0x02F02660 LDR X0, [X0 + 0x168]
+	0x02F02664 BL 0x259CE10
+	0x02F02668 MOVZ W8, 0x1
+	0x02F0266C STRB W8, [X20 + 0xC99]
+	0x02F02670 LDR X8, [X19 + 0x118]
+	0x02F02674 CBZ X8, 0x2F026AC
+	0x02F02678 LDRB W8, [X8 + 0x18]
+	0x02F0267C CBZ W8, 0x2F026A0
+	0x02F02680 LDR X8, [X19]
+	0x02F02684 MOV X0, X19
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move X20, X2
+	010 Move X22, X0
+	011 Call WindowData..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+16], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move X0, X22
+	017 Move [X0+24], X20
+	018 Move X1, X20
+	019 Call 0x25A0DBC
+	020 Move [X22+32], X19
+	021 Move X0, X22
+	022 Move X1, X19
+	023 Move X20, [X31+32]
+	024 Move X19, [X31+40]
+	025 Move X22, [X31+16]
+	026 Move X21, [X31+24]
+	027 Move X30, [X31+48]
+	028 Call 0x25A0DBC
+	029 Return 
+

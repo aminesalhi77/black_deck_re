@@ -1,0 +1,144 @@
+Type: AppleAuth.Native.AppleError
+
+Method: System.Int32 get_Code()
+
+Disassembly:
+	0x026A96A4 LDR X21, [X21 + 0x988]
+	0x026A96A8 MOV X19, X0
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.String get_Domain()
+
+Disassembly:
+	0x026A96AC TBNZ X8, 0x0, 0x26A970C
+	0x026A96B0 ADRP X0, 0x390C000
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.String get_LocalizedDescription()
+
+Disassembly:
+	0x026A96B4 LDR X0, [X0 + 0x8B0]
+	0x026A96B8 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.String[] get_LocalizedRecoveryOptions()
+
+Disassembly:
+	0x026A96BC ADRP X0, 0x390D000
+	0x026A96C0 LDR X0, [X0 + 0x970]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.String get_LocalizedRecoverySuggestion()
+
+Disassembly:
+	0x026A96C4 BL 0x259CE10
+	0x026A96C8 ADRP X0, 0x390D000
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.String get_LocalizedFailureReason()
+
+Disassembly:
+	0x026A96CC LDR X0, [X0 + 0x50]
+	0x026A96D0 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void OnBeforeSerialize()
+
+Disassembly:
+	0x026A96D4 ADRP X0, 0x390D000
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnAfterDeserialize()
+
+Disassembly:
+	0x026A96D8 LDR X0, [X0 + 0x988]
+	0x026A96DC BL 0x259CE10
+	0x026A96E0 ADRP X0, 0x390D000
+	0x026A96E4 LDR X0, [X0 + 0x998]
+	0x026A96E8 BL 0x259CE10
+	0x026A96EC ADRP X0, 0x390D000
+	0x026A96F0 LDR X0, [X0 + 0x9A0]
+	0x026A96F4 BL 0x259CE10
+	0x026A96F8 ADRP X0, 0x390D000
+	0x026A96FC LDR X0, [X0 + 0x9A8]
+	0x026A9700 BL 0x259CE10
+	0x026A9704 MOVZ W8, 0x1
+	0x026A9708 STRB W8, [X20 + 0xAC4]
+	0x026A970C LDR X0, [X21]
+	0x026A9710 BL 0x259D098
+	0x026A9714 MOV X1, X31
+	0x026A9718 MOV X20, X0
+	0x026A971C BL 0x5695C28
+	0x026A9720 CBZ X20, 0x26A98E0
+	0x026A9724 ADRP X21, 0x390D000
+	0x026A9728 LDR X21, [X21 + 0x998]
+	0x026A972C MOV X0, X20
+	0x026A9730 MOV X1, X31
+	0x026A9734 BL 0x5695C30
+	0x026A9738 MOV X0, X31
+	0x026A973C BL 0x59A2C64
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3D7AA9F]
+	006 Move X20, [0x39114F8]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x39114F8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2719], W8
+	016 Add X0, X19, 24
+	017 Call SerializationTools.FixSerializationForString, X0
+	018 Add X0, X19, 32
+	019 Call SerializationTools.FixSerializationForString, X0
+	020 Add X0, X19, 48
+	021 Call SerializationTools.FixSerializationForString, X0
+	022 Add X0, X19, 56
+	023 Call SerializationTools.FixSerializationForString, X0
+	024 Move X1, [X20]
+	025 Add X0, X19, 40
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X30, [X31+32]
+	029 Move X21, [X31+40]
+	030 Call 0x377E42C, X0
+	031 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x026A9774 BL 0x59BEFF0
+	0x026A9778 MOV X0, X31
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,152 @@
+Type: UnityEngine.Localization.SmartFormat.FormattingErrorEventArgs
+
+Method: System.Void .ctor(System.String rawText, System.Int32 errorIndex, System.Boolean ignoreError)
+
+Disassembly:
+	0x0582A514 LDR X0, [X8 + 0x8]
+	0x0582A518 CBZ X0, 0x582A570
+	0x0582A51C ADRP X8, 0x823000
+	0x0582A520 LDR X8, [X8 + 0xAC8]
+	0x0582A524 LDR X1, [X8]
+	0x0582A528 BL 0x3C41DF0
+	0x0582A52C CBZ X0, 0x582A570
+	0x0582A530 MOV X1, X23
+	0x0582A534 MOV X2, X31
+	0x0582A538 MOV X3, X22
+	0x0582A53C MOV W4, W21
+	0x0582A540 MOV W5, W20
+	0x0582A544 MOV X6, X31
+	0x0582A548 MOV X24, X0
+	0x0582A54C BL 0x5846AD0
+	0x0582A550 AND W8, W19, 0x1
+	0x0582A554 STRB W8, [X24 + 0x50]
+	0x0582A558 MOV X0, X24
+	0x0582A55C LDP X20, X19, [X31 + 0x30]
+	0x0582A560 LDP X22, X21, [X31 + 0x20]
+	0x0582A564 LDP X24, X23, [X31 + 0x10]
+	0x0582A568 LDP X30, X25, [X31], #0x40
+	0x0582A56C RET
+	0x0582A570 BL 0x259D0A4
+	0x0582A574 STP X30, X23, [X31 - 0x30]!
+	0x0582A578 STP X22, X21, [X31 + 0x10]
+	0x0582A57C STP X20, X19, [X31 + 0x20]
+	0x0582A580 ADRP X23, 0xC07000
+	0x0582A584 ADRP X22, 0x823000
+	0x0582A588 LDRB W8, [X23 + 0x593]
+	0x0582A58C LDR X22, [X22 + 0x948]
+	0x0582A590 MOV W20, W2
+	0x0582A594 MOV X19, X1
+	0x0582A598 MOV X21, X0
+	0x0582A59C TBNZ X8, 0x0, 0x582A5C0
+	0x0582A5A0 ADRP X0, 0x823000
+	0x0582A5A4 LDR X0, [X0 + 0x948]
+
+ISIL:
+	001 Move [X31-64], X30
+	002 Move [X31+16], X24
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move W8, typeof(T)
+	009 Move X24, [0x790F00]
+	010 Move W19, W3
+	011 Move W20, W2
+	012 Move X22, X1
+	013 Move X21, X0
+	014 Move TEMP, X8
+	015 And TEMP, TEMP, 1
+	016 Compare TEMP, 1
+	017 JumpIfEqual {22}
+	018 Move X0, [0x790F00]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X23+1373], W8
+	022 Move X0, [X24]
+	023 Move W8, [X0+224]
+	024 Compare W8, 0
+	025 JumpIfNotEqual {27}
+	026 Call 0x25A0F84
+	027 Move X0, X21
+	028 Move X1, X31
+	029 Call EventArgs..ctor, X0
+	030 Move [X21+16], X22
+	031 Move X0, X21
+	032 Move X1, X22
+	033 Call 0x25A0DBC
+	034 And W8, W19, 1
+	035 Move [X21+8], W20
+	036 Move [X21+12], W8
+	037 Move X20, [X31+48]
+	038 Move X19, [X31+56]
+	039 Move X22, [X31+32]
+	040 Move X21, [X31+40]
+	041 Move X24, [X31+16]
+	042 Move X23, [X31+24]
+	043 Move X30, [X31+64]
+	044 Return 
+
+Method: System.String get_Placeholder()
+
+Disassembly:
+	0x0582A5A8 BL 0x259CE10
+	0x0582A5AC ADRP X0, 0x823000
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_Placeholder(System.String value)
+
+Disassembly:
+	0x0582A5B0 LDR X0, [X0 + 0xAC8]
+	0x0582A5B4 BL 0x259CE10
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_ErrorIndex()
+
+Disassembly:
+	0x0582A5B8 MOVZ W8, 0x1
+	0x0582A5BC STRB W8, [X23 + 0x593]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_ErrorIndex(System.Int32 value)
+
+Disassembly:
+	0x0582A5C0 LDR X0, [X22]
+	0x0582A5C4 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Boolean get_IgnoreError()
+
+Disassembly:
+	0x0582A5C8 CBNZ W8, 0x582A5D4
+	0x0582A5CC BL 0x259CF84
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_IgnoreError(System.Boolean value)
+
+Disassembly:
+	0x0582A5D0 LDR X0, [X22]
+	0x0582A5D4 LDR X8, [X0 + 0xB8]
+	0x0582A5D8 LDR X0, [X8 + 0x8]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+28], W8
+	003 Return 
+

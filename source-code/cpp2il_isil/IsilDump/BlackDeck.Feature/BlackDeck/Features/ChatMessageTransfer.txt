@@ -1,0 +1,43 @@
+Type: BlackDeck.Features.ChatMessageTransfer
+
+Method: BlackDeck.NetworkChatMessageContentTransfer get_ContentTransfer()
+
+Disassembly:
+	0x02B56FC4 BL 0x36D7BF8
+	0x02B56FC8 CBZ X0, 0x2B57014
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor(Nakama.IApiChannelMessage message, BlackDeck.NetworkChatMessage messageInfo, BlackDeck.NetworkChatMessageContentTransfer contentTransfer)
+
+Disassembly:
+	0x02B56FCC CBZ X19, 0x2B57050
+	0x02B56FD0 LDR X8, [X19]
+	0x02B56FD4 MOV X23, X0
+	0x02B56FD8 MOV X0, X19
+	0x02B56FDC MOV X1, X22
+	0x02B56FE0 LDP X9, X2, [X8 + 0x1A8]
+	0x02B56FE4 BLR X9
+	0x02B56FE8 MOV X1, X19
+	0x02B56FEC MOV X2, X23
+	0x02B56FF0 BL 0x2B59790
+	0x02B56FF4 MOV X0, X21
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X3
+	005 Move X20, X0
+	006 Call BaseChatMessage..ctor, X0, X1, X2
+	007 Move [X20+40], X19
+	008 Move X0, X20
+	009 Move X1, X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Call 0x25A0DBC
+	014 Return 
+

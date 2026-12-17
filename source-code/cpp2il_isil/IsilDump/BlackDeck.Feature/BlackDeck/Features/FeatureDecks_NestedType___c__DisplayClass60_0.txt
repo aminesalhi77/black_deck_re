@@ -1,0 +1,66 @@
+Type: BlackDeck.Features.FeatureDecks+<>c__DisplayClass60_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02CFF46C ADD X8, X8, X9, 0x4, LSL
+	0x02CFF470 ADD X0, X8, 0x138
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <IsAnyDeckContains>b__0(System.Collections.Generic.KeyValuePair`2<System.String, BlackDeck.IDataModelDeck> deckPair)
+
+Disassembly:
+	0x02D0645C BL 0x5C702F0
+	0x02D06460 MOVN W8, 0x1
+	0x02D06464 STR W8, [X19]
+	0x02D06468 ADRP X21, 0x3719000
+	0x02D0646C LDRB W8, [X21 + 0xF33]
+	0x02D06470 CBNZ W8, 0x2D06488
+	0x02D06474 ADRP X0, 0x32B6000
+	0x02D06478 LDR X0, [X0 + 0x5F8]
+	0x02D0647C BL 0x259CE10
+	0x02D06480 MOVZ W8, 0x1
+	0x02D06484 STRB W8, [X21 + 0xF33]
+	0x02D06488 LDR X21, [X19 + 0x8]
+	0x02D0648C CBZ X21, 0x2D064D8
+	0x02D06490 ADRP X10, 0x32B6000
+	0x02D06494 LDR X8, [X21]
+	0x02D06498 LDR X10, [X10 + 0x5F8]
+	0x02D0649C LDRH W9, [X8 + 0x12E]
+	0x02D064A0 LDR X1, [X10]
+	0x02D064A4 CBZ X9, 0x2D064C8
+	0x02D064A8 LDR X10, [X8 + 0xB0]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x371FB51]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x32B9AA8]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+2897], W8
+	016 Move X0, [X20+16]
+	017 Compare X0, 0
+	018 JumpIfEqual {27}
+	019 Move X2, [X20+24]
+	020 Move X1, X19
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Move X21, [X31+40]
+	025 Call FeatureDecks.IsDeckContains, X0, X1, X2
+	026 Return X0
+	027 Call 0x25A10A4
+

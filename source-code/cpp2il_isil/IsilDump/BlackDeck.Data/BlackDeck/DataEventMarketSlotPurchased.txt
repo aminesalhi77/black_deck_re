@@ -1,0 +1,33 @@
+Type: BlackDeck.DataEventMarketSlotPurchased
+
+Method: System.Int32 get_SlotId()
+
+Disassembly:
+	0x028C9580 CMP X11, X1
+	0x028C9584 B.EQ 0x28C95A4
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_SlotId(System.Int32 value)
+
+Disassembly:
+	0x028C9588 SUBS X9, X9, 0x1
+	0x028C958C ADD X10, X10, 0x10
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028C9590 B.NE 0x28C957C
+	0x028C9594 MOVZ W2, 0x12
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

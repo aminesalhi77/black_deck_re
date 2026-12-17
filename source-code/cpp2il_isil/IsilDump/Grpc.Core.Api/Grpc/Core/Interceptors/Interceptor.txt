@@ -1,0 +1,169 @@
+Type: Grpc.Core.Interceptors.Interceptor
+
+Method: TResponse BlockingUnaryCall(TRequest request, Grpc.Core.Interceptors.ClientInterceptorContext`2<TRequest, TResponse> context, Grpc.Core.Interceptors.Interceptor+BlockingUnaryCallContinuation`2<TRequest, TResponse> continuation)
+
+Disassembly:
+	0x036D8778 LDP X22, X21, [X31 + 0x10]
+	0x036D877C LDP X30, X23, [X31], #0x30
+	0x036D8780 B 0x36D8AF4
+	0x036D8784 BL 0x259D0A4
+	0x036D8788 STP X30, X23, [X31 - 0x30]!
+	0x036D878C STP X22, X21, [X31 + 0x10]
+	0x036D8790 STP X20, X19, [X31 + 0x20]
+	0x036D8794 LDR X8, [X4 + 0x38]
+	0x036D8798 MOV X21, X4
+	0x036D879C MOV X19, X3
+	0x036D87A0 MOV X20, X2
+	0x036D87A4 MOV X23, X1
+	0x036D87A8 MOV X22, X0
+	0x036D87AC CBNZ X8, 0x36D87CC
+	0x036D87B0 ADRP X0, 0x2925000
+	0x036D87B4 LDR X0, [X0 + 0x6F8]
+	0x036D87B8 BL 0x259CE10
+	0x036D87BC LDR X8, [X21 + 0x38]
+	0x036D87C0 CBNZ X8, 0x36D87CC
+	0x036D87C4 MOV X0, X21
+	0x036D87C8 BL 0x25F4558
+	0x036D87CC CBZ X22, 0x36D8820
+	0x036D87D0 MOV X0, X22
+	0x036D87D4 MOV X1, X23
+	0x036D87D8 MOV X2, X31
+	0x036D87DC BL 0x510E314
+	0x036D87E0 ADRP X8, 0x2925000
+	0x036D87E4 LDR X8, [X8 + 0x6F8]
+	0x036D87E8 LDR X0, [X8]
+	0x036D87EC LDR W8, [X0 + 0xE0]
+	0x036D87F0 CBNZ W8, 0x36D87F8
+	0x036D87F4 BL 0x259CF84
+	0x036D87F8 LDR X8, [X21 + 0x38]
+
+ISIL:
+	001 Subtract X31, X31, 208
+	002 Move [X31+160], X30
+	003 Move [X31+176], X22
+	004 Move [X31+184], X21
+	005 Move [X31+192], X20
+	006 Move [X31+200], X19
+	007 Move X8, [X4+56]
+	008 Move X20, X3
+	009 Move X21, X2
+	010 Move X19, X1
+	011 Compare X8, 0
+	012 JumpIfNotEqual {15}
+	013 Move X0, X4
+	014 Call 0x25F8558
+	015 Add X0, X31, 0
+	016 Move W2, 80
+	017 Move X1, X21
+	018 Call 0x5C74370
+	019 Compare X20, 0
+	020 JumpIfEqual {39}
+	021 Move X22, [X20+24]
+	022 Move X21, [X20+64]
+	023 Add X0, X31, 80
+	024 Add X1, X31, 0
+	025 Move W2, 80
+	026 Call 0x5C74370
+	027 Move X3, [X20+40]
+	028 Add X2, X31, 80
+	029 Move X0, X21
+	030 Move X1, X19
+	031 NotImplemented "Instruction BLR not yet implemented."
+	032 Move X20, [X31+192]
+	033 Move X19, [X31+200]
+	034 Move X22, [X31+176]
+	035 Move X21, [X31+184]
+	036 Move X30, [X31+160]
+	037 Add X31, X31, 208
+	038 Return X0
+	039 Call 0x25A10A4
+
+Method: Grpc.Core.AsyncUnaryCall`1<TResponse> AsyncUnaryCall(TRequest request, Grpc.Core.Interceptors.ClientInterceptorContext`2<TRequest, TResponse> context, Grpc.Core.Interceptors.Interceptor+AsyncUnaryCallContinuation`2<TRequest, TResponse> continuation)
+
+Disassembly:
+	0x036D86F4 STP X22, X21, [X31 + 0x10]
+	0x036D86F8 STP X20, X19, [X31 + 0x20]
+	0x036D86FC LDR X8, [X4 + 0x38]
+	0x036D8700 MOV X21, X4
+	0x036D8704 MOV X19, X3
+	0x036D8708 MOV X20, X2
+	0x036D870C MOV X23, X1
+	0x036D8710 MOV X22, X0
+	0x036D8714 CBNZ X8, 0x36D8734
+	0x036D8718 ADRP X0, 0x2925000
+	0x036D871C LDR X0, [X0 + 0x6F8]
+	0x036D8720 BL 0x259CE10
+	0x036D8724 LDR X8, [X21 + 0x38]
+	0x036D8728 CBNZ X8, 0x36D8734
+	0x036D872C MOV X0, X21
+	0x036D8730 BL 0x25F4558
+	0x036D8734 CBZ X22, 0x36D8784
+	0x036D8738 MOV X0, X22
+	0x036D873C MOV X1, X23
+	0x036D8740 MOV X2, X31
+	0x036D8744 BL 0x510E314
+	0x036D8748 ADRP X8, 0x2925000
+	0x036D874C LDR X8, [X8 + 0x6F8]
+	0x036D8750 LDR X0, [X8]
+	0x036D8754 LDR W8, [X0 + 0xE0]
+	0x036D8758 CBNZ W8, 0x36D8760
+	0x036D875C BL 0x259CF84
+	0x036D8760 LDR X8, [X21 + 0x38]
+	0x036D8764 MOV X0, X22
+	0x036D8768 MOV X1, X20
+	0x036D876C MOV X2, X19
+	0x036D8770 LDR X3, [X8 + 0x8]
+	0x036D8774 LDP X20, X19, [X31 + 0x20]
+
+ISIL:
+	001 Subtract X31, X31, 208
+	002 Move [X31+160], X30
+	003 Move [X31+176], X22
+	004 Move [X31+184], X21
+	005 Move [X31+192], X20
+	006 Move [X31+200], X19
+	007 Move X8, [X4+56]
+	008 Move X20, X3
+	009 Move X21, X2
+	010 Move X19, X1
+	011 Compare X8, 0
+	012 JumpIfNotEqual {15}
+	013 Move X0, X4
+	014 Call 0x25F8558
+	015 Add X0, X31, 0
+	016 Move W2, 80
+	017 Move X1, X21
+	018 Call 0x5C74370
+	019 Compare X20, 0
+	020 JumpIfEqual {39}
+	021 Move X22, [X20+24]
+	022 Move X21, [X20+64]
+	023 Add X0, X31, 80
+	024 Add X1, X31, 0
+	025 Move W2, 80
+	026 Call 0x5C74370
+	027 Move X3, [X20+40]
+	028 Add X2, X31, 80
+	029 Move X0, X21
+	030 Move X1, X19
+	031 NotImplemented "Instruction BLR not yet implemented."
+	032 Move X20, [X31+192]
+	033 Move X19, [X31+200]
+	034 Move X22, [X31+176]
+	035 Move X21, [X31+184]
+	036 Move X30, [X31+160]
+	037 Add X31, X31, 208
+	038 Return X0
+	039 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04BD98BC B 0x4BD98CC
+	0x04BD98C0 LDRSW X9, [X10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

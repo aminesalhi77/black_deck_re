@@ -1,0 +1,146 @@
+Type: Nakama.PartyMatchmakerAdd
+
+Method: System.String get_PartyId()
+
+Disassembly:
+	0x04EC28CC ADD X1, X31, 0x6C
+	0x04EC28D0 MOV X0, X21
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_PartyId(System.String value)
+
+Disassembly:
+	0x04EC28D4 MOV X2, X31
+	0x04EC28D8 BL 0x4E80EFC
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Int32 get_MaxCount()
+
+Disassembly:
+	0x04EC28DC LDR X0, [X20 + 0xC8]
+	0x04EC28E0 CBZ X0, 0x4EC29FC
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_MaxCount(System.Int32 value)
+
+Disassembly:
+	0x04EC28E4 ADRP X8, 0x1156000
+	0x04EC28E8 LDR X8, [X8 + 0x540]
+
+ISIL:
+	001 Move [X0+24], W1
+	002 Return 
+
+Method: System.Int32 get_MinCount()
+
+Disassembly:
+	0x04EC28EC LDR X1, [X8]
+	0x04EC28F0 ADD X8, X31, 0x8
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Void set_MinCount(System.Int32 value)
+
+Disassembly:
+	0x04EC28F4 BL 0x46735B8
+	0x04EC28F8 LDUR V0, [X31 + 0x8]
+
+ISIL:
+	001 Move [X0+28], W1
+	002 Return 
+
+Method: System.String get_Query()
+
+Disassembly:
+	0x04EC28FC LDUR V1, [X31 + 0x18]
+	0x04EC2900 LDR X8, [X31 + 0x28]
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_Query(System.String value)
+
+Disassembly:
+	0x04EC2904 ADRP X22, 0x1156000
+	0x04EC2908 LDR X22, [X22 + 0x550]
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.Dictionary`2<System.String, System.String> get_StringProperties()
+
+Disassembly:
+	0x04EC290C STP V0, V1, [X31 + 0x30]
+	0x04EC2910 STR X8, [X31 + 0x50]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_StringProperties(System.Collections.Generic.Dictionary`2<System.String, System.String> value)
+
+Disassembly:
+	0x04EC2914 ADRP X23, 0x1156000
+	0x04EC2918 LDR X23, [X23 + 0x568]
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.Dictionary`2<System.String, System.Double> get_NumericProperties()
+
+Disassembly:
+	0x04EC291C LDR X1, [X22]
+	0x04EC2920 ADD X0, X31, 0x30
+
+ISIL:
+	001 Move X0, [X0+48]
+	002 Return X0
+
+Method: System.Void set_NumericProperties(System.Collections.Generic.Dictionary`2<System.String, System.Double> value)
+
+Disassembly:
+	0x04EC2924 BL 0x481D050
+	0x04EC2928 TBZ X0, 0x0, 0x4EC2940
+
+ISIL:
+	001 Move [X0+48], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Nullable`1<System.Int32> get_CountMultiple()
+
+Disassembly:
+	0x04EC292C LDR X0, [X31 + 0x48]
+	0x04EC2930 CBZ X0, 0x4EC29EC
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Void set_CountMultiple(System.Nullable`1<System.Int32> value)
+
+Disassembly:
+	0x04EC2934 LDR X1, [X23]
+	0x04EC2938 BL 0x3E0C718
+
+ISIL:
+	001 Move [X0+56], X1
+	002 Return 
+

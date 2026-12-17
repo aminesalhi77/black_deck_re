@@ -1,0 +1,53 @@
+Type: Cysharp.Threading.Tasks.SwitchToMainThreadAwaitable
+
+Method: System.Void .ctor(Cysharp.Threading.Tasks.PlayerLoopTiming playerLoopTiming, System.Threading.CancellationToken cancellationToken)
+
+Disassembly:
+	0x057D48F0 MOVZ W8, 0x1
+	0x057D48F4 STRB W8, [X19 + 0x18]
+	0x057D48F8 ADRP X8, 0x7E2000
+	0x057D48FC LDR X8, [X8 + 0xFD8]
+
+ISIL:
+	001 Move [X0], W1
+	002 Move [X0+8], X2
+	003 Move X1, X31
+	004 Call 0x25A0DBC
+	005 Return 
+
+Method: Cysharp.Threading.Tasks.SwitchToMainThreadAwaitable+Awaiter GetAwaiter()
+
+Disassembly:
+	0x057DAD20 ADD X5, X31, 0x4
+	0x057DAD24 MOV X0, X21
+	0x057DAD28 MOV W1, W19
+	0x057DAD2C MOV X2, X20
+	0x057DAD30 MOV X3, X23
+	0x057DAD34 BL 0x57DAD78
+	0x057DAD38 LDRH W19, [X31 + 0x4]
+	0x057DAD3C MOV X1, X0
+	0x057DAD40 ADD X0, X31, 0x10
+	0x057DAD44 STP X1, X31, [X31 + 0x10]
+	0x057DAD48 BL 0x259CDBC
+	0x057DAD4C STRH W19, [X31 + 0x18]
+	0x057DAD50 LDP X0, X1, [X31 + 0x10]
+	0x057DAD54 LDP X20, X19, [X31 + 0x40]
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move W8, [X0]
+	003 Move X9, [X0+8]
+	004 Add X10, X31, 0
+	005 Add X0, X10, 8
+	006 Move X1, X31
+	007 Move [X31], X31
+	008 Move [X31], W8
+	009 Move [X31+8], X9
+	010 Move [X31+16], X30
+	011 Call 0x25A0DBC
+	012 Move X0, [X31]
+	013 Move X1, [X31+8]
+	014 Move X30, [X31+16]
+	015 Add X31, X31, 32
+	016 Return X0
+

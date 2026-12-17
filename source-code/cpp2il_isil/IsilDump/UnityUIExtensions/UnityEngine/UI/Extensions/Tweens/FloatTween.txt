@@ -1,0 +1,384 @@
+Type: UnityEngine.UI.Extensions.Tweens.FloatTween
+
+Method: System.Single get_startFloat()
+
+Disassembly:
+	0x05C6BEA8 LDR X20, [X20 + 0xF10]
+	0x05C6BEAC TBNZ X8, 0x0, 0x5C6BEC4
+
+ISIL:
+	001 Move S0, [X0]
+	002 Return V0
+
+Method: System.Void set_startFloat(System.Single value)
+
+Disassembly:
+	0x05C6BEB0 ADRP X0, 0x3FA000
+	0x05C6BEB4 LDR X0, [X0 + 0xF10]
+
+ISIL:
+	001 Move [X0], S0
+	002 Return 
+
+Method: System.Single get_targetFloat()
+
+Disassembly:
+	0x05C6BEB8 BL 0x259CE10
+	0x05C6BEBC MOVZ W8, 0x1
+
+ISIL:
+	001 Move S0, [X0+4]
+	002 Return V0
+
+Method: System.Void set_targetFloat(System.Single value)
+
+Disassembly:
+	0x05C6BEC0 STRB W8, [X19 + 0x28C]
+	0x05C6BEC4 LDR X0, [X20]
+
+ISIL:
+	001 Move [X0+4], S0
+	002 Return 
+
+Method: System.Single get_duration()
+
+Disassembly:
+	0x05C6BEC8 BL 0x259D098
+	0x05C6BECC MOV X1, X31
+
+ISIL:
+	001 Move S0, [X0+8]
+	002 Return V0
+
+Method: System.Void set_duration(System.Single value)
+
+Disassembly:
+	0x05C6BED0 MOV X19, X0
+	0x05C6BED4 BL 0x4E560C0
+
+ISIL:
+	001 Move [X0+8], S0
+	002 Return 
+
+Method: System.Boolean get_ignoreTimeScale()
+
+Disassembly:
+	0x05C6BED8 LDR X8, [X20]
+	0x05C6BEDC MOV X1, X19
+
+ISIL:
+	001 Move W0, [X0+12]
+	002 Return X0
+
+Method: System.Void set_ignoreTimeScale(System.Boolean value)
+
+Disassembly:
+	0x05C6BEE0 LDR X8, [X8 + 0xB8]
+	0x05C6BEE4 STR X19, [X8]
+	0x05C6BEE8 LDR X8, [X20]
+
+ISIL:
+	001 And W8, W1, 1
+	002 Move [X0+12], W8
+	003 Return 
+
+Method: System.Void TweenValue(System.Single floatPercentage)
+
+Disassembly:
+	0x05C6BEEC LDP X20, X19, [X31 + 0x10]
+	0x05C6BEF0 LDR X0, [X8 + 0xB8]
+	0x05C6BEF4 LDR X30, [X31], #0x20
+	0x05C6BEF8 B 0x259CDBC
+	0x05C6BEFC MOV X1, X31
+	0x05C6BF00 B 0x4E560C0
+	0x05C6BF04 SUB X31, X31, 0x50
+	0x05C6BF08 STP X30, X25, [X31 + 0x10]
+	0x05C6BF0C STP X24, X23, [X31 + 0x20]
+	0x05C6BF10 STP X22, X21, [X31 + 0x30]
+	0x05C6BF14 STP X20, X19, [X31 + 0x40]
+	0x05C6BF18 ADRP X25, 0x7CE000
+	0x05C6BF1C LDRB W8, [X25 + 0x28D]
+	0x05C6BF20 MOV X20, X6
+	0x05C6BF24 MOV X22, X5
+	0x05C6BF28 MOV X19, X4
+	0x05C6BF2C MOV X21, X3
+	0x05C6BF30 MOV X23, X2
+	0x05C6BF34 MOV W24, W1
+	0x05C6BF38 STRB W1, [X31 + 0xC]
+	0x05C6BF3C TBNZ X8, 0x0, 0x5C6BF54
+	0x05C6BF40 ADRP X0, 0x393000
+	0x05C6BF44 LDR X0, [X0 + 0x330]
+	0x05C6BF48 BL 0x259CE10
+	0x05C6BF4C MOVZ W8, 0x1
+	0x05C6BF50 STRB W8, [X25 + 0x28D]
+	0x05C6BF54 CBZ W20, 0x5C6BF98
+	0x05C6BF58 ADD X0, X31, 0xC
+	0x05C6BF5C MOV X1, X23
+	0x05C6BF60 MOV X2, X21
+	0x05C6BF64 MOV X3, X19
+	0x05C6BF68 MOV X4, X22
+	0x05C6BF6C MOV X5, X20
+	0x05C6BF70 MOV X6, X31
+	0x05C6BF74 MOV X7, X31
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x7D2276]
+	006 Move V8, V0
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3EDF98]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+630], W8
+	016 Move X0, [X19+16]
+	017 Compare X0, 0
+	018 JumpIfEqual {37}
+	019 Move X8, [0x3EDF98]
+	020 Move S0, [X19]
+	021 Move S1, [X19+4]
+	022 Move S2, 1
+	023 NotImplemented "Instruction FCMP not yet implemented."
+	024 Move S3, W31
+	025 NotImplemented "Instruction FMIN not yet implemented."
+	026 Move X1, [X8]
+	027 Move X20, [X31+16]
+	028 Move X19, [X31+24]
+	029 Move X30, [X31+8]
+	030 Subtract S1, S1, S0
+	031 NotImplemented "Instruction FCSEL not yet implemented."
+	032 Multiply S1, S2, S1
+	033 Add S0, S0, S1
+	034 Move V8, [X31+32]
+	035 Call UnityEvent`1<Single>.Invoke, X0, V0
+	036 Return 
+	037 Move X20, [X31+16]
+	038 Move X19, [X31+24]
+	039 Move X30, [X31+8]
+	040 Move V8, [X31+32]
+	041 Return 
+
+Method: System.Void AddOnChangedCallback(UnityEngine.Events.UnityAction`1<System.Single> callback)
+
+Disassembly:
+	0x05C6BF88 LDP X30, X25, [X31 + 0x10]
+	0x05C6BF8C AND W0, W0, 0x1
+	0x05C6BF90 ADD X31, X31, 0x50
+	0x05C6BF94 RET
+	0x05C6BF98 SXTB X3, W24
+	0x05C6BF9C MOV X0, X23
+	0x05C6BFA0 MOV X1, X21
+	0x05C6BFA4 MOV X2, X19
+	0x05C6BFA8 LDP X20, X19, [X31 + 0x40]
+	0x05C6BFAC LDP X22, X21, [X31 + 0x30]
+	0x05C6BFB0 LDP X24, X23, [X31 + 0x20]
+	0x05C6BFB4 LDP X30, X25, [X31 + 0x10]
+	0x05C6BFB8 ADD X31, X31, 0x50
+	0x05C6BFBC B 0x5C682EC
+	0x05C6BFC0 SUB X31, X31, 0x50
+	0x05C6BFC4 STP X30, X25, [X31 + 0x10]
+	0x05C6BFC8 STP X24, X23, [X31 + 0x20]
+	0x05C6BFCC STP X22, X21, [X31 + 0x30]
+	0x05C6BFD0 STP X20, X19, [X31 + 0x40]
+	0x05C6BFD4 ADRP X25, 0x7CE000
+	0x05C6BFD8 LDRB W8, [X25 + 0x28E]
+	0x05C6BFDC MOV X20, X6
+	0x05C6BFE0 MOV X22, X5
+	0x05C6BFE4 MOV X19, X4
+	0x05C6BFE8 MOV X21, X3
+	0x05C6BFEC MOV X23, X2
+	0x05C6BFF0 MOV W24, W1
+	0x05C6BFF4 STRH W1, [X31 + 0xC]
+	0x05C6BFF8 TBNZ X8, 0x0, 0x5C6C010
+	0x05C6BFFC ADRP X0, 0x393000
+	0x05C6C000 LDR X0, [X0 + 0x330]
+	0x05C6C004 BL 0x259CE10
+	0x05C6C008 MOVZ W8, 0x1
+	0x05C6C00C STRB W8, [X25 + 0x28E]
+	0x05C6C010 CBZ W20, 0x5C6C054
+	0x05C6C014 ADD X0, X31, 0xC
+	0x05C6C018 MOV X1, X23
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x7D2277]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x3FED60]
+	013 Call 0x25A0E10
+	014 Move X0, [0x38CBF8]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X21+631], W8
+	018 Add X20, X20, 16
+	019 Move X0, [X20]
+	020 Compare X0, 0
+	021 Invalid "Jump target not found in method."
+	022 Move X8, [0x3FED60]
+	023 Move X0, [X8]
+	024 Call 0x25A1098
+	025 Move X21, X0
+	026 Call FloatTweenCallback..ctor, X0
+	027 Move X0, X20
+	028 Move X1, X21
+	029 Move [X20], X21
+	030 Call 0x25A0DBC
+	031 Move X0, [X20]
+	032 Compare X0, 0
+	033 JumpIfEqual {43}
+	034 Move X8, [0x38CBF8]
+	035 Move X1, X19
+	036 Move X20, [X31+16]
+	037 Move X19, [X31+24]
+	038 Move X2, [X8]
+	039 Move X30, [X31+32]
+	040 Move X21, [X31+40]
+	041 Call UnityEvent`1<Single>.AddListener, X0, X1
+	042 Return 
+	043 Call 0x25A10A4
+
+Method: System.Void AddOnFinishCallback(UnityEngine.Events.UnityAction callback)
+
+Disassembly:
+	0x05C6C064 LDP X20, X19, [X31 + 0x40]
+	0x05C6C068 LDP X22, X21, [X31 + 0x30]
+	0x05C6C06C LDP X24, X23, [X31 + 0x20]
+	0x05C6C070 LDP X30, X25, [X31 + 0x10]
+	0x05C6C074 ADD X31, X31, 0x50
+	0x05C6C078 B 0x5C682EC
+	0x05C6C07C SUB X31, X31, 0x50
+	0x05C6C080 STP X30, X25, [X31 + 0x10]
+	0x05C6C084 STP X24, X23, [X31 + 0x20]
+	0x05C6C088 STP X22, X21, [X31 + 0x30]
+	0x05C6C08C STP X20, X19, [X31 + 0x40]
+	0x05C6C090 ADRP X25, 0x7CD000
+	0x05C6C094 LDRB W8, [X25 + 0x28F]
+	0x05C6C098 MOV X20, X6
+	0x05C6C09C MOV X22, X5
+	0x05C6C0A0 MOV X19, X4
+	0x05C6C0A4 MOV X21, X3
+	0x05C6C0A8 MOV X23, X2
+	0x05C6C0AC MOV W24, W1
+	0x05C6C0B0 STR W1, [X31 + 0xC]
+	0x05C6C0B4 TBNZ X8, 0x0, 0x5C6C0CC
+	0x05C6C0B8 ADRP X0, 0x392000
+	0x05C6C0BC LDR X0, [X0 + 0x330]
+	0x05C6C0C0 BL 0x259CE10
+	0x05C6C0C4 MOVZ W8, 0x1
+	0x05C6C0C8 STRB W8, [X25 + 0x28F]
+	0x05C6C0CC CBZ W20, 0x5C6C110
+	0x05C6C0D0 ADD X0, X31, 0xC
+	0x05C6C0D4 MOV X1, X23
+	0x05C6C0D8 MOV X2, X21
+	0x05C6C0DC MOV X3, X19
+	0x05C6C0E0 MOV X4, X22
+	0x05C6C0E4 MOV X5, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x7D1278]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x3FDD68]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+632], W8
+	016 Add X20, X20, 24
+	017 Move X0, [X20]
+	018 Compare X0, 0
+	019 JumpIfNotEqual {33}
+	020 Move X8, [0x3FDD68]
+	021 Move X0, [X8]
+	022 Call 0x25A1098
+	023 Move X1, X31
+	024 Move X21, X0
+	025 Call UnityEvent..ctor, X0
+	026 Move X0, X20
+	027 Move X1, X21
+	028 Move [X20], X21
+	029 Call 0x25A0DBC
+	030 Move X0, [X20]
+	031 Compare X0, 0
+	032 JumpIfEqual {41}
+	033 Move X1, X19
+	034 Move X20, [X31+16]
+	035 Move X19, [X31+24]
+	036 Move X2, X31
+	037 Move X30, [X31+32]
+	038 Move X21, [X31+40]
+	039 Call UnityEvent.AddListener, X0, X1
+	040 Return 
+	041 Call 0x25A10A4
+
+Method: System.Boolean GetIgnoreTimescale()
+
+Disassembly:
+	0x05C6C0F0 BL 0x4E0F3CC
+	0x05C6C0F4 LDP X20, X19, [X31 + 0x40]
+
+ISIL:
+	001 Move W0, [X0+12]
+	002 Return X0
+
+Method: System.Single GetDuration()
+
+Disassembly:
+	0x05C6C0F8 LDP X22, X21, [X31 + 0x30]
+	0x05C6C0FC LDP X24, X23, [X31 + 0x20]
+
+ISIL:
+	001 Move S0, [X0+8]
+	002 Return V0
+
+Method: System.Boolean ValidTarget()
+
+Disassembly:
+	0x05C6BF78 BL 0x4E237E0
+	0x05C6BF7C LDP X20, X19, [X31 + 0x40]
+	0x05C6BF80 LDP X22, X21, [X31 + 0x30]
+	0x05C6BF84 LDP X24, X23, [X31 + 0x20]
+
+ISIL:
+	001 Move X8, [X0+16]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: System.Void Finished()
+
+Disassembly:
+	0x05C6C100 LDP X30, X25, [X31 + 0x10]
+	0x05C6C104 AND W0, W0, 0x1
+	0x05C6C108 ADD X31, X31, 0x50
+	0x05C6C10C RET
+	0x05C6C110 SXTW X3, W24
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Compare X0, 0
+	003 JumpIfEqual {7}
+	004 Move X1, X31
+	005 Call UnityEvent.Invoke, X0
+	006 Return 
+	007 Return 
+

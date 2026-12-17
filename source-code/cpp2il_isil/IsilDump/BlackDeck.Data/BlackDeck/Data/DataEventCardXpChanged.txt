@@ -1,0 +1,426 @@
+Type: BlackDeck.Data.DataEventCardXpChanged
+
+Method: BlackDeck.DataEventCardXpPlace get_DataEventPlace()
+
+Disassembly:
+	0x029E3A10 LDR X3, [X8 + 0x3B0]
+	0x029E3A14 MOV X1, X2
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.String get_CardId()
+
+Disassembly:
+	0x029E3A18 MOV X2, X4
+	0x029E3A1C BLR X9
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_GainedCardExp()
+
+Disassembly:
+	0x029E3A20 LDR W8, [X20 + 0x48]
+	0x029E3A24 LDUR V0, [X20 + 0x38]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.String get_Source()
+
+Disassembly:
+	0x029E3A28 ADD X0, X31, 0x0
+	0x029E3A2C MOV X1, X31
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Boolean get_IsBattleWin()
+
+Disassembly:
+	0x029E3A30 STR W8, [X31 + 0x10]
+	0x029E3A34 STR V0, [X31]
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.ConfigEnums+ResourceType, System.ValueTuple`2<System.Int32, System.Int32>> get_ResourceSpendDict()
+
+Disassembly:
+	0x029E3A38 BL 0x2691EBC
+	0x029E3A3C LDR X8, [X19]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<BlackDeck.IDeckCard, System.Int32> get_CardSpendDict()
+
+Disassembly:
+	0x029E3A40 MOV W1, W0
+	0x029E3A44 MOV X0, X19
+
+ISIL:
+	001 Move X0, [X0+64]
+	002 Return X0
+
+Method: System.Int32 get_SparringPitSlotIndex()
+
+Disassembly:
+	0x029E3A48 LDR X9, [X8 + 0x2E8]
+	0x029E3A4C LDR X2, [X8 + 0x2F0]
+
+ISIL:
+	001 Move W0, [X0+72]
+	002 Return X0
+
+Method: System.Int32 get_SparringPitSlotLevel()
+
+Disassembly:
+	0x029E3A50 BLR X9
+	0x029E3A54 LDR X8, [X19]
+
+ISIL:
+	001 Move W0, [X0+76]
+	002 Return X0
+
+Method: System.Boolean get_IsSparringPitLevelUp()
+
+Disassembly:
+	0x029E3A58 MOV X0, X19
+	0x029E3A5C LDP X9, X1, [X8 + 0x1E8]
+
+ISIL:
+	001 Move W0, [X0+80]
+	002 Return X0
+
+Method: System.Int32 get_SparringPitTimeLevelUp()
+
+Disassembly:
+	0x029E3A60 BLR X9
+	0x029E3A64 LDP X20, X19, [X31 + 0x60]
+
+ISIL:
+	001 Move W0, [X0+84]
+	002 Return X0
+
+Method: System.Int32 get_TimeFromPrevious()
+
+Disassembly:
+	0x029E3A68 LDP X30, X21, [X31 + 0x50]
+	0x029E3A6C ADD X31, X31, 0x70
+
+ISIL:
+	001 Move W0, [X0+88]
+	002 Return X0
+
+Method: System.Void .ctor(System.String cardId, System.Int32 gainedCardExp, BlackDeck.DataEventCardXpPlace place)
+
+Disassembly:
+	0x029E3A70 RET
+	0x029E3A74 BL 0x259D0A4
+	0x029E3A78 SUB X31, X31, 0x70
+	0x029E3A7C STP X30, X23, [X31 + 0x40]
+	0x029E3A80 STP X22, X21, [X31 + 0x50]
+	0x029E3A84 STP X20, X19, [X31 + 0x60]
+	0x029E3A88 MRS X22, 0xC000
+	0x029E3A8C LDR X8, [X22 + 0x28]
+	0x029E3A90 ADRP X20, 0x3A3D000
+	0x029E3A94 MOV X19, X1
+	0x029E3A98 STR X8, [X31 + 0x38]
+	0x029E3A9C LDRB W8, [X20 + 0xC06]
+	0x029E3AA0 TBNZ X8, 0x0, 0x29E3AF4
+	0x029E3AA4 ADRP X0, 0x35E4000
+	0x029E3AA8 LDR X0, [X0 + 0x8A8]
+	0x029E3AAC BL 0x259CE10
+	0x029E3AB0 ADRP X0, 0x35D2000
+	0x029E3AB4 LDR X0, [X0 + 0x9E8]
+	0x029E3AB8 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move W19, W3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+24], X21
+	013 Move X0, X22
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+8], W20
+	017 Move [X22-8], W19
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Return 
+
+Method: System.Void .ctor(System.String cardId, System.String source, System.Int32 gainedCardExp, System.Boolean isBattleWin)
+
+Disassembly:
+	0x029E3ABC ADRP X0, 0x35E1000
+	0x029E3AC0 LDR X0, [X0 + 0xB78]
+	0x029E3AC4 BL 0x259CE10
+	0x029E3AC8 ADRP X0, 0x35D7000
+	0x029E3ACC LDR X0, [X0 + 0x860]
+	0x029E3AD0 BL 0x259CE10
+	0x029E3AD4 ADRP X0, 0x35D8000
+	0x029E3AD8 LDR X0, [X0 + 0xC28]
+	0x029E3ADC BL 0x259CE10
+	0x029E3AE0 ADRP X0, 0x35E1000
+	0x029E3AE4 LDR X0, [X0 + 0xB88]
+	0x029E3AE8 BL 0x259CE10
+	0x029E3AEC MOVZ W8, 0x1
+	0x029E3AF0 STRB W8, [X20 + 0xC06]
+	0x029E3AF4 STP X31, X31, [X31 + 0x20]
+	0x029E3AF8 STR X31, [X31 + 0x30]
+	0x029E3AFC STR X31, [X31]
+	0x029E3B00 CBZ X19, 0x29E3C14
+	0x029E3B04 LDR X8, [X19]
+	0x029E3B08 MOV X0, X19
+	0x029E3B0C LDR X9, [X8 + 0x238]
+	0x029E3B10 LDR X1, [X8 + 0x240]
+	0x029E3B14 ADD X8, X31, 0x8
+	0x029E3B18 BLR X9
+	0x029E3B1C LDUR V0, [X31 + 0x8]
+	0x029E3B20 LDR X8, [X31 + 0x18]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31-40], X23
+	003 Move [X31+16], X22
+	004 Move [X31+24], X21
+	005 Move [X31+32], X20
+	006 Move [X31+40], X19
+	007 Move X21, X1
+	008 Move X1, X31
+	009 Move W19, W3
+	010 Move X20, X2
+	011 Move X22, X0
+	012 And W23, W4, 1
+	013 Call Object..ctor, X0
+	014 Move X0, X22
+	015 Move [X0+24], X21
+	016 Move X1, X21
+	017 Call 0x25A0DBC
+	018 Move [X22+40], X20
+	019 Move W8, 1
+	020 Move X0, X22
+	021 Move X1, X20
+	022 Move [X22-8], W19
+	023 Move [X22-24], W8
+	024 Call 0x25A0DBC
+	025 Move [X22+8], W23
+	026 Move X20, [X31+32]
+	027 Move X19, [X31+40]
+	028 Move X22, [X31+16]
+	029 Move X21, [X31+24]
+	030 Move X30, [X31+48]
+	031 Move X23, [X31+56]
+	032 Return 
+
+Method: System.Void .ctor(System.String cardId, System.Int32 gainedCardExp, System.Collections.Generic.Dictionary`2<BlackDeck.ConfigEnums+ResourceType, System.ValueTuple`2<System.Int32, System.Int32>> resourceSpendDict)
+
+Disassembly:
+	0x029E3B24 MOV X0, X19
+	0x029E3B28 STR V0, [X31 + 0x2]
+	0x029E3B2C STR X8, [X31 + 0x30]
+	0x029E3B30 LDR X8, [X19]
+	0x029E3B34 LDP X9, X1, [X8 + 0x1E8]
+	0x029E3B38 BLR X9
+	0x029E3B3C STR X0, [X31]
+	0x029E3B40 LDR X8, [X19]
+	0x029E3B44 MOV X20, X0
+	0x029E3B48 MOV X0, X19
+	0x029E3B4C LDP X9, X1, [X8 + 0x1D8]
+	0x029E3B50 BLR X9
+	0x029E3B54 LDRB W8, [X31 + 0x20]
+	0x029E3B58 CBZ W8, 0x29E3C18
+	0x029E3B5C ANDS W31, W20, 0xFF
+	0x029E3B60 B.EQ 0x29E3C18
+	0x029E3B64 ADRP X8, 0x35E1000
+	0x029E3B68 LDR X8, [X8 + 0xB88]
+	0x029E3B6C ADRP X20, 0x35D2000
+	0x029E3B70 ADRP X23, 0x35D8000
+	0x029E3B74 ADRP X21, 0x35E4000
+	0x029E3B78 LDR X1, [X8]
+	0x029E3B7C LDR X20, [X20 + 0x9E8]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+24], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+56], X19
+	017 Move W8, 2
+	018 Move [X22-24], W20
+	019 Move [X22-40], W8
+	020 Move X0, X22
+	021 Move X1, X19
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X22, [X31+16]
+	025 Move X21, [X31+24]
+	026 Move X30, [X31+48]
+	027 Call 0x25A0DBC
+	028 Return 
+
+Method: System.Void .ctor(System.String cardId, System.Int32 gainedCardExp, System.Collections.Generic.Dictionary`2<BlackDeck.IDeckCard, System.Int32> cardSpendDict)
+
+Disassembly:
+	0x029E3B80 LDR X23, [X23 + 0xC28]
+	0x029E3B84 LDR X21, [X21 + 0x8A8]
+	0x029E3B88 ADD X0, X31, 0x20
+	0x029E3B8C BL 0x3BE2FB0
+	0x029E3B90 MOV X19, X0
+	0x029E3B94 LDR X0, [X20]
+	0x029E3B98 MOV X20, X1
+	0x029E3B9C LDR W8, [X0 + 0xE0]
+	0x029E3BA0 CBNZ W8, 0x29E3BA8
+	0x029E3BA4 BL 0x259CF84
+	0x029E3BA8 MOV X0, X19
+	0x029E3BAC MOV X1, X20
+	0x029E3BB0 MOV X2, X31
+	0x029E3BB4 BL 0x4E73958
+	0x029E3BB8 LDR X1, [X23]
+	0x029E3BBC MOV X20, X0
+	0x029E3BC0 ADD X0, X31, 0x0
+	0x029E3BC4 BL 0x3BE5AD4
+	0x029E3BC8 LDR X8, [X21]
+	0x029E3BCC MOV W21, W0
+	0x029E3BD0 MOV X0, X8
+	0x029E3BD4 BL 0x259D098
+	0x029E3BD8 MOV X1, X20
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X21, X1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move X0, X22
+	013 Move [X0+24], X21
+	014 Move X1, X21
+	015 Call 0x25A0DBC
+	016 Move [X22+64], X19
+	017 Move W8, 3
+	018 Move [X22-32], W20
+	019 Move [X22-48], W8
+	020 Move X0, X22
+	021 Move X1, X19
+	022 Move X20, [X31+32]
+	023 Move X19, [X31+40]
+	024 Move X22, [X31+16]
+	025 Move X21, [X31+24]
+	026 Move X30, [X31+48]
+	027 Call 0x25A0DBC
+	028 Return 
+
+Method: System.Void .ctor(System.String cardId, System.Int32 gainedCardExp, System.Int32 sparringPitSlotIndex, System.Int32 sparringPitSlotLevel, System.Int32 timeToLevelUp, System.Boolean isLevelUp, System.Int32 timeFromPrevious)
+
+Disassembly:
+	0x029E3BDC MOV W2, W21
+	0x029E3BE0 MOV X3, X31
+	0x029E3BE4 MOV X19, X0
+	0x029E3BE8 BL 0x2984604
+	0x029E3BEC LDR X8, [X22 + 0x28]
+	0x029E3BF0 LDR X9, [X31 + 0x38]
+	0x029E3BF4 CMP X8, X9
+	0x029E3BF8 B.NE 0x29E3C60
+	0x029E3BFC MOV X0, X19
+	0x029E3C00 LDP X20, X19, [X31 + 0x60]
+	0x029E3C04 LDP X22, X21, [X31 + 0x50]
+	0x029E3C08 LDP X30, X23, [X31 + 0x40]
+	0x029E3C0C ADD X31, X31, 0x70
+	0x029E3C10 RET
+	0x029E3C14 BL 0x259D0A4
+	0x029E3C18 ADRP X0, 0x35E1000
+	0x029E3C1C LDR X0, [X0 + 0xA30]
+	0x029E3C20 BL 0x259CE24
+	0x029E3C24 BL 0x259D098
+	0x029E3C28 MOV X19, X0
+	0x029E3C2C ADRP X0, 0x35E1000
+	0x029E3C30 LDR X0, [X0 + 0xBF0]
+	0x029E3C34 BL 0x259CE24
+	0x029E3C38 MOV X1, X0
+	0x029E3C3C MOV X0, X19
+	0x029E3C40 MOV X2, X31
+	0x029E3C44 BL 0x4EDD6B0
+	0x029E3C48 ADRP X0, 0x35E7000
+	0x029E3C4C LDR X0, [X0 + 0x3E0]
+	0x029E3C50 BL 0x259CE24
+	0x029E3C54 MOV X1, X0
+
+ISIL:
+	001 Move [X31-80], X30
+	002 Move [X31+16], X26
+	003 Move [X31+24], X25
+	004 Move [X31+32], X24
+	005 Move [X31+40], X23
+	006 Move [X31+48], X22
+	007 Move [X31+56], X21
+	008 Move [X31+64], X20
+	009 Move [X31+72], X19
+	010 Move X24, X1
+	011 Move X1, X31
+	012 Move W19, W7
+	013 Move W20, W5
+	014 Move W21, W4
+	015 Move W22, W3
+	016 Move W23, W2
+	017 Move X25, X0
+	018 And W26, W6, 1
+	019 Call Object..ctor, X0
+	020 Move [X25+24], X24
+	021 Move X0, X25
+	022 Move X1, X24
+	023 Call 0x25A0DBC
+	024 Move W8, 4
+	025 Move [X25+8], W23
+	026 Move [X25+48], W22
+	027 Move [X25+52], W21
+	028 Move [X25+56], W26
+	029 Move [X25-8], W8
+	030 Move [X25+60], W20
+	031 Move [X25+64], W19
+	032 Move X20, [X31+64]
+	033 Move X19, [X31+72]
+	034 Move X22, [X31+48]
+	035 Move X21, [X31+56]
+	036 Move X24, [X31+32]
+	037 Move X23, [X31+40]
+	038 Move X26, [X31+16]
+	039 Move X25, [X31+24]
+	040 Move X30, [X31+80]
+	041 Return 
+

@@ -1,0 +1,84 @@
+Type: UnityEngine.Localization.SmartFormat.Utilities.TimeTextInfo+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x05837EC0 STP X31, X31, [X31 + 0x28]
+	0x05837EC4 STP X31, X31, [X31 + 0x18]
+	0x05837EC8 STP X31, X31, [X31 + 0x8]
+	0x05837ECC STR X31, [X31]
+	0x05837ED0 CBZ X19, 0x5838868
+	0x05837ED4 ADRP X26, 0x817000
+	0x05837ED8 LDR X8, [X19]
+	0x05837EDC LDR X26, [X26 + 0x2B0]
+	0x05837EE0 LDRH W9, [X8 + 0x12E]
+	0x05837EE4 LDR X1, [X26]
+	0x05837EE8 CBZ X9, 0x5837F0C
+	0x05837EEC LDR X10, [X8 + 0xB0]
+	0x05837EF0 ADD X10, X10, 0x8
+	0x05837EF4 LDUR X11, [X10 - 0x8]
+	0x05837EF8 CMP X11, X1
+	0x05837EFC B.EQ 0x5837F1C
+	0x05837F00 SUBS X9, X9, 0x1
+	0x05837F04 ADD X10, X10, 0x10
+	0x05837F08 B.NE 0x5837EF4
+	0x05837F0C MOVZ W2, 0x1
+	0x05837F10 MOV X0, X19
+	0x05837F14 BL 0x25F4600
+	0x05837F18 B 0x5837F2C
+	0x05837F1C LDR W9, [X10]
+	0x05837F20 ADD W9, W9, 0x1
+	0x05837F24 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0xBFE605]
+	005 Move X20, [0x81B088]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0x81B088]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+1541], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05837F28 ADD X0, X8, 0x138
+	0x05837F2C LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Int32 <.ctor>b__15_0(System.Decimal d, System.Int32 c)
+
+Disassembly:
+	0x05837F30 MOV X0, X19
+	0x05837F34 BLR X8
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+

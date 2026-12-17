@@ -1,0 +1,129 @@
+Type: System.IO.Pipelines.PipeOperationState
+
+Method: System.Void BeginRead()
+
+Disassembly:
+	0x053EF160 BL 0x4C30D08
+	0x053EF164 CBZ X22, 0x53EF760
+	0x053EF168 STR X23, [X22 + 0x18]!
+	0x053EF16C MOV X0, X22
+	0x053EF170 MOV X1, X23
+	0x053EF174 BL 0x259CDBC
+	0x053EF178 B 0x53EF1A0
+	0x053EF17C ADRP X8, 0xBC9000
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0]
+	003 Move TEMP, X8
+	004 And TEMP, TEMP, 1
+	005 Compare TEMP, 1
+	006 JumpIfEqual {11}
+	007 Or W8, W8, 1
+	008 Move [X0], W8
+	009 Move X30, [X31+16]
+	010 Return 
+	011 Call ThrowHelper.ThrowInvalidOperationException_AlreadyReading
+
+Method: System.Void BeginReadTentative()
+
+Disassembly:
+	0x053EF1A4 STRB W31, [X19 + 0x194]
+	0x053EF1A8 ADRP X23, 0xC0A000
+	0x053EF1AC MOV X0, X19
+	0x053EF1B0 LDR X9, [X8 + 0x3F8]
+	0x053EF1B4 LDR X2, [X8 + 0x400]
+	0x053EF1B8 LDR X23, [X23 + 0x2F0]
+	0x053EF1BC MOV W1, W31
+	0x053EF1C0 BLR X9
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0]
+	003 Move TEMP, X8
+	004 And TEMP, TEMP, 1
+	005 Compare TEMP, 1
+	006 JumpIfEqual {11}
+	007 Or W8, W8, 2
+	008 Move [X0], W8
+	009 Move X30, [X31+16]
+	010 Return 
+	011 Call ThrowHelper.ThrowInvalidOperationException_AlreadyReading
+
+Method: System.Void EndRead()
+
+Disassembly:
+	0x053EF1C4 MOV X0, X20
+	0x053EF1C8 BL 0x53EF854
+	0x053EF1CC LDR X8, [X23]
+	0x053EF1D0 MOV X22, X0
+	0x053EF1D4 LDR W9, [X8 + 0xE0]
+	0x053EF1D8 CBNZ W9, 0x53EF1E8
+	0x053EF1DC MOV X0, X8
+	0x053EF1E0 BL 0x259CF84
+	0x053EF1E4 LDR X8, [X23]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move W8, [X0]
+	003 And W31, W8, 3
+	004 And W8, W8, 252
+	005 Move [X0], W8
+	006 Move X30, [X31+16]
+	007 Return 
+	008 Call ThrowHelper.ThrowInvalidOperationException_NoReadToComplete
+
+Method: System.Void BeginWrite()
+
+Disassembly:
+	0x053EF20C BL 0x259CF84
+	0x053EF210 LDR X0, [X23]
+	0x053EF214 LDR X8, [X0 + 0xB8]
+	0x053EF218 LDR X1, [X8 + 0x10]
+
+ISIL:
+	001 Move W8, [X0]
+	002 Or W8, W8, 4
+	003 Move [X0], W8
+	004 Return 
+
+Method: System.Void EndWrite()
+
+Disassembly:
+	0x053EF21C B 0x53EF22C
+	0x053EF220 MOV X0, X20
+	0x053EF224 BL 0x53EF854
+	0x053EF228 MOV X1, X0
+
+ISIL:
+	001 Move W8, [X0]
+	002 And W8, W8, 0xFFFFFFFB
+	003 Move [X0], W8
+	004 Return 
+
+Method: System.Boolean get_IsWritingActive()
+
+Disassembly:
+	0x053E8F10 ADRP X24, 0xC50000
+	0x053E8F14 ADRP X25, 0xC15000
+	0x053E8F18 ADRP X23, 0xC50000
+
+ISIL:
+	001 Move W8, [X0]
+	002 Move W0, W8
+	003 ShiftRight W0, 2
+	004 And W0, W0, 3
+	005 Return X0
+
+Method: System.Boolean get_IsReadingActive()
+
+Disassembly:
+	0x053EAD1C CBNZ W8, 0x53EAD24
+	0x053EAD20 BL 0x259CF84
+	0x053EAD24 ADD X0, X31, 0x0
+
+ISIL:
+	001 Move W8, [X0]
+	002 And W0, W8, 1
+	003 Return X0
+

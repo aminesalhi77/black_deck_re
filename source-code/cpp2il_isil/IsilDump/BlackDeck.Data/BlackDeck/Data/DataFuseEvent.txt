@@ -1,0 +1,67 @@
+Type: BlackDeck.Data.DataFuseEvent
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IDeckCard> get_FusedCards()
+
+Disassembly:
+	0x029E4A78 LDR X0, [X0 + 0x768]
+	0x029E4A7C BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.String get_FuseId()
+
+Disassembly:
+	0x029E4A80 ADRP X0, 0x35E6000
+	0x029E4A84 LDR X0, [X0 + 0x770]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void .ctor(System.Collections.Generic.List`1<BlackDeck.IDeckCard> fusedCards, System.String fuseId)
+
+Disassembly:
+	0x029E4A88 BL 0x259CE10
+	0x029E4A8C ADRP X0, 0x35E6000
+	0x029E4A90 LDR X0, [X0 + 0x778]
+	0x029E4A94 BL 0x259CE10
+	0x029E4A98 ADRP X0, 0x35E6000
+	0x029E4A9C LDR X0, [X0 + 0x780]
+	0x029E4AA0 BL 0x259CE10
+	0x029E4AA4 ADRP X0, 0x35E6000
+	0x029E4AA8 LDR X0, [X0 + 0x788]
+	0x029E4AAC BL 0x259CE10
+	0x029E4AB0 ADRP X0, 0x35E6000
+	0x029E4AB4 LDR X0, [X0 + 0x790]
+	0x029E4AB8 BL 0x259CE10
+	0x029E4ABC ADRP X0, 0x35E6000
+	0x029E4AC0 LDR X0, [X0 + 0x798]
+	0x029E4AC4 BL 0x259CE10
+	0x029E4AC8 ADRP X0, 0x35E6000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move X0, X21
+	011 Move [X0+16], X20
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+24], X19
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X0, X21
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call 0x25A0DBC
+	022 Return 
+

@@ -1,0 +1,49 @@
+Type: System.Threading.TimeoutHelper
+
+Method: System.UInt32 GetTime()
+
+Disassembly:
+	0x04E7D2E0 BL 0x259CE10
+	0x04E7D2E4 MOVZ W8, 0x1
+
+ISIL:
+	001 Move X0, X31
+	002 Call Environment.get_TickCount
+	003 Return X0
+
+Method: System.Int32 UpdateTimeOut(System.UInt32 startTime, System.Int32 originalWaitMillisecondsTimeout)
+
+Disassembly:
+	0x04E7D3E0 BL 0x259CE10
+	0x04E7D3E4 MOVZ W8, 0x1
+	0x04E7D3E8 STRB W8, [X19 + 0xAD5]
+	0x04E7D3EC CBZ X20, 0x4E7D474
+	0x04E7D3F0 ADRP X8, 0x118D000
+	0x04E7D3F4 LDR X8, [X8 + 0xFB0]
+	0x04E7D3F8 LDR X9, [X20]
+	0x04E7D3FC LDR X8, [X8]
+	0x04E7D400 LDRB W11, [X9 + 0x130]
+	0x04E7D404 LDRB W10, [X8 + 0x130]
+	0x04E7D408 CMP W11, W10
+	0x04E7D40C B.CC 0x4E7D474
+	0x04E7D410 LDR X9, [X9 + 0xC8]
+	0x04E7D414 ADD X9, X9, X10, 0x3, LSL
+	0x04E7D418 LDUR X9, [X9 - 0x8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W20, W0
+	005 Move X0, X31
+	006 Move W19, W1
+	007 Call Environment.get_TickCount
+	008 Subtract W8, W0, W20
+	009 Subtract W8, W19, W8
+	010 NotImplemented "Instruction BIC not yet implemented."
+	011 Move W0, W31
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Return X0
+

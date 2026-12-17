@@ -1,0 +1,140 @@
+Type: geniikw.DataRenderer2D.Point
+
+Method: System.Void .ctor(UnityEngine.Vector3 pos, UnityEngine.Vector3 next, UnityEngine.Vector3 prev, System.Single width = 2)
+
+Disassembly:
+	0x033B6670 LDR S3, [X8 + 0x8]
+	0x033B6674 LDR S0, [X31 + 0x44]
+	0x033B6678 LDR S10, [X19 + 0x70]
+	0x033B667C LDRB W8, [X24 + 0xD54]
+	0x033B6680 FMUL S11, S12, S13
+	0x033B6684 FMUL S9, S1, S8
+	0x033B6688 FMUL S8, S15, S8
+	0x033B668C FMUL S12, S12, S0
+	0x033B6690 FMUL S14, S1, S0
+	0x033B6694 FMUL S15, S15, S13
+
+ISIL:
+	001 Move S6, [X31+16]
+	002 Move S7, [X31+8]
+	003 Move X8, [X31]
+	004 Move [X0], S0
+	005 Move [X0+8], S1
+	006 Move [X0+8], S2
+	007 Move [X0+28], S4
+	008 Move [X0+36], S5
+	009 Move [X0+12], X8
+	010 Move [X0+20], S7
+	011 Move [X0+28], S3
+	012 Move [X0+36], S6
+	013 Return 
+
+Method: UnityEngine.Vector3 get_PreviousControlPoisition()
+
+Disassembly:
+	0x033B9E34 FSUB V13.2S, V8.2S, V2.2S
+	0x033B9E38 FSUB S11, S9, S3
+	0x033B9E3C FSUB V14.2S, V0.2S, V2.2S
+	0x033B9E40 FSUB S12, S1, S3
+	0x033B9E44 CBNZ W8, 0x33B9E5C
+	0x033B9E48 ADRP X0, 0x2BFC000
+	0x033B9E4C LDR X0, [X0 + 0xC20]
+	0x033B9E50 BL 0x259CE10
+
+ISIL:
+	001 NotImplemented "Instruction LDUR not yet implemented."
+	002 Move D2, [X0]
+	003 Move S1, [X0+20]
+	004 Move S3, [X0+8]
+	005 Add V0, V0, V2
+	006 Add S2, S1, S3
+	007 Move S1, V0.S[1]
+	008 Return X0
+
+Method: UnityEngine.Vector3 get_NextControlPosition()
+
+Disassembly:
+	0x033B9E54 MOVZ W8, 0x1
+	0x033B9E58 STRB W8, [X21 + 0xC97]
+	0x033B9E5C LDR X0, [X20]
+	0x00000000 INVALID
+	0x033B9E64 FADDP S0, V0.2S
+	0x033B9E68 FMUL S1, S11, S11
+	0x033B9E6C LDR W8, [X0 + 0xE0]
+	0x033B9E70 FADD S10, S1, S0
+
+ISIL:
+	001 Move D0, [X0+24]
+	002 Move D2, [X0]
+	003 Move S1, [X0+32]
+	004 Move S3, [X0+8]
+	005 Add V0, V0, V2
+	006 Add S2, S1, S3
+	007 Move S1, V0.S[1]
+	008 Return X0
+
+Method: geniikw.DataRenderer2D.Point get_Zero()
+
+Disassembly:
+	0x033B6604 FMUL S0, S9, S9
+	0x033B6608 FMUL S1, S11, S11
+	0x033B660C FADD S0, S0, S1
+	0x033B6610 FMUL S1, S10, S10
+	0x033B6614 FADD S0, S1, S0
+	0x033B6618 LDP S14, S1, [X31 + 0x48]
+	0x033B661C LDR S13, [X31 + 0x44]
+	0x033B6620 FSQRT S0, S0
+	0x033B6624 FCMP S0, S1
+	0x033B6628 B.LE 0x33B6738
+	0x033B662C FDIV S4, S9, S0
+	0x033B6630 FDIV S5, S11, S0
+	0x033B6634 FDIV S3, S10, S0
+	0x033B6638 B 0x33B6768
+	0x033B663C ADRP X26, 0x3069000
+	0x033B6640 LDRB W8, [X26 + 0xA35]
+	0x033B6644 LDR S1, [X31 + 0x30]
+	0x033B6648 CBNZ W8, 0x33B6664
+	0x033B664C ADRP X0, 0x2BFF000
+	0x033B6650 LDR X0, [X0 + 0xA68]
+	0x033B6654 BL 0x259CE10
+	0x033B6658 LDR S1, [X31 + 0x30]
+	0x033B665C MOVZ W8, 0x1
+	0x033B6660 STRB W8, [X26 + 0xA35]
+	0x033B6664 LDR X8, [X21]
+	0x033B6668 LDR X8, [X8 + 0xB8]
+	0x033B666C LDP S2, S4, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W9, [0x306DA35]
+	005 Move X19, X8
+	006 Compare W9, 0
+	007 Invalid "Jump target not found in method."
+	008 Move X0, [0x2C03A68]
+	009 Call 0x25A0E10
+	010 Move W8, 1
+	011 Move [X20+2613], W8
+	012 Move X8, [0x2C03A68]
+	013 Move X8, [X8]
+	014 Move X8, [X8+184]
+	015 Move S0, [X8]
+	016 Move S1, [X8+4]
+	017 Move S2, [X8+8]
+	018 Move W8, 0x40000000
+	019 Move [X19+36], W8
+	020 Move [X19], S0
+	021 Move [X19+8], S1
+	022 Move [X19+8], S2
+	023 Move [X19+16], S0
+	024 Move [X19+16], S1
+	025 Move [X19+24], S2
+	026 Move [X19+24], S0
+	027 Move [X19+32], S1
+	028 Move [X19+32], S2
+	029 Move X20, [X31+16]
+	030 Move X19, [X31+24]
+	031 Move X30, [X31+32]
+	032 Return X0
+

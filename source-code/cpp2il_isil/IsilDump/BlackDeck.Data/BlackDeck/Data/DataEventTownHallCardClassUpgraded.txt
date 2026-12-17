@@ -1,0 +1,55 @@
+Type: BlackDeck.Data.DataEventTownHallCardClassUpgraded
+
+Method: BlackDeck.ConfigEnums+CardClassType get_ClassType()
+
+Disassembly:
+	0x029E4A34 BL 0x259CE10
+	0x029E4A38 ADRP X0, 0x35E6000
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_ClassLevel()
+
+Disassembly:
+	0x029E4A3C LDR X0, [X0 + 0x740]
+	0x029E4A40 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void .ctor(BlackDeck.ConfigEnums+CardClassType classType, System.Int32 classLevel)
+
+Disassembly:
+	0x029E4A44 ADRP X0, 0x35E6000
+	0x029E4A48 LDR X0, [X0 + 0x748]
+	0x029E4A4C BL 0x259CE10
+	0x029E4A50 ADRP X0, 0x35E6000
+	0x029E4A54 LDR X0, [X0 + 0x750]
+	0x029E4A58 BL 0x259CE10
+	0x029E4A5C ADRP X0, 0x35E6000
+	0x029E4A60 LDR X0, [X0 + 0x758]
+	0x029E4A64 BL 0x259CE10
+	0x029E4A68 ADRP X0, 0x35E6000
+	0x029E4A6C LDR X0, [X0 + 0x760]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W1
+	006 Move X1, X31
+	007 Move W19, W2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move [X21+16], W20
+	011 Move [X21+20], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+

@@ -1,0 +1,94 @@
+Type: BlackDeck.UI.ImageTarget
+
+Method: System.Void SetMaterialDirty()
+
+Disassembly:
+	0x03296B90 ADRP X0, 0x2D23000
+
+ISIL:
+	001 Return 
+
+Method: System.Void SetVerticesDirty()
+
+Disassembly:
+	0x03296B94 LDR X0, [X0 + 0x5F0]
+
+ISIL:
+	001 Return 
+
+Method: System.Void OnPopulateMesh(UnityEngine.UI.VertexHelper vh)
+
+Disassembly:
+	0x03296B98 BL 0x259CE10
+	0x03296B9C ADRP X0, 0x2D28000
+	0x03296BA0 LDR X0, [X0 + 0x9A0]
+	0x03296BA4 BL 0x259CE10
+	0x03296BA8 MOVZ W8, 0x1
+	0x03296BAC STRB W8, [X20 + 0x1A3]
+
+ISIL:
+	001 Compare X1, 0
+	002 JumpIfEqual {7}
+	003 Move X0, X1
+	004 Move X1, X31
+	005 Call VertexHelper.Clear, X0
+	006 Return 
+	007 Move [X31-16], X30
+	008 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03296BB0 MOV X20, X19
+	0x03296BB4 STR X21, [X20 + 0x50]!
+	0x03296BB8 MOV X0, X20
+	0x03296BBC MOV X1, X21
+	0x03296BC0 BL 0x259CDBC
+	0x03296BC4 LDR X22, [X20]
+	0x03296BC8 CBZ X22, 0x3296F70
+	0x03296BCC ADRP X23, 0x2D36000
+	0x03296BD0 LDR X8, [X22]
+	0x03296BD4 LDR X23, [X23 + 0x4D8]
+	0x03296BD8 ADRP X24, 0x2D23000
+	0x03296BDC LDUR X21, [X20 - 0x20]
+	0x03296BE0 LDRH W9, [X8 + 0x12E]
+	0x03296BE4 LDR X1, [X23]
+	0x03296BE8 LDR X24, [X24 + 0x5F0]
+	0x03296BEC CBZ X9, 0x3296C10
+	0x03296BF0 LDR X10, [X8 + 0xB0]
+	0x03296BF4 ADD X10, X10, 0x8
+	0x03296BF8 LDUR X11, [X10 - 0x8]
+	0x03296BFC CMP X11, X1
+	0x03296C00 B.EQ 0x3296C20
+	0x03296C04 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x3192181]
+	006 Move X21, [0x2D61940]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2D61940]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+385], W8
+	016 Move X0, [X21]
+	017 Move W8, [X0+224]
+	018 Compare W8, 0
+	019 JumpIfNotEqual {21}
+	020 Call 0x25A0F84
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X1, X31
+	025 Move X30, [X31+32]
+	026 Move X21, [X31+40]
+	027 Call Graphic..ctor, X0
+	028 Return 
+

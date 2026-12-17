@@ -1,0 +1,48 @@
+Type: UnityEngine.UIElements.ColumnLayout+<>c__DisplayClass53_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x05B326B4 B.NE 0x5B326A0
+	0x05B326B8 MOV X0, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <RecomputeToMaxWidthProportionally>b__1(UnityEngine.UIElements.Column c)
+
+Disassembly:
+	0x05B33748 MOV W2, W31
+	0x05B3374C BL 0x25F4600
+	0x05B33750 B 0x5B33760
+	0x05B33754 LDRSW X9, [X10]
+	0x05B33758 ADD X8, X8, X9, 0x4, LSL
+	0x05B3375C ADD X0, X8, 0x138
+	0x05B33760 LDP X8, X1, [X0]
+	0x05B33764 MOV X0, X19
+	0x05B33768 BLR X8
+	0x05B3376C TBZ X0, 0x0, 0x5B33870
+	0x05B33770 LDR X8, [X19]
+	0x05B33774 LDR X1, [X26]
+	0x05B33778 LDRH W9, [X8 + 0x12E]
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+24]
+	006 Compare X0, 0
+	007 JumpIfEqual {16}
+	008 Move S8, [X19+16]
+	009 Call ColumnLayout.GetDesiredWidth, X0, X1
+	010 Add S0, S8, S0
+	011 Move [X19+16], S0
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move V8, [X31+32]
+	015 Return 
+	016 Call 0x25A10A4
+

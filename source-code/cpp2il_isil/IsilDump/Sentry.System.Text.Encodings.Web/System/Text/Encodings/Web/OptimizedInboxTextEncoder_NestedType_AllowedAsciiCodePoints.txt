@@ -1,0 +1,51 @@
+Type: System.Text.Encodings.Web.OptimizedInboxTextEncoder+AllowedAsciiCodePoints
+
+Method: System.Void PopulateAllowedCodePoints(in System.Text.Encodings.Web.AllowedBmpCodePointsBitmap allowedBmpCodePoints)
+
+Disassembly:
+	0x050D90F8 ADD X0, X26, X0
+	0x050D90FC MOV X1, X31
+	0x050D9100 BL 0x4E5F5D0
+	0x050D9104 LDR W26, [X23 + 0x10]
+	0x050D9108 LDR X23, [X23]
+	0x050D910C STP X31, X31, [X31 + 0xD0]
+	0x050D9110 STR X31, [X31 + 0xE0]
+	0x050D9114 LDR X8, [X25 + 0x20]
+	0x050D9118 MOV X24, X0
+	0x050D911C LDRB W9, [X8 + 0x135]
+	0x050D9120 TBNZ X9, 0x0, 0x50D912C
+	0x050D9124 MOV X0, X8
+	0x050D9128 BL 0x25F44FC
+	0x050D912C SUB W8, W26, W27
+	0x050D9130 ADD X0, X31, 0xD0
+	0x050D9134 MOV X1, X23
+	0x050D9138 STR W8, [X31 + 0xE0]
+	0x050D913C STR X23, [X31 + 0xD0]
+
+ISIL:
+	001 Move W8, 32
+	002 Move W9, 1
+	003 Move [X0], X31
+	004 Move [X0+8], X31
+	005 Move W10, W8
+	006 ShiftRight W10, 3
+	007 And W10, W10, 0x7FFFFFFF
+	008 And X10, X10, 0x1FFF
+	009 Move W10, [X10]
+	010 NotImplemented "Instruction LSRV not yet implemented."
+	011 Move TEMP, X10
+	012 And TEMP, TEMP, 1
+	013 Compare TEMP, 1
+	014 JumpIfNotEqual {23}
+	015 And X10, X8, 15
+	016 Move W11, [X10]
+	017 Move W12, W8
+	018 ShiftRight W12, 4
+	019 And W12, W12, 0x7FFFFFFF
+	020 NotImplemented "Instruction LSLV not yet implemented."
+	021 Or W11, W11, W12
+	022 Move [X10], W11
+	023 Add W8, W8, 1
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Return 
+

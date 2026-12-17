@@ -1,0 +1,176 @@
+Type: System.Linq.Lookup`2+Grouping+<GetEnumerator>d__7
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x045343A0 LDR X8, [X0 + 0xC0]
+	0x045343A4 ADD X0, X19, 0x8
+	0x045343A8 LDR X3, [X8 + 0x58]
+	0x045343AC ADD X1, X31, 0x10
+	0x045343B0 MOV X2, X19
+	0x045343B4 BL 0x3429B78
+	0x045343B8 B 0x45344B0
+	0x045343BC LDR W9, [X10]
+	0x045343C0 ADD W9, W9, 0x1
+	0x045343C4 ADD X8, X8, W9, 0x4, SXTW
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x045343C8 ADD X0, X8, 0x138
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x045343CC LDP X8, X1, [X0]
+	0x045343D0 MOV X0, X21
+	0x045343D4 BLR X8
+	0x045343D8 CBZ X0, 0x45344C8
+	0x045343DC ADRP X8, 0x1ACC000
+	0x045343E0 LDR X8, [X8 + 0x858]
+	0x045343E4 LDR X2, [X8]
+	0x045343E8 MOV W1, W31
+	0x045343EC BL 0x3E52004
+	0x045343F0 ADRP X8, 0x1ACC000
+	0x045343F4 LDR X8, [X8 + 0x850]
+	0x045343F8 STP X0, X1, [X31]
+	0x045343FC LDR X8, [X8]
+	0x04534400 ADD X0, X31, 0x0
+	0x04534404 MOV X1, X8
+	0x04534408 BL 0x44B2F38
+	0x0453440C TBZ X0, 0x0, 0x453445C
+	0x04534410 ADRP X8, 0x1ACC000
+	0x04534414 LDR X8, [X8 + 0x848]
+	0x04534418 ADD X0, X31, 0x0
+	0x0453441C LDR X1, [X8]
+	0x04534420 BL 0x44B2F6C
+	0x04534424 MOVN W8, 0x1
+	0x04534428 STR W8, [X19], #0x8
+	0x0453442C MOV X20, X0
+	0x04534430 LDR X0, [X23]
+	0x04534434 ADRP X21, 0x1ACC000
+	0x04534438 LDR W8, [X0 + 0xE0]
+	0x0453443C LDR X21, [X21 + 0x7F8]
+	0x04534440 CBNZ W8, 0x4534448
+	0x04534444 BL 0x259CF84
+	0x04534448 LDR X2, [X21]
+	0x0453444C MOV X0, X19
+	0x04534450 MOV X1, X20
+	0x04534454 BL 0x40DB42C
+	0x04534458 B 0x45344B0
+	0x0453445C MOVZ W8, 0x1
+	0x04534460 STR W8, [X19]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move W9, [X0+16]
+	004 Move X8, [X0+32]
+	005 Move X19, X0
+	006 NotImplemented "Instruction CMP not yet implemented."
+	007 Compare W9, 0
+	008 JumpIfNotEqual {37}
+	009 Move TEMP, 0
+	010 Not TEMP
+	011 Move W10, TEMP
+	012 Move [X19+16], W10
+	013 Move [X19+40], W31
+	014 Move W9, [X19+40]
+	015 Move TEMP, 0
+	016 Not TEMP
+	017 Move W10, TEMP
+	018 Move [X19+16], W10
+	019 Add W9, W9, 1
+	020 Move [X19+40], W9
+	021 Compare X8, 0
+	022 JumpIfEqual {41}
+	023 Move W10, [X8+32]
+	024 NotImplemented "Instruction CMP not yet implemented."
+	025 Move X8, [X8+24]
+	026 Compare X8, 0
+	027 JumpIfEqual {41}
+	028 Move W10, [X8+24]
+	029 NotImplemented "Instruction CMP not yet implemented."
+	030 Add X8, X8, W9
+	031 Move X1, [X8+32]
+	032 Move [X19+24], X1
+	033 Move X0, X19
+	034 Call 0x25A0DBC
+	035 Move W0, 1
+	036 Move [X19-8], W0
+	037 Move W0, W31
+	038 Move X30, [X31+16]
+	039 Move X19, [X31+24]
+	040 Return X0
+	041 Call 0x25A10A4
+	042 Call 0x25A10AC
+
+Method: TElement System.Collections.Generic.IEnumerator<TElement>.get_Current()
+
+Disassembly:
+	0x04534464 LDR V0, [X31]
+	0x04534468 ADD X0, X19, 0x38
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x0453446C STUR V0, [X19 + 0x38]
+	0x04534470 MOV X1, X31
+	0x04534474 BL 0x259CDBC
+	0x04534478 LDR X0, [X23]
+	0x0453447C LDR W8, [X0 + 0xE0]
+	0x04534480 CBNZ W8, 0x4534488
+	0x04534484 BL 0x259CF84
+	0x04534488 LDR X0, [X20 + 0x20]
+	0x0453448C LDRB W8, [X0 + 0x135]
+	0x04534490 TBNZ X8, 0x0, 0x4534498
+	0x04534494 BL 0x25F44FC
+	0x04534498 LDR X8, [X0 + 0xC0]
+	0x0453449C ADD X0, X19, 0x8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X0, [0x1A86400]
+	005 Move X19, X1
+	006 Call 0x25A0E24
+	007 Call 0x25A1098
+	008 Move X1, X31
+	009 Move X20, X0
+	010 Call NotSupportedException..ctor, X0
+	011 Move X0, X20
+	012 Move X1, X19
+	013 Call 0x25A0F74
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x045344A0 LDR X3, [X8 + 0x88]
+	0x045344A4 ADD X1, X31, 0x0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

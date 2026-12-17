@@ -1,0 +1,49 @@
+Type: GooglePlayGames.PlayGamesPlatform+<>c__DisplayClass47_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04B43D84 MOV X2, X24
+	0x04B43D88 BL 0x3813104
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <LoadScores>b__0(GooglePlayGames.BasicApi.LeaderboardScoreData scoreData)
+
+Disassembly:
+	0x04B45B44 B 0x4B45B54
+	0x04B45B48 LDRSW X9, [X10]
+	0x04B45B4C ADD X8, X8, X9, 0x4, LSL
+	0x04B45B50 ADD X0, X8, 0x138
+	0x04B45B54 LDP X8, X1, [X0]
+	0x04B45B58 MOV X0, X20
+	0x04B45B5C BLR X8
+	0x04B45B60 CBNZ X22, 0x4B45B6C
+	0x04B45B64 MOV X0, X23
+	0x04B45B68 BL 0x2682F48
+	0x04B45B6C MOV X0, X22
+	0x04B45B70 BL 0x259D09C
+	0x04B45B74 BL 0x22DA5F4
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {17}
+	005 Move X19, [X0+16]
+	006 Move X0, X1
+	007 Call LeaderboardScoreData.get_Scores, X0
+	008 Compare X19, 0
+	009 JumpIfEqual {17}
+	010 Move X1, X0
+	011 Move X3, [X19+24]
+	012 Move X0, [X19+64]
+	013 Move X2, [X19+40]
+	014 Move X30, [X31+16]
+	015 Move X19, [X31+24]
+	016 CallNoReturn X3
+	017 Call 0x25A10A4
+

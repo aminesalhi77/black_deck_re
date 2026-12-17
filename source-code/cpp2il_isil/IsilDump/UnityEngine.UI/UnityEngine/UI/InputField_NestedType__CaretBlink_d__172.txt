@@ -1,0 +1,249 @@
+Type: UnityEngine.UI.InputField+<CaretBlink>d__172
+
+Method: System.Void .ctor(System.Int32 <>1__state)
+
+Disassembly:
+	0x05BD91D8 CBZ X0, 0x5BD942C
+	0x05BD91DC MOV X1, X31
+	0x05BD91E0 BL 0x5A6EC44
+	0x05BD91E4 CMP W0, W20
+	0x05BD91E8 B.LE 0x5BD9348
+	0x05BD91EC MOV X0, X19
+	0x05BD91F0 BL 0x5BD308C
+	0x05BD91F4 CBZ X0, 0x5BD942C
+	0x05BD91F8 MOV X1, X31
+	0x05BD91FC BL 0x5A6F858
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W19, W1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Object..ctor, X0
+	008 Move [X20+16], W19
+	009 Move X20, [X31+16]
+	010 Move X19, [X31+24]
+	011 Move X30, [X31+32]
+	012 Return 
+
+Method: System.Void System.IDisposable.Dispose()
+
+Disassembly:
+	0x05BE05EC STR X30, [X31 - 0x40]!
+
+ISIL:
+	001 Return 
+
+Method: System.Boolean MoveNext()
+
+Disassembly:
+	0x05BE05F0 STP X24, X23, [X31 + 0x10]
+	0x05BE05F4 STP X22, X21, [X31 + 0x20]
+	0x05BE05F8 STP X20, X19, [X31 + 0x30]
+	0x05BE05FC MOV X19, X7
+	0x05BE0600 MOV X21, X6
+	0x05BE0604 MOV X22, X5
+	0x05BE0608 MOV W20, W4
+	0x05BE060C MOV W24, W2
+	0x05BE0610 MOV X23, X1
+	0x05BE0614 TBZ X3, 0x0, 0x5BE0640
+	0x05BE0618 MOV X0, X23
+	0x05BE061C CBZ W24, 0x5BE0670
+	0x05BE0620 BL 0x5BE2F88
+	0x05BE0624 MOV X0, X23
+	0x05BE0628 STR S0, [X22]
+	0x05BE062C BL 0x5BE3168
+	0x05BE0630 MOV X0, X23
+	0x05BE0634 STR S0, [X21]
+	0x05BE0638 BL 0x5BE34B8
+	0x05BE063C B 0x5BE068C
+	0x05BE0640 CBZ X23, 0x5BE06B4
+	0x05BE0644 MOV X0, X23
+	0x05BE0648 MOV X1, X31
+	0x05BE064C BL 0x59E2AFC
+	0x05BE0650 CBZ W24, 0x5BE0660
+	0x05BE0654 CMP W24, 0x1
+	0x05BE0658 B.NE 0x5BE06B8
+	0x05BE065C MOV V0.16B, V1.16B
+	0x05BE0660 STR S0, [X22]
+	0x05BE0664 STR S0, [X21]
+	0x05BE0668 FMOV S0, W31
+	0x05BE066C B 0x5BE068C
+	0x05BE0670 BL 0x5BE3078
+	0x05BE0674 MOV X0, X23
+	0x05BE0678 STR S0, [X22]
+	0x05BE067C BL 0x5BE3310
+	0x05BE0680 MOV X0, X23
+	0x05BE0684 STR S0, [X21]
+	0x05BE0688 BL 0x5BE35A8
+	0x05BE068C FMOV S1, 1
+	0x05BE0690 FMAXNM S1, S0, S1
+	0x05BE0694 ANDS W31, W20, 0x1
+	0x05BE0698 FCSEL S0, S1, S0, NE
+	0x05BE069C STR S0, [X19]
+	0x05BE06A0 LDP X20, X19, [X31 + 0x30]
+	0x05BE06A4 LDP X22, X21, [X31 + 0x20]
+	0x05BE06A8 LDP X24, X23, [X31 + 0x10]
+	0x05BE06AC LDR X30, [X31], #0x40
+	0x05BE06B0 RET
+	0x05BE06B4 BL 0x259D0A4
+	0x05BE06B8 ADRP X0, 0x3D5000
+	0x05BE06BC LDR X0, [X0 + 0xD30]
+	0x05BE06C0 BL 0x259CE24
+	0x05BE06C4 BL 0x259D098
+	0x05BE06C8 MOV X19, X0
+	0x05BE06CC ADRP X0, 0x477000
+	0x05BE06D0 LDR X0, [X0 + 0x6E0]
+	0x05BE06D4 BL 0x259CE24
+	0x05BE06D8 MOV X1, X0
+	0x05BE06DC MOV X0, X19
+	0x05BE06E0 MOV X2, X31
+	0x05BE06E4 BL 0x4E0D26C
+	0x05BE06E8 ADRP X0, 0x477000
+	0x05BE06EC LDR X0, [X0 + 0x6E8]
+	0x05BE06F0 BL 0x259CE24
+	0x05BE06F4 MOV X1, X0
+	0x05BE06F8 MOV X0, X19
+	0x05BE06FC BL 0x259CF74
+	0x05BE0700 LDR W8, [X0 + 0x28]
+	0x05BE0704 MOVZ W9, 0x5556
+	0x05BE0708 MOVK W9, 0x55550000
+	0x05BE070C CBZ W1, 0x5BE0724
+	0x05BE0710 SMADDL X8, X8, X9, X31
+
+ISIL:
+	001 Move [X31-48], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [X0+16]
+	007 Move X20, [X0+32]
+	008 Move X19, X0
+	009 Subtract W9, W8, 1
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move TEMP, 0
+	012 Not TEMP
+	013 Move W8, TEMP
+	014 Move [X19+16], W8
+	015 Compare X20, 0
+	016 JumpIfEqual {79}
+	017 Move W8, [X20+464]
+	018 Compare W8, 0
+	019 JumpIfEqual {67}
+	020 Move S0, [X20+392]
+	021 NotImplemented "Instruction FCMP not yet implemented."
+	022 Move S1, 1
+	023 Move X0, X31
+	024 NotImplemented "Instruction FDIV not yet implemented."
+	025 Call Time.get_unscaledTime
+	026 Move S1, [X20+480]
+	027 Subtract S0, S0, S1
+	028 Move V1, V8
+	029 Call 0x5C743C0
+	030 Move S1, 0.5
+	031 Move W9, [X20+468]
+	032 Multiply S1, S8, S1
+	033 NotImplemented "Instruction FCMP not yet implemented."
+	034 NotImplemented "Instruction CSET not yet implemented."
+	035 NotImplemented "Instruction CMP not yet implemented."
+	036 Move X0, X20
+	037 Move [X20+468], W8
+	038 Call InputField.get_caretPositionInternal, X0
+	039 Move W21, W0
+	040 Move X0, X20
+	041 Call InputField.get_caretSelectPositionInternal, X0
+	042 NotImplemented "Instruction CMP not yet implemented."
+	043 Move X0, X20
+	044 Call InputField.MarkGeometryAsDirty, X0
+	045 Move [X19+24], X31
+	046 Move X0, X19
+	047 Move X1, X31
+	048 Call 0x25A0DBC
+	049 Move W8, 2
+	050 Move [X19-8], W8
+	051 Move W21, 1
+	052 Compare W8, 0
+	053 JumpIfNotEqual {71}
+	054 Move TEMP, 0
+	055 Not TEMP
+	056 Move W8, TEMP
+	057 Move [X19+16], W8
+	058 Compare X20, 0
+	059 JumpIfEqual {79}
+	060 Move W21, 1
+	061 Move [X20+468], W21
+	062 Move [X19+24], X31
+	063 Move X0, X19
+	064 Move X1, X31
+	065 Call 0x25A0DBC
+	066 Move [X19-8], W21
+	067 Add X0, X20, 472
+	068 Move X1, X31
+	069 Move [X20+472], X31
+	070 Call 0x25A0DBC
+	071 Move W21, W31
+	072 Move W0, W21
+	073 Move X20, [X31+32]
+	074 Move X19, [X31+40]
+	075 Move X30, [X31+16]
+	076 Move X21, [X31+24]
+	077 Move V8, [X31+48]
+	078 Return X0
+	079 Call 0x25A10A4
+
+Method: System.Object System.Collections.Generic.IEnumerator<System.Object>.get_Current()
+
+Disassembly:
+	0x05BE0714 UBFM X9, X8, 0x3F, 0x3F
+	0x05BE0718 UBFM X8, X8, 0x20, 0x3F
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void System.Collections.IEnumerator.Reset()
+
+Disassembly:
+	0x05BE071C ADD W8, W8, W9
+	0x05BE0720 B 0x5BE073C
+	0x05BE0724 SMADDL X9, X8, X9, X31
+	0x05BE0728 UBFM X10, X9, 0x3F, 0x3F
+	0x05BE072C UBFM X9, X9, 0x20, 0x3F
+	0x05BE0730 ADD W9, W9, W10
+	0x05BE0734 ADD W9, W9, W9, 0x1, LSL
+	0x05BE0738 SUB W8, W8, W9
+	0x05BE073C SCVTF S0, W8
+	0x05BE0740 FMOV S1, 0.5
+	0x05BE0744 FMUL S0, S0, S1
+	0x05BE0748 RET
+	0x05BE074C STR D12, [X31 - 0x60]!
+	0x05BE0750 STP D11, D10, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x3DA400]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X1, X31
+	007 Move X19, X0
+	008 Call NotSupportedException..ctor, X0
+	009 Move X0, [0x487C78]
+	010 Call 0x25A0E24
+	011 Move X1, X0
+	012 Move X0, X19
+	013 Call 0x25A0F74
+
+Method: System.Object System.Collections.IEnumerator.get_Current()
+
+Disassembly:
+	0x05BE0754 STP D9, D8, [X31 + 0x20]
+	0x05BE0758 STP X30, X23, [X31 + 0x30]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+

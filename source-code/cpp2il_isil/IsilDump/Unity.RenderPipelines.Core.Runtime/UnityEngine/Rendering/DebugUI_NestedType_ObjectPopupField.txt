@@ -1,0 +1,70 @@
+Type: UnityEngine.Rendering.DebugUI+ObjectPopupField
+
+Method: System.Func`1<System.Collections.Generic.IEnumerable`1<UnityEngine.Object>> get_getObjects()
+
+Disassembly:
+	0x05899148 LDR X0, [X0 + 0x880]
+	0x0589914C BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Void set_getObjects(System.Func`1<System.Collections.Generic.IEnumerable`1<UnityEngine.Object>> value)
+
+Disassembly:
+	0x05899150 ADRP X0, 0x7B8000
+	0x05899154 LDR X0, [X0 + 0x888]
+
+ISIL:
+	001 Move [X0+96], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0588C01C STR X25, [X0 + 0x28]!
+	0x0588C020 MOV X1, X25
+	0x0588C024 BL 0x259CDBC
+	0x0588C028 LDR X0, [X27]
+	0x0588C02C BL 0x259D098
+	0x0588C030 MOV X25, X0
+	0x0588C034 BL 0x58880B4
+	0x0588C038 CBZ X25, 0x588C898
+	0x0588C03C MOVZ W8, 0xCCCD
+	0x0588C040 MOVK W8, 0x3E4C0000
+	0x0588C044 STR W8, [X25 + 0x50]
+	0x0588C048 LDR X1, [X29]
+	0x0588C04C ADRP X26, 0x7C5000
+	0x0588C050 LDR X26, [X26 + 0x158]
+	0x0588C054 MOV X0, X25
+	0x0588C058 STR X1, [X0 + 0x58]!
+	0x0588C05C BL 0x259CDBC
+	0x0588C060 LDR X0, [X28]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0xBA9A13]
+	006 Move X21, [0x7C8FB0]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x7C8FB0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2579], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call Field`1<Object>..ctor, X0
+	023 Return 
+

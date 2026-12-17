@@ -1,0 +1,71 @@
+Type: BlackDeck.Features.FeatureTutorial+<>c__DisplayClass31_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02C3B694 MOVZ W8, 0x1
+	0x02C3B698 STRB W8, [X20 + 0xA42]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <StageTrigger>b__0(BlackDeck.Features.FeatureTutorialStage stage)
+
+Disassembly:
+	0x02C3B69C LDR X20, [X31]
+	0x02C3B6A0 CBZ X20, 0x2C3BA74
+	0x02C3B6A4 ADRP X10, 0x337A000
+	0x02C3B6A8 LDR X8, [X20]
+	0x02C3B6AC LDRH W21, [X31 + 0x8]
+	0x02C3B6B0 LDR X10, [X10 + 0xFF0]
+	0x02C3B6B4 LDRH W9, [X8 + 0x12E]
+	0x02C3B6B8 LDR X1, [X10]
+	0x02C3B6BC CBZ X9, 0x2C3B6E0
+	0x02C3B6C0 LDR X10, [X8 + 0xB0]
+	0x02C3B6C4 ADD X10, X10, 0x8
+	0x02C3B6C8 LDUR X11, [X10 - 0x8]
+	0x02C3B6CC CMP X11, X1
+	0x02C3B6D0 B.EQ 0x2C3BA54
+	0x02C3B6D4 SUBS X9, X9, 0x1
+	0x02C3B6D8 ADD X10, X10, 0x10
+	0x02C3B6DC B.NE 0x2C3B6C8
+	0x02C3B6E0 MOVZ W2, 0x2
+	0x02C3B6E4 MOV X0, X20
+	0x02C3B6E8 BL 0x25F4600
+	0x02C3B6EC B 0x2C3BA64
+	0x02C3B6F0 LDR W9, [X10]
+	0x02C3B6F4 ADD W9, W9, 0x18
+
+ISIL:
+	001 Subtract X31, X31, 64
+	002 Move [X31+48], X30
+	003 Compare X1, 0
+	004 JumpIfEqual {29}
+	005 Move X11, [X1]
+	006 Move W8, [X0+16]
+	007 Move W2, [X0+20]
+	008 Move X9, [X0+72]
+	009 NotImplemented "Instruction LDUR not yet implemented."
+	010 Move W10, [X0+48]
+	011 Move X7, [X0+40]
+	012 Move W5, [X0+32]
+	013 Move W6, [X0+36]
+	014 Move W3, [X0+24]
+	015 Move W4, [X0+28]
+	016 Move X12, [X11+472]
+	017 Move X11, [X11+480]
+	018 Move X0, X1
+	019 Move W1, W8
+	020 Move [X31+8], V0
+	021 Move [X31+24], X9
+	022 Move [X31+32], X11
+	023 Move [X31], W10
+	024 NotImplemented "Instruction BLR not yet implemented."
+	025 Move X30, [X31+48]
+	026 And W0, W0, 1
+	027 Add X31, X31, 64
+	028 Return X0
+	029 Call 0x25A10A4
+

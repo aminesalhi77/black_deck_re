@@ -1,0 +1,48 @@
+Type: System.IO.Pipelines.FlushResult
+
+Method: System.Void .ctor(System.Boolean isCanceled, System.Boolean isCompleted)
+
+Disassembly:
+	0x053E8600 BL 0x22DA5F4
+	0x053E8604 SUB X31, X31, 0x80
+	0x053E8608 STP X29, X30, [X31 + 0x20]
+	0x053E860C STP X28, X27, [X31 + 0x30]
+	0x053E8610 STP X26, X25, [X31 + 0x40]
+	0x053E8614 STP X24, X23, [X31 + 0x50]
+	0x053E8618 STP X22, X21, [X31 + 0x60]
+
+ISIL:
+	001 Move W9, 2
+	002 And W8, W1, 1
+	003 NotImplemented "Instruction BFM not yet implemented."
+	004 And W31, W2, 1
+	005 NotImplemented "Instruction CSEL not yet implemented."
+	006 Move [X0], W8
+	007 Return 
+
+Method: System.Boolean get_IsCanceled()
+
+Disassembly:
+	0x053E861C STP X20, X19, [X31 + 0x70]
+	0x053E8620 ADRP X22, 0x1047000
+	0x053E8624 LDRB W8, [X22 + 0x6]
+
+ISIL:
+	001 Move W8, [X0]
+	002 And W0, W8, 1
+	003 Return X0
+
+Method: System.Boolean get_IsCompleted()
+
+Disassembly:
+	0x053E8628 MOV X19, X2
+	0x053E862C MOV X20, X1
+	0x053E8630 MOV X21, X0
+
+ISIL:
+	001 Move W8, [X0]
+	002 Move W0, W8
+	003 ShiftRight W0, 1
+	004 And W0, W0, 1
+	005 Return X0
+

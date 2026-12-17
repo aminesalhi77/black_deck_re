@@ -1,0 +1,153 @@
+Type: Nakama.MatchState
+
+Method: System.String get_MatchId()
+
+Disassembly:
+	0x04EC22D0 B 0x4EC22F8
+	0x04EC22D4 B 0x4EC22F8
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_MatchId(System.String value)
+
+Disassembly:
+	0x04EC22D8 B 0x4EC22F8
+	0x04EC22DC B 0x4EC22F8
+
+ISIL:
+	001 Move [X0+16], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_OpCodeField()
+
+Disassembly:
+	0x04EC22E0 B 0x4EC22F8
+	0x04EC22E4 B 0x4EC22F8
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_OpCodeField(System.String value)
+
+Disassembly:
+	0x04EC22E8 B 0x4EC22F8
+	0x04EC22EC B 0x4EC22F8
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_StateField()
+
+Disassembly:
+	0x04EC22F0 B 0x4EC2354
+	0x04EC22F4 B 0x4EC2354
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void set_StateField(System.String value)
+
+Disassembly:
+	0x04EC22F8 MOV X23, X1
+	0x04EC22FC MOV X24, X0
+
+ISIL:
+	001 Move [X0+32], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: Nakama.UserPresence get_UserPresenceField()
+
+Disassembly:
+	0x04EC2300 CMP W23, 0x1
+	0x04EC2304 B.NE 0x4EC2320
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Void set_UserPresenceField(Nakama.UserPresence value)
+
+Disassembly:
+	0x04EC2308 MOV X0, X24
+	0x04EC230C BL 0x5C702E0
+
+ISIL:
+	001 Move [X0+40], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x04EC2310 LDR X25, [X0]
+	0x04EC2314 BL 0x5C702F0
+	0x04EC2318 MOVZ W23, 0x1
+	0x04EC231C B 0x4EC1C24
+	0x04EC2320 MOV X25, X31
+	0x04EC2324 LDRB W8, [X31 + 0xC]
+	0x04EC2328 CBZ W8, 0x4EC2338
+	0x04EC232C MOV X0, X22
+	0x04EC2330 MOV X1, X31
+	0x04EC2334 BL 0x4E80F94
+	0x04EC2338 CBZ X25, 0x4EC235C
+	0x04EC233C MOV X0, X25
+	0x04EC2340 BL 0x259D09C
+	0x04EC2344 MOV X23, X1
+	0x04EC2348 MOV X24, X0
+	0x04EC234C B 0x4EC2324
+	0x04EC2350 B 0x4EC2354
+	0x04EC2354 MOV X23, X1
+	0x04EC2358 MOV X24, X0
+	0x04EC235C CMP W23, 0x1
+	0x04EC2360 B.NE 0x4EC23F4
+	0x04EC2364 MOV X0, X24
+	0x04EC2368 BL 0x5C702E0
+	0x04EC236C MOV X20, X0
+	0x04EC2370 ADRP X0, 0x10F3000
+	0x04EC2374 LDR X0, [X0 + 0x918]
+	0x04EC2378 BL 0x259CE24
+	0x04EC237C LDR X8, [X20]
+	0x04EC2380 LDR X1, [X8]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x156DD01]
+	006 Move X21, [0x10F7898]
+	007 Move X19, [0x115A3A8]
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {18}
+	012 Move X0, [0x10F7898]
+	013 Call 0x25A0E10
+	014 Move X0, [0x115A3A8]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X20+3329], W8
+	018 Move X0, [X21]
+	019 Move W1, W31
+	020 Call 0x25A0EF4
+	021 Move X8, [X19]
+	022 Move X1, X0
+	023 Move X8, [X8+184]
+	024 Move [X8], X0
+	025 Move X8, [X19]
+	026 Move X20, [X31+16]
+	027 Move X19, [X31+24]
+	028 Move X0, [X8+184]
+	029 Move X30, [X31+32]
+	030 Move X21, [X31+40]
+	031 Call 0x25A0DBC
+	032 Return 
+

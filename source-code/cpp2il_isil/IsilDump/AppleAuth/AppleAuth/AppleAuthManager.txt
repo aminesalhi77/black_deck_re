@@ -1,0 +1,259 @@
+Type: AppleAuth.AppleAuthManager
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x026A94E8 MOV X20, X1
+	0x026A94EC MOV X19, X0
+	0x026A94F0 TBNZ X8, 0x0, 0x26A9544
+	0x026A94F4 ADRP X0, 0x390C000
+	0x026A94F8 LDR X0, [X0 + 0xB78]
+	0x026A94FC BL 0x259CE10
+	0x026A9500 ADRP X0, 0x390D000
+	0x026A9504 LDR X0, [X0 + 0x970]
+	0x026A9508 BL 0x259CE10
+	0x026A950C ADRP X0, 0x390D000
+	0x026A9510 LDR X0, [X0 + 0x978]
+	0x026A9514 BL 0x259CE10
+	0x026A9518 ADRP X0, 0x390D000
+	0x026A951C LDR X0, [X0 + 0x980]
+	0x026A9520 BL 0x259CE10
+	0x026A9524 ADRP X0, 0x390D000
+	0x026A9528 LDR X0, [X0 + 0x988]
+	0x026A952C BL 0x259CE10
+	0x026A9530 ADRP X0, 0x390D000
+	0x026A9534 LDR X0, [X0 + 0x990]
+	0x026A9538 BL 0x259CE10
+	0x026A953C MOVZ W8, 0x1
+	0x026A9540 STRB W8, [X21 + 0xAC3]
+	0x026A9544 CBZ X20, 0x26A964C
+	0x026A9548 LDR W8, [X20 + 0x18]
+	0x026A954C CMP W8, 0x1
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x3D7AA9E]
+	005 Move X19, [0x3910928]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0x3910928]
+	011 Call 0x25A0E10
+	012 Move X0, [0x39114D0]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2718], W8
+	016 Move X0, [X19]
+	017 Move W8, [X0+224]
+	018 Move X19, [0x39114D0]
+	019 Compare W8, 0
+	020 JumpIfNotEqual {22}
+	021 Call 0x25A0F84
+	022 Move X0, [X19]
+	023 Move X20, [X31+16]
+	024 Move X19, [X31+24]
+	025 Move X1, X31
+	026 Move X30, [X31+32]
+	027 Call Debug.Log, X0
+	028 Return 
+
+Method: System.Boolean get_IsCurrentPlatformSupported()
+
+Disassembly:
+	0x026A9550 B.LT 0x26A95A4
+	0x026A9554 ADRP X8, 0x390D000
+
+ISIL:
+	001 Move W0, W31
+	002 Return X0
+
+Method: System.Void .ctor(AppleAuth.Interfaces.IPayloadDeserializer payloadDeserializer)
+
+Disassembly:
+	0x026A9558 LDR X8, [X8 + 0x980]
+	0x026A955C MOV X0, X20
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void QuickLogin(System.Action`1<AppleAuth.Interfaces.ICredential> successCallback, System.Action`1<AppleAuth.Interfaces.IAppleError> errorCallback)
+
+Disassembly:
+	0x026A9560 MOV W1, W31
+	0x026A9564 LDR X2, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Call AppleAuthManager.QuickLogin, X0, X1, X2, X3
+
+Method: System.Void QuickLogin(AppleAuth.AppleAuthQuickLoginArgs quickLoginArgs, System.Action`1<AppleAuth.Interfaces.ICredential> successCallback, System.Action`1<AppleAuth.Interfaces.IAppleError> errorCallback)
+
+Disassembly:
+	0x026A9568 BL 0x3A1055C
+	0x026A956C CBZ X0, 0x26A964C
+	0x026A9570 ADRP X8, 0x390C000
+	0x026A9574 LDR X8, [X8 + 0xB78]
+	0x026A9578 LDR X9, [X0]
+	0x026A957C LDR X1, [X8]
+	0x026A9580 LDR X8, [X9 + 0x40]
+	0x026A9584 LDR X9, [X1 + 0x40]
+	0x026A9588 CMP X8, X9
+	0x026A958C B.NE 0x26A9650
+	0x026A9590 BL 0x259CF90
+	0x026A9594 LDRB W8, [X0]
+	0x026A9598 CMP W8, 0x0
+	0x026A959C CSET W20, NE
+	0x026A95A0 B 0x26A95A8
+	0x026A95A4 MOVZ W20, 0x1
+	0x026A95A8 ADRP X8, 0x390D000
+	0x026A95AC LDR X8, [X8 + 0x988]
+	0x026A95B0 LDR X0, [X8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x3910918]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X19, X0
+	007 Move X0, [0x39114D8]
+	008 Call 0x25A0E24
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move X2, X31
+	012 Call Exception..ctor, X0, X1
+	013 Move X0, [0x39114E0]
+	014 Call 0x25A0E24
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Call 0x25A0F74
+
+Method: System.Void LoginWithAppleId(AppleAuth.Enums.LoginOptions options, System.Action`1<AppleAuth.Interfaces.ICredential> successCallback, System.Action`1<AppleAuth.Interfaces.IAppleError> errorCallback)
+
+Disassembly:
+	0x026A95B4 BL 0x259D098
+	0x026A95B8 MOV X1, X31
+	0x026A95BC MOV X21, X0
+	0x026A95C0 BL 0x5695C28
+	0x026A95C4 CBZ X21, 0x26A964C
+	0x026A95C8 MOV X0, X21
+	0x026A95CC MOV X1, X31
+	0x026A95D0 BL 0x5695C30
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+24], X31
+	003 Move [X31+32], X30
+	004 Add X0, X31, 8
+	005 Move X2, X31
+	006 Move X3, X31
+	007 Move [X31+8], X31
+	008 Move [X31+16], X31
+	009 Call AppleAuthLoginArgs..ctor, X0, X1, X2, X3
+	010 Call AppleAuthManager.LoginWithAppleId, X0, X1, X2, X3
+
+Method: System.Void LoginWithAppleId(AppleAuth.AppleAuthLoginArgs loginArgs, System.Action`1<AppleAuth.Interfaces.ICredential> successCallback, System.Action`1<AppleAuth.Interfaces.IAppleError> errorCallback)
+
+Disassembly:
+	0x026A95D4 LDR X22, [X19 + 0x50]
+	0x026A95D8 CBZ X22, 0x26A964C
+	0x026A95DC LDR X8, [X22]
+	0x026A95E0 MOV X0, X22
+	0x026A95E4 LDP X9, X1, [X8 + 0x1B8]
+	0x026A95E8 BLR X9
+	0x026A95EC MOV X1, X0
+	0x026A95F0 MOV X0, X22
+	0x026A95F4 MOV W2, W20
+	0x026A95F8 BL 0x26AC350
+	0x026A95FC LDR X20, [X19 + 0x60]
+	0x026A9600 MOV X19, X0
+	0x026A9604 MOV X0, X21
+	0x026A9608 MOV X1, X31
+	0x026A960C BL 0x5695E00
+	0x026A9610 CBZ X20, 0x26A964C
+	0x026A9614 ADRP X8, 0x390D000
+	0x026A9618 ADRP X9, 0x390D000
+	0x026A961C LDR X8, [X8 + 0x990]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x3910918]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X19, X0
+	007 Move X0, [0x39114D8]
+	008 Call 0x25A0E24
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move X2, X31
+	012 Call Exception..ctor, X0, X1
+	013 Move X0, [0x39114E8]
+	014 Call 0x25A0E24
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Call 0x25A0F74
+
+Method: System.Void GetCredentialState(System.String userId, System.Action`1<AppleAuth.Enums.CredentialState> successCallback, System.Action`1<AppleAuth.Interfaces.IAppleError> errorCallback)
+
+Disassembly:
+	0x026A9620 LDR X9, [X9 + 0x970]
+	0x026A9624 MOV X2, X0
+	0x026A9628 MOV X0, X20
+	0x026A962C LDR X1, [X8]
+	0x026A9630 LDR X3, [X9]
+	0x026A9634 BL 0x466FB38
+	0x026A9638 MOV X0, X19
+	0x026A963C LDP X20, X19, [X31 + 0x20]
+	0x026A9640 LDP X22, X21, [X31 + 0x10]
+	0x026A9644 LDR X30, [X31], #0x30
+	0x026A9648 RET
+	0x026A964C BL 0x259D0A4
+	0x026A9650 BL 0x259D440
+	0x026A9654 STR X30, [X31 - 0x20]!
+	0x026A9658 STP X20, X19, [X31 + 0x10]
+	0x026A965C LDR X8, [X0]
+	0x026A9660 MOV W20, W1
+	0x026A9664 MOV X19, X0
+	0x026A9668 LDP X9, X8, [X8 + 0x1B8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X0, [0x3910918]
+	004 Call 0x25A0E24
+	005 Call 0x25A1098
+	006 Move X19, X0
+	007 Move X0, [0x39114D8]
+	008 Call 0x25A0E24
+	009 Move X1, X0
+	010 Move X0, X19
+	011 Move X2, X31
+	012 Call Exception..ctor, X0, X1
+	013 Move X0, [0x39114F0]
+	014 Call 0x25A0E24
+	015 Move X1, X0
+	016 Move X0, X19
+	017 Call 0x25A0F74
+
+Method: System.Void SetCredentialsRevokedCallback(System.Action`1<System.String> credentialsRevokedCallback)
+
+Disassembly:
+	0x026A966C MOV X1, X8
+
+ISIL:
+	001 Return 
+
+Method: System.Void Update()
+
+Disassembly:
+	0x026A9670 BLR X9
+
+ISIL:
+	001 Return 
+

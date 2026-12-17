@@ -1,0 +1,60 @@
+Type: System.Text.UTF7Encoding+Encoder
+
+Method: System.Void .ctor(System.Text.UTF7Encoding encoding)
+
+Disassembly:
+	0x04C7D810 BL 0x259CE24
+
+ISIL:
+	001 Call EncoderNLS..ctor, X0, X1
+	002 Return 
+
+Method: System.Void Reset()
+
+Disassembly:
+	0x04C7D9F8 LDP X26, X25, [X31 + 0x10]
+	0x04C7D9FC MOV W0, W31
+	0x04C7DA00 LDR X30, [X31], #0x50
+	0x04C7DA04 RET
+	0x04C7DA08 ADRP X0, 0x1339000
+	0x04C7DA0C LDR X0, [X0 + 0x348]
+	0x04C7DA10 BL 0x259CE24
+	0x04C7DA14 BL 0x259D098
+	0x04C7DA18 MOV X19, X0
+
+ISIL:
+	001 Move X8, X0
+	002 Move X0, [X0+24]
+	003 NotImplemented "Instruction MOVI not yet implemented."
+	004 Move [X8+56], D0
+	005 Compare X0, 0
+	006 JumpIfEqual {11}
+	007 Move X8, [X0]
+	008 Move X2, [X8+456]
+	009 Move X1, [X8+464]
+	010 CallNoReturn X2
+	011 Return 
+
+Method: System.Boolean get_HasState()
+
+Disassembly:
+	0x04C7DA1C ADRP X0, 0x138D000
+	0x04C7DA20 LDR X0, [X0 + 0x298]
+	0x04C7DA24 BL 0x259CE24
+	0x04C7DA28 MOV X20, X0
+	0x04C7DA2C ADRP X0, 0x137F000
+	0x04C7DA30 LDR X0, [X0 + 0xD28]
+	0x04C7DA34 B 0x4C7DB28
+	0x04C7DA38 ADRP X8, 0x1345000
+
+ISIL:
+	001 Move W8, [X0+56]
+	002 Compare W8, 0
+	003 JumpIfEqual {6}
+	004 Move W0, 1
+	005 Return X0
+	006 Move W8, [X0+60]
+	007 Add W31, W8, 1
+	008 NotImplemented "Instruction CSET not yet implemented."
+	009 Return X0
+

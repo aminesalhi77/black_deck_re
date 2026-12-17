@@ -1,0 +1,1261 @@
+Type: Sentry.SpanTracer
+
+Method: System.Boolean Sentry.IBaseTracer.get_IsOtelInstrumenter()
+
+Disassembly:
+	0x0515B840 MOV X2, X4
+	0x0515B844 STP X31, X31, [X31 + 0x8]
+	0x0515B848 STR X31, [X31 + 0x18]
+	0x0515B84C BL 0x3BE2AC8
+
+ISIL:
+	001 Move W8, [X0+48]
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 NotImplemented "Instruction CSET not yet implemented."
+	004 Return X0
+
+Method: Sentry.TransactionTracer get_Transaction()
+
+Disassembly:
+	0x0515B850 LDUR V0, [X31 + 0x8]
+	0x0515B854 LDR X8, [X31 + 0x18]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: Sentry.MetricsSummaryAggregator get_MetricsSummary()
+
+Disassembly:
+	0x0515B858 STR V0, [X31 + 0x2]
+	0x0515B85C STR X8, [X31 + 0x30]
+	0x0515B860 B 0x515B86C
+	0x0515B864 STP X31, X31, [X31 + 0x20]
+	0x0515B868 STR X31, [X31 + 0x30]
+	0x0515B86C LDR V0, [X31 + 0x2]
+	0x0515B870 LDR X8, [X31 + 0x30]
+	0x0515B874 LDR X0, [X27]
+	0x0515B878 ADRP X22, 0xECF000
+	0x0515B87C STR V0, [X31 + 0x5]
+	0x0515B880 STR X8, [X31 + 0x60]
+	0x0515B884 LDR W8, [X0 + 0xE0]
+	0x0515B888 LDR X22, [X22 + 0x550]
+	0x0515B88C CBNZ W8, 0x515B894
+	0x0515B890 BL 0x259CF84
+	0x0515B894 LDR X2, [X22]
+	0x0515B898 ADD X8, X31, 0x8
+	0x0515B89C MOV X0, X20
+	0x0515B8A0 MOV X1, X19
+	0x0515B8A4 MOV X3, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x12D68C3]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xED3298]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+2243], W8
+	014 Move X0, [X19+64]
+	015 Compare X0, 0
+	016 JumpIfEqual {24}
+	017 Move X8, [0xED3298]
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X1, [X8]
+	021 Move X30, [X31+32]
+	022 Call Lazy`1<Object>.get_Value, X0
+	023 Return X0
+	024 Call 0x25A10A4
+
+Method: System.Boolean get_HasMetrics()
+
+Disassembly:
+	0x0515B8A8 BL 0x51961D0
+	0x0515B8AC LDRB W8, [X31 + 0x8]
+	0x0515B8B0 CBZ W8, 0x515B8D0
+	0x0515B8B4 LDP X8, X9, [X31 + 0x10]
+	0x0515B8B8 ADD X0, X31, 0x40
+	0x0515B8BC MOV X1, X31
+	0x0515B8C0 STP X8, X9, [X31 + 0x40]
+	0x0515B8C4 BL 0x50ECCFC
+	0x0515B8C8 MOV X22, X0
+	0x0515B8CC B 0x515B8D4
+	0x0515B8D0 MOV X22, X31
+	0x0515B8D4 LDR X0, [X27]
+	0x0515B8D8 ADRP X23, 0xECE000
+	0x0515B8DC LDR W8, [X0 + 0xE0]
+	0x0515B8E0 LDR X23, [X23 + 0xDA8]
+	0x0515B8E4 CBNZ W8, 0x515B8EC
+	0x0515B8E8 BL 0x259CF84
+	0x0515B8EC LDR X2, [X23]
+	0x0515B8F0 ADD X8, X31, 0x8
+	0x0515B8F4 MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x12D68C4]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xED3290]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+2244], W8
+	014 Move X0, [X19+64]
+	015 Compare X0, 0
+	016 JumpIfEqual {24}
+	017 Move X8, [0xED3290]
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X1, [X8]
+	021 Move X30, [X31+32]
+	022 Call Lazy`1<Object>.get_IsValueCreated, X0
+	023 Return X0
+	024 Call 0x25A10A4
+
+Method: Sentry.SpanId get_SpanId()
+
+Disassembly:
+	0x0515B8F8 MOV X1, X19
+	0x0515B8FC MOV X3, X31
+
+ISIL:
+	001 Move X0, [X0+72]
+	002 Return X0
+
+Method: System.Void set_SpanId(Sentry.SpanId value)
+
+Disassembly:
+	0x0515B900 BL 0x51961D0
+	0x0515B904 LDRB W8, [X31 + 0x8]
+
+ISIL:
+	001 Move [X0+72], X1
+	002 Return 
+
+Method: System.Nullable`1<Sentry.SpanId> get_ParentSpanId()
+
+Disassembly:
+	0x0515B908 CBZ W8, 0x515B928
+	0x0515B90C LDP X8, X9, [X31 + 0x10]
+	0x0515B910 ADD X0, X31, 0x40
+
+ISIL:
+	001 Move X8, [X0+80]
+	002 Move X1, [X0+88]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_ParentSpanId(System.Nullable`1<Sentry.SpanId> value)
+
+Disassembly:
+	0x0515B914 MOV X1, X31
+	0x0515B918 STP X8, X9, [X31 + 0x40]
+
+ISIL:
+	001 Move [X0+80], X1
+	002 Move [X0+88], X2
+	003 Return 
+
+Method: Sentry.SentryId get_TraceId()
+
+Disassembly:
+	0x0515B91C BL 0x50ECCFC
+	0x0515B920 MOV X23, X0
+	0x0515B924 B 0x515B92C
+
+ISIL:
+	001 Move X8, [X0+96]
+	002 Move X1, [X0+104]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.DateTimeOffset get_StartTimestamp()
+
+Disassembly:
+	0x0515B928 MOV X23, X31
+	0x0515B92C LDR X0, [X27]
+	0x0515B930 ADRP X24, 0xECF000
+
+ISIL:
+	001 Move X8, [X0+112]
+	002 Move X1, [X0+120]
+	003 Move X0, X8
+	004 Return X0
+
+Method: System.Void set_StartTimestamp(System.DateTimeOffset value)
+
+Disassembly:
+	0x0515B934 LDR W8, [X0 + 0xE0]
+	0x0515B938 LDR X24, [X24 + 0x560]
+
+ISIL:
+	001 Move [X0+112], X1
+	002 Move [X0+120], X2
+	003 Return 
+
+Method: System.Nullable`1<System.DateTimeOffset> get_EndTimestamp()
+
+Disassembly:
+	0x0515B93C CBNZ W8, 0x515B944
+	0x0515B940 BL 0x259CF84
+	0x0515B944 LDR X2, [X24]
+	0x0515B948 ADD X8, X31, 0x8
+	0x0515B94C MOV X0, X20
+
+ISIL:
+	001 Move X9, [X0+144]
+	002 Move V0, [X0+8]
+	003 Move [X8+16], X9
+	004 Move [X8], V0
+	005 Return X0
+
+Method: System.Void set_EndTimestamp(System.Nullable`1<System.DateTimeOffset> value)
+
+Disassembly:
+	0x0515B950 MOV X1, X19
+	0x0515B954 MOV X3, X31
+	0x0515B958 BL 0x51961D0
+	0x0515B95C LDRB W8, [X31 + 0x8]
+	0x0515B960 CBZ W8, 0x515B980
+
+ISIL:
+	001 Move X8, [X1+16]
+	002 Move V0, [X1]
+	003 Move [X0+144], X8
+	004 Move [X0+8], V0
+	005 Return 
+
+Method: System.Boolean get_IsFinished()
+
+Disassembly:
+	0x0515B964 LDP X8, X9, [X31 + 0x10]
+	0x0515B968 ADD X0, X31, 0x40
+	0x0515B96C MOV X1, X31
+	0x0515B970 STP X8, X9, [X31 + 0x40]
+	0x0515B974 BL 0x50ECCFC
+	0x0515B978 MOV X24, X0
+	0x0515B97C B 0x515B984
+	0x0515B980 MOV X24, X31
+	0x0515B984 LDR X0, [X27]
+	0x0515B988 ADRP X25, 0xEA0000
+	0x0515B98C LDR W8, [X0 + 0xE0]
+	0x0515B990 LDR X25, [X25 + 0xB08]
+	0x0515B994 CBNZ W8, 0x515B99C
+	0x0515B998 BL 0x259CF84
+	0x0515B99C LDR X2, [X25]
+	0x0515B9A0 ADD X8, X31, 0x8
+	0x0515B9A4 MOV X0, X20
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x12D68C5]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xEC28A0]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X20+2245], W8
+	014 Move W8, [X19+128]
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 NotImplemented "Instruction CSET not yet implemented."
+	019 Move X30, [X31+32]
+	020 Return X0
+
+Method: System.Collections.Generic.Dictionary`2<System.String, Sentry.Protocol.Measurement> get_InternalMeasurements()
+
+Disassembly:
+	0x0515B9A8 MOV X1, X19
+	0x0515B9AC MOV X3, X31
+
+ISIL:
+	001 Move X0, [X0+152]
+	002 Return X0
+
+Method: System.Void set_InternalMeasurements(System.Collections.Generic.Dictionary`2<System.String, Sentry.Protocol.Measurement> value)
+
+Disassembly:
+	0x0515B9B0 BL 0x51961D0
+	0x0515B9B4 LDRB W8, [X31 + 0x8]
+
+ISIL:
+	001 Move [X0+152], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<System.String, Sentry.Protocol.Measurement> get_Measurements()
+
+Disassembly:
+	0x0515B9B8 CBZ W8, 0x515B9D8
+	0x0515B9BC LDP X8, X9, [X31 + 0x10]
+	0x0515B9C0 ADD X0, X31, 0x40
+	0x0515B9C4 MOV X1, X31
+	0x0515B9C8 STP X8, X9, [X31 + 0x40]
+	0x0515B9CC BL 0x50ECCFC
+	0x0515B9D0 MOV X25, X0
+	0x0515B9D4 B 0x515B9DC
+	0x0515B9D8 MOV X25, X31
+	0x0515B9DC LDR X0, [X27]
+	0x0515B9E0 ADRP X26, 0xECF000
+	0x0515B9E4 LDR W8, [X0 + 0xE0]
+	0x0515B9E8 LDR X26, [X26 + 0x540]
+	0x0515B9EC CBNZ W8, 0x515B9F4
+	0x0515B9F0 BL 0x259CF84
+	0x0515B9F4 LDR X2, [X26]
+	0x0515B9F8 ADD X8, X31, 0x8
+	0x0515B9FC MOV X0, X20
+	0x0515BA00 MOV X1, X19
+	0x0515BA04 MOV X3, X31
+	0x0515BA08 BL 0x51961D0
+	0x0515BA0C LDRB W8, [X31 + 0x8]
+	0x0515BA10 CBZ W8, 0x515BA30
+	0x0515BA14 LDP X8, X9, [X31 + 0x10]
+	0x0515BA18 ADD X0, X31, 0x40
+	0x0515BA1C MOV X1, X31
+	0x0515BA20 STP X8, X9, [X31 + 0x40]
+	0x0515BA24 BL 0x50ECCFC
+	0x0515BA28 MOV X26, X0
+	0x0515BA2C B 0x515BA34
+	0x0515BA30 MOV X26, X31
+	0x0515BA34 LDR X0, [X27]
+	0x0515BA38 ADRP X27, 0xECF000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x12D68C6]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0xECFB28]
+	011 Call 0x25A0E10
+	012 Move X0, [0xECFB30]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2246], W8
+	016 Add X19, X19, 152
+	017 Move X20, [X19]
+	018 Compare X20, 0
+	019 JumpIfNotEqual {31}
+	020 Move X8, [0xECFB30]
+	021 Move X0, [X8]
+	022 Call 0x25A1098
+	023 Move X8, [0xECFB28]
+	024 Move X20, X0
+	025 Move X1, [X8]
+	026 Call Dictionary`2<Object, Object>..ctor, X0
+	027 Move X0, X19
+	028 Move X1, X20
+	029 Move [X19], X20
+	030 Call 0x25A0DBC
+	031 Move X0, X20
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Return X0
+
+Method: System.String get_Operation()
+
+Disassembly:
+	0x0515BA3C LDR W8, [X0 + 0xE0]
+	0x0515BA40 LDR X27, [X27 + 0x558]
+
+ISIL:
+	001 Move X0, [X0+160]
+	002 Return X0
+
+Method: System.Void set_Operation(System.String value)
+
+Disassembly:
+	0x0515BA44 CBNZ W8, 0x515BA4C
+	0x0515BA48 BL 0x259CF84
+
+ISIL:
+	001 Move [X0+160], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.String get_Description()
+
+Disassembly:
+	0x0515BA4C LDR X2, [X27]
+	0x0515BA50 ADRP X27, 0xECF000
+
+ISIL:
+	001 Move X0, [X0+168]
+	002 Return X0
+
+Method: System.Void set_Description(System.String value)
+
+Disassembly:
+	0x0515BA54 LDR X27, [X27 + 0x530]
+	0x0515BA58 ADD X8, X31, 0x8
+
+ISIL:
+	001 Move [X0+168], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Nullable`1<Sentry.SpanStatus> get_Status()
+
+Disassembly:
+	0x0515BA5C MOV X0, X20
+	0x0515BA60 MOV X1, X19
+
+ISIL:
+	001 Move X0, [X0+176]
+	002 Return X0
+
+Method: System.Void set_Status(System.Nullable`1<Sentry.SpanStatus> value)
+
+Disassembly:
+	0x0515BA64 MOV X3, X31
+	0x0515BA68 BL 0x51961D0
+
+ISIL:
+	001 Move [X0+176], X1
+	002 Return 
+
+Method: System.Boolean get_IsSentryRequest()
+
+Disassembly:
+	0x0515BA6C LDRB W8, [X31 + 0x8]
+	0x0515BA70 CBZ W8, 0x515BAAC
+
+ISIL:
+	001 Move W0, [X0+184]
+	002 Return X0
+
+Method: System.Nullable`1<System.Boolean> get_IsSampled()
+
+Disassembly:
+	0x0515BA74 LDP X8, X9, [X31 + 0x10]
+	0x0515BA78 ADRP X19, 0xE66000
+
+ISIL:
+	001 NotImplemented "Instruction LDURH not yet implemented."
+	002 Return X0
+
+Method: System.Void set_IsSampled(System.Nullable`1<System.Boolean> value)
+
+Disassembly:
+	0x0515BA7C LDR X19, [X19 + 0xE88]
+	0x0515BA80 ADD X0, X31, 0x40
+
+ISIL:
+	001 NotImplemented "Instruction STURH not yet implemented."
+	002 Return 
+
+Method: System.Collections.Concurrent.ConcurrentDictionary`2<System.String, System.String> get_InternalTags()
+
+Disassembly:
+	0x0515BA84 MOV X1, X31
+	0x0515BA88 STP X8, X9, [X31 + 0x40]
+
+ISIL:
+	001 Move X0, [X0+192]
+	002 Return X0
+
+Method: System.Void set_InternalTags(System.Collections.Concurrent.ConcurrentDictionary`2<System.String, System.String> value)
+
+Disassembly:
+	0x0515BA8C BL 0x50ECC98
+	0x0515BA90 LDR X2, [X19]
+
+ISIL:
+	001 Move [X0+192], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<System.String, System.String> get_Tags()
+
+Disassembly:
+	0x0515BA94 AND W1, W0, 0x1
+	0x0515BA98 ADD X0, X31, 0x8
+	0x0515BA9C STRH W31, [X31 + 0x8]
+	0x0515BAA0 BL 0x3BE0740
+	0x0515BAA4 LDRH W20, [X31 + 0x8]
+	0x0515BAA8 B 0x515BAB0
+	0x0515BAAC MOV W20, W31
+	0x0515BAB0 LDR X0, [X27]
+	0x0515BAB4 BL 0x259D098
+	0x0515BAB8 MOV X1, X31
+	0x0515BABC MOV X19, X0
+	0x0515BAC0 BL 0x4E560C0
+	0x0515BAC4 CBZ X19, 0x515BB5C
+	0x0515BAC8 MOV X0, X19
+	0x0515BACC STR X21, [X0 + 0x10]!
+	0x0515BAD0 MOV X1, X21
+	0x0515BAD4 BL 0x259CDBC
+	0x0515BAD8 LDR X8, [X31 + 0x60]
+	0x0515BADC LDR V0, [X31 + 0x5]
+	0x0515BAE0 MOV X0, X19
+	0x0515BAE4 MOV X1, X22
+	0x0515BAE8 STR X8, [X19 + 0x28]
+	0x0515BAEC STUR V0, [X19 + 0x18]
+	0x0515BAF0 STR X22, [X0 + 0x30]!
+	0x0515BAF4 BL 0x259CDBC
+	0x0515BAF8 MOV X0, X19
+	0x0515BAFC STR X23, [X0 + 0x38]!
+	0x0515BB00 MOV X1, X23
+	0x0515BB04 BL 0x259CDBC
+	0x0515BB08 MOV X0, X19
+	0x0515BB0C STR X24, [X0 + 0x40]!
+	0x0515BB10 MOV X1, X24
+	0x0515BB14 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x12D68C7]
+	005 Move X19, X0
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {16}
+	010 Move X0, [0xECEC90]
+	011 Call 0x25A0E10
+	012 Move X0, [0xECEC98]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+2247], W8
+	016 Add X19, X19, 192
+	017 Move X20, [X19]
+	018 Compare X20, 0
+	019 JumpIfNotEqual {31}
+	020 Move X8, [0xECEC98]
+	021 Move X0, [X8]
+	022 Call 0x25A1098
+	023 Move X8, [0xECEC90]
+	024 Move X20, X0
+	025 Move X1, [X8]
+	026 Call ConcurrentDictionary`2<Object, Object>..ctor, X0
+	027 Move X0, X19
+	028 Move X1, X20
+	029 Move [X19], X20
+	030 Call 0x25A0DBC
+	031 Move X0, X20
+	032 Move X20, [X31+16]
+	033 Move X19, [X31+24]
+	034 Move X30, [X31+32]
+	035 Return X0
+
+Method: System.Void SetTag(System.String key, System.String value)
+
+Disassembly:
+	0x0515BB18 MOV X0, X19
+	0x0515BB1C STR X25, [X0 + 0x48]!
+	0x0515BB20 MOV X1, X25
+	0x0515BB24 BL 0x259CDBC
+	0x0515BB28 MOV X0, X19
+	0x0515BB2C STR X26, [X0 + 0x50]!
+	0x0515BB30 MOV X1, X26
+	0x0515BB34 BL 0x259CDBC
+	0x0515BB38 STRH W20, [X19 + 0x58]
+	0x0515BB3C MOV X0, X19
+	0x0515BB40 LDP X20, X19, [X31 + 0xB0]
+	0x0515BB44 LDP X22, X21, [X31 + 0xA0]
+	0x0515BB48 LDP X24, X23, [X31 + 0x90]
+	0x0515BB4C LDP X26, X25, [X31 + 0x80]
+	0x0515BB50 LDP X30, X27, [X31 + 0x70]
+	0x0515BB54 ADD X31, X31, 0xC0
+	0x0515BB58 RET
+	0x0515BB5C BL 0x259D0A4
+	0x0515BB60 LDR X0, [X0 + 0x10]
+	0x0515BB64 RET
+	0x0515BB68 STR X1, [X0 + 0x10]!
+	0x0515BB6C B 0x259CDBC
+	0x0515BB70 LDR X0, [X0 + 0x18]
+	0x0515BB74 RET
+	0x0515BB78 STR X1, [X0 + 0x18]!
+	0x0515BB7C B 0x259CDBC
+	0x0515BB80 STP X30, X21, [X31 - 0x20]!
+	0x0515BB84 STP X20, X19, [X31 + 0x10]
+	0x0515BB88 ADRP X20, 0x12D2000
+	0x0515BB8C ADRP X21, 0xECF000
+	0x0515BB90 LDRB W8, [X20 + 0x8FB]
+	0x0515BB94 LDR X21, [X21 + 0x568]
+	0x0515BB98 MOV X19, X0
+	0x0515BB9C TBNZ X8, 0x0, 0x515BBB4
+	0x0515BBA0 ADRP X0, 0xECF000
+	0x0515BBA4 LDR X0, [X0 + 0x568]
+	0x0515BBA8 BL 0x259CE10
+	0x0515BBAC MOVZ W8, 0x1
+	0x0515BBB0 STRB W8, [X20 + 0x8FB]
+	0x0515BBB4 LDR X0, [X21]
+	0x0515BBB8 BL 0x259D098
+	0x0515BBBC MOV X1, X31
+	0x0515BBC0 MOV X20, X0
+	0x0515BBC4 BL 0x4E560C0
+	0x0515BBC8 CBZ X20, 0x515BBFC
+	0x0515BBCC LDR X1, [X19 + 0x10]
+	0x0515BBD0 MOV X0, X20
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x12D68C8]
+	007 Move X19, X2
+	008 Move X20, X1
+	009 Move X21, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {22}
+	014 Move X0, [0xECEC90]
+	015 Call 0x25A0E10
+	016 Move X0, [0xECE788]
+	017 Call 0x25A0E10
+	018 Move X0, [0xECEC98]
+	019 Call 0x25A0E10
+	020 Move W8, 1
+	021 Move [X22+2248], W8
+	022 Add X21, X21, 192
+	023 Move X22, [X21]
+	024 Compare X22, 0
+	025 Invalid "Jump target not found in method."
+	026 Move X8, [0xECEC98]
+	027 Move X0, [X8]
+	028 Call 0x25A1098
+	029 Move X8, [0xECEC90]
+	030 Move X22, X0
+	031 Move X1, [X8]
+	032 Call ConcurrentDictionary`2<Object, Object>..ctor, X0
+	033 Move X0, X21
+	034 Move X1, X22
+	035 Move [X21], X22
+	036 Call 0x25A0DBC
+	037 Compare X22, 0
+	038 JumpIfEqual {51}
+	039 Move X8, [0xECE788]
+	040 Move X0, X22
+	041 Move X1, X20
+	042 Move X2, X19
+	043 Move X3, [X8]
+	044 Move X20, [X31+32]
+	045 Move X19, [X31+40]
+	046 Move X22, [X31+16]
+	047 Move X21, [X31+24]
+	048 Move X30, [X31+48]
+	049 Call ConcurrentDictionary`2<Object, Object>.set_Item, X0, X1, X2
+	050 Return 
+	051 Call 0x25A10A4
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<System.String, System.Object> get_Data()
+
+Disassembly:
+	0x0515BBD4 STR X1, [X0 + 0x10]!
+	0x0515BBD8 BL 0x259CDBC
+
+ISIL:
+	001 Move X0, [X0+200]
+	002 Return X0
+
+Method: System.Void SetData(System.String key, System.Object value)
+
+Disassembly:
+	0x0515BBDC LDR X1, [X19 + 0x18]
+	0x0515BBE0 MOV X0, X20
+	0x0515BBE4 STR X1, [X0 + 0x18]!
+	0x0515BBE8 BL 0x259CDBC
+	0x0515BBEC MOV X0, X20
+	0x0515BBF0 LDP X20, X19, [X31 + 0x10]
+	0x0515BBF4 LDP X30, X21, [X31], #0x20
+	0x0515BBF8 RET
+	0x0515BBFC BL 0x259D0A4
+	0x0515BC00 MOV X1, X31
+	0x0515BC04 B 0x4E560C0
+	0x0515BC08 STP X30, X21, [X31 - 0x20]!
+	0x0515BC0C STP X20, X19, [X31 + 0x10]
+	0x0515BC10 ADRP X21, 0x12D2000
+	0x0515BC14 LDRB W8, [X21 + 0x8FC]
+	0x0515BC18 MOV X20, X1
+	0x0515BC1C MOV X19, X0
+	0x0515BC20 TBNZ X8, 0x0, 0x515BC44
+	0x0515BC24 ADRP X0, 0xECF000
+	0x0515BC28 LDR X0, [X0 + 0x568]
+	0x0515BC2C BL 0x259CE10
+	0x0515BC30 ADRP X0, 0xECF000
+	0x0515BC34 LDR X0, [X0 + 0x570]
+	0x0515BC38 BL 0x259CE10
+	0x0515BC3C MOVZ W8, 0x1
+	0x0515BC40 STRB W8, [X21 + 0x8FC]
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x12D68C9]
+	007 Move X19, X2
+	008 Move X20, X1
+	009 Move X21, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xEB6B58]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+2249], W8
+	018 Move X0, [X21+200]
+	019 Compare X0, 0
+	020 JumpIfEqual {32}
+	021 Move X8, [0xEB6B58]
+	022 Move X1, X20
+	023 Move X2, X19
+	024 Move X20, [X31+32]
+	025 Move X19, [X31+40]
+	026 Move X3, [X8]
+	027 Move X22, [X31+16]
+	028 Move X21, [X31+24]
+	029 Move X30, [X31+48]
+	030 Call ConcurrentDictionary`2<Object, Object>.set_Item, X0, X1, X2
+	031 Return 
+	032 Call 0x25A10A4
+
+Method: System.Collections.Generic.IReadOnlyDictionary`2<System.String, System.Object> get_Extra()
+
+Disassembly:
+	0x0515BC44 CBZ X20, 0x515BC64
+	0x0515BC48 ADRP X8, 0xECF000
+
+ISIL:
+	001 Move X0, [X0+200]
+	002 Return X0
+
+Method: System.Void SetExtra(System.String key, System.Object value)
+
+Disassembly:
+	0x0515BC4C LDR X8, [X8 + 0x568]
+
+ISIL:
+	001 Call SpanTracer.SetData, X0, X1, X2
+	002 Return 
+
+Method: System.Func`1<System.Boolean> get_IsFiltered()
+
+Disassembly:
+	0x0515BC50 LDR X9, [X20]
+	0x0515BC54 LDR X8, [X8]
+
+ISIL:
+	001 Move X0, [X0+208]
+	002 Return X0
+
+Method: System.Void .ctor(Sentry.IHub hub, Sentry.TransactionTracer transaction, Sentry.SpanId spanId, System.Nullable`1<Sentry.SpanId> parentSpanId, Sentry.SentryId traceId, System.String operation, Sentry.Instrumenter instrumenter = 0)
+
+Disassembly:
+	0x0515BC58 CMP X9, X8
+	0x0515BC5C CSEL X20, X20, X31, EQ
+	0x0515BC60 B.EQ 0x515BC70
+	0x0515BC64 LDP X20, X19, [X31 + 0x10]
+	0x0515BC68 LDP X30, X21, [X31], #0x20
+	0x0515BC6C RET
+	0x0515BC70 ADRP X10, 0xECF000
+	0x0515BC74 LDR X8, [X19]
+	0x0515BC78 LDR X10, [X10 + 0x570]
+	0x0515BC7C LDRH W9, [X8 + 0x12E]
+	0x0515BC80 LDR X1, [X10]
+	0x0515BC84 CBZ X9, 0x515BCA8
+	0x0515BC88 LDR X10, [X8 + 0xB0]
+	0x0515BC8C ADD X10, X10, 0x8
+	0x0515BC90 LDUR X11, [X10 - 0x8]
+	0x0515BC94 CMP X11, X1
+	0x0515BC98 B.EQ 0x515BCB8
+	0x0515BC9C SUBS X9, X9, 0x1
+	0x0515BCA0 ADD X10, X10, 0x10
+	0x0515BCA4 B.NE 0x515BC90
+	0x0515BCA8 MOV X0, X19
+	0x0515BCAC MOV W2, W31
+	0x0515BCB0 BL 0x25F4600
+	0x0515BCB4 B 0x515BCC4
+	0x0515BCB8 LDRSW X9, [X10]
+	0x0515BCBC ADD X8, X8, X9, 0x4, LSL
+	0x0515BCC0 ADD X0, X8, 0x138
+	0x0515BCC4 LDP X3, X2, [X0]
+	0x0515BCC8 MOV X0, X19
+	0x0515BCCC MOV X1, X20
+	0x0515BCD0 LDP X20, X19, [X31 + 0x10]
+	0x0515BCD4 LDP X30, X21, [X31], #0x20
+	0x0515BCD8 BR X3
+	0x0515BCDC STR X30, [X31 - 0x20]!
+	0x0515BCE0 STP X20, X19, [X31 + 0x10]
+	0x0515BCE4 MOV X19, X0
+	0x0515BCE8 LDR X8, [X0 + 0x10]!
+	0x0515BCEC MOV X20, X1
+	0x0515BCF0 CBNZ X8, 0x515BD04
+	0x0515BCF4 CBZ X20, 0x515BD34
+	0x0515BCF8 LDR X1, [X20 + 0x10]
+	0x0515BCFC STR X1, [X0]
+	0x0515BD00 BL 0x259CDBC
+	0x0515BD04 LDR X8, [X19 + 0x18]!
+	0x0515BD08 CBZ X8, 0x515BD18
+	0x0515BD0C LDP X20, X19, [X31 + 0x10]
+	0x0515BD10 LDR X30, [X31], #0x20
+	0x0515BD14 RET
+	0x0515BD18 CBZ X20, 0x515BD34
+	0x0515BD1C LDR X1, [X20 + 0x18]
+	0x0515BD20 MOV X0, X19
+	0x0515BD24 STR X1, [X19]
+	0x0515BD28 LDP X20, X19, [X31 + 0x10]
+	0x0515BD2C LDR X30, [X31], #0x20
+	0x0515BD30 B 0x259CDBC
+	0x0515BD34 BL 0x259D0A4
+	0x0515BD38 STP X30, X25, [X31 - 0x40]!
+	0x0515BD3C STP X24, X23, [X31 + 0x10]
+	0x0515BD40 STP X22, X21, [X31 + 0x20]
+	0x0515BD44 STP X20, X19, [X31 + 0x30]
+	0x0515BD48 ADRP X21, 0x12D2000
+	0x0515BD4C LDRB W8, [X21 + 0x8FD]
+	0x0515BD50 MOV X19, X1
+	0x0515BD54 MOV X20, X0
+	0x0515BD58 TBNZ X8, 0x0, 0x515BDA0
+	0x0515BD5C ADRP X0, 0xEA2000
+	0x0515BD60 LDR X0, [X0 + 0x6F8]
+	0x0515BD64 BL 0x259CE10
+	0x0515BD68 ADRP X0, 0xEAC000
+	0x0515BD6C LDR X0, [X0 + 0x398]
+	0x0515BD70 BL 0x259CE10
+	0x0515BD74 ADRP X0, 0xE5B000
+	0x0515BD78 LDR X0, [X0 + 0xC00]
+	0x0515BD7C BL 0x259CE10
+	0x0515BD80 ADRP X0, 0xE67000
+	0x0515BD84 LDR X0, [X0 + 0xDA0]
+	0x0515BD88 BL 0x259CE10
+	0x0515BD8C ADRP X0, 0xE5B000
+	0x0515BD90 LDR X0, [X0 + 0xC68]
+	0x0515BD94 BL 0x259CE10
+	0x0515BD98 MOVZ W8, 0x1
+	0x0515BD9C STRB W8, [X21 + 0x8FD]
+	0x0515BDA0 CBZ X19, 0x515BE44
+	0x0515BDA4 ADRP X21, 0xE5B000
+	0x0515BDA8 ADRP X24, 0xEAC000
+	0x0515BDAC ADRP X25, 0xEA2000
+	0x0515BDB0 ADRP X23, 0xE5B000
+	0x0515BDB4 ADRP X22, 0xE67000
+	0x0515BDB8 LDR X21, [X21 + 0xC68]
+	0x0515BDBC LDR X24, [X24 + 0x398]
+	0x0515BDC0 LDR X25, [X25 + 0x6F8]
+	0x0515BDC4 LDR X23, [X23 + 0xC00]
+	0x0515BDC8 LDR X22, [X22 + 0xDA0]
+	0x0515BDCC MOV X0, X19
+	0x0515BDD0 MOV X1, X31
+	0x0515BDD4 BL 0x50FCC70
+	0x0515BDD8 LDR X1, [X21]
+	0x0515BDDC LDR X2, [X24]
+	0x0515BDE0 MOV X0, X19
+	0x0515BDE4 MOV X3, X31
+	0x0515BDE8 BL 0x510FDC8
+	0x0515BDEC LDR X0, [X25]
+	0x0515BDF0 LDR X21, [X20 + 0x10]
+	0x0515BDF4 LDR W8, [X0 + 0xE0]
+	0x0515BDF8 CBNZ W8, 0x515BE00
+	0x0515BDFC BL 0x259CF84
+	0x0515BE00 LDR X1, [X23]
+	0x0515BE04 MOV X0, X19
+	0x0515BE08 MOV X2, X21
+
+ISIL:
+	001 Subtract X31, X31, 176
+	002 Move [X31+80], X29
+	003 Move [X31+88], X30
+	004 Move [X31+96], X28
+	005 Move [X31+104], X27
+	006 Move [X31+112], X26
+	007 Move [X31+120], X25
+	008 Move [X31+128], X24
+	009 Move [X31+136], X23
+	010 Move [X31+144], X22
+	011 Move [X31+152], X21
+	012 Move [X31+160], X20
+	013 Move [X31+168], X19
+	014 Move [X31+8], X6
+	015 Move [X31+16], X7
+	016 Move [X31], X5
+	017 Move W8, [0x12D68CA]
+	018 Move X19, [0xED33E0]
+	019 Move X23, X4
+	020 Move X24, X3
+	021 Move X25, X2
+	022 Move X26, X1
+	023 Move X20, X0
+	024 Move TEMP, X8
+	025 And TEMP, TEMP, 1
+	026 Compare TEMP, 1
+	027 JumpIfEqual {40}
+	028 Move X0, [0xEB6CB0]
+	029 Call 0x25A0E10
+	030 Move X0, [0xEB6CA8]
+	031 Call 0x25A0E10
+	032 Move X0, [0xED33E8]
+	033 Call 0x25A0E10
+	034 Move X0, [0xED33F0]
+	035 Call 0x25A0E10
+	036 Move X0, [0xED33E0]
+	037 Call 0x25A0E10
+	038 Move W8, 1
+	039 Move [X21+2250], W8
+	040 Move X0, [X19]
+	041 Move W29, [X31+184]
+	042 Move X27, [X31+176]
+	043 Move W8, [X0+224]
+	044 Move X22, [0xED33F0]
+	045 Move X28, [0xED33E8]
+	046 Move X21, [0xEB6CA8]
+	047 Move X19, [0xEB6CB0]
+	048 Compare W8, 0
+	049 JumpIfNotEqual {51}
+	050 Call 0x25A0F84
+	051 Add X8, X31, 24
+	052 Move X0, X31
+	053 Call SentryStopwatch.StartNew
+	054 Move X8, [X31+40]
+	055 NotImplemented "Instruction LDUR not yet implemented."
+	056 Move [X31+64], X8
+	057 Move [X31+3], V0
+	058 Move [X20+40], X8
+	059 Move [X20+24], V0
+	060 Move X0, [X22]
+	061 Call 0x25A1098
+	062 Move X1, [X28]
+	063 Move X28, X0
+	064 Call Lazy`1<Object>..ctor, X0
+	065 Move X0, X20
+	066 Move [X0+64], X28
+	067 Move X1, X28
+	068 Call 0x25A0DBC
+	069 Move X0, [X21]
+	070 Call 0x25A1098
+	071 Move X1, [X19]
+	072 Move X28, X0
+	073 Call ConcurrentDictionary`2<Object, Object>..ctor, X0
+	074 Move X0, X20
+	075 Move [X0+200], X28
+	076 Move X1, X28
+	077 Call 0x25A0DBC
+	078 Move X0, X20
+	079 Move X1, X31
+	080 Call Object..ctor, X0
+	081 Move X0, X20
+	082 Move [X0+16], X26
+	083 Move X1, X26
+	084 Call 0x25A0DBC
+	085 Move X0, X20
+	086 Move [X20+48], W29
+	087 Move [X0+56], X25
+	088 Move X1, X25
+	089 Call 0x25A0DBC
+	090 Move X9, [X31]
+	091 Move X8, [X31+8]
+	092 Move [X20+160], X27
+	093 Move X0, X20
+	094 Move X1, X27
+	095 Move [X20-72], X9
+	096 Move [X20-64], X8
+	097 Move X8, [X31+16]
+	098 Move [X20-88], X24
+	099 Move [X20-80], X23
+	100 Move [X20-56], X8
+	101 Call 0x25A0DBC
+	102 NotImplemented "Instruction LDUR not yet implemented."
+	103 Move X22, [X31+144]
+	104 Move X21, [X31+152]
+	105 Move X24, [X31+128]
+	106 Move X23, [X31+136]
+	107 Move X26, [X31+112]
+	108 Move X25, [X31+120]
+	109 Move [X20-48], V0
+	110 Move X20, [X31+160]
+	111 Move X19, [X31+168]
+	112 Move X28, [X31+96]
+	113 Move X27, [X31+104]
+	114 Move X29, [X31+80]
+	115 Move X30, [X31+88]
+	116 Add X31, X31, 176
+	117 Return 
+
+Method: Sentry.ISpan StartChild(System.String operation)
+
+Disassembly:
+	0x0515BE0C MOV X3, X31
+	0x0515BE10 BL 0x5198424
+	0x0515BE14 LDR X2, [X20 + 0x18]
+	0x0515BE18 LDR X1, [X22]
+	0x0515BE1C MOV X0, X19
+	0x0515BE20 MOV X3, X31
+	0x0515BE24 BL 0x5198424
+	0x0515BE28 MOV X0, X19
+	0x0515BE2C LDP X20, X19, [X31 + 0x30]
+	0x0515BE30 LDP X22, X21, [X31 + 0x20]
+	0x0515BE34 LDP X24, X23, [X31 + 0x10]
+	0x0515BE38 MOV X1, X31
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, X0
+	003 Move X0, [X0+56]
+	004 Compare X0, 0
+	005 JumpIfEqual {12}
+	006 Move X3, [X8+72]
+	007 Move X4, X1
+	008 Move X1, X31
+	009 Move X2, X31
+	010 Move W5, W31
+	011 Move X30, [X31+16]
+	012 Call 0x25A10A4
+
+Method: System.Void Finish()
+
+Disassembly:
+	0x0515BF8C MOV X20, X0
+	0x0515BF90 BL 0x4E560C0
+	0x0515BF94 CBZ X20, 0x515BFD0
+	0x0515BF98 MOV X0, X20
+	0x0515BF9C STR X21, [X0 + 0x10]!
+	0x0515BFA0 MOV X1, X21
+	0x0515BFA4 BL 0x259CDBC
+	0x0515BFA8 MOV X0, X20
+	0x0515BFAC STR X19, [X0 + 0x18]!
+	0x0515BFB0 MOV X1, X19
+	0x0515BFB4 BL 0x259CDBC
+	0x0515BFB8 MOV X0, X20
+	0x0515BFBC LDP X20, X19, [X31 + 0x50]
+	0x0515BFC0 LDP X22, X21, [X31 + 0x40]
+	0x0515BFC4 LDR X30, [X31 + 0x30]
+	0x0515BFC8 ADD X31, X31, 0x60
+	0x0515BFCC RET
+	0x0515BFD0 BL 0x259D0A4
+	0x0515BFD4 LDR X0, [X0 + 0x10]
+	0x0515BFD8 RET
+	0x0515BFDC STR X1, [X0 + 0x10]!
+	0x0515BFE0 B 0x259CDBC
+	0x0515BFE4 LDP X8, X1, [X0 + 0x18]
+	0x0515BFE8 MOV X0, X8
+	0x0515BFEC RET
+	0x0515BFF0 STP X1, X2, [X0 + 0x18]
+	0x0515BFF4 RET
+	0x0515BFF8 LDP X8, X1, [X0 + 0x28]
+	0x0515BFFC MOV X0, X8
+	0x0515C000 RET
+	0x0515C004 STP X1, X2, [X0 + 0x28]
+	0x0515C008 RET
+	0x0515C00C LDR X0, [X0 + 0x38]
+	0x0515C010 RET
+	0x0515C014 STR X1, [X0 + 0x38]!
+	0x0515C018 B 0x259CDBC
+	0x0515C01C LDR X0, [X0 + 0x40]
+	0x0515C020 RET
+	0x0515C024 STR X1, [X0 + 0x40]!
+	0x0515C028 B 0x259CDBC
+	0x0515C02C LDR X0, [X0 + 0x48]
+	0x0515C030 RET
+	0x0515C034 STR X1, [X0 + 0x48]!
+	0x0515C038 B 0x259CDBC
+	0x0515C03C LDR X0, [X0 + 0x50]
+	0x0515C040 RET
+	0x0515C044 STR X1, [X0 + 0x50]!
+	0x0515C048 B 0x259CDBC
+	0x0515C04C LDR X0, [X0 + 0x58]
+	0x0515C050 RET
+	0x0515C054 STR X1, [X0 + 0x58]!
+	0x0515C058 B 0x259CDBC
+	0x0515C05C LDR W9, [X0 + 0x70]
+	0x0515C060 LDR V0, [X0 + 0x6]
+	0x0515C064 STR W9, [X8 + 0x10]
+	0x0515C068 STR V0, [X8]
+	0x0515C06C RET
+	0x0515C070 LDR W8, [X1 + 0x10]
+	0x0515C074 LDR V0, [X1]
+	0x0515C078 STR W8, [X0 + 0x70]
+	0x0515C07C STR V0, [X0 + 0x6]
+	0x0515C080 RET
+	0x0515C084 STR X30, [X31 - 0x60]!
+	0x0515C088 STP X28, X27, [X31 + 0x10]
+	0x0515C08C STP X26, X25, [X31 + 0x20]
+	0x0515C090 STP X24, X23, [X31 + 0x30]
+	0x0515C094 STP X22, X21, [X31 + 0x40]
+	0x0515C098 STP X20, X19, [X31 + 0x50]
+	0x0515C09C ADRP X21, 0x12D1000
+	0x0515C0A0 LDRB W8, [X21 + 0x8FF]
+	0x0515C0A4 MOV X19, X1
+	0x0515C0A8 MOV X20, X0
+	0x0515C0AC TBNZ X8, 0x0, 0x515C154
+	0x0515C0B0 ADRP X0, 0xEA1000
+	0x0515C0B4 LDR X0, [X0 + 0x6F8]
+	0x0515C0B8 BL 0x259CE10
+	0x0515C0BC ADRP X0, 0xECD000
+	0x0515C0C0 LDR X0, [X0 + 0xFF0]
+
+ISIL:
+	001 Subtract X31, X31, 96
+	002 Move [X31+64], X30
+	003 Move [X31+80], X20
+	004 Move [X31+88], X19
+	005 Move W8, [0x12D68CB]
+	006 Move X19, X0
+	007 Move TEMP, X8
+	008 And TEMP, TEMP, 1
+	009 Compare TEMP, 1
+	010 JumpIfEqual {27}
+	011 Move X0, [0xECFB60]
+	012 Call 0x25A0E10
+	013 Move X0, [0xEC2898]
+	014 Call 0x25A0E10
+	015 Move X0, [0xEC21D8]
+	016 Call 0x25A0E10
+	017 Move X0, [0xECFBE8]
+	018 Call 0x25A0E10
+	019 Move X0, [0xECFB68]
+	020 Call 0x25A0E10
+	021 Move X0, [0xEC28A0]
+	022 Call 0x25A0E10
+	023 Move X0, [0xED33E0]
+	024 Call 0x25A0E10
+	025 Move W8, 1
+	026 Move [X20+2251], W8
+	027 Move [X31+72], X31
+	028 Move [X31+32], X31
+	029 Move [X31+40], X31
+	030 Move [X31+48], X31
+	031 Move [X31+8], X31
+	032 Move [X31+16], X31
+	033 Move [X31+24], X31
+	034 Move W8, [X19+176]
+	035 Compare W8, 0
+	036 JumpIfNotEqual {44}
+	037 Move X8, [0xECEBE8]
+	038 Add X0, X31, 72
+	039 Move W1, W31
+	040 Move X2, [X8]
+	041 Call Nullable`1<Int32Enum>..ctor, X0, X1
+	042 Move X8, [X31+72]
+	043 Move [X19+176], X8
+	044 Move X20, X19
+	045 Add X20, X20, 128
+	046 Move W8, [X20]
+	047 Compare W8, 0
+	048 JumpIfNotEqual {74}
+	049 NotImplemented "Instruction LDUR not yet implemented."
+	050 Move X8, [X19+40]
+	051 Move X9, [0xED23E0]
+	052 Move [X31+2], V0
+	053 Move [X31+48], X8
+	054 Move X0, [X9]
+	055 Move W8, [X0+224]
+	056 Compare W8, 0
+	057 JumpIfNotEqual {59}
+	058 Call 0x25A0F84
+	059 Add X0, X31, 32
+	060 Move X1, X31
+	061 Call SentryStopwatch.get_CurrentDateTimeOffset, X0
+	062 Move X8, [0xEC11D8]
+	063 Move X2, X0
+	064 Move X4, X1
+	065 Add X0, X31, 8
+	066 Move X3, [X8]
+	067 Move X1, X2
+	068 Move X2, X4
+	069 Call Nullable`1<DateTimeOffset>..ctor, X0, X1
+	070 Move X8, [X31+24]
+	071 NotImplemented "Instruction LDUR not yet implemented."
+	072 Move [X20+16], X8
+	073 Move [X20], V0
+	074 Move X20, [X31+80]
+	075 Move X19, [X31+88]
+	076 Move X30, [X31+64]
+	077 Add X31, X31, 96
+	078 Return 
+
+Method: System.Void Finish(Sentry.SpanStatus status)
+
+Disassembly:
+	0x0515C0C4 BL 0x259CE10
+	0x0515C0C8 ADRP X0, 0xEC9000
+	0x0515C0CC LDR X0, [X0 + 0x6F8]
+	0x0515C0D0 BL 0x259CE10
+	0x0515C0D4 ADRP X0, 0xE71000
+	0x0515C0D8 LDR X0, [X0 + 0xD20]
+	0x0515C0DC BL 0x259CE10
+	0x0515C0E0 ADRP X0, 0xE83000
+	0x0515C0E4 LDR X0, [X0 + 0x3F0]
+	0x0515C0E8 BL 0x259CE10
+	0x0515C0EC ADRP X0, 0xECD000
+	0x0515C0F0 LDR X0, [X0 + 0xD48]
+	0x0515C0F4 BL 0x259CE10
+	0x0515C0F8 ADRP X0, 0xECD000
+	0x0515C0FC LDR X0, [X0 + 0xD50]
+	0x0515C100 BL 0x259CE10
+	0x0515C104 ADRP X0, 0xECD000
+	0x0515C108 LDR X0, [X0 + 0xD58]
+	0x0515C10C BL 0x259CE10
+	0x0515C110 ADRP X0, 0xECD000
+	0x0515C114 LDR X0, [X0 + 0xD60]
+	0x0515C118 BL 0x259CE10
+	0x0515C11C ADRP X0, 0xECE000
+	0x0515C120 LDR X0, [X0 + 0x578]
+	0x0515C124 BL 0x259CE10
+	0x0515C128 ADRP X0, 0xECD000
+	0x0515C12C LDR X0, [X0 + 0xD68]
+	0x0515C130 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x12D58CC]
+	007 Move X21, [0xECEBE8]
+	008 Move W20, W1
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0xECEBE8]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+2252], W8
+	018 Move X2, [X21]
+	019 Add X0, X31, 8
+	020 Move W1, W20
+	021 Move [X31+8], X31
+	022 Call Nullable`1<Int32Enum>..ctor, X0, X1
+	023 Move X8, [X31+8]
+	024 Move X0, X19
+	025 Move [X19+176], X8
+	026 Call SpanTracer.Finish, X0
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X22, [X31+16]
+	030 Move X21, [X31+24]
+	031 Move X30, [X31+48]
+	032 Return 
+

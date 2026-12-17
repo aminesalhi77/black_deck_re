@@ -1,0 +1,53 @@
+Type: BlackDeck.Config.ConfigArenaLeagueDp
+
+Method: BlackDeck.DataTypes+Leagues get_League()
+
+Disassembly:
+	0x02878D20 B 0x2878D28
+	0x02878D24 B 0x2878D28
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32[] get_DeckPower()
+
+Disassembly:
+	0x02878D28 MOV X20, X0
+	0x02878D2C CMP W1, 0x1
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Int32[] get_Cups()
+
+Disassembly:
+	0x02878D30 B.NE 0x2878D64
+	0x02878D34 MOV X0, X20
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Int32 get_DailyLossesCount()
+
+Disassembly:
+	0x02878D38 BL 0x5C702E0
+	0x02878D3C LDR X21, [X0]
+
+ISIL:
+	001 Move W0, [X0+40]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02878D40 BL 0x5C702F0
+	0x02878D44 ADRP X8, 0x3748000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

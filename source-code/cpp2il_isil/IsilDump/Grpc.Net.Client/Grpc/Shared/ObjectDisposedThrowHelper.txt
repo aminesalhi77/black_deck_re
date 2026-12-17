@@ -1,0 +1,74 @@
+Type: Grpc.Shared.ObjectDisposedThrowHelper
+
+Method: System.Void ThrowIf(System.Boolean condition, System.Type type)
+
+Disassembly:
+	0x04BDC13C STP V3, V2, [X8]
+	0x04BDC140 RET
+	0x04BDC144 LDR X0, [X0 + 0x78]
+	0x04BDC148 RET
+	0x04BDC14C LDR X0, [X0 + 0x80]
+
+ISIL:
+	001 Move TEMP, X0
+	002 And TEMP, TEMP, 1
+	003 Compare TEMP, 1
+	004 JumpIfEqual {6}
+	005 Return 
+	006 Move [X31-16], X30
+	007 Move X0, X1
+	008 Call ObjectDisposedThrowHelper.ThrowObjectDisposedException, X0
+
+Method: System.Void ThrowObjectDisposedException(System.Type type)
+
+Disassembly:
+	0x04BDC150 RET
+	0x04BDC154 LDR X0, [X0 + 0x88]
+	0x04BDC158 RET
+	0x04BDC15C STR X1, [X0 + 0x88]!
+	0x04BDC160 B 0x259CDBC
+	0x04BDC164 STR X30, [X31 - 0x30]!
+	0x04BDC168 STP X22, X21, [X31 + 0x10]
+	0x04BDC16C STP X20, X19, [X31 + 0x20]
+	0x04BDC170 ADRP X22, 0x184E000
+	0x04BDC174 LDRB W8, [X22 + 0x22D]
+	0x04BDC178 MOV X20, X2
+	0x04BDC17C MOV X21, X1
+	0x04BDC180 MOV X19, X0
+	0x04BDC184 TBNZ X8, 0x0, 0x4BDC1A8
+	0x04BDC188 ADRP X0, 0x1423000
+	0x04BDC18C LDR X0, [X0 + 0x48]
+	0x04BDC190 BL 0x259CE10
+	0x04BDC194 ADRP X0, 0x142A000
+	0x04BDC198 LDR X0, [X0 + 0xE00]
+	0x04BDC19C BL 0x259CE10
+	0x04BDC1A0 MOVZ W8, 0x1
+	0x04BDC1A4 STRB W8, [X22 + 0x22D]
+	0x04BDC1A8 MOV X0, X19
+	0x04BDC1AC MOV X1, X31
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Compare X0, 0
+	005 JumpIfNotEqual {7}
+	006 Move X19, X31
+	007 Move X8, [X0]
+	008 Move X9, [X8+744]
+	009 Move X1, [X8+752]
+	010 NotImplemented "Instruction BLR not yet implemented."
+	011 Move X19, X0
+	012 Move X0, [0x13DE9E0]
+	013 Call 0x25A0E24
+	014 Call 0x25A1098
+	015 Move X1, X19
+	016 Move X2, X31
+	017 Move X20, X0
+	018 Call ObjectDisposedException..ctor, X0, X1
+	019 Move X0, [0x142EAC0]
+	020 Call 0x25A0E24
+	021 Move X1, X0
+	022 Move X0, X20
+	023 Call 0x25A0F74
+

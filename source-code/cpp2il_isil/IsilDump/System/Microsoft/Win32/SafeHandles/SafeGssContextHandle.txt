@@ -1,0 +1,68 @@
+Type: Microsoft.Win32.SafeHandles.SafeGssContextHandle
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0566C5B8 LDR X1, [X8]
+	0x0566C5BC BL 0x4C612AC
+	0x0566C5C0 CMP W0, 0x1
+	0x0566C5C4 B.LT 0x566C60C
+
+ISIL:
+	001 Move W2, 1
+	002 Move X1, X31
+	003 Move X3, X31
+	004 Call SafeHandle..ctor, X0, X1, X2
+	005 Return 
+
+Method: System.Boolean get_IsInvalid()
+
+Disassembly:
+	0x0566C5C8 ADRP X8, 0x9D8000
+	0x0566C5CC LDR X8, [X8 + 0x4F8]
+	0x0566C5D0 MOV X0, X20
+	0x0566C5D4 MOV X2, X31
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Move X1, X31
+	003 Move X2, X31
+	004 Call IntPtr.op_Equality, X0, X1
+	005 Return X0
+
+Method: System.Boolean ReleaseHandle()
+
+Disassembly:
+	0x0566C5D8 LDR X1, [X8]
+	0x0566C5DC BL 0x4C612AC
+	0x0566C5E0 TBNZ X0, 0x1F, 0x566C604
+	0x0566C5E4 ADRP X8, 0x9D8000
+	0x0566C5E8 LDR X8, [X8 + 0x590]
+	0x0566C5EC MOV X0, X20
+	0x0566C5F0 MOV X2, X31
+	0x0566C5F4 LDR X1, [X8]
+	0x0566C5F8 BL 0x4C612AC
+	0x0566C5FC CMP W0, 0x0
+	0x0566C600 B.LE 0x566C60C
+	0x0566C604 MOV W0, W31
+	0x0566C608 B 0x566C610
+	0x0566C60C MOVZ W0, 0x1
+
+ISIL:
+	001 Subtract X31, X31, 32
+	002 Move [X31+16], X30
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Add X1, X0, 16
+	006 Add X0, X31, 12
+	007 Move X2, X31
+	008 Move [X31+12], W31
+	009 Call NetSecurityNative.DeleteSecContext, X0, X1
+	010 Move [X19+16], X31
+	011 Move X30, [X31+16]
+	012 Move X19, [X31+24]
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 NotImplemented "Instruction CSET not yet implemented."
+	015 Add X31, X31, 32
+	016 Return X0
+

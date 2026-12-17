@@ -1,0 +1,76 @@
+Type: UnityEngine.Rendering.ShaderDebugPrintInputProducer
+
+Method: UnityEngine.Rendering.ShaderDebugPrintInput Get()
+
+Disassembly:
+	0x0589CA3C STR X1, [X19 + 0x48]!
+	0x0589CA40 MOV X0, X19
+	0x0589CA44 LDP X20, X19, [X31 + 0x10]
+	0x0589CA48 LDP X30, X21, [X31], #0x20
+	0x0589CA4C B 0x259CDBC
+	0x0589CA50 STR X30, [X31 - 0x20]!
+	0x0589CA54 STP X20, X19, [X31 + 0x10]
+	0x0589CA58 ADRP X20, 0xB95000
+	0x0589CA5C LDRB W8, [X20 + 0xA69]
+	0x0589CA60 MOV X19, X0
+	0x0589CA64 TBNZ X8, 0x0, 0x589CA7C
+	0x0589CA68 ADRP X0, 0x7B5000
+	0x0589CA6C LDR X0, [X0 + 0xAF8]
+	0x0589CA70 BL 0x259CE10
+	0x0589CA74 MOVZ W8, 0x1
+	0x0589CA78 STRB W8, [X20 + 0xA69]
+	0x0589CA7C LDR X0, [X19 + 0x78]
+	0x0589CA80 CBZ X0, 0x589CAA8
+	0x0589CA84 ADRP X8, 0x7B5000
+	0x0589CA88 LDR X8, [X8 + 0xAF8]
+	0x0589CA8C LDR X1, [X8]
+	0x0589CA90 BL 0x3DF29B8
+	0x0589CA94 STR W31, [X19 + 0x70]
+	0x0589CA98 STR X31, [X19 + 0x68]
+	0x0589CA9C LDP X20, X19, [X31 + 0x10]
+	0x0589CAA0 LDR X30, [X31], #0x20
+	0x0589CAA4 RET
+	0x0589CAA8 BL 0x259D0A4
+	0x0589CAAC ADD W8, W0, W1
+	0x0589CAB0 SUB W8, W8, 0x1
+	0x0589CAB4 SDIV W0, W8, W1
+	0x0589CAB8 RET
+
+ISIL:
+	001 Move [X31-48], D9
+	002 Move [X31-40], D8
+	003 Move [X31+16], X30
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move X0, X31
+	007 Call Input.get_mousePosition
+	008 Move W0, W31
+	009 Move X1, X31
+	010 Move V8, V0
+	011 Move V9, V1
+	012 Call Input.GetMouseButton, X0
+	013 Move W19, W0
+	014 Move W0, 1
+	015 Move X1, X31
+	016 Call Input.GetMouseButton, X0
+	017 And W31, W0, 1
+	018 Move W8, 256
+	019 NotImplemented "Instruction CSEL not yet implemented."
+	020 Move W0, 2
+	021 Move X1, X31
+	022 NotImplemented "Instruction BFM not yet implemented."
+	023 Call Input.GetMouseButton, X0
+	024 And W31, W0, 1
+	025 Move W8, 0x10000
+	026 NotImplemented "Instruction CSEL not yet implemented."
+	027 Or X1, X20, X8
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X30, [X31+16]
+	031 Move W0, S8
+	032 Move W9, S9
+	033 NotImplemented "Instruction BFM not yet implemented."
+	034 Move D9, [X31+48]
+	035 Move D8, [X31+56]
+	036 Return X0
+

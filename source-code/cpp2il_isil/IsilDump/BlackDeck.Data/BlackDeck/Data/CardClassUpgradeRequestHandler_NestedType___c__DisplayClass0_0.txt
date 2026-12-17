@@ -1,0 +1,58 @@
+Type: BlackDeck.Data.CardClassUpgradeRequestHandler+<>c__DisplayClass0_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02A420D8 ADD X0, X8, 0x138
+	0x02A420DC LDP X8, X2, [X0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <HandleRequest>b__0(BlackDeck.Data.DataModelCardClass cd)
+
+Disassembly:
+	0x02A42128 STR W26, [X31 + 0x2C]
+	0x02A4212C STP X20, X21, [X31 + 0x18]
+	0x02A42130 CBZ X0, 0x2A428F0
+	0x02A42134 ADRP X21, 0x3574000
+	0x02A42138 ADRP X20, 0x3579000
+	0x02A4213C ADRP X29, 0x358A000
+	0x02A42140 ADRP X19, 0x3580000
+	0x02A42144 LDR X21, [X21 + 0x9D8]
+	0x02A42148 LDR X20, [X20 + 0x878]
+	0x02A4214C LDR X29, [X29 + 0x2D0]
+	0x02A42150 LDR X19, [X19 + 0xEE8]
+	0x02A42154 LDR X8, [X24]
+	0x02A42158 LDR X1, [X21]
+	0x02A4215C LDRH W9, [X8 + 0x12E]
+	0x02A42160 CBZ X9, 0x2A42184
+	0x02A42164 LDR X10, [X8 + 0xB0]
+	0x02A42168 ADD X10, X10, 0x8
+	0x02A4216C LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+32], X30
+	003 Move [X31+40], X19
+	004 Compare X1, 0
+	005 JumpIfEqual {21}
+	006 Move W8, [X1+32]
+	007 Move V0, [X1+1]
+	008 Move X19, X0
+	009 Add X0, X31, 0
+	010 Move X1, X31
+	011 Move [X31+16], W8
+	012 Move [X31], V0
+	013 Call ObscuredInt.op_Implicit, X0
+	014 Move W8, [X19+16]
+	015 Move X30, [X31+32]
+	016 Move X19, [X31+40]
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 NotImplemented "Instruction CSET not yet implemented."
+	019 Add X31, X31, 48
+	020 Return X0
+	021 Call 0x25A10A4
+

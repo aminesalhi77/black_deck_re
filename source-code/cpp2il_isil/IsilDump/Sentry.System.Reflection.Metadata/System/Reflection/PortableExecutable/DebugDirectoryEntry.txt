@@ -1,0 +1,98 @@
+Type: System.Reflection.PortableExecutable.DebugDirectoryEntry
+
+Method: System.UInt32 get_Stamp()
+
+Disassembly:
+	0x050C7D6C STP X30, X21, [X31 - 0x20]!
+	0x050C7D70 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, [X0]
+	002 Return X0
+
+Method: System.UInt16 get_MinorVersion()
+
+Disassembly:
+	0x050C7D74 ADRP X21, 0x1366000
+	0x050C7D78 ADRP X20, 0xF60000
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Return X0
+
+Method: System.Reflection.PortableExecutable.DebugDirectoryEntryType get_Type()
+
+Disassembly:
+	0x050C7D7C LDRB W8, [X21 + 0x1F8]
+	0x050C7D80 LDR X20, [X20 + 0x318]
+
+ISIL:
+	001 Move W0, [X0+8]
+	002 Return X0
+
+Method: System.Int32 get_DataSize()
+
+Disassembly:
+	0x050C7D84 MOV X19, X0
+	0x050C7D88 TBNZ X8, 0x0, 0x50C7DA0
+
+ISIL:
+	001 Move W0, [X0+12]
+	002 Return X0
+
+Method: System.Int32 get_DataRelativeVirtualAddress()
+
+Disassembly:
+	0x050C7D8C ADRP X0, 0xF60000
+	0x050C7D90 LDR X0, [X0 + 0x318]
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_DataPointer()
+
+Disassembly:
+	0x050C7D94 BL 0x259CE10
+	0x050C7D98 MOVZ W8, 0x1
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Boolean get_IsPortableCodeView()
+
+Disassembly:
+	0x050C7D9C STRB W8, [X21 + 0x1F8]
+	0x050C7DA0 LDR X0, [X20]
+	0x050C7DA4 LDR W8, [X0 + 0xE0]
+	0x050C7DA8 CBNZ W8, 0x50C7DB0
+	0x050C7DAC BL 0x259CF84
+
+ISIL:
+	001 NotImplemented "Instruction LDRH not yet implemented."
+	002 Move W9, 0x504D
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 Return X0
+
+Method: System.Void .ctor(System.UInt32 stamp, System.UInt16 majorVersion, System.UInt16 minorVersion, System.Reflection.PortableExecutable.DebugDirectoryEntryType type, System.Int32 dataSize, System.Int32 dataRelativeVirtualAddress, System.Int32 dataPointer)
+
+Disassembly:
+	0x050C7DB0 AND X8, X19, 0xFFFFFFFFFF
+	0x050C7DB4 MOVZ X9, 0x6
+	0x050C7DB8 CMP X8, X9
+	0x050C7DBC B.NE 0x50C7DE0
+	0x050C7DC0 LDR X0, [X20]
+	0x050C7DC4 LDR W8, [X0 + 0xE0]
+
+ISIL:
+	001 Move [X0], W1
+	002 NotImplemented "Instruction STRH not yet implemented."
+	003 NotImplemented "Instruction STRH not yet implemented."
+	004 Move [X0+8], W4
+	005 Move [X0+12], W5
+	006 Move [X0+16], W6
+	007 Move [X0+20], W7
+	008 Return 
+

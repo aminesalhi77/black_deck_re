@@ -1,0 +1,153 @@
+Type: BlackDeck.UI.WheelOfFortuneReward
+
+Method: System.Void Setup(System.String spriteName, System.String text)
+
+Disassembly:
+	0x0326DC8C B.NE 0x326DC78
+	0x0326DC90 MOVZ W2, 0x4
+	0x0326DC94 MOV X0, X21
+	0x0326DC98 BL 0x25F4600
+	0x0326DC9C B 0x326DCB0
+	0x0326DCA0 LDR W9, [X10]
+	0x0326DCA4 ADD W9, W9, 0x4
+	0x0326DCA8 ADD X8, X8, W9, 0x4, SXTW
+	0x0326DCAC ADD X0, X8, 0x138
+	0x0326DCB0 LDP X8, X1, [X0]
+	0x0326DCB4 MOV X0, X21
+	0x0326DCB8 BLR X8
+	0x0326DCBC CMP W0, W20
+	0x0326DCC0 CSEL X22, X31, X23, EQ
+	0x0326DCC4 B.NE 0x326DCDC
+	0x0326DCC8 ADRP X8, 0x2D86000
+	0x0326DCCC LDR X8, [X8 + 0x430]
+	0x0326DCD0 MOV X22, X23
+	0x0326DCD4 LDR X1, [X8]
+	0x0326DCD8 B 0x326DD8C
+	0x0326DCDC LDR X8, [X21]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X0
+	005 Move X0, [X0+56]
+	006 Compare X0, 0
+	007 JumpIfEqual {24}
+	008 Move X20, X2
+	009 Move X2, X31
+	010 Move X3, X31
+	011 Call DownloadImage.Setup, X0, X1, X2
+	012 Move X0, [X19+64]
+	013 Compare X0, 0
+	014 JumpIfEqual {24}
+	015 Move X8, [X0]
+	016 Move X1, X20
+	017 Move X9, [X8+1368]
+	018 Move X2, [X8+1376]
+	019 NotImplemented "Instruction BLR not yet implemented."
+	020 Move X0, X19
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 Move X30, [X31+32]
+	024 Call 0x25A10A4
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x0326DD38 ADRP X23, 0x2D49000
+	0x0326DD3C LDR X23, [X23 + 0x580]
+	0x0326DD40 STR W0, [X31 + 0xC]
+	0x0326DD44 ADD X1, X31, 0xC
+	0x0326DD48 LDR X8, [X23]
+	0x0326DD4C MOV X0, X8
+	0x0326DD50 BL 0x259CF8C
+	0x0326DD54 MOV X21, X0
+	0x0326DD58 LDR X0, [X23]
+	0x0326DD5C ADD X1, X31, 0x8
+	0x0326DD60 STR W20, [X31 + 0x8]
+	0x0326DD64 BL 0x259CF8C
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call BaseElement.ResetElement, X0
+	006 Move X0, [X19+56]
+	007 Compare X0, 0
+	008 JumpIfEqual {15}
+	009 Move X8, [X0]
+	010 Move X2, [X8+520]
+	011 Move X1, [X8+528]
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 CallNoReturn X2
+	015 Call 0x25A10A4
+
+Method: System.Void UpdateShadow()
+
+Disassembly:
+	0x0326DCE0 LDR X1, [X24]
+	0x0326DCE4 LDRH W9, [X8 + 0x12E]
+	0x0326DCE8 CBZ X9, 0x326DD0C
+	0x0326DCEC LDR X10, [X8 + 0xB0]
+	0x0326DCF0 ADD X10, X10, 0x8
+	0x0326DCF4 LDUR X11, [X10 - 0x8]
+	0x0326DCF8 CMP X11, X1
+	0x0326DCFC B.EQ 0x326DD1C
+	0x0326DD00 SUBS X9, X9, 0x1
+	0x0326DD04 ADD X10, X10, 0x10
+	0x0326DD08 B.NE 0x326DCF4
+	0x0326DD0C MOVZ W2, 0x4
+	0x0326DD10 MOV X0, X21
+	0x0326DD14 BL 0x25F4600
+	0x0326DD18 B 0x326DD2C
+	0x0326DD1C LDR W9, [X10]
+	0x0326DD20 ADD W9, W9, 0x4
+	0x0326DD24 ADD X8, X8, W9, 0x4, SXTW
+	0x0326DD28 ADD X0, X8, 0x138
+	0x0326DD2C LDP X8, X1, [X0]
+	0x0326DD30 MOV X0, X21
+	0x0326DD34 BLR X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, [X0+48]
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Component.get_transform, X0
+	008 Compare X0, 0
+	009 JumpIfEqual {28}
+	010 Move X1, X31
+	011 Call Transform.get_rotation, X0
+	012 Move X0, X31
+	013 Call Quaternion.Inverse, X0
+	014 Move S4, [X20+72]
+	015 Move S5, [X20+76]
+	016 Move S6, W31
+	017 Move X0, X31
+	018 Call Quaternion.op_Multiply, X0, X1
+	019 Compare X19, 0
+	020 JumpIfEqual {28}
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 Move X1, X31
+	025 Move X30, [X31+32]
+	026 Call UIShadow.set_effectDistance, X0, X1
+	027 Return 
+	028 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0326DD68 ADRP X8, 0x2D86000
+	0x0326DD6C LDR X8, [X8 + 0x428]
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseElement..ctor, X0
+	003 Return 
+

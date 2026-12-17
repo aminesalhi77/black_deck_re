@@ -1,0 +1,147 @@
+Type: BlackDeck.UI.SpeedTimerInfoPopUp
+
+Method: System.Void SetTimer(System.String label, System.String info, System.String icon, UnityEngine.Color timerColor, BlackDeck.UI.InfoPopUp+TimeSpanMessage timeSpanMessage)
+
+Disassembly:
+	0x03177760 MOV X20, X1
+	0x03177764 MOV X19, X0
+	0x03177768 TBNZ X8, 0x0, 0x31777F8
+	0x0317776C ADRP X0, 0x2E4B000
+	0x03177770 LDR X0, [X0 + 0xC80]
+	0x03177774 BL 0x259CE10
+	0x03177778 ADRP X0, 0x2E43000
+	0x0317777C LDR X0, [X0 + 0x808]
+	0x03177780 BL 0x259CE10
+	0x03177784 ADRP X0, 0x2E4C000
+	0x03177788 LDR X0, [X0 + 0x48]
+	0x0317778C BL 0x259CE10
+	0x03177790 ADRP X0, 0x2E42000
+	0x03177794 LDR X0, [X0 + 0x5B8]
+	0x03177798 BL 0x259CE10
+	0x0317779C ADRP X0, 0x2E42000
+	0x031777A0 LDR X0, [X0 + 0x7F0]
+	0x031777A4 BL 0x259CE10
+	0x031777A8 ADRP X0, 0x2E42000
+	0x031777AC LDR X0, [X0 + 0xB20]
+	0x031777B0 BL 0x259CE10
+	0x031777B4 ADRP X0, 0x2E3F000
+	0x031777B8 LDR X0, [X0 + 0x580]
+	0x031777BC BL 0x259CE10
+	0x031777C0 ADRP X0, 0x2E4B000
+	0x031777C4 LDR X0, [X0 + 0x5F8]
+	0x031777C8 BL 0x259CE10
+	0x031777CC ADRP X0, 0x2E3F000
+	0x031777D0 LDR X0, [X0 + 0xB60]
+	0x031777D4 BL 0x259CE10
+	0x031777D8 ADRP X0, 0x2E4B000
+	0x031777DC LDR X0, [X0 + 0x608]
+	0x031777E0 BL 0x259CE10
+	0x031777E4 ADRP X0, 0x2E78000
+	0x031777E8 LDR X0, [X0 + 0xCB0]
+	0x031777EC BL 0x259CE10
+	0x031777F0 MOVZ W8, 0x1
+	0x031777F4 STRB W8, [X21 + 0xB10]
+	0x031777F8 STR X31, [X31 + 0x18]
+	0x031777FC STR W31, [X31 + 0x14]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X5, X31
+	006 Move X19, X3
+	007 Move X20, X0
+	008 Call InfoPopUp.SetTimer, X0, X1, X2, X3, X4, X5
+	009 Move X0, [X20+440]
+	010 Compare X0, 0
+	011 JumpIfEqual {55}
+	012 Move X1, X31
+	013 Call Component.get_gameObject, X0
+	014 Move X21, X0
+	015 Move X0, X19
+	016 Move X1, X31
+	017 Call String.IsNullOrEmpty, X0
+	018 Compare X21, 0
+	019 JumpIfEqual {55}
+	020 NotImplemented "Instruction ORN not yet implemented."
+	021 And W1, W8, 1
+	022 Move X0, X21
+	023 Move X2, X31
+	024 Call GameObject.SetActive, X0, X1
+	025 Move X0, [X20+440]
+	026 Compare X0, 0
+	027 JumpIfEqual {55}
+	028 Move X1, X31
+	029 Call Component.get_gameObject, X0
+	030 Compare X0, 0
+	031 JumpIfEqual {55}
+	032 Move X1, X31
+	033 Call GameObject.get_activeSelf, X0
+	034 Move TEMP, X0
+	035 And TEMP, TEMP, 1
+	036 Compare TEMP, 1
+	037 JumpIfNotEqual {50}
+	038 Move X0, [X20+440]
+	039 Compare X0, 0
+	040 JumpIfEqual {55}
+	041 Move X1, X19
+	042 Move X20, [X31+16]
+	043 Move X19, [X31+24]
+	044 Move X2, X31
+	045 Move X3, X31
+	046 Move X30, [X31+32]
+	047 Move X21, [X31+40]
+	048 Call DownloadImage.Setup, X0, X1, X2
+	049 Return 
+	050 Move X20, [X31+16]
+	051 Move X19, [X31+24]
+	052 Move X30, [X31+32]
+	053 Move X21, [X31+40]
+	054 Return 
+	055 Call 0x25A10A4
+
+Method: System.Void ResetElement()
+
+Disassembly:
+	0x03177800 LDR X0, [X19 + 0x30]
+	0x03177804 CBZ X0, 0x3177F58
+	0x03177808 FMOV S0, 1
+	0x0317780C MOV X1, X31
+	0x03177810 BL 0x5BCE75C
+	0x03177814 CBZ X20, 0x3177F58
+	0x03177818 ADRP X24, 0x2E42000
+	0x0317781C LDR X8, [X20]
+	0x03177820 LDR X24, [X24 + 0x7F0]
+	0x03177824 ADRP X25, 0x2E3F000
+	0x03177828 LDRH W9, [X8 + 0x12E]
+	0x0317782C LDR X1, [X24]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call BaseElement.ResetElement, X0
+	006 Move X0, [X19+440]
+	007 Compare X0, 0
+	008 JumpIfEqual {15}
+	009 Move X8, [X0]
+	010 Move X2, [X8+520]
+	011 Move X1, [X8+528]
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 CallNoReturn X2
+	015 Call 0x25A10A4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x03177830 LDR X25, [X25 + 0xB60]
+	0x03177834 CBZ X9, 0x3177858
+
+ISIL:
+	001 Move X1, X31
+	002 Call InfoPopUp..ctor, X0
+	003 Return 
+

@@ -1,0 +1,358 @@
+Type: BlackDeck.EnumExtensions
+
+Method: BlackDeck.ConfigEnums+LootMode ToLootMode(System.String value)
+
+Disassembly:
+	0x028ACFB0 BL 0x44BF964
+	0x028ACFB4 ADRP X8, 0x3716000
+	0x028ACFB8 LDR X8, [X8 + 0x3A8]
+	0x028ACFBC LDR X0, [X8]
+	0x028ACFC0 BL 0x259D098
+	0x028ACFC4 ADRP X8, 0x3716000
+	0x028ACFC8 LDR X8, [X8 + 0x408]
+	0x028ACFCC MOV X1, X22
+	0x028ACFD0 MOV X3, X31
+	0x028ACFD4 MOV X23, X0
+	0x028ACFD8 LDR X2, [X8]
+	0x028ACFDC BL 0x44C0880
+	0x028ACFE0 ADRP X8, 0x370D000
+	0x028ACFE4 LDR X8, [X8 + 0x2E0]
+	0x028ACFE8 LDR X0, [X8]
+	0x028ACFEC LDR W8, [X0 + 0xE0]
+	0x028ACFF0 CBNZ W8, 0x28ACFF8
+	0x028ACFF4 BL 0x259CF84
+	0x028ACFF8 MOV X0, X21
+	0x028ACFFC MOV X1, X23
+	0x028AD000 MOV V0.16B, V8.16B
+	0x028AD004 MOV V1.16B, V9.16B
+	0x028AD008 MOV X2, X31
+	0x028AD00C BL 0x33BD788
+	0x028AD010 ADRP X8, 0x3715000
+	0x028AD014 LDR X1, [X20]
+	0x028AD018 LDR X8, [X8 + 0x3B0]
+	0x028AD01C MOV X20, X0
+	0x028AD020 LDR X2, [X8]
+	0x028AD024 BL 0x37A2ED4
+	0x028AD028 CBZ X19, 0x28AD090
+	0x028AD02C CBZ X20, 0x28AD0AC
+	0x028AD030 MOV X0, X20
+	0x028AD034 STR X19, [X0 + 0x80]!
+	0x028AD038 MOV X1, X19
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3B78526]
+	007 Move X20, [0x370E570]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {19}
+	013 Move X0, [0x371A310]
+	014 Call 0x25A0E10
+	015 Move X0, [0x370E570]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X21+1318], W8
+	019 Move X0, [X20]
+	020 Move [X31+12], W31
+	021 Move W8, [X0+224]
+	022 Call 0x5C73CC0
+	023 Return X0
+	024 Compare W8, 0
+	025 JumpIfNotEqual {27}
+	026 Call 0x25A0F84
+	027 Move X2, [X20]
+	028 Add X1, X31, 12
+	029 Move X0, X19
+	030 Call 0x366AF20, X0, X1
+	031 Move W8, [X31+12]
+	032 Move X20, [X31+32]
+	033 Move X19, [X31+40]
+	034 Move X30, [X31+16]
+	035 Move X21, [X31+24]
+	036 And W31, W0, 1
+	037 NotImplemented "Instruction CSINV not yet implemented."
+	038 Add X31, X31, 48
+	039 Return X0
+
+Method: BlackDeck.ConfigEnums+ResourceType ToResourceType(System.String value)
+
+Disassembly:
+	0x028AD03C BL 0x259CDBC
+	0x028AD040 B 0x28AD090
+	0x028AD044 LDR X0, [X20]
+	0x028AD048 CBZ X0, 0x28AD0AC
+	0x028AD04C LDR X8, [X0]
+	0x028AD050 LDR X9, [X8 + 0x298]
+	0x028AD054 LDR X1, [X8 + 0x2A0]
+	0x028AD058 BLR X9
+	0x028AD05C LDR X0, [X20]
+	0x028AD060 CBZ X0, 0x28AD0AC
+	0x028AD064 LDR X8, [X0]
+	0x028AD068 MOV V3.16B, V8.16B
+	0x028AD06C LDR X9, [X8 + 0x2A8]
+	0x028AD070 LDR X1, [X8 + 0x2B0]
+	0x028AD074 BLR X9
+	0x028AD078 CBZ X19, 0x28AD08C
+	0x028AD07C LDR X8, [X19 + 0x18]
+	0x028AD080 LDR X0, [X19 + 0x40]
+	0x028AD084 LDR X1, [X19 + 0x28]
+	0x028AD088 BLR X8
+	0x028AD08C MOV X20, X31
+	0x028AD090 MOV X0, X20
+	0x028AD094 LDP X20, X19, [X31 + 0x40]
+	0x028AD098 LDP X22, X21, [X31 + 0x30]
+	0x028AD09C LDP X24, X23, [X31 + 0x20]
+	0x028AD0A0 LDR X30, [X31 + 0x10]
+	0x028AD0A4 LDP D9, D8, [X31], #0x50
+	0x028AD0A8 RET
+	0x028AD0AC BL 0x259D0A4
+	0x028AD0B0 MOV X1, X31
+	0x028AD0B4 B 0x4E560C0
+	0x028AD0B8 STP D9, D8, [X31 - 0x50]!
+	0x028AD0BC STR X30, [X31 + 0x10]
+	0x028AD0C0 STP X24, X23, [X31 + 0x20]
+	0x028AD0C4 STP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3B77527]
+	007 Move X20, [0x370D570]
+	008 Move X19, X0
+	009 Move TEMP, X8
+	010 And TEMP, TEMP, 1
+	011 Compare TEMP, 1
+	012 JumpIfEqual {19}
+	013 Move X0, [0x37187F0]
+	014 Call 0x25A0E10
+	015 Move X0, [0x370D570]
+	016 Call 0x25A0E10
+	017 Move W8, 1
+	018 Move [X21+1319], W8
+	019 Move X0, [X20]
+	020 Move [X31+12], W31
+	021 Move W8, [X0+224]
+	022 Move X20, [0x37187F0]
+	023 Compare W8, 0
+	024 JumpIfNotEqual {26}
+	025 Call 0x25A0F84
+	026 Move X2, [X20]
+	027 Add X1, X31, 12
+	028 Move X0, X19
+	029 Call 0x366AF20, X0, X1
+	030 Move W8, [X31+12]
+	031 Move X20, [X31+32]
+	032 Move X19, [X31+40]
+	033 Move X30, [X31+16]
+	034 Move X21, [X31+24]
+	035 And W31, W0, 1
+	036 NotImplemented "Instruction CSINV not yet implemented."
+	037 Add X31, X31, 48
+	038 Return X0
+
+Method: BlackDeck.ConfigEnums+SoundName ToSound(BlackDeck.ConfigEnums+CardParticleEffectsType effectsType)
+
+Disassembly:
+	0x028AD0C8 STP X20, X19, [X31 + 0x40]
+	0x028AD0CC ADRP X21, 0x3B73000
+	0x028AD0D0 ADRP X22, 0x3715000
+	0x028AD0D4 LDRB W8, [X21 + 0x546]
+	0x028AD0D8 LDR X22, [X22 + 0x410]
+	0x028AD0DC MOV W20, W2
+	0x028AD0E0 MOV X19, X1
+	0x028AD0E4 MOV V9.16B, V1.16B
+	0x028AD0E8 MOV V8.16B, V0.16B
+
+ISIL:
+	001 Subtract W8, W0, 1
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Add X9, X9, 24
+	004 Move W0, [X9]
+	005 Return X0
+	006 Move W0, 5
+	007 Return X0
+
+Method: System.Boolean IsSuppressEffect(BlackDeck.ConfigEnums+AbilityType abilityType)
+
+Disassembly:
+	0x028AD0EC MOV X23, X0
+	0x028AD0F0 TBNZ X8, 0x0, 0x28AD168
+	0x028AD0F4 ADRP X0, 0x3715000
+	0x028AD0F8 LDR X0, [X0 + 0x418]
+	0x028AD0FC BL 0x259CE10
+	0x028AD100 ADRP X0, 0x3715000
+
+ISIL:
+	001 NotImplemented "Instruction CMP not yet implemented."
+	002 NotImplemented "Instruction CSET not yet implemented."
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 NotImplemented "Instruction CSET not yet implemented."
+	005 Or W0, W8, W9
+	006 Return X0
+
+Method: BlackDeck.ConfigEnums+ParticleArrowType ToParticleArrowType(BlackDeck.ConfigEnums+AbilityType value, System.Boolean isAttack = False)
+
+Disassembly:
+	0x028AD104 LDR X0, [X0 + 0x420]
+	0x028AD108 BL 0x259CE10
+	0x028AD10C ADRP X0, 0x370C000
+	0x028AD110 LDR X0, [X0 + 0x2E0]
+	0x028AD114 BL 0x259CE10
+	0x028AD118 ADRP X0, 0x370C000
+	0x028AD11C LDR X0, [X0 + 0x5E0]
+	0x028AD120 BL 0x259CE10
+	0x028AD124 ADRP X0, 0x3709000
+	0x028AD128 LDR X0, [X0 + 0xB60]
+	0x028AD12C BL 0x259CE10
+	0x028AD130 ADRP X0, 0x3715000
+	0x028AD134 LDR X0, [X0 + 0x428]
+	0x028AD138 BL 0x259CE10
+	0x028AD13C ADRP X0, 0x3715000
+	0x028AD140 LDR X0, [X0 + 0x430]
+	0x028AD144 BL 0x259CE10
+	0x028AD148 ADRP X0, 0x3715000
+	0x028AD14C LDR X0, [X0 + 0x438]
+	0x028AD150 BL 0x259CE10
+	0x028AD154 ADRP X0, 0x3715000
+	0x028AD158 LDR X0, [X0 + 0x410]
+	0x028AD15C BL 0x259CE10
+	0x028AD160 MOVZ W8, 0x1
+	0x028AD164 STRB W8, [X21 + 0x546]
+	0x028AD168 LDR X0, [X22]
+	0x028AD16C BL 0x259D098
+	0x028AD170 MOV X1, X31
+	0x028AD174 MOV X22, X0
+	0x028AD178 BL 0x4E560C0
+	0x028AD17C CBZ X22, 0x28AD36C
+	0x028AD180 ADRP X24, 0x3709000
+	0x028AD184 LDR X24, [X24 + 0xB60]
+	0x028AD188 MOV X21, X22
+
+ISIL:
+	001 Subtract W9, W0, 1
+	002 Move W8, W0
+	003 NotImplemented "Instruction CMP not yet implemented."
+	004 Move W0, W31
+	005 Add X8, X8, 6
+	006 NotImplemented "Instruction ADR not yet implemented."
+	007 Move W11, [X8]
+	008 Add X10, X10, X11
+	009 CallNoReturn X10
+	010 And W31, W1, 1
+	011 Move W8, 4
+	012 Move W9, 10
+	013 NotImplemented "Instruction CMP not yet implemented."
+	014 And W31, W1, 1
+	015 Move W8, 7
+	016 NotImplemented "Instruction CSINC not yet implemented."
+	017 Return X0
+	018 And W31, W1, 1
+	019 Move W8, 3
+	020 Move W9, 9
+	021 And W31, W1, 1
+	022 Move W8, 11
+	023 Move W9, 5
+	024 And W31, W1, 1
+	025 Move W8, 2
+	026 Move W9, 8
+	027 NotImplemented "Instruction CSEL not yet implemented."
+	028 Return X0
+
+Method: BlackDeck.ConfigEnums+CardParticleEffectsType ToCardParticleEffects(BlackDeck.ConfigEnums+AbilityType value, System.Boolean distribute = False)
+
+Disassembly:
+	0x028AD18C STR X23, [X21 + 0x10]!
+	0x028AD190 MOV X0, X21
+	0x028AD194 MOV X1, X23
+	0x028AD198 BL 0x259CDBC
+	0x028AD19C LDR X0, [X24]
+	0x028AD1A0 LDR W8, [X0 + 0xE0]
+	0x028AD1A4 CBNZ W8, 0x28AD1AC
+	0x028AD1A8 BL 0x259CF84
+	0x028AD1AC ADRP X23, 0x3B72000
+	0x028AD1B0 LDRB W8, [X23 + 0xEA5]
+	0x028AD1B4 CBNZ W8, 0x28AD1CC
+	0x028AD1B8 ADRP X0, 0x3709000
+	0x028AD1BC LDR X0, [X0 + 0xB60]
+	0x028AD1C0 BL 0x259CE10
+	0x028AD1C4 MOVZ W8, 0x1
+	0x028AD1C8 STRB W8, [X23 + 0xEA5]
+	0x028AD1CC LDR X0, [X24]
+	0x028AD1D0 LDR W8, [X0 + 0xE0]
+	0x028AD1D4 CBNZ W8, 0x28AD1E0
+	0x028AD1D8 BL 0x259CF84
+	0x028AD1DC LDR X0, [X24]
+	0x028AD1E0 LDR X8, [X0 + 0xB8]
+	0x028AD1E4 LDR X23, [X8 + 0x48]
+	0x028AD1E8 CBZ X23, 0x28AD36C
+	0x028AD1EC ADRP X10, 0x370C000
+	0x028AD1F0 LDR X8, [X23]
+	0x028AD1F4 LDR X10, [X10 + 0x5E0]
+	0x028AD1F8 LDRH W9, [X8 + 0x12E]
+	0x028AD1FC LDR X1, [X10]
+	0x028AD200 CBZ X9, 0x28AD224
+
+ISIL:
+	001 Move TEMP, X1
+	002 And TEMP, TEMP, 1
+	003 Compare TEMP, 1
+	004 JumpIfNotEqual {8}
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 Move W0, 13
+	007 Return X0
+	008 Subtract W8, W0, 1
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 Add X9, X9, 15
+	011 NotImplemented "Instruction ADR not yet implemented."
+	012 Move W11, [X9]
+	013 Add X10, X10, X11
+	014 CallNoReturn X10
+	015 Move W0, 3
+	016 Return X0
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 NotImplemented "Instruction CSET not yet implemented."
+	019 Move W0, W8
+	020 ShiftRight W0, 28
+	021 And W0, W0, 0x7FFFFFF
+	022 Return X0
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Move W0, 1
+	025 Return X0
+	026 Move W0, W31
+	027 Return X0
+	028 Move W0, 5
+	029 Return X0
+	030 Move W0, 2
+	031 Return X0
+
+Method: System.Int32 ToCardCount(BlackDeck.ConfigEnums+AttackPattern value)
+
+Disassembly:
+	0x028AD204 LDR X10, [X8 + 0xB0]
+	0x028AD208 ADD X10, X10, 0x8
+	0x028AD20C LDUR X11, [X10 - 0x8]
+	0x028AD210 CMP X11, X1
+	0x028AD214 B.EQ 0x28AD234
+	0x028AD218 SUBS X9, X9, 0x1
+	0x028AD21C ADD X10, X10, 0x10
+	0x028AD220 B.NE 0x28AD20C
+	0x028AD224 MOVZ W2, 0x1C
+
+ISIL:
+	001 Subtract W8, W0, 1
+	002 NotImplemented "Instruction CMP not yet implemented."
+	003 Add X9, X9, 192
+	004 Move W0, [X9]
+	005 Return X0
+	006 Move W0, 1
+	007 Return X0
+

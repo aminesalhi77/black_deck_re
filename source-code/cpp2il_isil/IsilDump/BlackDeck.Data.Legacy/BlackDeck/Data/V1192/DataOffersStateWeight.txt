@@ -1,0 +1,102 @@
+Type: BlackDeck.Data.V1192.DataOffersStateWeight
+
+Method: System.Single get_weight()
+
+Disassembly:
+	0x028F2200 ADD X0, X31, 0x0
+	0x028F2204 BL 0x28F66D4
+
+ISIL:
+	001 Move S0, [X0+16]
+	002 Return V0
+
+Method: System.Void set_weight(System.Single value)
+
+Disassembly:
+	0x028F2208 MOV X0, X19
+	0x028F220C MOV X1, X31
+
+ISIL:
+	001 Move [X0+16], S0
+	002 Return 
+
+Method: System.Int64 get_triggerDate()
+
+Disassembly:
+	0x028F2210 BL 0x27908C8
+	0x028F2214 LDP X20, X19, [X31 + 0x60]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_triggerDate(System.Int64 value)
+
+Disassembly:
+	0x028F2218 LDP X22, X21, [X31 + 0x50]
+	0x028F221C LDP X24, X23, [X31 + 0x40]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028F2220 LDR X30, [X31 + 0x30]
+	0x028F2224 ADD X31, X31, 0x70
+	0x028F2228 RET
+	0x028F222C SUB X31, X31, 0x70
+	0x028F2230 STR X30, [X31 + 0x30]
+	0x028F2234 STP X24, X23, [X31 + 0x40]
+	0x028F2238 STP X22, X21, [X31 + 0x50]
+	0x028F223C STP X20, X19, [X31 + 0x60]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X1, X31
+	004 Move X19, X0
+	005 Call Object..ctor, X0
+	006 Move [X19+16], W31
+	007 Move [X19+24], X31
+	008 Move X30, [X31+16]
+	009 Move X19, [X31+24]
+	010 Return 
+
+Method: System.Void .ctor(System.Single weight, System.Int64 triggerTicks)
+
+Disassembly:
+	0x028EDF48 ADRP X8, 0x36D7000
+	0x028EDF4C LDR X8, [X8 + 0xE48]
+	0x028EDF50 MOV X0, X19
+	0x028EDF54 LDR X1, [X8]
+	0x028EDF58 BL 0x46723CC
+	0x028EDF5C ADRP X20, 0x36D3000
+	0x028EDF60 LDR X20, [X20 + 0x128]
+	0x028EDF64 MOV X0, X25
+	0x028EDF68 MOV X1, X19
+	0x028EDF6C STR X19, [X25]
+	0x028EDF70 BL 0x259CDBC
+	0x028EDF74 ADRP X8, 0x36D7000
+	0x028EDF78 LDR X8, [X8 + 0xE40]
+	0x028EDF7C LDR X0, [X8]
+
+ISIL:
+	001 Move [X31-32], D8
+	002 Move [X31+8], X30
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X19, X1
+	006 Move X1, X31
+	007 Move V8, V0
+	008 Move X20, X0
+	009 Call Object..ctor, X0
+	010 Move [X20+16], S8
+	011 Move [X20+24], X19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+8]
+	015 Move V8, [X31+32]
+	016 Return 
+

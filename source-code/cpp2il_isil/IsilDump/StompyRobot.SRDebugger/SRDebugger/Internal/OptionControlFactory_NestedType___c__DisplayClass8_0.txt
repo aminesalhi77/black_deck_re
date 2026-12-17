@@ -1,0 +1,68 @@
+Type: SRDebugger.Internal.OptionControlFactory+<>c__DisplayClass8_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0523742C B.EQ 0x5237444
+	0x05237430 MOV X0, X19
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <TryGetDataControlPrefab>b__0(SRDebugger.UI.Controls.DataBoundControl p)
+
+Disassembly:
+	0x05237680 LDR X0, [X19 + 0x10]
+	0x05237684 CBZ X0, 0x5237724
+	0x05237688 LDR X1, [X26]
+	0x0523768C B 0x52376C4
+	0x05237690 LDR X0, [X19 + 0x10]
+	0x05237694 CBZ X0, 0x5237724
+	0x05237698 LDR X1, [X27]
+	0x0523769C B 0x52376C4
+	0x052376A0 LDR X0, [X19 + 0x10]
+	0x052376A4 CBZ X0, 0x5237724
+	0x052376A8 LDR X1, [X23]
+	0x052376AC B 0x52376C4
+	0x052376B0 LDR X0, [X19 + 0x10]
+	0x052376B4 CBZ X0, 0x5237724
+	0x052376B8 ADRP X8, 0xDC3000
+	0x052376BC LDR X8, [X8 + 0xF58]
+	0x052376C0 LDR X1, [X8]
+	0x052376C4 MOV X2, X31
+	0x052376C8 BL 0x4C6A794
+	0x052376CC LDR W8, [X20 + 0x18]
+	0x052376D0 ADD X22, X22, 0x1
+	0x052376D4 CMP X22, W8, SXTW
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X8, [X0+16]
+	005 Compare X8, 0
+	006 JumpIfEqual {27}
+	007 Move X0, [X8+48]
+	008 Compare X0, 0
+	009 JumpIfEqual {27}
+	010 Move X20, [X0+64]
+	011 Move X19, X1
+	012 Move X1, X31
+	013 Call PropertyReference.get_CanWrite, X0
+	014 Compare X19, 0
+	015 JumpIfEqual {27}
+	016 Move X8, [X19]
+	017 Move X1, X20
+	018 Move X4, [X8+536]
+	019 Move X3, [X8+544]
+	020 NotImplemented "Instruction ORN not yet implemented."
+	021 Move X0, X19
+	022 Move X20, [X31+16]
+	023 Move X19, [X31+24]
+	024 And W2, W8, 1
+	025 Move X30, [X31+32]
+	026 CallNoReturn X4
+	027 Call 0x25A10A4
+

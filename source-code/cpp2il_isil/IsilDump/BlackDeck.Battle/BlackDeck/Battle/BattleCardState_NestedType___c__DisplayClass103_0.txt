@@ -1,0 +1,46 @@
+Type: BlackDeck.Battle.BattleCardState+<>c__DisplayClass103_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0283D950 ADD X0, X8, 0x138
+	0x0283D954 LDP X8, X1, [X0]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <IsElementAbilityModifier>b__0(BlackDeck.IBattleCardAbilityBase ability)
+
+Disassembly:
+	0x0283D958 MOV X0, X21
+	0x0283D95C BLR X8
+	0x0283D960 LDR X22, [X19 + 0x20]
+	0x0283D964 CBZ X22, 0x283DFA0
+	0x0283D968 LDR X8, [X22]
+	0x0283D96C LDR X1, [X24]
+	0x0283D970 MOV X21, X0
+	0x0283D974 LDRH W9, [X8 + 0x12E]
+	0x0283D978 CBZ X9, 0x283D99C
+	0x0283D97C LDR X10, [X8 + 0xB0]
+	0x0283D980 ADD X10, X10, 0x8
+	0x0283D984 LDUR X11, [X10 - 0x8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Compare X0, 0
+	006 JumpIfEqual {15}
+	007 Move X2, X31
+	008 Call BattleCardState.IsAbilityHaveModifier, X0, X1
+	009 Move W8, [X19+24]
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 NotImplemented "Instruction CSET not yet implemented."
+	012 Move X30, [X31+16]
+	013 Move X19, [X31+24]
+	014 Return X0
+	015 Call 0x25A10A4
+

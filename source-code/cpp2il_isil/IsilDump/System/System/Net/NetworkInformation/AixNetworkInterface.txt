@@ -1,0 +1,51 @@
+Type: System.Net.NetworkInformation.AixNetworkInterface
+
+Method: System.Void .ctor(System.String name, System.UInt32 ifa_flags, System.Int32 ifru_mtu)
+
+Disassembly:
+	0x05637FC0 B 0x5637E08
+	0x05637FC4 LDRB W0, [X0 + 0x31]
+	0x05637FC8 RET
+	0x05637FCC MOV W0, W31
+	0x05637FD0 RET
+	0x05637FD4 LDRB W0, [X0 + 0x32]
+	0x05637FD8 RET
+	0x05637FDC MOVZ W0, 0x1
+	0x05637FE0 RET
+	0x05637FE4 STR X30, [X31 - 0x20]!
+	0x05637FE8 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W20, W2
+	006 Move X2, X31
+	007 Move W19, W3
+	008 Move X21, X0
+	009 Call UnixNetworkInterface..ctor, X0, X1
+	010 Move [X21+44], W20
+	011 Move [X21+48], W19
+	012 Move X20, [X31+16]
+	013 Move X19, [X31+24]
+	014 Move X30, [X31+32]
+	015 Move X21, [X31+40]
+	016 Return 
+
+Method: System.Net.NetworkInformation.OperationalStatus get_OperationalStatus()
+
+Disassembly:
+	0x05637FF4 MOV X19, X0
+	0x05637FF8 TBNZ X8, 0x0, 0x5638010
+	0x05637FFC ADRP X0, 0x97F000
+	0x05638000 LDR X0, [X0 + 0x580]
+	0x05638004 BL 0x259CE10
+
+ISIL:
+	001 Move W8, [X0+44]
+	002 And W31, W8, 1
+	003 Move W8, 4
+	004 NotImplemented "Instruction CSINC not yet implemented."
+	005 Return X0
+

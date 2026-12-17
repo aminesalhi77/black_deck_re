@@ -1,0 +1,43 @@
+Type: BlackDeck.NetworkChatMessageContentGuildAnnouncement
+
+Method: System.String get_Message()
+
+Disassembly:
+	0x0337BCF4 ADRP X21, 0x30A9000
+	0x0337BCF8 LDRB W8, [X21 + 0x82F]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Int64 get_Time()
+
+Disassembly:
+	0x0337BCFC MOV X19, X1
+	0x0337BD00 MOV X20, X0
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Int64 get_LastNotEmptyMessageTime()
+
+Disassembly:
+	0x0337BD04 TBNZ X8, 0x0, 0x337BD28
+	0x0337BD08 ADRP X0, 0x2C57000
+
+ISIL:
+	001 Move X0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0337BD0C LDR X0, [X0 + 0x818]
+	0x0337BD10 BL 0x259CE10
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

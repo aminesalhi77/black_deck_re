@@ -1,0 +1,63 @@
+Type: BlackDeck.Config.ConfigGuildWarLeague
+
+Method: BlackDeck.ConfigEnums+GuildWarLeague get_League()
+
+Disassembly:
+	0x02888878 B 0x4E560C0
+	0x0288887C MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Int32 get_GuildCount()
+
+Disassembly:
+	0x02888880 B 0x4E560C0
+	0x02888884 MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Int32 get_PromotionCount()
+
+Disassembly:
+	0x02888888 B 0x4E560C0
+	0x0288888C STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Int32 get_DemotionCount()
+
+Disassembly:
+	0x02888890 STP X20, X19, [X31 + 0x10]
+	0x02888894 ADRP X19, 0x3B98000
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Int32 get_PointsMultiplier()
+
+Disassembly:
+	0x02888898 ADRP X20, 0x3739000
+	0x0288889C LDRB W8, [X19 + 0x3EC]
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028888A0 LDR X20, [X20 + 0x180]
+	0x028888A4 TBNZ X8, 0x0, 0x28888BC
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

@@ -1,0 +1,159 @@
+Type: Sentry.Internal.InstallationIdHelper+<>c
+
+Method: System.Void .cctor()
+
+Disassembly:
+	0x051825C4 RET
+	0x051825C8 RET
+	0x051825CC MOV X0, X31
+	0x051825D0 RET
+	0x051825D4 RET
+	0x051825D8 STR X30, [X31 - 0x20]!
+	0x051825DC STP X20, X19, [X31 + 0x10]
+	0x051825E0 ADRP X19, 0x12AB000
+	0x051825E4 ADRP X20, 0xEA3000
+	0x051825E8 LDRB W8, [X19 + 0xA1A]
+	0x051825EC LDR X20, [X20 + 0xC10]
+	0x051825F0 TBNZ X8, 0x0, 0x5182608
+	0x051825F4 ADRP X0, 0xEA3000
+	0x051825F8 LDR X0, [X0 + 0xC10]
+	0x051825FC BL 0x259CE10
+	0x05182600 MOVZ W8, 0x1
+	0x05182604 STRB W8, [X19 + 0xA1A]
+	0x05182608 LDR X0, [X20]
+	0x0518260C BL 0x259D098
+	0x05182610 MOV X1, X31
+	0x05182614 MOV X19, X0
+	0x05182618 BL 0x5094428
+	0x0518261C MOV X0, X19
+	0x05182620 LDP X20, X19, [X31 + 0x10]
+	0x05182624 LDR X30, [X31], #0x20
+	0x05182628 RET
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [0x12AF9FB]
+	005 Move X20, [0xEAD5D0]
+	006 Move TEMP, X8
+	007 And TEMP, TEMP, 1
+	008 Compare TEMP, 1
+	009 JumpIfEqual {14}
+	010 Move X0, [0xEAD5D0]
+	011 Call 0x25A0E10
+	012 Move W8, 1
+	013 Move [X19+2555], W8
+	014 Move X0, [X20]
+	015 Call 0x25A1098
+	016 Move X1, X31
+	017 Move X19, X0
+	018 Call Object..ctor, X0
+	019 Move X8, [X20]
+	020 Move X1, X19
+	021 Move X8, [X8+184]
+	022 Move [X8], X19
+	023 Move X8, [X20]
+	024 Move X20, [X31+16]
+	025 Move X19, [X31+24]
+	026 Move X0, [X8+184]
+	027 Move X30, [X31+32]
+	028 Call 0x25A0DBC
+	029 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0518262C STR X30, [X31 - 0x20]!
+	0x05182630 STP X20, X19, [X31 + 0x10]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <TryGetHardwareInstallationId>b__6_0(System.Net.NetworkInformation.NetworkInterface nic)
+
+Disassembly:
+	0x05182634 ADRP X19, 0x12AB000
+	0x05182638 ADRP X20, 0xEA3000
+	0x0518263C LDRB W8, [X19 + 0xA1B]
+	0x05182640 LDR X20, [X20 + 0xC68]
+	0x05182644 TBNZ X8, 0x0, 0x518265C
+	0x05182648 ADRP X0, 0xEA3000
+	0x0518264C LDR X0, [X0 + 0xC68]
+	0x05182650 BL 0x259CE10
+	0x05182654 MOVZ W8, 0x1
+	0x05182658 STRB W8, [X19 + 0xA1B]
+	0x0518265C LDR X0, [X20]
+	0x05182660 BL 0x259D098
+	0x05182664 MOV X1, X31
+	0x05182668 MOV X19, X0
+	0x0518266C BL 0x5094E8C
+	0x05182670 MOV X0, X19
+	0x05182674 LDP X20, X19, [X31 + 0x10]
+	0x05182678 LDR X30, [X31], #0x20
+	0x0518267C RET
+	0x05182680 STR X30, [X31 - 0x20]!
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Compare X1, 0
+	004 JumpIfEqual {23}
+	005 Move X8, [X1]
+	006 Move X19, X1
+	007 Move X0, X19
+	008 Move X9, [X8+392]
+	009 Move X1, [X8+400]
+	010 NotImplemented "Instruction BLR not yet implemented."
+	011 NotImplemented "Instruction CMP not yet implemented."
+	012 Move X8, [X19]
+	013 Move X0, X19
+	014 Move X9, [X8+424]
+	015 Move X1, [X8+432]
+	016 NotImplemented "Instruction BLR not yet implemented."
+	017 NotImplemented "Instruction CMP not yet implemented."
+	018 NotImplemented "Instruction CSET not yet implemented."
+	019 Move W0, W31
+	020 Move X30, [X31+16]
+	021 Move X19, [X31+24]
+	022 Return X0
+	023 Call 0x25A10A4
+
+Method: System.String <TryGetHardwareInstallationId>b__6_1(System.Net.NetworkInformation.NetworkInterface nic)
+
+Disassembly:
+	0x05182684 STP X20, X19, [X31 + 0x10]
+	0x05182688 ADRP X19, 0x12AB000
+	0x0518268C ADRP X20, 0xE4F000
+	0x05182690 LDRB W8, [X19 + 0xA1C]
+	0x05182694 LDR X20, [X20 + 0x90]
+	0x05182698 TBNZ X8, 0x0, 0x51826B0
+	0x0518269C ADRP X0, 0xE4F000
+	0x051826A0 LDR X0, [X0 + 0x90]
+	0x051826A4 BL 0x259CE10
+	0x051826A8 MOVZ W8, 0x1
+	0x051826AC STRB W8, [X19 + 0xA1C]
+	0x051826B0 LDR X0, [X20]
+	0x051826B4 BL 0x259D098
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {17}
+	004 Move X8, [X1]
+	005 Move X0, X1
+	006 Move X9, [X8+408]
+	007 Move X8, [X8+416]
+	008 Move X1, X8
+	009 NotImplemented "Instruction BLR not yet implemented."
+	010 Compare X0, 0
+	011 JumpIfEqual {17}
+	012 Move X8, [X0]
+	013 Move X2, [X8+360]
+	014 Move X1, [X8+368]
+	015 Move X30, [X31+16]
+	016 CallNoReturn X2
+	017 Call 0x25A10A4
+

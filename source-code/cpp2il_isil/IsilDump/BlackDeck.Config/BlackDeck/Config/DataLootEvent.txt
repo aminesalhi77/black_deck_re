@@ -1,0 +1,60 @@
+Type: BlackDeck.Config.DataLootEvent
+
+Method: System.Int32 get_VisibleLootCount()
+
+Disassembly:
+	0x0289B5F0 LDR X0, [X0 + 0xE88]
+	0x0289B5F4 BL 0x259CE10
+
+ISIL:
+	001 Move W0, [X0+60]
+	002 Return X0
+
+Method: System.Void .ctor(System.Int32 staminaCost, System.Int32 visibleLootCount, System.Collections.Generic.List`1<BlackDeck.Config.DataLootConfig> loot)
+
+Disassembly:
+	0x0289B5F8 ADRP X0, 0x3726000
+	0x0289B5FC LDR X0, [X0 + 0xE90]
+	0x0289B600 BL 0x259CE10
+	0x0289B604 ADRP X0, 0x3726000
+	0x0289B608 LDR X0, [X0 + 0xE98]
+	0x0289B60C BL 0x259CE10
+	0x0289B610 MOVZ W8, 0x1
+	0x0289B614 STRB W8, [X20 + 0x496]
+	0x0289B618 MOV X20, X19
+	0x0289B61C ADRP X21, 0x3726000
+	0x0289B620 LDRB W8, [X20 + 0x14]!
+	0x0289B624 LDR X21, [X21 + 0xE98]
+	0x0289B628 CBNZ W8, 0x289B658
+	0x0289B62C ADRP X9, 0x3726000
+	0x0289B630 LDR W8, [X19 + 0x10]
+	0x0289B634 LDR X9, [X9 + 0xE88]
+	0x0289B638 ADD X0, X31, 0xC
+	0x0289B63C STRH W31, [X31 + 0xC]
+	0x0289B640 CMP W8, 0x0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W21, W1
+	007 Move X1, X31
+	008 Move X19, X3
+	009 Move W20, W2
+	010 Move X22, X0
+	011 Call Object..ctor, X0
+	012 Move [X22+16], X19
+	013 Move X0, X22
+	014 Move X1, X19
+	015 Call 0x25A0DBC
+	016 Move [X22+8], W21
+	017 Move [X22+44], W20
+	018 Move X20, [X31+32]
+	019 Move X19, [X31+40]
+	020 Move X22, [X31+16]
+	021 Move X21, [X31+24]
+	022 Move X30, [X31+48]
+	023 Return 
+

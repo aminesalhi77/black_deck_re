@@ -1,0 +1,58 @@
+Type: Microsoft.Win32.SafeHandles.SafeMemoryMappedFileHandle
+
+Method: System.Void .ctor(System.IntPtr preexistingHandle, System.Boolean ownsHandle)
+
+Disassembly:
+	0x052487B0 CMP W17, 0x1C
+	0x052487B4 B.LS 0x5249918
+	0x052487B8 UBFM W3, W19, 0x18, 0x1F
+	0x052487BC CMP W3, W13
+	0x052487C0 B.CS 0x5249918
+	0x052487C4 UBFM W4, W2, 0x10, 0x17
+	0x052487C8 CMP W4, W14
+	0x052487CC B.CS 0x5249918
+	0x052487D0 UBFM W5, W24, 0x8, 0xF
+	0x052487D4 CMP W5, W15
+	0x052487D8 B.CS 0x5249918
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 And W1, W2, 1
+	006 Move X2, X31
+	007 Move X20, X0
+	008 Call SafeHandleZeroOrMinusOneIsInvalid..ctor, X0, X1
+	009 Move [X20+16], X19
+	010 Move X20, [X31+16]
+	011 Move X19, [X31+24]
+	012 Move X30, [X31+32]
+	013 Return 
+
+Method: System.Boolean ReleaseHandle()
+
+Disassembly:
+	0x052487DC AND W7, W27, 0xFF
+	0x052487E0 CMP W7, W16
+	0x052487E4 B.CS 0x5249918
+	0x052487E8 CMP W17, 0x1D
+	0x052487EC B.LS 0x5249918
+	0x052487F0 UBFM W26, W27, 0x18, 0x1F
+	0x052487F4 CMP W26, W13
+	0x052487F8 B.CS 0x5249918
+	0x052487FC UBFM W28, W19, 0x10, 0x17
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move [X31-8], X19
+	003 Move X19, X0
+	004 Move X0, [X0+16]
+	005 Move X1, X31
+	006 Call MemoryMapImpl.CloseMapping, X0
+	007 Move W0, 1
+	008 Move [X19+16], X31
+	009 Move X30, [X31+16]
+	010 Move X19, [X31+24]
+	011 Return X0
+

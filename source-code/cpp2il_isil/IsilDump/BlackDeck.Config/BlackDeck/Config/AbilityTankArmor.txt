@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.AbilityTankArmor
+
+Method: BlackDeck.ConfigEnums+AbilityType get_AbilityType()
+
+Disassembly:
+	0x0286CC40 STR X30, [X31 - 0x50]!
+	0x0286CC44 STP X26, X25, [X31 + 0x10]
+
+ISIL:
+	001 Move W0, 45
+	002 Return X0
+
+Method: System.Single get_ArmorChance()
+
+Disassembly:
+	0x0286CC48 STP X24, X23, [X31 + 0x20]
+	0x0286CC4C STP X22, X21, [X31 + 0x30]
+
+ISIL:
+	001 Move S0, [X0+232]
+	002 Return V0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0286CC50 STP X20, X19, [X31 + 0x40]
+	0x0286CC54 ADRP X20, 0x3BB4000
+
+ISIL:
+	001 Move X1, X31
+	002 Call AbilityBaseObject..ctor, X0
+	003 Return 
+

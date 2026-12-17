@@ -1,0 +1,118 @@
+Type: System.ComponentModel.TypeDescriptor+AttributeFilterCacheItem
+
+Method: System.Void .ctor(System.Attribute[] filter, System.Collections.ICollection filteredMembers)
+
+Disassembly:
+	0x056FCDE4 BLR X9
+	0x056FCDE8 CBZ X0, 0x56FCEA4
+	0x056FCDEC ADRP X10, 0x91F000
+	0x056FCDF0 LDR X8, [X0]
+	0x056FCDF4 LDR X10, [X10 + 0x268]
+	0x056FCDF8 MOV X20, X0
+	0x056FCDFC LDRH W9, [X8 + 0x12E]
+	0x056FCE00 LDR X1, [X10]
+	0x056FCE04 CBZ X9, 0x56FCE28
+	0x056FCE08 LDR X10, [X8 + 0xB0]
+	0x056FCE0C ADD X10, X10, 0x8
+	0x056FCE10 LDUR X11, [X10 - 0x8]
+	0x056FCE14 CMP X11, X1
+	0x056FCE18 B.EQ 0x56FCE48
+	0x056FCE1C SUBS X9, X9, 0x1
+	0x056FCE20 ADD X10, X10, 0x10
+	0x056FCE24 B.NE 0x56FCE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move X20, X1
+	006 Move X1, X31
+	007 Move X19, X2
+	008 Move X21, X0
+	009 Call Object..ctor, X0
+	010 Move X0, X21
+	011 Move [X0+16], X20
+	012 Move X1, X20
+	013 Call 0x25A0DBC
+	014 Move [X21+24], X19
+	015 Move X1, X19
+	016 Move X20, [X31+16]
+	017 Move X19, [X31+24]
+	018 Move X0, X21
+	019 Move X30, [X31+32]
+	020 Move X21, [X31+40]
+	021 Call 0x25A0DBC
+	022 Return 
+
+Method: System.Boolean IsValid(System.Attribute[] filter)
+
+Disassembly:
+	0x056FCD58 MOV X20, X0
+	0x056FCD5C BL 0x4E118D8
+	0x056FCD60 ADRP X0, 0x94B000
+	0x056FCD64 LDR X0, [X0 + 0xFC0]
+	0x056FCD68 BL 0x259CE24
+	0x056FCD6C MOV X1, X0
+	0x056FCD70 MOV X0, X20
+	0x056FCD74 BL 0x259CF74
+	0x056FCD78 STR X30, [X31 - 0x20]!
+	0x056FCD7C STP X20, X19, [X31 + 0x10]
+	0x056FCD80 ADRP X20, 0xD34000
+	0x056FCD84 LDRB W8, [X20 + 0xAD8]
+	0x056FCD88 MOV X19, X0
+	0x056FCD8C TBNZ X8, 0x0, 0x56FCDB0
+	0x056FCD90 ADRP X0, 0x91F000
+	0x056FCD94 LDR X0, [X0 + 0x268]
+	0x056FCD98 BL 0x259CE10
+	0x056FCD9C ADRP X0, 0x94B000
+	0x056FCDA0 LDR X0, [X0 + 0x798]
+	0x056FCDA4 BL 0x259CE10
+	0x056FCDA8 MOVZ W8, 0x1
+	0x056FCDAC STRB W8, [X20 + 0xAD8]
+	0x056FCDB0 LDR X8, [X19]
+	0x056FCDB4 CBZ X8, 0x56FCEA0
+	0x056FCDB8 LDR X0, [X8 + 0x28]
+	0x056FCDBC CBZ X0, 0x56FCEA0
+	0x056FCDC0 ADRP X8, 0x94B000
+	0x056FCDC4 LDR X8, [X8 + 0x798]
+	0x056FCDC8 LDR X9, [X0]
+	0x056FCDCC LDR X8, [X8]
+	0x056FCDD0 CMP X9, X8
+	0x056FCDD4 B.EQ 0x56FCE38
+	0x056FCDD8 LDR X8, [X0]
+	0x056FCDDC LDR X1, [X19 + 0x8]
+	0x056FCDE0 LDP X9, X2, [X8 + 0x198]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Move X8, [X0+16]
+	003 Compare X8, 0
+	004 JumpIfEqual {30}
+	005 Compare X1, 0
+	006 JumpIfEqual {30}
+	007 Move W9, [X8+24]
+	008 Move W10, [X1+24]
+	009 NotImplemented "Instruction CMP not yet implemented."
+	010 NotImplemented "Instruction CMP not yet implemented."
+	011 Move W10, W31
+	012 Subtract W9, W31, W9
+	013 Add W31, W9, W10
+	014 Move X10, W10
+	015 Add X11, X8, X10
+	016 Add X12, X1, X10
+	017 Move X11, [X11+32]
+	018 Move X12, [X12+32]
+	019 Add W13, W9, W10
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 NotImplemented "Instruction CSET not yet implemented."
+	022 Add W31, W13, 1
+	023 NotImplemented "Instruction CMP not yet implemented."
+	024 Add W10, W10, 1
+	025 Move W0, W31
+	026 Move W0, 1
+	027 Move X30, [X31+16]
+	028 Return X0
+	029 Call 0x25A10AC
+	030 Call 0x25A10A4
+

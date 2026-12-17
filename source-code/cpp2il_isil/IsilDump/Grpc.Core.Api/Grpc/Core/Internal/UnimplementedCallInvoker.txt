@@ -1,0 +1,77 @@
+Type: Grpc.Core.Internal.UnimplementedCallInvoker
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04BD9468 STP X20, X19, [X31 + 0x10]
+	0x04BD946C ADRP X20, 0x1851000
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: TResponse BlockingUnaryCall(Grpc.Core.Method`2<TRequest, TResponse> method, System.String host, Grpc.Core.CallOptions options, TRequest request)
+
+Disassembly:
+	0x037C4544 LDR W9, [X31 + 0x1C]
+	0x037C4548 SUB W21, W8, W9
+	0x037C454C CMP W21, 0x1
+	0x037C4550 B.LT 0x37C45A8
+	0x037C4554 LDR X0, [X28]
+	0x037C4558 LDR W8, [X0 + 0xE0]
+	0x037C455C CBNZ W8, 0x37C4564
+	0x037C4560 BL 0x259CF84
+	0x037C4564 LDR X8, [X19 + 0x38]
+	0x037C4568 MOV X0, X20
+	0x037C456C MOV W1, W21
+	0x037C4570 LDR X2, [X8 + 0x10]
+	0x037C4574 BL 0x5C6B960
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X0, [0x27F6720]
+	005 Move X19, X5
+	006 Call 0x25A0E24
+	007 Call 0x25A1098
+	008 Move X1, X31
+	009 Move X20, X0
+	010 Call NotImplementedException..ctor, X0
+	011 Move X0, X20
+	012 Move X1, X19
+	013 Call 0x25A0F74
+
+Method: Grpc.Core.AsyncUnaryCall`1<TResponse> AsyncUnaryCall(Grpc.Core.Method`2<TRequest, TResponse> method, System.String host, Grpc.Core.CallOptions options, TRequest request)
+
+Disassembly:
+	0x037C4510 LDR X0, [X28]
+	0x037C4514 LDR W22, [X31 + 0x1C]
+	0x037C4518 LDR W8, [X0 + 0xE0]
+	0x037C451C CBNZ W8, 0x37C4524
+	0x037C4520 BL 0x259CF84
+	0x037C4524 LDR X8, [X19 + 0x38]
+	0x037C4528 MOV X0, X20
+	0x037C452C MOV W1, W22
+	0x037C4530 LDR X2, [X8 + 0x40]
+	0x037C4534 BL 0x5C6BA58
+	0x037C4538 SUB W8, W31, W21
+	0x037C453C CMP W8, 0x1
+	0x037C4540 B.LT 0x37C45A8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X0, [0x27F6720]
+	005 Move X19, X5
+	006 Call 0x25A0E24
+	007 Call 0x25A1098
+	008 Move X1, X31
+	009 Move X20, X0
+	010 Call NotImplementedException..ctor, X0
+	011 Move X0, X20
+	012 Move X1, X19
+	013 Call 0x25A0F74
+

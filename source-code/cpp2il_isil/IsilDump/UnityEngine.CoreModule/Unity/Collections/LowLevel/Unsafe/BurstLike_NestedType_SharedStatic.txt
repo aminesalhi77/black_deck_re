@@ -1,0 +1,70 @@
+Type: Unity.Collections.LowLevel.Unsafe.BurstLike+SharedStatic
+
+Method: System.Void* GetOrCreateSharedStaticInternal(System.Int64 getHashCode64, System.Int64 getSubHashCode64, System.UInt32 sizeOf, System.UInt32 alignment)
+
+Disassembly:
+	0x05996004 ADRP X0, 0xFFFFFFFFFB63E000
+	0x05996008 ADD X0, X0, 0x2A7
+	0x0599600C BL 0x259CDD4
+	0x05996010 MOV X2, X0
+	0x05996014 STR X0, [X21 + 0x698]
+	0x05996018 AND W1, W19, 0x1
+	0x0599601C MOV X0, X20
+	0x05996020 LDP X20, X19, [X31 + 0x10]
+	0x05996024 LDP X30, X21, [X31], #0x20
+	0x05996028 BR X2
+	0x0599602C STR X30, [X31 - 0x20]!
+	0x05996030 STP X20, X19, [X31 + 0x10]
+	0x05996034 ADRP X20, 0xA9D000
+	0x05996038 LDR X1, [X20 + 0x6A0]
+	0x0599603C MOV X19, X0
+	0x05996040 CBNZ X1, 0x5996058
+	0x05996044 ADRP X0, 0xFFFFFFFFFB63C000
+	0x05996048 ADD X0, X0, 0x6A2
+	0x0599604C BL 0x259CDD4
+	0x05996050 MOV X1, X0
+	0x05996054 STR X0, [X20 + 0x6A0]
+	0x05996058 MOV X0, X19
+	0x0599605C LDP X20, X19, [X31 + 0x10]
+	0x05996060 LDR X30, [X31], #0x20
+	0x05996064 BR X1
+	0x05996068 STP X30, X21, [X31 - 0x20]!
+	0x0599606C STP X20, X19, [X31 + 0x10]
+	0x05996070 ADRP X21, 0xA9D000
+	0x05996074 LDR X2, [X21 + 0x6A8]
+
+ISIL:
+	001 Subtract X31, X31, 48
+	002 Move [X31+16], X30
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W20, W3
+	007 Move W19, W2
+	008 Move X2, X1
+	009 Move X1, X0
+	010 Add X0, X31, 0
+	011 Move X3, X31
+	012 Move [X31], X31
+	013 Move [X31+8], X31
+	014 Call Hash128..ctor, X0, X1, X2
+	015 Move X8, [0xAA13D8]
+	016 Compare X8, 0
+	017 JumpIfNotEqual {22}
+	018 Add X0, X0, 3259
+	019 Call 0x25A0DD4
+	020 Move X8, X0
+	021 Move [X21+984], X0
+	022 NotImplemented "Instruction CMP not yet implemented."
+	023 Move W9, 4
+	024 NotImplemented "Instruction CSEL not yet implemented."
+	025 Add X0, X31, 0
+	026 Move W1, W19
+	027 NotImplemented "Instruction BLR not yet implemented."
+	028 Move X20, [X31+32]
+	029 Move X19, [X31+40]
+	030 Move X30, [X31+16]
+	031 Move X21, [X31+24]
+	032 Add X31, X31, 48
+	033 Return X0
+

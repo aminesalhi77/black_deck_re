@@ -1,0 +1,91 @@
+Type: Google.Protobuf.Collections.ProtobufEqualityComparers+BitwiseSingleEqualityComparerImpl
+
+Method: System.Boolean Equals(System.Single x, System.Single y)
+
+Disassembly:
+	0x04BD88BC LDR X1, [X8 + 0x20]
+	0x04BD88C0 BL 0x4C557BC
+	0x04BD88C4 TBNZ X0, 0x0, 0x4BD890C
+	0x04BD88C8 LDR X0, [X21]
+	0x04BD88CC CBZ X0, 0x4BD89FC
+	0x04BD88D0 MOV X1, X31
+	0x04BD88D4 BL 0x55AEEB4
+
+ISIL:
+	001 NotImplemented "Instruction FCVT not yet implemented."
+	002 NotImplemented "Instruction FCVT not yet implemented."
+	003 Move X8, D0
+	004 Move X9, D1
+	005 NotImplemented "Instruction CMP not yet implemented."
+	006 NotImplemented "Instruction CSET not yet implemented."
+	007 Return X0
+
+Method: System.Int32 GetHashCode(System.Single obj)
+
+Disassembly:
+	0x04BD88D8 LDR X8, [X23]
+	0x04BD88DC MOV X20, X0
+	0x04BD88E0 LDR W9, [X8 + 0xE0]
+	0x04BD88E4 CBNZ W9, 0x4BD88F4
+	0x04BD88E8 MOV X0, X8
+	0x04BD88EC BL 0x259CF84
+	0x04BD88F0 LDR X8, [X23]
+	0x04BD88F4 LDR X8, [X8 + 0xB8]
+
+ISIL:
+	001 Move [X31-16], X30
+	002 NotImplemented "Instruction FCVT not yet implemented."
+	003 Add X0, X31, 8
+	004 Move X1, X31
+	005 Move [X31+8], D0
+	006 Call Int64.GetHashCode, X0
+	007 Move X30, [X31+16]
+	008 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04BD87B4 CBZ X0, 0x4BD87D4
+	0x04BD87B8 MOV X0, X23
+	0x04BD87BC BL 0x4BD9464
+	0x04BD87C0 MOV X1, X0
+	0x04BD87C4 MOV X0, X19
+	0x04BD87C8 BL 0x4BD94B8
+	0x04BD87CC MOV X1, X0
+	0x04BD87D0 B 0x4BD87D8
+	0x04BD87D4 MOV X1, X31
+	0x04BD87D8 MOV X0, X19
+	0x04BD87DC STR X1, [X0 + 0xF8]!
+	0x04BD87E0 BL 0x259CDBC
+	0x04BD87E4 MOV X0, X23
+	0x04BD87E8 BL 0x4BD9618
+	0x04BD87EC MOV X1, X0
+	0x04BD87F0 MOV X0, X19
+	0x04BD87F4 STR X1, [X0 + 0x30]!
+	0x04BD87F8 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x18561BC]
+	006 Move X21, [0x1432850]
+	007 Move X19, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x1432850]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X20+444], W8
+	016 Move X1, [X21]
+	017 Move X0, X19
+	018 Move X20, [X31+16]
+	019 Move X19, [X31+24]
+	020 Move X30, [X31+32]
+	021 Move X21, [X31+40]
+	022 Call EqualityComparer`1<Single>..ctor, X0
+	023 Return 
+

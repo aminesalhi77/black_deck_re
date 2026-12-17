@@ -1,0 +1,33 @@
+Type: BlackDeck.Config.AbilityChargeAltarObject
+
+Method: BlackDeck.ConfigEnums+AbilityType get_AbilityType()
+
+Disassembly:
+	0x0286C42C LDR X8, [X0 + 0x38]
+	0x0286C430 CBZ X8, 0x286C440
+
+ISIL:
+	001 Move W0, 41
+	002 Return X0
+
+Method: System.Boolean get_IsNegativeValue()
+
+Disassembly:
+	0x0286C434 LDR X0, [X8 + 0x10]
+	0x0286C438 LDR X30, [X31], #0x10
+
+ISIL:
+	001 Move W0, [X0+232]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0286C43C RET
+	0x0286C440 BL 0x259D0A4
+
+ISIL:
+	001 Move X1, X31
+	002 Call AbilityBaseObject..ctor, X0
+	003 Return 
+

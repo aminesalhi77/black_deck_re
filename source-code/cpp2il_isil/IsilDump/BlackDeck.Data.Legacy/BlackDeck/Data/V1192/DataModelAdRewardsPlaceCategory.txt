@@ -1,0 +1,73 @@
+Type: BlackDeck.Data.V1192.DataModelAdRewardsPlaceCategory
+
+Method: System.Int32 get_DayCount()
+
+Disassembly:
+	0x028EE380 LDR X0, [X22]
+	0x028EE384 BL 0x259D098
+
+ISIL:
+	001 Move W0, [X0+16]
+	002 Return X0
+
+Method: System.Void set_DayCount(System.Int32 value)
+
+Disassembly:
+	0x028EE388 LDR X1, [X21]
+	0x028EE38C MOV X20, X0
+
+ISIL:
+	001 Move [X0+16], W1
+	002 Return 
+
+Method: System.Int32 get_ConsecutiveCount()
+
+Disassembly:
+	0x028EE390 BL 0x3A0FFF8
+	0x028EE394 MOV X0, X19
+
+ISIL:
+	001 Move W0, [X0+20]
+	002 Return X0
+
+Method: System.Void set_ConsecutiveCount(System.Int32 value)
+
+Disassembly:
+	0x028EE398 STR X20, [X0 + 0x10]!
+	0x028EE39C MOV X1, X20
+
+ISIL:
+	001 Move [X0+20], W1
+	002 Return 
+
+Method: System.Int64 get_CooldownTime()
+
+Disassembly:
+	0x028EE3A0 BL 0x259CDBC
+	0x028EE3A4 LDR X0, [X22]
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Void set_CooldownTime(System.Int64 value)
+
+Disassembly:
+	0x028EE3A8 BL 0x259D098
+	0x028EE3AC LDR X1, [X21]
+
+ISIL:
+	001 Move [X0+24], X1
+	002 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x028EE3B0 MOV X20, X0
+	0x028EE3B4 BL 0x3A0FFF8
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+

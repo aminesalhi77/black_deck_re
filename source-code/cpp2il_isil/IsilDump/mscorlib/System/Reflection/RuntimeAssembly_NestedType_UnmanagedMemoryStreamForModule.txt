@@ -1,0 +1,77 @@
+Type: System.Reflection.RuntimeAssembly+UnmanagedMemoryStreamForModule
+
+Method: System.Void .ctor(System.Byte* pointer, System.Int64 length, System.Reflection.Module module)
+
+Disassembly:
+	0x04D3BD08 ADD X31, X31, 0x30
+	0x04D3BD0C RET
+	0x04D3BD10 LDR X8, [X0 + 0x18]
+	0x04D3BD14 CBZ X8, 0x4D3BD20
+	0x04D3BD18 MOV X0, X8
+	0x04D3BD1C RET
+	0x04D3BD20 B 0x25991EC
+	0x04D3BD24 STP X30, X23, [X31 - 0x30]!
+	0x04D3BD28 STP X22, X21, [X31 + 0x10]
+	0x04D3BD2C STP X20, X19, [X31 + 0x20]
+	0x04D3BD30 ADRP X22, 0x16EF000
+	0x04D3BD34 ADRP X23, 0x12D3000
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X3
+	005 Move X3, X31
+	006 Move X20, X0
+	007 Call UnmanagedMemoryStream..ctor, X0, X1, X2
+	008 Move [X20+104], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
+Method: System.Void Dispose(System.Boolean disposing)
+
+Disassembly:
+	0x04D3BF7C RET
+	0x04D3BF80 LDRB W0, [X0 + 0x38]
+	0x04D3BF84 RET
+	0x04D3BF88 STR X30, [X31 - 0x30]!
+	0x04D3BF8C STP X22, X21, [X31 + 0x10]
+	0x04D3BF90 STP X20, X19, [X31 + 0x20]
+	0x04D3BF94 ADRP X21, 0x16EF000
+	0x04D3BF98 ADRP X22, 0x12D3000
+	0x04D3BF9C LDRB W8, [X21 + 0xE9B]
+	0x04D3BFA0 LDR X22, [X22 + 0xE20]
+	0x04D3BFA4 MOV W20, W1
+	0x04D3BFA8 MOV X19, X0
+	0x04D3BFAC TBNZ X8, 0x0, 0x4D3BFC4
+	0x04D3BFB0 ADRP X0, 0x12D3000
+	0x04D3BFB4 LDR X0, [X0 + 0xE20]
+	0x04D3BFB8 BL 0x259CE10
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move W8, [X0+92]
+	005 Move X19, X0
+	006 Move W20, W1
+	007 Compare W8, 0
+	008 JumpIfEqual {13}
+	009 Move X0, X19
+	010 Move [X0+104], X31
+	011 Move X1, X31
+	012 Call 0x25A0DBC
+	013 And W1, W20, 1
+	014 Move X0, X19
+	015 Move X20, [X31+16]
+	016 Move X19, [X31+24]
+	017 Move X2, X31
+	018 Move X30, [X31+32]
+	019 Call UnmanagedMemoryStream.Dispose, X0, X1
+	020 Return 
+

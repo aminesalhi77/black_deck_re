@@ -1,0 +1,103 @@
+Type: BlackDeck.Config.ConfigTempleRaiding
+
+Method: BlackDeck.ConfigEnums+ResourceType get_Currency()
+
+Disassembly:
+	0x02892218 BL 0x259D098
+	0x0289221C MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+32]
+	002 Return X0
+
+Method: System.String get_CurrencyCategory()
+
+Disassembly:
+	0x02892220 MOV X19, X0
+	0x02892224 BL 0x4E1435C
+
+ISIL:
+	001 Move X0, [X0+24]
+	002 Return X0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IConfigTempleRaidingStage> get_Stages()
+
+Disassembly:
+	0x02892228 ADRP X0, 0x372F000
+	0x0289222C LDR X0, [X0 + 0x988]
+
+ISIL:
+	001 Move X0, [X0+80]
+	002 Return X0
+
+Method: System.String get_RandomLootPackage()
+
+Disassembly:
+	0x02892230 BL 0x259CE24
+	0x02892234 MOV X1, X0
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Single get_RandomLootDropRate()
+
+Disassembly:
+	0x02892238 MOV X0, X19
+	0x0289223C BL 0x259CF74
+
+ISIL:
+	001 Move S0, [X0+48]
+	002 Return V0
+
+Method: System.String get_ShopCategory()
+
+Disassembly:
+	0x02892240 SUB X31, X31, 0x30
+	0x02892244 STP X30, X21, [X31 + 0x10]
+
+ISIL:
+	001 Move X0, [X0+56]
+	002 Return X0
+
+Method: System.Int32 get_StartCurrencyValue()
+
+Disassembly:
+	0x02892248 STP X20, X19, [X31 + 0x20]
+	0x0289224C ADRP X21, 0x3B8E000
+
+ISIL:
+	001 Move W0, [X0+64]
+	002 Return X0
+
+Method: BlackDeck.ConfigEnums+ResourceType get_CompensationCurrency()
+
+Disassembly:
+	0x02892250 ADRP X20, 0x372F000
+	0x02892254 LDRB W8, [X21 + 0x43F]
+
+ISIL:
+	001 Move W0, [X0+68]
+	002 Return X0
+
+Method: System.Single get_CompensationRate()
+
+Disassembly:
+	0x02892258 LDR X20, [X20 + 0x990]
+	0x0289225C MOV X19, X0
+
+ISIL:
+	001 Move S0, [X0+72]
+	002 Return V0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x02892260 TBNZ X8, 0x0, 0x2892278
+	0x02892264 ADRP X0, 0x372F000
+
+ISIL:
+	001 Move X1, X31
+	002 Call BaseConfig..ctor, X0
+	003 Return 
+

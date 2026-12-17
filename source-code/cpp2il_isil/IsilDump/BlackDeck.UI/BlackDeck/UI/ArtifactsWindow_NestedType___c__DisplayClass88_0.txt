@@ -1,0 +1,67 @@
+Type: BlackDeck.UI.ArtifactsWindow+<>c__DisplayClass88_0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0323D62C BL 0x59D84B4
+	0x0323D630 LDR X0, [X19 + 0x188]
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Boolean <RefreshElementsState>b__0(BlackDeck.IDataModelEquipment i)
+
+Disassembly:
+	0x0323F72C LDR X2, [X24]
+	0x0323F730 MOV X1, X19
+	0x0323F734 MOV X3, X31
+	0x0323F738 MOV X20, X0
+	0x0323F73C BL 0x44C011C
+	0x0323F740 LDR X0, [X23]
+	0x0323F744 BL 0x259D098
+	0x0323F748 LDR X2, [X21]
+	0x0323F74C MOV X1, X19
+	0x0323F750 MOV X3, X31
+	0x0323F754 MOV X21, X0
+	0x0323F758 BL 0x44C12D8
+	0x0323F75C LDR X0, [X22]
+	0x0323F760 LDR S0, [X19 + 0x30C]
+	0x0323F764 FMOV S1, 0.5
+	0x0323F768 LDR W8, [X0 + 0xE0]
+	0x0323F76C FMUL S8, S0, S1
+	0x0323F770 CBNZ W8, 0x323F778
+	0x0323F774 BL 0x259CF84
+	0x0323F778 MOVZ W8, 0x3D800000
+	0x0323F77C SCVTF S0, W26
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31-24], X21
+	003 Move [X31+16], X20
+	004 Move [X31+24], X19
+	005 Move W8, [0x31E8F7E]
+	006 Move X19, X1
+	007 Move X20, X0
+	008 Move TEMP, X8
+	009 And TEMP, TEMP, 1
+	010 Compare TEMP, 1
+	011 JumpIfEqual {16}
+	012 Move X0, [0x2DB7888]
+	013 Call 0x25A0E10
+	014 Move W8, 1
+	015 Move [X21+3966], W8
+	016 Move X8, [X20+16]
+	017 Compare X8, 0
+	018 JumpIfEqual {27}
+	019 Move X8, [X8+16]
+	020 NotImplemented "Instruction CMP not yet implemented."
+	021 Move X20, [X31+16]
+	022 Move X19, [X31+24]
+	023 NotImplemented "Instruction CSET not yet implemented."
+	024 Move X30, [X31+32]
+	025 Move X21, [X31+40]
+	026 Return X0
+	027 Call 0x25A10A4
+

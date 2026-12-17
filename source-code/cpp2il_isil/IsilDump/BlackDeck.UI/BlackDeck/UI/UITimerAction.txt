@@ -1,0 +1,114 @@
+Type: BlackDeck.UI.UITimerAction
+
+Method: System.Action get_Action()
+
+Disassembly:
+	0x03092150 BL 0x259CF84
+	0x03092154 LDR X2, [X27]
+
+ISIL:
+	001 Move X0, [X0+16]
+	002 Return X0
+
+Method: System.Single get_Delay()
+
+Disassembly:
+	0x03092158 ADD X1, X31, 0xC
+	0x0309215C MOV X0, X22
+
+ISIL:
+	001 Move S0, [X0+24]
+	002 Return V0
+
+Method: System.Boolean get_RealTime()
+
+Disassembly:
+	0x03092160 BL 0x3666F20
+	0x03092164 LDR X0, [X19 + 0x50]
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Single get_StartTime()
+
+Disassembly:
+	0x03092168 CBZ X0, 0x3092298
+	0x0309216C LDR W1, [X31 + 0xC]
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Return V0
+
+Method: System.Void .ctor(System.Action action, System.Single delay, System.Boolean realTime = False)
+
+Disassembly:
+	0x03092170 LDR X2, [X28]
+	0x03092174 BL 0x45E9364
+	0x03092178 TBNZ X0, 0x0, 0x30921AC
+	0x0309217C LDR W22, [X31 + 0xC]
+	0x03092180 CBZ W22, 0x30921AC
+	0x03092184 LDR X1, [X24]
+	0x03092188 LDR X23, [X19 + 0x50]
+	0x0309218C MOV X0, X21
+	0x03092190 BL 0x36C9364
+	0x03092194 CBZ X23, 0x3092298
+	0x03092198 LDR X3, [X26]
+	0x0309219C MOV X2, X0
+	0x030921A0 MOV X0, X23
+	0x030921A4 MOV W1, W22
+	0x030921A8 BL 0x45E9170
+	0x030921AC MOV X0, X19
+	0x030921B0 MOV X1, X31
+	0x030921B4 ADD W20, W20, 0x1
+	0x030921B8 BL 0x59D4B04
+	0x030921BC CBNZ X0, 0x30920E4
+	0x030921C0 B 0x3092298
+	0x030921C4 LDR X0, [X29]
+	0x030921C8 ADRP X9, 0x2F5A000
+	0x030921CC LDR W8, [X0 + 0xE0]
+	0x030921D0 LDR X9, [X9 + 0x4D0]
+	0x030921D4 LDR X20, [X9]
+	0x030921D8 CBNZ W8, 0x30921E0
+	0x030921DC BL 0x259CF84
+	0x030921E0 MOV X0, X20
+
+ISIL:
+	001 Move [X31-64], D8
+	002 Move [X31+16], X30
+	003 Move [X31+24], X23
+	004 Move [X31+32], X22
+	005 Move [X31+40], X21
+	006 Move [X31+48], X20
+	007 Move [X31+56], X19
+	008 Move X21, X1
+	009 Move X1, X31
+	010 Move W20, W2
+	011 Move V8, V0
+	012 Move X19, X0
+	013 And W23, W2, 1
+	014 Call Object..ctor, X0
+	015 Move X22, X19
+	016 Move [X22+16], X21
+	017 Move X0, X22
+	018 Move X1, X21
+	019 Call 0x25A0DBC
+	020 Move X0, X31
+	021 Move [X22+8], S8
+	022 Move [X22+12], W23
+	023 Move TEMP, X20
+	024 And TEMP, TEMP, 1
+	025 Compare TEMP, 1
+	026 JumpIfNotEqual {28}
+	027 Call Time.get_realtimeSinceStartup
+	028 Call Time.get_time
+	029 Move [X19+32], S0
+	030 Move X20, [X31+48]
+	031 Move X19, [X31+56]
+	032 Move X22, [X31+32]
+	033 Move X21, [X31+40]
+	034 Move X30, [X31+16]
+	035 Move X23, [X31+24]
+	036 Move V8, [X31+64]
+	037 Return 
+

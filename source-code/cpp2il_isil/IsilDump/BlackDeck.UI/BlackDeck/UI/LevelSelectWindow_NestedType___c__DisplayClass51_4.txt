@@ -1,0 +1,41 @@
+Type: BlackDeck.UI.LevelSelectWindow+<>c__DisplayClass51_4
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0306A628 B.EQ 0x306A65C
+	0x0306A62C SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Object..ctor, X0
+	003 Return 
+
+Method: System.Void <SetupDungeonStages>b__6(BlackDeck.UI.LevelSelectLoot l)
+
+Disassembly:
+	0x0306A630 ADD X10, X10, 0x10
+	0x0306A634 B.NE 0x306A620
+	0x0306A638 MOVZ W2, 0x3
+	0x0306A63C MOV X0, X21
+	0x0306A640 BL 0x25F4600
+	0x0306A644 B 0x306A66C
+	0x0306A648 STR X20, [X19 + 0x10]!
+	0x0306A64C MOV X0, X19
+	0x0306A650 MOV X1, X20
+	0x0306A654 BL 0x259CDBC
+
+ISIL:
+	001 Move [X31-16], X30
+	002 Compare X1, 0
+	003 JumpIfEqual {12}
+	004 Move X8, [X0+16]
+	005 Move X0, X1
+	006 Move X2, X31
+	007 Move X3, X31
+	008 Move X1, X8
+	009 Move X30, [X31+16]
+	010 Call LevelSelectLoot.SetupGameItem, X0, X1, X2
+	011 Return 
+	012 Call 0x25A10A4
+

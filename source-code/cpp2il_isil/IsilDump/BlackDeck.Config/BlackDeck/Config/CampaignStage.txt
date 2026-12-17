@@ -1,0 +1,149 @@
+Type: BlackDeck.Config.CampaignStage
+
+Method: System.Int32 get_StageID()
+
+Disassembly:
+	0x0286F2F8 STUR V0, [X19 + 0x28]
+	0x0286F2FC LDP X30, X19, [X31 + 0x40]
+
+ISIL:
+	001 Move W0, [X0+24]
+	002 Return X0
+
+Method: System.Boolean get_RandomPosition()
+
+Disassembly:
+	0x0286F300 ADD X31, X31, 0x50
+	0x0286F304 RET
+
+ISIL:
+	001 Move W0, [X0+28]
+	002 Return X0
+
+Method: System.Single get_PowerDifferenceExponent()
+
+Disassembly:
+	0x0286F308 SUB X31, X31, 0x50
+	0x0286F30C STP X30, X19, [X31 + 0x40]
+
+ISIL:
+	001 Move S0, [X0+32]
+	002 Return V0
+
+Method: System.Collections.Generic.IReadOnlyList`1<BlackDeck.IStageCardsConfig> get_StageCards()
+
+Disassembly:
+	0x0286F310 MOV X19, X0
+	0x0286F314 LDR W0, [X0 + 0x1C]
+
+ISIL:
+	001 Move X0, [X0+40]
+	002 Return X0
+
+Method: System.Int32 get_CardsForStars2()
+
+Disassembly:
+	0x0286F318 ADD X8, X31, 0x8
+	0x0286F31C MOV X1, X31
+
+ISIL:
+	001 Move W0, [X0+48]
+	002 Return X0
+
+Method: System.Int32 get_CardsForStars3()
+
+Disassembly:
+	0x0286F320 BL 0x2691E6C
+	0x0286F324 LDR W8, [X31 + 0x18]
+
+ISIL:
+	001 Move W0, [X0+52]
+	002 Return X0
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x0286F328 LDUR V0, [X31 + 0x8]
+	0x0286F32C STR W8, [X31 + 0x30]
+	0x0286F330 STR V0, [X31 + 0x2]
+	0x0286F334 STR W8, [X19 + 0x38]
+	0x0286F338 STUR V0, [X19 + 0x28]
+	0x0286F33C LDP X30, X19, [X31 + 0x40]
+	0x0286F340 ADD X31, X31, 0x50
+	0x0286F344 RET
+	0x0286F348 SUB X31, X31, 0x30
+	0x0286F34C STR X30, [X31 + 0x20]
+	0x0286F350 LDR W8, [X0 + 0x28]
+	0x0286F354 LDUR V0, [X0 + 0x18]
+	0x0286F358 ADD X0, X31, 0x0
+	0x0286F35C MOV X1, X31
+	0x0286F360 STR W8, [X31 + 0x10]
+	0x0286F364 STR V0, [X31]
+	0x0286F368 BL 0x2691EBC
+	0x0286F36C LDR X30, [X31 + 0x20]
+	0x0286F370 ADD X31, X31, 0x30
+	0x0286F374 RET
+	0x0286F378 SUB X31, X31, 0x30
+	0x0286F37C STR X30, [X31 + 0x20]
+	0x0286F380 LDR W8, [X0 + 0x3C]
+	0x0286F384 LDUR V0, [X0 + 0x2C]
+	0x0286F388 ADD X0, X31, 0x0
+	0x0286F38C MOV X1, X31
+	0x0286F390 STR W8, [X31 + 0x10]
+	0x0286F394 STR V0, [X31]
+	0x0286F398 BL 0x2691EBC
+	0x0286F39C LDR X30, [X31 + 0x20]
+	0x0286F3A0 ADD X31, X31, 0x30
+	0x0286F3A4 RET
+	0x0286F3A8 SUB X31, X31, 0x70
+	0x0286F3AC STP X30, X19, [X31 + 0x60]
+	0x0286F3B0 MOV X19, X0
+	0x0286F3B4 LDR W0, [X0 + 0x10]
+	0x0286F3B8 ADD X8, X31, 0x20
+	0x0286F3BC MOV X1, X31
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x3BB52E0]
+	007 Move X21, [0x3754C08]
+	008 Move X20, [0x3754C10]
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {20}
+	014 Move X0, [0x3754C10]
+	015 Call 0x25A0E10
+	016 Move X0, [0x3754C08]
+	017 Call 0x25A0E10
+	018 Move W8, 1
+	019 Move [X22+736], W8
+	020 Move TEMP, 0
+	021 Not TEMP
+	022 Move W8, TEMP
+	023 Move W9, 0x3F800000
+	024 Move [X19+24], W8
+	025 Move [X19+32], W9
+	026 Move X0, [X21]
+	027 Call 0x25A1098
+	028 Move X1, [X20]
+	029 Move X20, X0
+	030 Call List`1<Object>..ctor, X0
+	031 Move X0, X19
+	032 Move [X0+40], X20
+	033 Move X1, X20
+	034 Call 0x25A0DBC
+	035 Move X0, X19
+	036 Move X20, [X31+32]
+	037 Move X19, [X31+40]
+	038 Move X22, [X31+16]
+	039 Move X21, [X31+24]
+	040 Move X1, X31
+	041 Move X30, [X31+48]
+	042 Call BaseConfig..ctor, X0
+	043 Return 
+

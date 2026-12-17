@@ -1,0 +1,169 @@
+Type: Newtonsoft.Json.JsonPropertyAttribute
+
+Method: System.Type get_ItemConverterType()
+
+Disassembly:
+	0x04EE2248 MOV X20, X3
+	0x04EE224C MOV X22, X2
+
+ISIL:
+	001 Move X0, [X0+96]
+	002 Return X0
+
+Method: System.Object[] get_ItemConverterParameters()
+
+Disassembly:
+	0x04EE2250 MOV X19, X1
+	0x04EE2254 MOV X21, X0
+
+ISIL:
+	001 Move X0, [X0+104]
+	002 Return X0
+
+Method: System.Type get_NamingStrategyType()
+
+Disassembly:
+	0x04EE2258 TBNZ X8, 0x0, 0x4EE2288
+	0x04EE225C ADRP X0, 0x1137000
+
+ISIL:
+	001 Move X0, [X0+112]
+	002 Return X0
+
+Method: System.Object[] get_NamingStrategyParameters()
+
+Disassembly:
+	0x04EE2260 LDR X0, [X0 + 0x30]
+	0x04EE2264 BL 0x259CE10
+
+ISIL:
+	001 Move X0, [X0+120]
+	002 Return X0
+
+Method: System.Void set_ObjectCreationHandling(Newtonsoft.Json.ObjectCreationHandling value)
+
+Disassembly:
+	0x04EE2268 ADRP X0, 0x1136000
+	0x04EE226C LDR X0, [X0 + 0xFD0]
+	0x04EE2270 BL 0x259CE10
+	0x04EE2274 ADRP X0, 0x1114000
+	0x04EE2278 LDR X0, [X0 + 0xF18]
+	0x04EE227C BL 0x259CE10
+	0x04EE2280 MOVZ W8, 0x1
+	0x04EE2284 STRB W8, [X23 + 0xE2D]
+	0x04EE2288 LDR X0, [X24]
+	0x04EE228C LDR W8, [X0 + 0xE0]
+	0x04EE2290 CBNZ W8, 0x4EE2298
+	0x04EE2294 BL 0x259CF84
+	0x04EE2298 ADRP X24, 0x1114000
+	0x04EE229C LDR X24, [X24 + 0xF18]
+	0x04EE22A0 MOV X0, X21
+	0x04EE22A4 MOV X1, X19
+	0x04EE22A8 MOV X2, X22
+	0x04EE22AC BL 0x4EDDE7C
+	0x04EE22B0 MOV X22, X0
+	0x04EE22B4 CBZ X21, 0x4EE2360
+	0x04EE22B8 ADRP X23, 0x1137000
+	0x04EE22BC LDR X8, [X21]
+	0x04EE22C0 LDR X23, [X23 + 0x30]
+	0x04EE22C4 LDRH W9, [X8 + 0x12E]
+	0x04EE22C8 LDR X1, [X23]
+	0x04EE22CC CBZ X9, 0x4EE22F0
+
+ISIL:
+	001 Move [X31-48], X30
+	002 Move [X31+16], X22
+	003 Move [X31+24], X21
+	004 Move [X31+32], X20
+	005 Move [X31+40], X19
+	006 Move W8, [0x154DE0D]
+	007 Move X21, [0x113B050]
+	008 Move W20, W1
+	009 Move X19, X0
+	010 Move TEMP, X8
+	011 And TEMP, TEMP, 1
+	012 Compare TEMP, 1
+	013 JumpIfEqual {18}
+	014 Move X0, [0x113B050]
+	015 Call 0x25A0E10
+	016 Move W8, 1
+	017 Move [X22+3597], W8
+	018 Move X2, [X21]
+	019 Add X0, X31, 8
+	020 Move W1, W20
+	021 Move [X31+8], X31
+	022 Call Nullable`1<Int32Enum>..ctor, X0, X1
+	023 Move X8, [X31+8]
+	024 Move X22, [X31+16]
+	025 Move X21, [X31+24]
+	026 Move [X19+40], X8
+	027 Move X20, [X31+32]
+	028 Move X19, [X31+40]
+	029 Move X30, [X31+48]
+	030 Return 
+
+Method: System.String get_PropertyName()
+
+Disassembly:
+	0x04EE22D0 LDR X10, [X8 + 0xB0]
+	0x04EE22D4 ADD X10, X10, 0x8
+
+ISIL:
+	001 Move X0, [X0+128]
+	002 Return X0
+
+Method: System.Void set_PropertyName(System.String value)
+
+Disassembly:
+	0x04EE22D8 LDUR X11, [X10 - 0x8]
+	0x04EE22DC CMP X11, X1
+
+ISIL:
+	001 Move [X0+128], X1
+	002 Call 0x25A0DBC
+	003 Return 
+
+Method: System.Void .ctor()
+
+Disassembly:
+	0x04EE22E0 B.EQ 0x4EE2300
+	0x04EE22E4 SUBS X9, X9, 0x1
+
+ISIL:
+	001 Move X1, X31
+	002 Call Attribute..ctor, X0
+	003 Return 
+
+Method: System.Void .ctor(System.String propertyName)
+
+Disassembly:
+	0x04EE22E8 ADD X10, X10, 0x10
+	0x04EE22EC B.NE 0x4EE22D8
+	0x04EE22F0 MOV X0, X21
+	0x04EE22F4 MOV W2, W31
+	0x04EE22F8 BL 0x25F4600
+	0x04EE22FC B 0x4EE230C
+	0x04EE2300 LDRSW X9, [X10]
+	0x04EE2304 ADD X8, X8, X9, 0x4, LSL
+	0x04EE2308 ADD X0, X8, 0x138
+	0x04EE230C LDP X8, X1, [X0]
+	0x04EE2310 MOV X0, X21
+	0x04EE2314 BLR X8
+
+ISIL:
+	001 Move [X31-32], X30
+	002 Move [X31+16], X20
+	003 Move [X31+24], X19
+	004 Move X19, X1
+	005 Move X1, X31
+	006 Move X20, X0
+	007 Call Attribute..ctor, X0
+	008 Move [X20+128], X19
+	009 Move X0, X20
+	010 Move X1, X19
+	011 Move X20, [X31+16]
+	012 Move X19, [X31+24]
+	013 Move X30, [X31+32]
+	014 Call 0x25A0DBC
+	015 Return 
+
